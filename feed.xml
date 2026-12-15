@@ -10,7 +10,7 @@
       <title>Why a second batch could not wake the same DeerFlow goal</title>
       <link>https://teavamc.github.io/notes/deer-flow-second-wake/</link>
       <guid>https://teavamc.github.io/notes/deer-flow-second-wake/</guid>
-      <description>One turn remained, yet DeerFlow suppressed the next batch wake. I traced the saved wait state and replayed both dispatches on SQLite and PostgreSQL.</description>
+      <description>A passing test hid a stranded goal. I varied seven checkpoint states on SQLite and PostgreSQL to see which field lets the next DeerFlow batch run.</description>
       <category>Agent Infra</category>
       <pubDate>Wed, 16 Dec 2026 00:01:49 +0800</pubDate>
     </item>
