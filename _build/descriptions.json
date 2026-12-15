@@ -1,5 +1,5 @@
 {
-  "Home": "Open source debugging reports for Spring AI, OpenSandbox, Apache Dubbo, and Deep Agents. Follow each issue from reproduction to patch and verification.",
+  "Home": "Open source debugging reports for DeerFlow, Spring AI, OpenSandbox, Apache Dubbo, and Deep Agents. Follow each issue from reproduction to patch and verification.",
   "Research-Notes": "Source code walkthroughs and architecture notes on AI agent infrastructure, from Spring AI tool calling to OpenSandbox runtimes and persistent workspaces.",
   "agent-infra": "Explore how agent harnesses discover tools, execute commands, and preserve work across requests in Spring AI, Codex CLI, and OpenSandbox.",
   "opensandbox-snapshot-recovery": "How a transient SQLite lock removed a snapshot from future recovery scans. State transitions and regression evidence for OpenSandbox PRs #3726 and #3730.",
@@ -21,5 +21,12 @@
   "opensandbox-PR-3752": "The OpenSandbox CLI displayed Resuming but rejected it as a state filter. Compare local validation, request counts, and returned records.",
   "opensandbox-PR-3753": "Cancelling OpenSandbox pool cleanup removed the idle ID but left a remote record alive. Follow the cancellation sequence and cleanup checks.",
   "spring-ai-PR-7624": "Adding a request tag dropped an image and cleared a tool error flag in Spring AI. Compare the direct and tagged paths before and after the patch.",
-  "spring-ai-PR-7625": "Why a Spring AI tool call limit error never reached the model. Compare direct return with the second model call in blocking and streaming execution."
+  "spring-ai-PR-7625": "Why a Spring AI tool call limit error never reached the model. Compare direct return with the second model call in blocking and streaming execution.",
+  "deer-flow": "DeerFlow reports on goal continuations, turn boundaries and manual retries in dependent subagent batches.",
+  "spring-ai-PR-7626": "The caller received a complete tool call while conversation memory kept only the basic fields. I traced the loss to a second aggregation of the same reply.",
+  "spring-ai-PR-7627": "I denied a flight booking and allowed a weather lookup. With one call available, the lookup worked only when both decisions arrived together.",
+  "spring-ai-PR-7628": "I subscribed twice to one aggregated Flux. Each subscriber received its own chunks, yet one completion callback returned text from both answers.",
+  "opensandbox-PR-3758": "I saw one idle ID in the pool and two live sandboxes on the mock server. The pool had met its target even though the server still held both resources.",
+  "deer-flow-PR-9341": "I watched a direct-return status tool run eight times during automatic goal follow-ups. The current turn had produced no assistant text to evaluate.",
+  "deer-flow-PR-9342": "I retried only the failed prerequisite. If I did it before the next worker poll, two downstream agents could run too. Waiting for a poll kept both stopped."
 }

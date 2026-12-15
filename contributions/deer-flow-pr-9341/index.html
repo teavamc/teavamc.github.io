@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https: data:; connect-src https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>DeerFlow #9341 · An old assistant reply kept a goal loop running</title>
+<link rel="canonical" href="https://teavamc.github.io/contributions/deer-flow-pr-9341/">
+<link rel="alternate" type="application/rss+xml" title="Engineering Notes" href="/feed.xml">
+<meta name="description" content="I watched a direct-return status tool run eight times during automatic goal follow-ups. The current turn had produced no assistant text to evaluate.">
+<meta name="author" content="Teavamc">
+<meta property="og:title" content="DeerFlow #9341 · An old assistant reply kept a goal loop running">
+<meta property="og:description" content="I watched a direct-return status tool run eight times during automatic goal follow-ups. The current turn had produced no assistant text to evaluate.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Teavamc · Engineering Notes">
+<meta property="og:url" content="https://teavamc.github.io/contributions/deer-flow-pr-9341/">
+<meta property="og:image" content="https://teavamc.github.io/social/deer-flow-pr-9341.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="DeerFlow #9341 — An old assistant reply kept a goal loop running">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DeerFlow #9341 · An old assistant reply kept a goal loop running">
+<meta name="twitter:description" content="I watched a direct-return status tool run eight times during automatic goal follow-ups. The current turn had produced no assistant text to evaluate.">
+<meta name="twitter:image" content="https://teavamc.github.io/social/deer-flow-pr-9341.png">
+<meta name="twitter:image:alt" content="DeerFlow #9341 — An old assistant reply kept a goal loop running">
+<meta property="article:published_time" content="2026-12-15T21:36:01+08:00">
+<meta property="article:modified_time" content="2026-12-15T21:36:01+08:00">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/contributions/deer-flow-pr-9341/", "name": "An old assistant reply kept a goal loop running", "description": "I watched a direct-return status tool run eight times during automatic goal follow-ups. The current turn had produced no assistant text to evaluate.", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/deer-flow-pr-9341.png", "inLanguage": "en", "headline": "An old assistant reply kept a goal loop running", "mainEntityOfPage": "https://teavamc.github.io/contributions/deer-flow-pr-9341/", "datePublished": "2026-12-15T21:36:01+08:00", "dateModified": "2026-12-15T21:36:01+08:00", "articleSection": "DeerFlow #9341"}</script>
+<link rel="stylesheet" href="/wiki/reader.css?v=2f94282111e9">
+<script src="/wiki/markdown-it.min.js" defer></script>
+<script src="/wiki/reader.js?v=8" defer></script>
+<script src="/wiki/outline.js?v=2" defer></script>
+<link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/type.css">
+</head>
+<body data-wiki-root="Home" data-wiki-title="Open Source Contributions" data-wiki-index-label="All contributions">
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+<a class="wordmark" href="/" aria-label="TEAVAMC home">TEAVAMC</a>
+<nav class="top-nav" aria-label="Site navigation">
+<a href="https://github.com/teavamc">GitHub Profile <span aria-hidden="true">↗</span></a>
+<a href="/">Home</a>
+<a href="/contributions/" aria-current="page" aria-label="Open Source Contributions"><span class="nav-full">Open Source Contributions</span><span class="nav-short" aria-hidden="true">Contributions</span></a>
+<a href="/notes/" aria-label="Research Notes"><span class="nav-full">Research Notes</span><span class="nav-short" aria-hidden="true">Notes</span></a>
+</nav>
+</header>
+<main class="layout">
+<aside class="aside">
+<details id="menu" open>
+<summary>Index</summary>
+<p class="wiki-updated">Last updated · <time id="wiki-updated" datetime="2026-12-15T21:36:01+08:00" data-revision="7dbf9009b2ebb096d7633d9b382dc50caedec152">Dec 15, 21:36</time><span class="wiki-time-zone"> UTC+8</span></p>
+<nav aria-label="Wiki index" id="index"><a href="/contributions/" data-page="Home" title="All contributions">All contributions</a><section class="group"><a href="/contributions/deer-flow/" data-page="deer-flow" title="DeerFlow">DeerFlow</a><ul><li><a href="/contributions/deer-flow-pr-9342/" data-page="deer-flow-PR-9342" title="A worker poll decided which subagents a manual retry restarted" data-numbered=""><span class="pr-number" aria-hidden="true">9342</span><span>A worker poll decided which subagents a manual retry restarted</span></a></li><li><a href="/contributions/deer-flow-pr-9341/" data-page="deer-flow-PR-9341" title="An old assistant reply kept a goal loop running" data-numbered="" aria-current="page"><span class="pr-number" aria-hidden="true">9341</span><span>An old assistant reply kept a goal loop running</span></a></li></ul></section><section class="group"><a href="/contributions/deepagents/" data-page="deepagents" title="Deep Agents">Deep Agents</a><ul><li><a href="/contributions/deepagents-history-read-failure/" data-page="deepagents-history-read-failure" title="How a failed read erased earlier conversation history">How a failed read erased earlier conversation history</a></li><li><a href="/contributions/deepagents-state-nul-upload/" data-page="deepagents-state-nul-upload" title="A one-digit edit breaks a UTF-16LE upload">A one-digit edit breaks a UTF-16LE upload</a></li></ul></section><section class="group"><a href="/contributions/dubbo/" data-page="dubbo" title="Apache Dubbo">Apache Dubbo</a><ul><li><a href="/contributions/dubbo-pr-16721/" data-page="dubbo-PR-16721" title="When a successful Triple request lost its trace" data-numbered=""><span class="pr-number" aria-hidden="true">16721</span><span>When a successful Triple request lost its trace</span></a></li><li><a href="/contributions/dubbo-pr-16716/" data-page="dubbo-PR-16716" title="When one failed registry export breaks another registry's listener" data-numbered=""><span class="pr-number" aria-hidden="true">16716</span><span>When one failed registry export breaks another registry's listener</span></a></li></ul></section><section class="group"><a href="/contributions/opensandbox/" data-page="opensandbox" title="OpenSandbox">OpenSandbox</a><ul><li><a href="/contributions/opensandbox-pr-3758/" data-page="opensandbox-PR-3758" title="Graceful shutdown could leave a sandbox running after shrink" data-numbered=""><span class="pr-number" aria-hidden="true">3758</span><span>Graceful shutdown could leave a sandbox running after shrink</span></a></li><li><a href="/contributions/opensandbox-pr-3753/" data-page="opensandbox-PR-3753" title="A cancelled cleanup left an empty pool and a live record" data-numbered=""><span class="pr-number" aria-hidden="true">3753</span><span>A cancelled cleanup left an empty pool and a live record</span></a></li><li><a href="/contributions/opensandbox-pr-3752/" data-page="opensandbox-PR-3752" title="A sandbox state the CLI could display but could not filter" data-numbered=""><span class="pr-number" aria-hidden="true">3752</span><span>A sandbox state the CLI could display but could not filter</span></a></li><li><a href="/contributions/opensandbox-pr-3751/" data-page="opensandbox-PR-3751" title="A metrics warning broke JSON lines and quietly changed a YAML sample" data-numbered=""><span class="pr-number" aria-hidden="true">3751</span><span>A metrics warning broke JSON lines and quietly changed a YAML sample</span></a></li><li><a href="/contributions/opensandbox-pr-3730/" data-page="opensandbox-PR-3730" title="Why the snapshot repository only imported in a warm interpreter" data-numbered=""><span class="pr-number" aria-hidden="true">3730</span><span>Why the snapshot repository only imported in a warm interpreter</span></a></li><li><a href="/contributions/opensandbox-pr-3729/" data-page="opensandbox-PR-3729" title="A third request after the wake deadline" data-numbered=""><span class="pr-number" aria-hidden="true">3729</span><span>A third request after the wake deadline</span></a></li><li><a href="/contributions/opensandbox-pr-3728/" data-page="opensandbox-PR-3728" title="A committed snapshot that stayed in Creating" data-numbered=""><span class="pr-number" aria-hidden="true">3728</span><span>A committed snapshot that stayed in Creating</span></a></li><li><a href="/contributions/opensandbox-pr-3726/" data-page="opensandbox-PR-3726" title="When a database lock turns a ready snapshot into a failed one" data-numbered=""><span class="pr-number" aria-hidden="true">3726</span><span>When a database lock turns a ready snapshot into a failed one</span></a></li></ul></section><section class="group"><a href="/contributions/spring-ai/" data-page="spring-ai" title="Spring AI">Spring AI</a><ul><li><a href="/contributions/spring-ai-pr-7628/" data-page="spring-ai-PR-7628" title="Two subscribers saw the right chunks and the wrong final answers" data-numbered=""><span class="pr-number" aria-hidden="true">7628</span><span>Two subscribers saw the right chunks and the wrong final answers</span></a></li><li><a href="/contributions/spring-ai-pr-7627/" data-page="spring-ai-PR-7627" title="A denied booking used up the weather lookup budget" data-numbered=""><span class="pr-number" aria-hidden="true">7627</span><span>A denied booking used up the weather lookup budget</span></a></li><li><a href="/contributions/spring-ai-pr-7626/" data-page="spring-ai-PR-7626" title="A paused tool call lost its payload on the way to memory" data-numbered=""><span class="pr-number" aria-hidden="true">7626</span><span>A paused tool call lost its payload on the way to memory</span></a></li><li><a href="/contributions/spring-ai-pr-7625/" data-page="spring-ai-PR-7625" title="Why the model never saw a tool call limit error" data-numbered=""><span class="pr-number" aria-hidden="true">7625</span><span>Why the model never saw a tool call limit error</span></a></li><li><a href="/contributions/spring-ai-pr-7624/" data-page="spring-ai-PR-7624" title="How adding a request tag erased a tool error flag and its image" data-numbered=""><span class="pr-number" aria-hidden="true">7624</span><span>How adding a request tag erased a tool error flag and its image</span></a></li></ul></section></nav>
+</details>
+</aside>
+<section class="pane" aria-label="Wiki content" id="content" tabindex="-1">
+<p class="eyebrow" id="context">Wiki / DeerFlow / PR 9341</p>
+<article id="article" aria-busy="false" data-id="deer-flow-PR-9341" data-snapshot="b837ddebc5ff76e814b774f217ed30baf8102636db797361e8a235ec92ad1dff"><p><a href="/contributions/" data-page="Home">All reports</a> · <a href="/contributions/deer-flow/" data-page="deer-flow">DeerFlow</a></p>
+<h1 id="an-old-assistant-reply-kept-a-goal-loop-running">An old assistant reply kept a goal loop running</h1>
+<p>By <a href="https://github.com/teavamc/engineering-notes">teavamc</a></p>
+<p>DeerFlow · 2026-12-15 · <a href="https://github.com/bytedance/deer-flow/pull/9341">PR #9341</a></p>
+<p>I watched a direct-return status tool run eight times during automatic goal follow-ups. The current turn had produced no assistant text to evaluate.</p>
+<h2 id="before-the-fix">Before the fix</h2>
+<p><img src="/figures/deer-flow-9341-before.svg" alt="Auto, changing results → 8 calls. Manual follow-up → 1 call." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/deer-flow-9341-before.svg" loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 1. Auto, changing results yielded 8 calls. The control yielded 1 call.</em></p>
+<h2 id="how-i-reproduced-it">How I reproduced it</h2>
+<p>I used <a href="https://github.com/bytedance/deer-flow/tree/ab300b69d060f261a080ff5b38beb37123703395">the parent revision <code>ab300b69</code></a> as the baseline. I used a local LangChain graph, an in-memory checkpointer, a scripted model and a fixed unmet verdict. I fed each continuation back into the graph with a <code>return_direct=True</code> tool. I counted the first tool call in every run and compared changing results with identical results and a manual follow-up.</p>
+<h2 id="root-cause">Root cause</h2>
+<p>The worker searched the whole history for visible text. Skipping the hidden continuation and tool exchange exposed a previous assistant reply. That reply could trigger another evaluation even though the current turn ended at the tool.</p>
+<h2 id="after-the-fix">After the fix</h2>
+<p><img src="/figures/deer-flow-9341-after.svg" alt="Auto, changing results → 1 call. Manual follow-up → 1 call." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/deer-flow-9341-after.svg" loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 2. I stopped the search at a user message or hidden continuation, including image-only follow-ups. The worker records <code>no_durable_end_of_turn</code> without spending another continuation. Changing results fell from eight calls to one and identical results from three to one. Manual execution stayed at one.</em></p>
+<h2 id="verification-and-limits">Verification and limits</h2>
+<p>I checked <a href="https://github.com/bytedance/deer-flow/commit/3cd1d632c849bf426b97f6139055dbca01062239">the patch at <code>3cd1d632</code></a> against the reproduction. Both added worker cases invoked the evaluator on the baseline and skipped it after the change. Lint and 195 focused tests passed. The offline backend run failed in <code>test_unmarked_location_raises_instead_of_scanning_nothing</code> in <code>test_detector_repo_root.py</code>. That run alone does not establish the cause. The graph used no live model or HTTP gateway.</p>
+</article>
+<p id="status" class="visually-hidden" role="status"></p>
+</section>
+</main>
+</body>
+</html>
