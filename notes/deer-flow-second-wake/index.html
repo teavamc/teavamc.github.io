@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https: data:; connect-src 'self' https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<title>Why a second batch could not wake the same DeerFlow goal · Teavamc</title>
+<link rel="canonical" href="https://teavamc.github.io/notes/deer-flow-second-wake/">
+<link rel="alternate" type="application/rss+xml" title="Engineering Notes" href="/feed.xml">
+<meta name="description" content="One turn remained, yet DeerFlow suppressed the next batch wake. I traced the saved wait state and replayed both dispatches on SQLite and PostgreSQL.">
+<meta name="author" content="Teavamc">
+<meta property="og:title" content="Why a second batch could not wake the same DeerFlow goal · Teavamc">
+<meta property="og:description" content="One turn remained, yet DeerFlow suppressed the next batch wake. I traced the saved wait state and replayed both dispatches on SQLite and PostgreSQL.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Teavamc · Engineering Notes">
+<meta property="og:url" content="https://teavamc.github.io/notes/deer-flow-second-wake/">
+<meta property="og:image" content="https://teavamc.github.io/social/deer-flow-second-wake.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Agent Infra — Why a second batch could not wake the same DeerFlow goal">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why a second batch could not wake the same DeerFlow goal · Teavamc">
+<meta name="twitter:description" content="One turn remained, yet DeerFlow suppressed the next batch wake. I traced the saved wait state and replayed both dispatches on SQLite and PostgreSQL.">
+<meta name="twitter:image" content="https://teavamc.github.io/social/deer-flow-second-wake.png">
+<meta name="twitter:image:alt" content="Agent Infra — Why a second batch could not wake the same DeerFlow goal">
+<meta property="article:published_time" content="2026-12-16T00:01:49+08:00">
+<meta property="article:modified_time" content="2026-12-16T00:01:49+08:00">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/notes/deer-flow-second-wake/", "name": "Why a second batch could not wake the same DeerFlow goal", "description": "One turn remained, yet DeerFlow suppressed the next batch wake. I traced the saved wait state and replayed both dispatches on SQLite and PostgreSQL.", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/deer-flow-second-wake.png", "inLanguage": "en", "headline": "Why a second batch could not wake the same DeerFlow goal", "mainEntityOfPage": "https://teavamc.github.io/notes/deer-flow-second-wake/", "datePublished": "2026-12-16T00:01:49+08:00", "dateModified": "2026-12-16T00:01:49+08:00", "articleSection": "Agent Infra"}</script>
+<link rel="stylesheet" href="/wiki/reader.css?v=cf30a7aabd65">
+<script src="/wiki/markdown-it.min.js" defer></script>
+<script src="/wiki/reader.js?v=8" defer></script>
+<script src="/wiki/search.js?v=1" defer></script>
+<script src="/wiki/outline.js?v=2" defer></script>
+<link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/type.css">
+</head>
+<body data-wiki-root="Research-Notes" data-wiki-title="Research Notes" data-wiki-index-label="All notes">
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+<a class="wordmark" href="/" aria-label="TEAVAMC home">TEAVAMC</a>
+<nav class="top-nav" aria-label="Site navigation">
+<a href="https://github.com/teavamc">GitHub Profile <span aria-hidden="true">↗</span></a>
+<a href="/">Home</a>
+<a href="/contributions/" aria-label="Open Source Contributions"><span class="nav-full">Open Source Contributions</span><span class="nav-short" aria-hidden="true">Contributions</span></a>
+<a href="/notes/" aria-current="page" aria-label="Research Notes"><span class="nav-full">Research Notes</span><span class="nav-short" aria-hidden="true">Notes</span></a>
+</nav>
+<button id="open-search" type="button" hidden aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k">
+<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+Search <kbd>Ctrl K</kbd></button>
+</header>
+<dialog id="search" aria-label="Search articles">
+<div class="search-bar">
+<input type="search" aria-label="Search articles" placeholder="Title, project, PR or text" maxlength="150" autocomplete="off" autofocus>
+<button type="button" aria-label="Close search">Close</button>
+</div>
+<div class="scopes" role="group" aria-label="Search in">
+<button type="button" data-scope="all">All</button>
+<button type="button" data-scope="notes">Notes</button>
+<button type="button" data-scope="contributions">Contributions</button>
+</div>
+<p role="status" id="search-status"></p>
+<div id="matches"></div>
+</dialog>
+<main class="layout">
+<aside class="aside">
+<details id="menu" open>
+<summary>Index</summary>
+<p class="wiki-updated">Last updated · <time id="wiki-updated" datetime="2026-12-16T00:01:49+08:00" data-revision="5b732f5c5844d99e609bb846aef20012c7e3b035">Dec 16, 00:01</time><span class="wiki-time-zone"> UTC+8</span></p>
+<nav aria-label="Wiki index" id="index"><a href="/notes/" data-page="Home" title="All notes">All notes</a><section class="group"><a href="/notes/agent-infra/" data-page="agent-infra" title="Agent Infra">Agent Infra</a><ul><li><a href="/notes/deer-flow-second-wake/" data-page="deer-flow-second-wake" title="Why a second batch could not wake the same DeerFlow goal" aria-current="page">Why a second batch could not wake the same DeerFlow goal</a></li><li><a href="/notes/deer-flow-goal-wakeups/" data-page="deer-flow-goal-wakeups" title="Why DeerFlow ran the same tool twice after one wake-up">Why DeerFlow ran the same tool twice after one wake-up</a></li><li><a href="/notes/opensandbox-snapshot-recovery/" data-page="opensandbox-snapshot-recovery" title="Snapshot Recovery and Retry Eligibility in OpenSandbox">Snapshot Recovery and Retry Eligibility in OpenSandbox</a></li><li><a href="/notes/opensandbox-architecture-and-internals/" data-page="agent-infra-opensandbox" title="OpenSandbox Architecture and Internals">OpenSandbox Architecture and Internals</a></li><li><a href="/notes/localmcp-java-reflection-spring-ai/" data-page="agent-infra-localmcp" title="Building LocalMCP with Java Reflection and Spring AI">Building LocalMCP with Java Reflection and Spring AI</a></li></ul></section></nav>
+</details>
+</aside>
+<section class="pane" aria-label="Wiki content" id="content" tabindex="-1">
+<p class="eyebrow" id="context">Wiki / Agent Infra</p>
+<article id="article" aria-busy="false" data-id="deer-flow-second-wake" data-snapshot="123a90290a15425737cdfcb07421e815ce766ac3a0c23d0c0d6843be8e4e4fdf"><h1 id="why-a-second-batch-could-not-wake-the-same-deerflow-goal">Why a second batch could not wake the same DeerFlow goal</h1>
+<p>One turn left. One batch finished. The Gateway returned <code>suppressed</code>.</p>
+<p>I had just fixed a case where DeerFlow ran a tool twice. My regression test stopped after the first wake-up, exactly where the numbers looked right. The tool had run once, the evaluator had stayed quiet, and the goal had spent one of its two continuations.</p>
+<p>Then <a href="https://github.com/bytedance/deer-flow/pull/9348#discussion_r4932152568">Willem asked what would happen next</a>. What if the tool had just submitted another batch?</p>
+<p>I extended the test until that batch finished. On both SQLite and PostgreSQL, the goal was still active. It had enough budget to continue. It would take a new user message to get it moving again.</p>
+<h2 id="the-two-fields-i-had-stopped-reading">The two fields I had stopped reading</h2>
+<p>In <a href="/notes/deer-flow-goal-wakeups/" data-page="deer-flow-goal-wakeups">the first experiment</a>, I traced a stale assistant reply through the worker. <a href="https://github.com/bytedance/deer-flow/pull/9345">#9345</a> taught the worker where to stop searching for a reply. The <a href="https://github.com/bytedance/deer-flow/commit/159701abcc38583a8bc8220c8fe5a1fd30540e0e">first commit of #9348</a> marked a batch wake-up as the start of a new turn. Together those changes kept a reply from before the wait out of the evaluator.</p>
+<p>That left the worker with a tool result and no assistant answer. It saved <code>run_failed</code> in <code>last_evaluation.blocker</code> and <code>no_durable_end_of_turn</code> in <code>last_evaluation.stand_down_reason</code>. My original test even asserted that second value.</p>
+<p>The <a href="https://github.com/bytedance/deer-flow/blob/0b8bf90c090990f2b8333a2cbbbaad02628cf309/backend/app/subagent_batches/continuation.py#L83-L97">next dispatch</a> reads those fields. For an active goal with a matching objective and creation time, <a href="https://github.com/bytedance/deer-flow/blob/0b8bf90c090990f2b8333a2cbbbaad02628cf309/backend/packages/harness/deerflow/runtime/goal.py#L637-L641">the eligibility check</a> still requires both waiting markers and enough budget. The worker had erased the evidence that the goal was waiting.</p>
+<p><img src="/figures/deer-flow-second-dispatch-760x440.svg" alt="The first wake leaves one turn in both versions. Saving run_failed suppresses the next wake. Keeping external_wait admits it." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/deer-flow-second-dispatch-760x440.svg" loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 1. Each gray box shows the blocker above the stand-down reason. The first visible difference in execution comes when the second batch completes.</em></p>
+<h2 id="what-a-tool-result-can-tell-me">What a tool result can tell me</h2>
+<p>I could have let the Gateway wake any active goal with budget left. That would also let a batch restart a goal that had stopped for another reason.</p>
+<p>Instead I changed <a href="https://github.com/bytedance/deer-flow/blob/0b8bf90c090990f2b8333a2cbbbaad02628cf309/backend/packages/harness/deerflow/runtime/runs/worker.py#L3315-L3337">what the worker saves</a>. The run ID has to match the recorded batch wake. The previous evaluation must carry both external-wait markers. The checkpoint must have an ID and no pending writes, and the last message must be a tool result. In that case the worker keeps the goal waiting and skips evaluation.</p>
+<p>There is a limit to what I can infer here. A final tool message alone cannot tell me whether a second batch exists. The worker preserves eligibility. A matching batch still has to finish and pass the Gateway checks before another run can start. The patch schedules no automatic retry.</p>
+<h2 id="four-deliveries-two-runs">Four deliveries, two runs</h2>
+<p>I gave the goal two continuations. During the first wake the scripted graph submitted a second batch through the batch service and returned a tool result. I replayed the first dispatch before finishing the second batch. On the second wake I supplied a fresh assistant answer and let the evaluator accept it. Then I replayed that dispatch too.</p>
+<p><img src="/figures/deer-flow-wake-count-760x360.svg" alt="The continuation count rises from zero to one on the first wake and to two on the second. Replaying either dispatch leaves it unchanged." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/deer-flow-wake-count-760x360.svg" loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 2. Each position is an event in the test, with no elapsed time implied. Open circles mark replays that returned the original run ID.</em></p>
+<p>The flat steps matter as much as the rises. If every delivery spent a turn, replaying the first event would exhaust the budget. If the Gateway treated every batch for the same goal as a duplicate, the second rise would disappear.</p>
+<p>I checked three outcomes in <a href="https://github.com/bytedance/deer-flow/blob/0b8bf90c090990f2b8333a2cbbbaad02628cf309/backend/tests/test_batch_followup_host.py#L523-L611">the regression test</a>.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Case</th>
+<th style="text-align:right">Continuations spent</th>
+<th style="text-align:right">Evaluator calls</th>
+<th>Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fresh answer on wake 1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td>Goal achieved</td>
+</tr>
+<tr>
+<td>Tool result on wake 1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td>Waiting for the next result</td>
+</tr>
+<tr>
+<td>Fresh answer on wake 2, including both replays</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+<td>Goal achieved</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first row is a separate control. The last two are cumulative observations from the same sequence. I ran both paths against SQLite and PostgreSQL using a scripted graph and evaluator. The database writes, dispatches and worker runs were real. These tests cannot tell me how often a live model will end a turn after submitting a batch.</p>
+<h2 id="where-i-end-a-regression-test-now">Where I end a regression test now</h2>
+<p>I saw the same testing mistake from the other direction in <a href="https://github.com/bytedance/deer-flow/pull/9346">#9346</a>. When prerequisite A exhausted its retries, a worker poll used to record the failure of dependent B later. Retrying A before that poll could let B run too. The <a href="https://github.com/bytedance/deer-flow/commit/1bc37bd1ccfcda0979b876401c533656cbd7295d">merged change</a> records both failures in one transaction. I could test that decision by retrying A immediately, before a poll could hide the difference.</p>
+<p>In one case a dependent could run when it should have stayed stopped. In the other a waiting goal stayed stopped when it could have run. Both looked plausible if I ended the test at the first successful operation.</p>
+<p>I now ask which operation will read the state I just asserted. For this patch, the most useful line in the test was the one that finished the second batch.</p>
+<p><em>As of December 15, 2026, #9345 and #9346 had merged. The two-wake result is from <a href="https://github.com/bytedance/deer-flow/commit/0b8bf90c090990f2b8333a2cbbbaad02628cf309">0b8bf90</a> on <a href="https://github.com/bytedance/deer-flow/pull/9348">#9348</a>, still under review.</em></p>
+</article>
+<p id="status" class="visually-hidden" role="status"></p>
+</section>
+</main>
+</body>
+</html>

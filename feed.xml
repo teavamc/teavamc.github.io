@@ -7,6 +7,14 @@
     <description>Agent infrastructure research and open source contributions.</description>
     <language>en</language>
     <item>
+      <title>Why a second batch could not wake the same DeerFlow goal</title>
+      <link>https://teavamc.github.io/notes/deer-flow-second-wake/</link>
+      <guid>https://teavamc.github.io/notes/deer-flow-second-wake/</guid>
+      <description>One turn remained, yet DeerFlow suppressed the next batch wake. I traced the saved wait state and replayed both dispatches on SQLite and PostgreSQL.</description>
+      <category>Agent Infra</category>
+      <pubDate>Wed, 16 Dec 2026 00:01:49 +0800</pubDate>
+    </item>
+    <item>
       <title>Why DeerFlow ran the same tool twice after one wake-up</title>
       <link>https://teavamc.github.io/notes/deer-flow-goal-wakeups/</link>
       <guid>https://teavamc.github.io/notes/deer-flow-goal-wakeups/</guid>
