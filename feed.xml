@@ -11,7 +11,7 @@
       <link>https://teavamc.github.io/contributions/deer-flow-pr-9342/</link>
       <guid>https://teavamc.github.io/contributions/deer-flow-pr-9342/</guid>
       <description>I retried only the failed prerequisite. If I did it before the next worker poll, two downstream agents could run too. Waiting for a poll kept both stopped.</description>
-      <category>DeerFlow #9342</category>
+      <category>DeerFlow #9346</category>
       <pubDate>Tue, 15 Dec 2026 21:36:01 +0800</pubDate>
     </item>
     <item>
@@ -19,7 +19,7 @@
       <link>https://teavamc.github.io/contributions/deer-flow-pr-9341/</link>
       <guid>https://teavamc.github.io/contributions/deer-flow-pr-9341/</guid>
       <description>I watched a direct-return status tool run eight times during automatic goal follow-ups. The current turn had produced no assistant text to evaluate.</description>
-      <category>DeerFlow #9341</category>
+      <category>DeerFlow #9345</category>
       <pubDate>Tue, 15 Dec 2026 21:36:01 +0800</pubDate>
     </item>
     <item>
