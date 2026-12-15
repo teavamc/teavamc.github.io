@@ -16,6 +16,8 @@ from xml.etree import ElementTree as ET
 from PIL import Image, ImageDraw, ImageFont
 from playwright.sync_api import sync_playwright
 
+from check_figures import verify_build
+
 ROOT = Path(__file__).resolve().parents[1]
 WIKI = Path(sys.argv[1]).resolve()
 ARCHIVE = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else WIKI.parent / 'engineering-notes'
@@ -244,6 +246,8 @@ with sync_playwright() as pw:
     home.write_text(text)
     for section, (root, _, _) in SECTIONS.items():
         pages(page, section, root, logo)
+    page.close()
+    verify_build(browser)
     browser.close()
 feeds()
 print('Rendered', len(records), 'URLs')

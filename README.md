@@ -21,4 +21,4 @@ The renderer uses the site's bundled Markdown-it with raw HTML disabled. Both se
 
 Browsers can fetch newer Markdown between builds. Crawlers and link previews use the published snapshots. Share the clean article paths listed in [the sitemap](https://teavamc.github.io/sitemap.xml). Legacy /wiki/ and ?page= links use JavaScript redirects that preserve fragments and tracking parameters.
 
-Run `python _build/check_figures.py http://127.0.0.1:8000` against a local server started with `python -m http.server --bind 127.0.0.1 8000`. The check blocks external requests and verifies decoding, full-size links and both failure paths.
+The default build starts a temporary loopback server and checks all illustrated pages with external requests blocked. It verifies image decoding, local zoom links, a single retry against a simulated original and the text fallback. A failed check stops the build. After deployment, the same checks can run against the live site with `python _build/check_figures.py https://teavamc.github.io`.
