@@ -8,11 +8,13 @@
   const button = room.querySelector('.cat-toggle');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const shadow = room.querySelector('#cat-shadow');
-  const perch = [[409,216,51],[333,216,87],[389,216,128]];
+  const scale = Number(actor.dataset.scale) || 1.24;
+  const [treeX,treeY]=[367,216];
+  const perch = [[42,51],[-34,87],[22,128]].map(([x,h])=>[treeX+1.18*x,treeY,1.14*h]);
   const initial = [222,245,0];
   const path = [
     [initial,2.3,'look',1], [[328,221,0],1.9,'walk'],
-    [[335,218,0],.38,'walk'],[[335,218,0],1.62,'scratch',1],
+    [[332,218,0],.38,'walk'],[[332,218,0],1.62,'scratch',1],
     [[447,231,0],1.53,'walk'],[[447,231,0],.36,'crouch',-1],
     [perch[0],.72,'jump',-1,12],[perch[0],.27,'settle',-1],
     [perch[1],.68,'jump',-1,13],[perch[1],.29,'settle',1],
@@ -21,8 +23,8 @@
     [perch[0],.64,'jump',1,8],[perch[0],.23,'settle'],
     [[504,236,0],.71,'jump',1,9],[[504,236,0],.30,'settle'],
     [[565,227,0],1.02,'walk'],[[565,227,0],.94,'sniff',1],
-    [[758,251,0],2.42,'walk'],[[758,251,0],2.35,'drink',1],
-    [[919,263,0],2.12,'walk'],[[919,263,0],1.72,'eat',1],
+    [[752,251,0],2.42,'walk'],[[752,251,0],2.35,'drink',1],
+    [[915,263,0],2.12,'walk'],[[915,263,0],1.72,'eat',1],
     [[549,281,0],2.48,'run'],[[267,272,0],3.20,'walk'],
     [[182,235,0],1.15,'walk'],[[182,235,0],4.05,'sleep',1],
     [[182,235,0],1.05,'stretch',1],[initial,1.1,'walk',1]
@@ -83,7 +85,7 @@
     }else next=a;
     actor.dataset.action=a;
     actor.dataset.frame=next;
-    actor.setAttribute('transform','translate('+x.toFixed(2)+' '+(ground-lift-dy).toFixed(2)+')');
+    actor.setAttribute('transform','translate('+x.toFixed(2)+' '+(ground-lift-dy).toFixed(2)+') scale('+scale+')');
     shadow.setAttribute('cx',x.toFixed(2));
     shadow.setAttribute('cy',(ground-h+1).toFixed(2));
     shadow.setAttribute('opacity',(1-(lift-h)/24).toFixed(2));
@@ -92,8 +94,8 @@
     sound.style.display=a==='drink'||a==='eat'||(a==='sleep'&&f>.24)?'':'none';
     if(sound.style.display===''){
       sound.textContent=a==='sleep'?'z z':a==='drink'?'sip…':'nom…';
-      sound.setAttribute('x',x+12*p.dir);
-      sound.setAttribute('y',ground-47-(a==='sleep'?6*f:2*chew));
+      sound.setAttribute('x',x+12*scale*p.dir);
+      sound.setAttribute('y',ground-47*scale-(a==='sleep'?6*f:2*chew));
     }
   }
   function update(now){
