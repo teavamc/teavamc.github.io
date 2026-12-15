@@ -9,19 +9,23 @@
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const shadow = room.querySelector('#cat-shadow');
   const perch = [[409,216,51],[333,216,87],[389,216,128]];
-  const initial = [226,250,0];
+  const initial = [222,245,0];
   const path = [
-    [initial,1.55,'look'], [[468,220,0],1.55,'run'],[[455,218,0],.5,'walk'],[[455,218,0],.28,'crouch',-1],
-    [perch[0],.63,'jump',-1,12],[perch[0],.27,'settle',-1],
-    [perch[1],.57,'jump',-1,13],[perch[1],.26,'settle',1],
-    [perch[2],.55,'jump',1,13],[perch[2],1.65,'look'],
-    [perch[0],.53,'jump',1,8],[perch[0],.23,'settle'],
-    [[503,236,0],.63,'jump',1,9],[[503,236,0],.26,'settle'],
-    [[565,227,0],.87,'walk'],[[565,227,0],.7,'sniff'],
-    [[710,257,0],1.17,'run'],[[749,248,0],.55,'walk'],[[749,248,0],1.85,'drink'],
-    [[899,264,0],1.33,'walk'],[[899,264,0],1.6,'eat'],
-    [[246,274,0],3.95,'run'],[[194,237,0],.95,'walk'],[[194,237,0],3.75,'sleep'],
-    [initial,.6,'walk']
+    [initial,2.3,'look',1], [[328,221,0],1.9,'walk'],
+    [[335,218,0],.38,'walk'],[[335,218,0],1.62,'scratch',1],
+    [[447,231,0],1.53,'walk'],[[447,231,0],.36,'crouch',-1],
+    [perch[0],.72,'jump',-1,12],[perch[0],.27,'settle',-1],
+    [perch[1],.68,'jump',-1,13],[perch[1],.29,'settle',1],
+    [perch[2],.64,'jump',1,13],[perch[2],1.75,'look',1],
+    [perch[2],2.65,'groom',1],
+    [perch[0],.64,'jump',1,8],[perch[0],.23,'settle'],
+    [[504,236,0],.71,'jump',1,9],[[504,236,0],.30,'settle'],
+    [[565,227,0],1.02,'walk'],[[565,227,0],.94,'sniff',1],
+    [[758,251,0],2.42,'walk'],[[758,251,0],2.35,'drink',1],
+    [[919,263,0],2.12,'walk'],[[919,263,0],1.72,'eat',1],
+    [[549,281,0],2.48,'run'],[[267,272,0],3.20,'walk'],
+    [[182,235,0],1.15,'walk'],[[182,235,0],4.05,'sleep',1],
+    [[182,235,0],1.05,'stretch',1],[initial,1.1,'walk',1]
   ];
   const curve=x=>x*x*(3-2*x);
   let from=initial,span=0,dir=1;
@@ -32,6 +36,9 @@
     span+=duration;from=to;return leg;
   });
   let previous=0,clock=0,raf=0,pose='sit',playing=!motion.matches;
+  // Walk stance uses the same distance as the contact phase in the source sprite.
+  // Observational references: https://pmc.ncbi.nlm.nih.gov/articles/PMC4044364/
+  // and https://commons.wikimedia.org/wiki/File:Cat_behaviour_-_self-grooming.webm
   function paint(){
     const t=(clock/1000)%span;
     const p=route.find(seg=>t<seg.start+seg.duration)||route[0];
@@ -41,25 +48,39 @@
     const lift=h+4*f*(1-f)*p.arc;
     const step=p.action==='run'||p.action==='walk';
     const travel=Math.hypot(x-p.from[0],ground-p.from[1]);
-    const stride=p.action==='run'?39:27;
+    const stride=p.action==='run'?48:35;
     const beat=travel/stride;
     const chew=Math.sin((t-p.start)*19);
     const a=p.action;
     let next;
     let dy=0,sx=p.dir,sy=1;
     if(step){
-      next=a+(Math.floor(beat*8)%8);
-      dy=a==='run'?1.8*Math.sin(beat*Math.PI)**2:0;
+      const n=a==='run'?12:16;
+      next=a+(Math.floor(beat*n)%n);
+      // Ground steps stay close to the deck; only a gallop has suspension.
+      dy=a==='run'?3.9*Math.max(0,Math.cos(beat*Math.PI*4+.7)):0;
     }else if(a==='jump'){
-      next=f<.10?'crouch':f>.84?'land':'reach';
+      next=f<.12?'launch':f<.51?'tuck':f<.91?'reach':'touch';
     }else if(a==='look'){
-      next=f<.23?'sit':f<.6?'peek':f<.68?'blink':'sit';
-    }else if(a==='drink'||a==='eat'){
-      next=chew>.25?'sip':'sniff';
-      dy=a==='eat'?-.8*chew:0;
+      next=f<.22?'seatedSide':f<.35?'quarter':f<.43?'earTwitch':f<.73?'sit':f<.87?'blink':'quarter';
+    }else if(a==='crouch'){
+      next=f<.42?'target':'crouch';
+    }else if(a==='groom'){
+      const acts=['quarter','groomLift','groomLift','groomEar','groomCheek','groomLift','groomEar','groomCheek','seatedSide'];
+      next=acts[Math.min(acts.length-1,Math.floor(f*acts.length))];
+    }else if(a==='scratch'){
+      next=f<.14?'target':f>.84?'land' : Math.sin(f*28)>0?'scratchUp':'scratchDown';
+      if(next==='land')next='settle';
+    }else if(a==='sniff'){
+      next=f<.20||f>.8?'sniff':'sniffDeep';
+    }else if(a==='drink'){
+      next=f>.12&&f<.9&&Math.sin(f*49)>-.25?'lap':'sniffDeep';
+    }else if(a==='eat'){
+      next=Math.sin(f*32)>.15?'bite':'sniffDeep';
+      dy=.55*chew;
     }else if(a==='sleep'){
-      next='sleep';sy=1+.035*Math.sin(t*2.8);
-    }else next=a==='settle'?'land':a;
+      next='sleep';sy=1+.04*Math.sin(t*2.8);
+    }else next=a;
     actor.dataset.action=a;
     actor.dataset.frame=next;
     actor.setAttribute('transform','translate('+x.toFixed(2)+' '+(ground-lift-dy).toFixed(2)+')');
@@ -90,5 +111,6 @@
   }
   button.addEventListener('click',()=>setPlaying(!playing));
   motion.addEventListener('change',()=>setPlaying(!motion.matches));
-  paint();button.hidden=false;setPlaying(playing);
+  if(playing)paint();
+  button.hidden=false;setPlaying(playing);
 })();
