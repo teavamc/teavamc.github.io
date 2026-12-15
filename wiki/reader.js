@@ -1,0 +1,200 @@
+(() => {
+  'use strict';
+  const wiki = new URL('https://github.com/teavamc/bugfix-reports/wiki');
+  const raw = 'https://raw.githubusercontent.com/wiki/teavamc/bugfix-reports/';
+  const slugPattern = /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,100}$/;
+  const engine = typeof window.markdownit === 'function' ? window.markdownit({html:false}) : null;
+  const index = document.querySelector('#index');
+  const article = document.querySelector('#article');
+  const pane = document.querySelector('#content');
+  const context = document.querySelector('#context');
+  const source = document.querySelector('#source');
+  const status = document.querySelector('#status');
+  const menu = document.querySelector('#menu');
+  const mobile = matchMedia('(max-width: 44rem)');
+  const routes = new Map();
+  let revision = 0;
+  const byId = id => new URL(id === 'Home' ? wiki.href : wiki.href + '/' + id);
+  function wikiId(href) {
+    let url;
+    try { url = new URL(href, wiki.href + '/'); } catch { return null; }
+    if (url.origin !== wiki.origin) return null;
+    if (url.pathname === wiki.pathname || url.pathname === wiki.pathname + '/') return 'Home';
+    if (!url.pathname.startsWith(wiki.pathname + '/')) return null;
+    const id = url.pathname.slice(wiki.pathname.length + 1);
+    return slugPattern.test(id) ? id : null;
+  }
+  function routeHref(id, hash = '') {
+    const url = new URL(location.pathname, location.origin);
+    if (id !== 'Home') url.searchParams.set('page', id);
+    url.hash = hash;
+    return url.pathname + url.search + url.hash;
+  }
+  async function markdown(id) {
+    if (id !== 'Home' && !slugPattern.test(id)) throw new Error('Invalid page');
+    const response = await fetch(raw + id + '.md', {
+      cache: 'no-cache', credentials: 'omit', signal: AbortSignal.timeout(12000)
+    });
+    if (!response.ok) throw new Error('Wiki request failed');
+    return response.text();
+  }
+  function parsed(text) {
+    if (!engine) throw new Error('Markdown renderer unavailable');
+    const fragment = document.createElement('template');
+    fragment.innerHTML = engine.render(text);
+    return fragment.content;
+  }
+  function navLink(id, label, number = '') {
+    const a = document.createElement('a');
+    a.href = routeHref(id);
+    a.dataset.page = id;
+    a.title = label;
+    if (number) {
+      const num = document.createElement('span');
+      num.textContent = number;
+      num.setAttribute('aria-hidden', 'true');
+      const text = document.createElement('span');
+      text.textContent = label;
+      a.append(num, text);
+    } else {
+      a.textContent = label;
+    }
+    return a;
+  }
+  function buildIndex(home) {
+    const out = document.createDocumentFragment();
+    routes.set('Home', {label:'Index', group:'Index'});
+    out.append(navLink('Home', 'All contributions'));
+    for (const heading of home.querySelectorAll('h2')) {
+      const project = heading.querySelector('a[href]');
+      const id = project && wikiId(project.getAttribute('href'));
+      if (!id || id === 'Home' || routes.has(id)) continue;
+      const label = project.textContent.trim();
+      routes.set(id, {label, group:label});
+      const group = document.createElement('section');
+      group.className = 'group';
+      group.append(navLink(id, label));
+      const list = document.createElement('ul');
+      for (let sibling = heading.nextElementSibling; sibling && !/^H[12]$/.test(sibling.tagName); sibling = sibling.nextElementSibling) {
+        if (sibling.tagName !== 'UL' && sibling.tagName !== 'OL') continue;
+        for (const link of sibling.querySelectorAll('li a[href]')) {
+          const reportId = wikiId(link.getAttribute('href'));
+          if (!reportId || routes.has(reportId)) continue;
+          const title = link.textContent.trim();
+          const numbered = title.match(/^#(\d+)\s*[—–-]\s*(.+)$/);
+          const li = document.createElement('li');
+          const number = numbered ? numbered[1] : '';
+          const display = numbered ? numbered[2] : title;
+          routes.set(reportId, {label:display, group:label, number});
+          li.append(navLink(reportId, display, number));
+          list.append(li);
+        }
+      }
+      if (list.children.length) group.append(list);
+      out.append(group);
+    }
+    if (routes.size < 2) throw new Error('Wiki index not found');
+    index.replaceChildren(out);
+  }
+  function decorate(fragment, id) {
+    const ids = new Map();
+    for (const heading of fragment.querySelectorAll('h1,h2,h3,h4,h5,h6')) {
+      const base = heading.textContent.toLowerCase().trim().replace(/[^\p{L}\p{N}\-_ ]/gu,'').replaceAll(' ','-') || 'section';
+      const n = ids.get(base) || 0;
+      heading.id = n ? base + '-' + n : base;
+      ids.set(base, n + 1);
+    }
+    for (const link of fragment.querySelectorAll('a[href]')) {
+      const href = link.getAttribute('href');
+      if (href.startsWith('#')) continue;
+      const target = wikiId(href);
+      if (target && routes.has(target)) {
+        const hash = new URL(href, byId(id)).hash;
+        link.href = routeHref(target, hash);
+        link.dataset.page = target;
+      } else if (!/^[a-z][a-z0-9+.-]*:/i.test(href)) {
+        link.href = new URL(href, wiki.href + '/').href;
+      }
+    }
+    for (const image of fragment.querySelectorAll('img')) {
+      image.loading = 'lazy';
+      image.referrerPolicy = 'no-referrer';
+    }
+    for (const table of fragment.querySelectorAll('table')) {
+      const frame = document.createElement('div');
+      frame.className = 'table-wrap';
+      frame.tabIndex = 0;
+      frame.setAttribute('role','region');
+      frame.setAttribute('aria-label','Table');
+      table.replaceWith(frame);
+      frame.append(table);
+    }
+  }
+  function showFallback(id) {
+    const h = document.createElement('h1');
+    h.textContent = routes.get(id)?.label || 'Open Source Contributions';
+    const p = document.createElement('p');
+    p.textContent = 'The reader could not load this page. ';
+    const a = document.createElement('a');
+    a.href = byId(slugPattern.test(id) ? id : 'Home');
+    a.textContent = 'Read on GitHub ↗';
+    p.append(a);
+    article.replaceChildren(h,p);
+    article.setAttribute('aria-busy','false');
+    status.textContent = 'Page unavailable in this reader.';
+  }
+  let homeMarkdown;
+  async function show(id, fromClick = false) {
+    const run = ++revision;
+    for (const a of index.querySelectorAll('[data-page]')) {
+      if (a.dataset.page === id) a.setAttribute('aria-current','page');
+      else a.removeAttribute('aria-current');
+    }
+    article.setAttribute('aria-busy','true');
+    const entry = routes.get(id);
+    source.href = byId(slugPattern.test(id) ? id : 'Home');
+    context.textContent = ['Wiki',entry?.group || 'Page',entry?.number && 'PR ' + entry.number].filter(Boolean).join(' / ');
+    status.textContent = 'Loading page.';
+    try {
+      if (!entry) throw new Error('Page not in index');
+      const fragment = parsed(id === 'Home' ? homeMarkdown : await markdown(id));
+      if (run !== revision) return;
+      decorate(fragment,id);
+      article.replaceChildren(fragment);
+      article.setAttribute('aria-busy','false');
+      const heading = article.querySelector('h1');
+      document.title = (heading?.textContent || entry.label) + ' · TEAVAMC';
+      status.textContent = heading?.textContent || entry.label;
+      if (fromClick) pane.focus({preventScroll:true});
+      let anchor;
+      try { anchor = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch {}
+      if (anchor && article.contains(anchor)) anchor.scrollIntoView();
+      else if (fromClick) (mobile.matches ? pane : document.querySelector('.top')).scrollIntoView();
+    } catch {
+      if (run === revision) showFallback(id);
+    }
+  }
+  const selected = () => new URL(location.href).searchParams.get('page') || 'Home';
+  document.addEventListener('click', event => {
+    const link = event.target instanceof Element && event.target.closest('a[data-page]');
+    if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (!routes.has(link.dataset.page)) return;
+    event.preventDefault();
+    const next = new URL(link.href);
+    if (next.href !== location.href) history.pushState(null,'',next);
+    if (mobile.matches) menu.open = false;
+    show(link.dataset.page,true);
+  });
+  window.addEventListener('popstate', () => { if (homeMarkdown) show(selected()); });
+  (async () => {
+    try {
+      if (!engine) throw new Error('Markdown renderer unavailable');
+      homeMarkdown = await markdown('Home');
+      buildIndex(parsed(homeMarkdown));
+      if (mobile.matches) menu.open = false;
+      await show(selected());
+    } catch {
+      showFallback(selected());
+    }
+  })();
+})();
