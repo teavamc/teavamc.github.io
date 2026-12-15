@@ -23,8 +23,8 @@ h1{margin:0;line-height:1;width:min(76vw,98rem)}
 .mark:disabled{cursor:default;opacity:1}
 .type-logo{display:block;width:100%;height:auto;overflow:hidden}
 .word-column{translate:0 var(--lift,0px);transition:translate .22s cubic-bezier(.22,.72,.22,1)}
-.word-column text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:850;font-variant-ligatures:none;fill:var(--tone);fill:color-mix(in srgb,var(--tone),var(--ink) var(--charge,0%));transition:fill .24s ease}
-.tone-0{--tone:#111}.tone-1{--tone:#252525}.tone-2{--tone:#4f4f4f}.tone-3{--tone:#747474}
+.word-column text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:22px;font-weight:900;stroke:var(--tone);stroke-width:.55px;stroke-linejoin:round;font-variant-ligatures:none;fill:var(--tone);fill:color-mix(in srgb,var(--tone),var(--ink) var(--charge,0%));transition:fill .24s ease}
+.tone-0{--tone:#111}.tone-1{--tone:#252525}.tone-2{--tone:#444}.tone-3{--tone:#606060}
 @media(prefers-color-scheme:dark){.tone-0{--tone:#f3f3f1}.tone-1{--tone:#dfdfdd}.tone-2{--tone:#b6b6b3}.tone-3{--tone:#969693}}
 .mark:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 @media(max-width:44rem){h1{width:min(100%,89vw)}main{padding-top:clamp(4rem,15vh,7rem)} .top{min-height:auto;padding:0 .75rem}.top-nav{max-width:100%;gap:clamp(.55rem,3vw,1.3rem);font-size:.82rem;overflow:auto}.top-nav a{min-height:2.6rem;flex:none}}
@@ -62,39 +62,304 @@ h1{max-width:64rem}
 </nav>
 </header>
 <main>
-<h1><button class="mark" type="button" aria-label="TEAVAMC" disabled><svg class="type-logo" viewBox="0 0 1560 345" aria-hidden="true" focusable="false">
-<g transform="matrix(.977 0 -.203 1 61 0)">
-<g class="word-column" data-column="1"><text class="tone-0" x="14.51" y="33.72" style="font-size:27px" textLength="79.65" lengthAdjust="spacingAndGlyphs">TESLA</text><text class="tone-0" x="18.64" y="56.16" style="font-size:23px" textLength="81.42" lengthAdjust="spacingAndGlyphs">GOOGLE</text><text class="tone-2" x="11.72" y="75.82" style="font-size:17px" textLength="60.18" lengthAdjust="spacingAndGlyphs">MOTION</text><text class="tone-2" x="75.65" y="249.04" style="font-size:17px" textLength="50.15" lengthAdjust="spacingAndGlyphs">SCENE</text><text class="tone-0" x="78.08" y="268.60" style="font-size:23px" textLength="67.85" lengthAdjust="spacingAndGlyphs">CODEX</text><text class="tone-1" x="76.90" y="287.82" style="font-size:17px" textLength="70.21" lengthAdjust="spacingAndGlyphs">INERTIA</text><text class="tone-1" x="75.65" y="306.82" style="font-size:17px" textLength="50.15" lengthAdjust="spacingAndGlyphs">FRAME</text><text class="tone-0" x="78.08" y="326.60" style="font-size:23px" textLength="67.85" lengthAdjust="spacingAndGlyphs">AUDIO</text></g>
-<g class="word-column" data-column="2"><text class="tone-1" x="74.40" y="75.82" style="font-size:17px" textLength="60.18" lengthAdjust="spacingAndGlyphs">ACTION</text><text class="tone-3" x="72.99" y="93.26" style="font-size:17px" textLength="60.18" lengthAdjust="spacingAndGlyphs">DIALOG</text><text class="tone-2" x="75.65" y="111.04" style="font-size:17px" textLength="50.15" lengthAdjust="spacingAndGlyphs">VOICE</text><text class="tone-0" x="78.08" y="130.60" style="font-size:23px" textLength="67.85" lengthAdjust="spacingAndGlyphs">LATHE</text><text class="tone-0" x="80.14" y="154.50" style="font-size:27px" textLength="63.72" lengthAdjust="spacingAndGlyphs">QWEN</text><text class="tone-3" x="80.66" y="173.26" style="font-size:17px" textLength="30.09" lengthAdjust="spacingAndGlyphs">SU7</text><text class="tone-3" x="74.40" y="190.26" style="font-size:17px" textLength="30.09" lengthAdjust="spacingAndGlyphs">RAG</text><text class="tone-1" x="106.99" y="190.26" style="font-size:17px" textLength="20.06" lengthAdjust="spacingAndGlyphs">AI</text><text class="tone-0" x="80.14" y="212.72" style="font-size:27px" textLength="63.72" lengthAdjust="spacingAndGlyphs">MIMO</text><text class="tone-2" x="76.90" y="231.26" style="font-size:17px" textLength="70.21" lengthAdjust="spacingAndGlyphs">SANDBOX</text><text class="tone-1" x="128.30" y="306.82" style="font-size:17px" textLength="20.06" lengthAdjust="spacingAndGlyphs">ML</text></g>
-<g class="word-column" data-column="3"><text class="tone-2" x="96.66" y="33.72" style="font-size:17px" textLength="70.21" lengthAdjust="spacingAndGlyphs">CONTEXT</text><text class="tone-1" x="102.56" y="56.16" style="font-size:17px" textLength="50.15" lengthAdjust="spacingAndGlyphs">PULSE</text><text class="tone-2" x="135.67" y="93.26" style="font-size:13px" textLength="15.34" lengthAdjust="spacingAndGlyphs">RL</text><text class="tone-3" x="128.30" y="111.04" style="font-size:17px" textLength="20.06" lengthAdjust="spacingAndGlyphs">DL</text><text class="tone-3" x="113.25" y="173.26" style="font-size:17px" textLength="30.09" lengthAdjust="spacingAndGlyphs">LLM</text><text class="tone-2" x="129.55" y="190.26" style="font-size:17px" textLength="20.06" lengthAdjust="spacingAndGlyphs">CV</text><text class="tone-2" x="128.30" y="249.04" style="font-size:17px" textLength="20.06" lengthAdjust="spacingAndGlyphs">IR</text></g>
-<g class="word-column" data-column="4"><text class="tone-2" x="169.37" y="33.72" style="font-size:17px" textLength="40.12" lengthAdjust="spacingAndGlyphs">META</text><text class="tone-1" x="155.21" y="56.16" style="font-size:17px" textLength="50.15" lengthAdjust="spacingAndGlyphs">ORBIT</text><text class="tone-2" x="137.08" y="75.82" style="font-size:17px" textLength="30.09" lengthAdjust="spacingAndGlyphs">GPU</text><text class="tone-3" x="169.67" y="75.82" style="font-size:17px" textLength="20.06" lengthAdjust="spacingAndGlyphs">LP</text><text class="tone-2" x="225.72" y="306.82" style="font-size:17px" textLength="60.18" lengthAdjust="spacingAndGlyphs">CAMERA</text><text class="tone-0" x="226.15" y="326.60" style="font-size:23px" textLength="149.27" lengthAdjust="spacingAndGlyphs">INTERSTELLAR</text></g>
-<g class="word-column" data-column="5"><text class="tone-3" x="192.23" y="75.82" style="font-size:17px" textLength="20.06" lengthAdjust="spacingAndGlyphs">DP</text><text class="tone-3" x="226.67" y="93.26" style="font-size:17px" textLength="60.18" lengthAdjust="spacingAndGlyphs">RENDER</text><text class="tone-3" x="229.40" y="111.04" style="font-size:17px" textLength="70.21" lengthAdjust="spacingAndGlyphs">RUNTIME</text><text class="tone-0" x="230.57" y="130.60" style="font-size:23px" textLength="67.85" lengthAdjust="spacingAndGlyphs">LUNAR</text><text class="tone-0" x="232.64" y="154.50" style="font-size:27px" textLength="63.72" lengthAdjust="spacingAndGlyphs">LOOP</text><text class="tone-3" x="229.25" y="173.26" style="font-size:17px" textLength="60.18" lengthAdjust="spacingAndGlyphs">GRAINS</text><text class="tone-1" x="228.00" y="190.26" style="font-size:17px" textLength="70.21" lengthAdjust="spacingAndGlyphs">LATTICE</text><text class="tone-0" x="232.64" y="212.72" style="font-size:27px" textLength="63.72" lengthAdjust="spacingAndGlyphs">LENS</text><text class="tone-2" x="229.40" y="231.26" style="font-size:17px" textLength="70.21" lengthAdjust="spacingAndGlyphs">PHYSICS</text><text class="tone-1" x="233.16" y="249.04" style="font-size:17px" textLength="30.09" lengthAdjust="spacingAndGlyphs">API</text><text class="tone-0" x="230.57" y="268.60" style="font-size:23px" textLength="67.85" lengthAdjust="spacingAndGlyphs">SOLAR</text><text class="tone-3" x="226.97" y="287.82" style="font-size:17px" textLength="80.24" lengthAdjust="spacingAndGlyphs">DEEPSEEK</text></g>
-<g class="word-column" data-column="6"><text class="tone-0" x="227.11" y="33.72" style="font-size:27px" textLength="175.23" lengthAdjust="spacingAndGlyphs">CLAUDE CODE</text><text class="tone-0" x="225.86" y="56.16" style="font-size:23px" textLength="94.99" lengthAdjust="spacingAndGlyphs">MINIMAX</text><text class="tone-2" x="226.97" y="75.82" style="font-size:17px" textLength="50.15" lengthAdjust="spacingAndGlyphs">BLACK</text><text class="tone-2" x="265.75" y="249.04" style="font-size:17px" textLength="30.09" lengthAdjust="spacingAndGlyphs">SYS</text><text class="tone-1" x="309.70" y="287.82" style="font-size:17px" textLength="60.18" lengthAdjust="spacingAndGlyphs">SENSOR</text><text class="tone-2" x="288.39" y="306.82" style="font-size:17px" textLength="30.09" lengthAdjust="spacingAndGlyphs">SDK</text></g>
-<g class="word-column" data-column="7"><text class="tone-3" x="279.62" y="75.82" style="font-size:17px" textLength="60.18" lengthAdjust="spacingAndGlyphs">SHADOW</text><text class="tone-3" x="289.35" y="93.26" style="font-size:11px" textLength="12.98" lengthAdjust="spacingAndGlyphs">FP</text><text class="tone-1" x="291.93" y="173.26" style="font-size:17px" textLength="90.27" lengthAdjust="spacingAndGlyphs">THREE-BODY</text><text class="tone-2" x="300.70" y="190.26" style="font-size:17px" textLength="30.09" lengthAdjust="spacingAndGlyphs">VLM</text><text class="tone-1" x="333.30" y="190.26" style="font-size:17px" textLength="50.15" lengthAdjust="spacingAndGlyphs">WHITE</text><text class="tone-1" x="320.99" y="306.82" style="font-size:17px" textLength="30.09" lengthAdjust="spacingAndGlyphs">NER</text><text class="tone-2" x="353.58" y="306.82" style="font-size:17px" textLength="50.15" lengthAdjust="spacingAndGlyphs">LIGHT</text></g>
-<g class="word-column" data-column="8"><text class="tone-2" x="323.35" y="56.16" style="font-size:17px" textLength="80.24" lengthAdjust="spacingAndGlyphs">WORKFLOW</text><text class="tone-2" x="342.30" y="75.82" style="font-size:17px" textLength="30.09" lengthAdjust="spacingAndGlyphs">NLP</text><text class="tone-1" x="372.38" y="287.82" style="font-size:17px" textLength="30.09" lengthAdjust="spacingAndGlyphs">CLI</text><text class="tone-2" x="406.23" y="306.82" style="font-size:17px" textLength="20.06" lengthAdjust="spacingAndGlyphs">IO</text><text class="tone-1" x="377.92" y="326.60" style="font-size:17px" textLength="30.09" lengthAdjust="spacingAndGlyphs">IDE</text><text class="tone-2" x="410.51" y="326.60" style="font-size:13px" textLength="15.34" lengthAdjust="spacingAndGlyphs">UI</text></g>
-<g class="word-column" data-column="9"><text class="tone-1" x="374.88" y="75.82" style="font-size:17px" textLength="50.15" lengthAdjust="spacingAndGlyphs">FOCUS</text><text class="tone-1" x="384.69" y="173.26" style="font-size:17px" textLength="20.06" lengthAdjust="spacingAndGlyphs">UX</text><text class="tone-1" x="385.94" y="190.26" style="font-size:17px" textLength="20.06" lengthAdjust="spacingAndGlyphs">OS</text><text class="tone-3" x="404.98" y="287.82" style="font-size:17px" textLength="20.06" lengthAdjust="spacingAndGlyphs">VM</text><text class="tone-3" x="447.16" y="306.82" style="font-size:17px" textLength="30.09" lengthAdjust="spacingAndGlyphs">JDK</text><text class="tone-0" x="447.86" y="326.60" style="font-size:23px" textLength="54.28" lengthAdjust="spacingAndGlyphs">FILM</text></g>
-<g class="word-column" data-column="10"><text class="tone-3" x="404.83" y="33.72" style="font-size:17px" textLength="20.06" lengthAdjust="spacingAndGlyphs">DB</text><text class="tone-2" x="406.08" y="56.16" style="font-size:17px" textLength="20.06" lengthAdjust="spacingAndGlyphs">KV</text><text class="tone-0" x="465.81" y="212.72" style="font-size:27px" textLength="95.58" lengthAdjust="spacingAndGlyphs">OPENAI</text><text class="tone-3" x="462.27" y="231.26" style="font-size:17px" textLength="70.21" lengthAdjust="spacingAndGlyphs">ORBITAL</text><text class="tone-2" x="463.52" y="249.04" style="font-size:17px" textLength="60.18" lengthAdjust="spacingAndGlyphs">ASPECT</text><text class="tone-0" x="457.86" y="268.60" style="font-size:23px" textLength="54.28" lengthAdjust="spacingAndGlyphs">REEL</text><text class="tone-1" x="451.91" y="287.82" style="font-size:17px" textLength="60.18" lengthAdjust="spacingAndGlyphs">VECTOR</text><text class="tone-2" x="479.75" y="306.82" style="font-size:17px" textLength="30.09" lengthAdjust="spacingAndGlyphs">JVM</text></g>
-<g class="word-column" data-column="11"><text class="tone-1" x="493.62" y="75.82" style="font-size:17px" textLength="60.18" lengthAdjust="spacingAndGlyphs">MATRIX</text><text class="tone-2" x="488.60" y="93.26" style="font-size:17px" textLength="50.15" lengthAdjust="spacingAndGlyphs">MACRO</text><text class="tone-1" x="488.60" y="111.04" style="font-size:17px" textLength="70.21" lengthAdjust="spacingAndGlyphs">GRAVITY</text><text class="tone-0" x="481.86" y="130.60" style="font-size:23px" textLength="54.28" lengthAdjust="spacingAndGlyphs">CUTS</text><text class="tone-0" x="476.68" y="154.50" style="font-size:24px" textLength="56.64" lengthAdjust="spacingAndGlyphs">TAKE</text><text class="tone-1" x="476.43" y="173.26" style="font-size:17px" textLength="50.15" lengthAdjust="spacingAndGlyphs">DEPTH</text><text class="tone-3" x="473.43" y="190.26" style="font-size:17px" textLength="50.15" lengthAdjust="spacingAndGlyphs">ANGLE</text><text class="tone-2" x="526.21" y="249.04" style="font-size:17px" textLength="90.27" lengthAdjust="spacingAndGlyphs">BLACK CAT</text></g>
-<g class="word-column" data-column="12"><text class="tone-0" x="500.18" y="33.72" style="font-size:27px" textLength="79.65" lengthAdjust="spacingAndGlyphs">APPLE</text><text class="tone-0" x="499.29" y="56.16" style="font-size:23px" textLength="81.42" lengthAdjust="spacingAndGlyphs">SPACEX</text><text class="tone-3" x="541.25" y="93.26" style="font-size:17px" textLength="50.15" lengthAdjust="spacingAndGlyphs">MONTY</text><text class="tone-2" x="542.98" y="130.60" style="font-size:19px" textLength="56.05" lengthAdjust="spacingAndGlyphs">PIXEL</text><text class="tone-3" x="548.45" y="154.50" style="font-size:18px" textLength="53.10" lengthAdjust="spacingAndGlyphs">VIDEO</text><text class="tone-3" x="552.17" y="173.26" style="font-size:17px" textLength="30.09" lengthAdjust="spacingAndGlyphs">RGB</text><text class="tone-3" x="556.42" y="190.26" style="font-size:17px" textLength="50.15" lengthAdjust="spacingAndGlyphs">MODEL</text><text class="tone-1" x="563.89" y="212.72" style="font-size:17px" textLength="30.09" lengthAdjust="spacingAndGlyphs">HDR</text><text class="tone-1" x="534.99" y="231.26" style="font-size:17px" textLength="60.18" lengthAdjust="spacingAndGlyphs">TENSOR</text><text class="tone-0" x="564.02" y="268.60" style="font-size:21px" textLength="61.95" lengthAdjust="spacingAndGlyphs">TOKEN</text><text class="tone-3" x="567.91" y="287.82" style="font-size:17px" textLength="60.18" lengthAdjust="spacingAndGlyphs">TOKENS</text><text class="tone-3" x="571.41" y="306.82" style="font-size:17px" textLength="60.18" lengthAdjust="spacingAndGlyphs">MODELS</text><text class="tone-0" x="574.02" y="326.60" style="font-size:21px" textLength="61.95" lengthAdjust="spacingAndGlyphs">EMBED</text></g>
-<g class="word-column" data-column="13"><text class="tone-2" x="556.29" y="75.82" style="font-size:17px" textLength="30.09" lengthAdjust="spacingAndGlyphs">VFX</text><text class="tone-3" x="561.31" y="111.04" style="font-size:17px" textLength="30.09" lengthAdjust="spacingAndGlyphs">SFX</text><text class="tone-3" x="584.76" y="173.26" style="font-size:17px" textLength="20.06" lengthAdjust="spacingAndGlyphs">LR</text><text class="tone-3" x="596.49" y="212.72" style="font-size:15px" textLength="17.70" lengthAdjust="spacingAndGlyphs">WD</text><text class="tone-1" x="597.66" y="231.26" style="font-size:17px" textLength="20.06" lengthAdjust="spacingAndGlyphs">CE</text></g>
-<g class="word-column" data-column="15"><text class="tone-0" x="659.64" y="33.72" style="font-size:27px" textLength="63.72" lengthAdjust="spacingAndGlyphs">DUBS</text><text class="tone-0" x="668.36" y="56.16" style="font-size:23px" textLength="54.28" lengthAdjust="spacingAndGlyphs">MOON</text><text class="tone-2" x="669.41" y="75.82" style="font-size:17px" textLength="60.18" lengthAdjust="spacingAndGlyphs">AGENTS</text><text class="tone-3" x="672.41" y="93.26" style="font-size:17px" textLength="60.18" lengthAdjust="spacingAndGlyphs">FRAMES</text><text class="tone-2" x="680.92" y="111.04" style="font-size:17px" textLength="50.15" lengthAdjust="spacingAndGlyphs">STATE</text><text class="tone-0" x="682.36" y="130.60" style="font-size:23px" textLength="54.28" lengthAdjust="spacingAndGlyphs">MARS</text><text class="tone-0" x="685.18" y="154.50" style="font-size:24px" textLength="56.64" lengthAdjust="spacingAndGlyphs">STAR</text><text class="tone-2" x="692.42" y="173.26" style="font-size:17px" textLength="50.15" lengthAdjust="spacingAndGlyphs">TRACE</text><text class="tone-3" x="693.67" y="190.26" style="font-size:17px" textLength="30.09" lengthAdjust="spacingAndGlyphs">CGI</text><text class="tone-0" x="695.68" y="212.72" style="font-size:24px" textLength="56.64" lengthAdjust="spacingAndGlyphs">TIME</text><text class="tone-2" x="702.60" y="231.26" style="font-size:17px" textLength="70.21" lengthAdjust="spacingAndGlyphs">FOUNDRY</text><text class="tone-1" x="707.62" y="249.04" style="font-size:17px" textLength="60.18" lengthAdjust="spacingAndGlyphs">PIXELS</text><text class="tone-0" x="713.29" y="268.60" style="font-size:23px" textLength="81.42" lengthAdjust="spacingAndGlyphs">NVIDIA</text><text class="tone-2" x="718.89" y="306.82" style="font-size:17px" textLength="70.21" lengthAdjust="spacingAndGlyphs">VIRTUAL</text><text class="tone-0" x="720.08" y="326.60" style="font-size:23px" textLength="67.85" lengthAdjust="spacingAndGlyphs">CODEC</text></g>
-<g class="word-column" data-column="16"><text class="tone-3" x="726.26" y="190.26" style="font-size:17px" textLength="20.06" lengthAdjust="spacingAndGlyphs">KL</text><text class="tone-3" x="718.89" y="287.82" style="font-size:17px" textLength="70.21" lengthAdjust="spacingAndGlyphs">SHUTTER</text></g>
-<g class="word-column" data-column="17"><text class="tone-0" x="767.52" y="130.60" style="font-size:21px" textLength="61.95" lengthAdjust="spacingAndGlyphs">CLIPS</text><text class="tone-3" x="767.29" y="154.50" style="font-size:18px" textLength="31.86" lengthAdjust="spacingAndGlyphs">YU7</text><text class="tone-2" x="765.42" y="173.26" style="font-size:17px" textLength="50.15" lengthAdjust="spacingAndGlyphs">CACHE</text><text class="tone-1" x="761.67" y="190.26" style="font-size:17px" textLength="30.09" lengthAdjust="spacingAndGlyphs">LUT</text><text class="tone-3" x="757.45" y="212.72" style="font-size:18px" textLength="53.10" lengthAdjust="spacingAndGlyphs">STACK</text><text class="tone-2" x="775.31" y="231.26" style="font-size:17px" textLength="30.09" lengthAdjust="spacingAndGlyphs">VOX</text><text class="tone-3" x="770.29" y="249.04" style="font-size:17px" textLength="30.09" lengthAdjust="spacingAndGlyphs">ISO</text></g>
-<g class="word-column" data-column="18"><text class="tone-0" x="785.52" y="33.72" style="font-size:21px" textLength="61.95" lengthAdjust="spacingAndGlyphs">QUEUE</text><text class="tone-0" x="781.52" y="56.16" style="font-size:21px" textLength="61.95" lengthAdjust="spacingAndGlyphs">INDEX</text><text class="tone-3" x="783.42" y="75.82" style="font-size:17px" textLength="50.15" lengthAdjust="spacingAndGlyphs">MERGE</text><text class="tone-2" x="780.42" y="93.26" style="font-size:17px" textLength="50.15" lengthAdjust="spacingAndGlyphs">PATCH</text><text class="tone-2" x="776.92" y="111.04" style="font-size:17px" textLength="50.15" lengthAdjust="spacingAndGlyphs">BUILD</text><text class="tone-2" x="801.65" y="154.50" style="font-size:17px" textLength="20.06" lengthAdjust="spacingAndGlyphs">TP</text><text class="tone-1" x="794.26" y="190.26" style="font-size:17px" textLength="20.06" lengthAdjust="spacingAndGlyphs">AR</text></g>
-<g class="word-column" data-column="19"><text class="tone-0" x="885.86" y="268.60" style="font-size:23px" textLength="54.28" lengthAdjust="spacingAndGlyphs">WARP</text><text class="tone-3" x="879.91" y="287.82" style="font-size:17px" textLength="60.18" lengthAdjust="spacingAndGlyphs">RASTER</text><text class="tone-3" x="875.16" y="306.82" style="font-size:17px" textLength="30.09" lengthAdjust="spacingAndGlyphs">FOV</text><text class="tone-0" x="875.86" y="326.60" style="font-size:23px" textLength="54.28" lengthAdjust="spacingAndGlyphs">MASS</text></g>
-<g class="word-column" data-column="20"><text class="tone-0" x="909.86" y="130.60" style="font-size:23px" textLength="54.28" lengthAdjust="spacingAndGlyphs">DUST</text><text class="tone-0" x="904.68" y="154.50" style="font-size:24px" textLength="56.64" lengthAdjust="spacingAndGlyphs">RUST</text><text class="tone-1" x="904.42" y="173.26" style="font-size:17px" textLength="50.15" lengthAdjust="spacingAndGlyphs">TRAIN</text><text class="tone-3" x="901.42" y="190.26" style="font-size:17px" textLength="50.15" lengthAdjust="spacingAndGlyphs">LAYER</text><text class="tone-0" x="895.95" y="212.72" style="font-size:27px" textLength="111.51" lengthAdjust="spacingAndGlyphs">GPT-6.3</text><text class="tone-1" x="891.52" y="231.26" style="font-size:17px" textLength="80.24" lengthAdjust="spacingAndGlyphs">TIMELINE</text><text class="tone-2" x="890.27" y="249.04" style="font-size:17px" textLength="60.18" lengthAdjust="spacingAndGlyphs">RETINA</text><text class="tone-3" x="907.75" y="306.82" style="font-size:17px" textLength="30.09" lengthAdjust="spacingAndGlyphs">POV</text></g>
-<g class="word-column" data-column="21"><text class="tone-0" x="928.17" y="33.72" style="font-size:27px" textLength="79.65" lengthAdjust="spacingAndGlyphs">AGENT</text><text class="tone-0" x="927.29" y="56.16" style="font-size:23px" textLength="81.42" lengthAdjust="spacingAndGlyphs">NEURAL</text><text class="tone-2" x="921.62" y="75.82" style="font-size:17px" textLength="70.21" lengthAdjust="spacingAndGlyphs">LOGBOOK</text><text class="tone-2" x="916.60" y="93.26" style="font-size:17px" textLength="70.21" lengthAdjust="spacingAndGlyphs">BUDGET</text><text class="tone-2" x="912.76" y="111.04" style="font-size:17px" textLength="90.27" lengthAdjust="spacingAndGlyphs">SPACETIME</text><text class="tone-2" x="974.26" y="231.26" style="font-size:17px" textLength="70.21" lengthAdjust="spacingAndGlyphs">LATENT</text><text class="tone-1" x="952.96" y="249.04" style="font-size:17px" textLength="70.21" lengthAdjust="spacingAndGlyphs">MIXERS</text></g>
-<g class="word-column" data-column="22"><text class="tone-1" x="989.31" y="93.26" style="font-size:17px" textLength="30.09" lengthAdjust="spacingAndGlyphs">EVS</text><text class="tone-2" x="970.98" y="130.60" style="font-size:19px" textLength="56.05" lengthAdjust="spacingAndGlyphs">GRAPH</text><text class="tone-3" x="976.45" y="154.50" style="font-size:18px" textLength="53.10" lengthAdjust="spacingAndGlyphs">NODES</text><text class="tone-1" x="981.42" y="173.26" style="font-size:17px" textLength="50.15" lengthAdjust="spacingAndGlyphs">TOOLS</text><text class="tone-3" x="983.17" y="190.26" style="font-size:17px" textLength="30.09" lengthAdjust="spacingAndGlyphs">LTX</text><text class="tone-3" x="1009.96" y="212.72" style="font-size:17px" textLength="30.09" lengthAdjust="spacingAndGlyphs">XML</text><text class="tone-0" x="992.02" y="268.60" style="font-size:21px" textLength="61.95" lengthAdjust="spacingAndGlyphs">TASKS</text><text class="tone-1" x="995.91" y="287.82" style="font-size:17px" textLength="60.18" lengthAdjust="spacingAndGlyphs">DEPLOY</text><text class="tone-3" x="999.41" y="306.82" style="font-size:17px" textLength="60.18" lengthAdjust="spacingAndGlyphs">MEMORY</text><text class="tone-0" x="1002.02" y="326.60" style="font-size:21px" textLength="61.95" lengthAdjust="spacingAndGlyphs">INFER</text></g>
-<g class="word-column" data-column="23"><text class="tone-2" x="994.33" y="75.82" style="font-size:17px" textLength="20.06" lengthAdjust="spacingAndGlyphs">VR</text><text class="tone-2" x="1005.53" y="111.04" style="font-size:15px" textLength="17.70" lengthAdjust="spacingAndGlyphs">FX</text><text class="tone-1" x="1015.76" y="190.26" style="font-size:17px" textLength="20.06" lengthAdjust="spacingAndGlyphs">CG</text><text class="tone-2" x="1025.66" y="249.04" style="font-size:17px" textLength="20.06" lengthAdjust="spacingAndGlyphs">AC</text><text class="tone-0" x="1085.36" y="326.60" style="font-size:23px" textLength="54.28" lengthAdjust="spacingAndGlyphs">JAVA</text></g>
-<g class="word-column" data-column="24"><text class="tone-1" x="1082.63" y="111.04" style="font-size:17px" textLength="60.18" lengthAdjust="spacingAndGlyphs">SCHEMA</text><text class="tone-0" x="1085.79" y="130.60" style="font-size:23px" textLength="81.42" lengthAdjust="spacingAndGlyphs">PARSER</text><text class="tone-0" x="1081.71" y="154.50" style="font-size:27px" textLength="95.58" lengthAdjust="spacingAndGlyphs">XIAOMI</text><text class="tone-2" x="1087.42" y="173.26" style="font-size:17px" textLength="50.15" lengthAdjust="spacingAndGlyphs">BENCH</text><text class="tone-1" x="1082.41" y="190.26" style="font-size:17px" textLength="60.18" lengthAdjust="spacingAndGlyphs">ROUTER</text><text class="tone-0" x="1084.18" y="212.72" style="font-size:24px" textLength="56.64" lengthAdjust="spacingAndGlyphs">ROLL</text><text class="tone-1" x="1082.41" y="231.26" style="font-size:17px" textLength="60.18" lengthAdjust="spacingAndGlyphs">CODING</text><text class="tone-1" x="1087.42" y="249.04" style="font-size:17px" textLength="50.15" lengthAdjust="spacingAndGlyphs">CLEAR</text><text class="tone-0" x="1085.36" y="268.60" style="font-size:23px" textLength="54.28" lengthAdjust="spacingAndGlyphs">TOOL</text><text class="tone-3" x="1082.41" y="287.82" style="font-size:17px" textLength="60.18" lengthAdjust="spacingAndGlyphs">SOURCE</text><text class="tone-1" x="1082.41" y="306.82" style="font-size:17px" textLength="60.18" lengthAdjust="spacingAndGlyphs">BRANCH</text></g>
-<g class="word-column" data-column="25"><text class="tone-0" x="1083.68" y="33.72" style="font-size:24px" textLength="56.64" lengthAdjust="spacingAndGlyphs">PLAN</text><text class="tone-0" x="1081.58" y="56.16" style="font-size:23px" textLength="67.85" lengthAdjust="spacingAndGlyphs">WIDEN</text><text class="tone-2" x="1083.39" y="75.82" style="font-size:17px" textLength="70.21" lengthAdjust="spacingAndGlyphs">SIGNAL</text><text class="tone-2" x="1086.39" y="93.26" style="font-size:17px" textLength="70.21" lengthAdjust="spacingAndGlyphs">SERIES</text></g>
-<g class="word-column" data-column="26"><text class="tone-1" x="1145.31" y="111.04" style="font-size:17px" textLength="20.06" lengthAdjust="spacingAndGlyphs">AD</text><text class="tone-3" x="1150.66" y="173.26" style="font-size:17px" textLength="30.09" lengthAdjust="spacingAndGlyphs">SQL</text><text class="tone-3" x="1183.25" y="173.26" style="font-size:17px" textLength="30.09" lengthAdjust="spacingAndGlyphs">TCP</text><text class="tone-3" x="1156.92" y="190.26" style="font-size:17px" textLength="50.15" lengthAdjust="spacingAndGlyphs">SPLIT</text><text class="tone-3" x="1159.21" y="212.72" style="font-size:17px" textLength="30.09" lengthAdjust="spacingAndGlyphs">UDP</text><text class="tone-1" x="1191.81" y="212.72" style="font-size:11px" textLength="12.98" lengthAdjust="spacingAndGlyphs">AE</text><text class="tone-3" x="1166.95" y="231.26" style="font-size:17px" textLength="30.09" lengthAdjust="spacingAndGlyphs">SSH</text><text class="tone-1" x="1171.97" y="249.04" style="font-size:17px" textLength="20.06" lengthAdjust="spacingAndGlyphs">MX</text><text class="tone-0" x="1220.03" y="326.60" style="font-size:21px" textLength="61.95" lengthAdjust="spacingAndGlyphs">RERUN</text></g>
-<g class="word-column" data-column="27"><text class="tone-2" x="1210.39" y="75.82" style="font-size:17px" textLength="70.21" lengthAdjust="spacingAndGlyphs">TITANS</text><text class="tone-2" x="1203.49" y="93.26" style="font-size:17px" textLength="60.18" lengthAdjust="spacingAndGlyphs">REVIEW</text><text class="tone-1" x="1199.88" y="111.04" style="font-size:17px" textLength="80.24" lengthAdjust="spacingAndGlyphs">HANDHELD</text><text class="tone-0" x="1196.79" y="130.60" style="font-size:23px" textLength="81.42" lengthAdjust="spacingAndGlyphs">ASSERT</text><text class="tone-0" x="1194.67" y="154.50" style="font-size:27px" textLength="79.65" lengthAdjust="spacingAndGlyphs">INFRA</text><text class="tone-2" x="1220.91" y="173.26" style="font-size:17px" textLength="60.18" lengthAdjust="spacingAndGlyphs">REPLAY</text><text class="tone-2" x="1220.91" y="190.26" style="font-size:17px" textLength="60.18" lengthAdjust="spacingAndGlyphs">OBJECT</text><text class="tone-0" x="1220.03" y="212.72" style="font-size:21px" textLength="61.95" lengthAdjust="spacingAndGlyphs">WRITE</text><text class="tone-1" x="1220.91" y="231.26" style="font-size:17px" textLength="60.18" lengthAdjust="spacingAndGlyphs">DOMAIN</text><text class="tone-2" x="1225.92" y="249.04" style="font-size:17px" textLength="50.15" lengthAdjust="spacingAndGlyphs">PARSE</text><text class="tone-0" x="1220.03" y="268.60" style="font-size:21px" textLength="61.95" lengthAdjust="spacingAndGlyphs">LATCH</text><text class="tone-2" x="1220.91" y="287.82" style="font-size:17px" textLength="60.18" lengthAdjust="spacingAndGlyphs">SERVER</text><text class="tone-1" x="1220.91" y="306.82" style="font-size:17px" textLength="60.18" lengthAdjust="spacingAndGlyphs">CLIENT</text></g>
-<g class="word-column" data-column="28"><text class="tone-1" x="1225.45" y="33.72" style="font-size:18px" textLength="53.10" lengthAdjust="spacingAndGlyphs">MUTEX</text><text class="tone-0" x="1214.58" y="56.16" style="font-size:23px" textLength="67.85" lengthAdjust="spacingAndGlyphs">ATLAS</text></g>
-<g class="word-column" data-column="29"><text class="tone-2" x="1266.17" y="93.26" style="font-size:13px" textLength="15.34" lengthAdjust="spacingAndGlyphs">RX</text><text class="tone-1" x="1309.41" y="111.04" style="font-size:17px" textLength="60.18" lengthAdjust="spacingAndGlyphs">SCOPES</text><text class="tone-0" x="1306.36" y="130.60" style="font-size:23px" textLength="54.28" lengthAdjust="spacingAndGlyphs">NODE</text><text class="tone-0" x="1297.64" y="154.50" style="font-size:27px" textLength="63.72" lengthAdjust="spacingAndGlyphs">STEP</text><text class="tone-2" x="1297.16" y="173.26" style="font-size:17px" textLength="30.09" lengthAdjust="spacingAndGlyphs">K8S</text><text class="tone-2" x="1303.42" y="190.26" style="font-size:17px" textLength="50.15" lengthAdjust="spacingAndGlyphs">ASTRA</text><text class="tone-0" x="1302.68" y="212.72" style="font-size:24px" textLength="56.64" lengthAdjust="spacingAndGlyphs">TAIL</text><text class="tone-3" x="1304.41" y="231.26" style="font-size:17px" textLength="60.18" lengthAdjust="spacingAndGlyphs">CONFIG</text><text class="tone-3" x="1310.91" y="249.04" style="font-size:17px" textLength="60.18" lengthAdjust="spacingAndGlyphs">CREDIT</text><text class="tone-0" x="1320.58" y="268.60" style="font-size:23px" textLength="67.85" lengthAdjust="spacingAndGlyphs">TERRA</text><text class="tone-1" x="1334.57" y="287.82" style="font-size:17px" textLength="70.21" lengthAdjust="spacingAndGlyphs">EUROPA</text><text class="tone-1" x="1350.87" y="306.82" style="font-size:17px" textLength="90.27" lengthAdjust="spacingAndGlyphs">ANDROMEDA</text></g>
-<g class="word-column" data-column="30"><text class="tone-1" x="1324.54" y="75.82" style="font-size:17px" textLength="110.33" lengthAdjust="spacingAndGlyphs">PHOTOGRAPHY</text><text class="tone-1" x="1318.16" y="93.26" style="font-size:17px" textLength="30.09" lengthAdjust="spacingAndGlyphs">WSL</text><text class="tone-1" x="1350.75" y="93.26" style="font-size:17px" textLength="30.09" lengthAdjust="spacingAndGlyphs">CDN</text><text class="tone-1" x="1329.75" y="173.26" style="font-size:17px" textLength="30.09" lengthAdjust="spacingAndGlyphs">MCP</text><text class="tone-2" x="1388.33" y="326.60" style="font-size:13px" textLength="15.34" lengthAdjust="spacingAndGlyphs">TX</text></g>
-<g class="word-column" data-column="31"><text class="tone-0" x="1348.51" y="56.16" style="font-size:23px" textLength="94.99" lengthAdjust="spacingAndGlyphs">HARNESS</text><text class="tone-0" x="1403.58" y="268.60" style="font-size:23px" textLength="67.85" lengthAdjust="spacingAndGlyphs">WAVES</text><text class="tone-2" x="1407.28" y="287.82" style="font-size:17px" textLength="50.15" lengthAdjust="spacingAndGlyphs">LUMEN</text></g>
-<g class="word-column" data-column="32"><text class="tone-2" x="1389.51" y="33.72" style="font-size:11px" textLength="12.98" lengthAdjust="spacingAndGlyphs">IP</text><text class="tone-2" x="1437.37" y="75.82" style="font-size:17px" textLength="30.09" lengthAdjust="spacingAndGlyphs">PRD</text><text class="tone-2" x="1407.83" y="93.26" style="font-size:13px" textLength="15.34" lengthAdjust="spacingAndGlyphs">AS</text></g>
+<h1><button class="mark" type="button" aria-label="TEAVAMC" disabled><svg class="type-logo" viewBox="0 0 1613 296" aria-hidden="true" focusable="false">
+<g transform="matrix(1 0 -.13 1 40 8)">
+<g class="word-column" data-column="0">
+  <text class="tone-1" x="0.00" y="17.5" textLength="42.82" lengthAdjust="spacingAndGlyphs">MOON</text>
+  <text class="tone-0" x="0.00" y="37.5" textLength="52.22" lengthAdjust="spacingAndGlyphs">TRACE</text>
+  <text class="tone-0" x="0.00" y="57.5" textLength="52.22" lengthAdjust="spacingAndGlyphs">PARSE</text>
+</g>
+<g class="word-column" data-column="1">
+  <text class="tone-2" x="48.82" y="17.5" textLength="42.82" lengthAdjust="spacingAndGlyphs">TAIL</text>
+  <text class="tone-2" x="65.00" y="77.5" textLength="42.67" lengthAdjust="spacingAndGlyphs">FILM</text>
+  <text class="tone-0" x="65.00" y="97.5" textLength="32.00" lengthAdjust="spacingAndGlyphs">EVS</text>
+  <text class="tone-1" x="65.00" y="117.5" textLength="32.00" lengthAdjust="spacingAndGlyphs">RGB</text>
+  <text class="tone-1" x="65.00" y="137.5" textLength="21.33" lengthAdjust="spacingAndGlyphs">IR</text>
+  <text class="tone-2" x="65.00" y="157.5" textLength="42.67" lengthAdjust="spacingAndGlyphs">META</text>
+  <text class="tone-2" x="65.00" y="177.5" textLength="42.67" lengthAdjust="spacingAndGlyphs">DUBS</text>
+  <text class="tone-0" x="65.00" y="197.5" textLength="42.67" lengthAdjust="spacingAndGlyphs">TAKE</text>
+  <text class="tone-0" x="65.00" y="217.5" textLength="32.00" lengthAdjust="spacingAndGlyphs">SQL</text>
+  <text class="tone-1" x="65.00" y="237.5" textLength="21.33" lengthAdjust="spacingAndGlyphs">AI</text>
+  <text class="tone-1" x="65.00" y="257.5" textLength="32.00" lengthAdjust="spacingAndGlyphs">UDP</text>
+  <text class="tone-0" x="65.00" y="277.5" textLength="32.00" lengthAdjust="spacingAndGlyphs">POV</text>
+</g>
+<g class="word-column" data-column="2">
+  <text class="tone-2" x="97.65" y="17.5" textLength="53.53" lengthAdjust="spacingAndGlyphs">MERGE</text>
+  <text class="tone-0" x="58.22" y="37.5" textLength="62.67" lengthAdjust="spacingAndGlyphs">DIALOG</text>
+  <text class="tone-2" x="58.22" y="57.5" textLength="62.67" lengthAdjust="spacingAndGlyphs">PARSER</text>
+  <text class="tone-0" x="113.67" y="77.5" textLength="21.33" lengthAdjust="spacingAndGlyphs">MX</text>
+  <text class="tone-1" x="103.00" y="97.5" textLength="32.00" lengthAdjust="spacingAndGlyphs">SSH</text>
+  <text class="tone-0" x="103.00" y="117.5" textLength="32.00" lengthAdjust="spacingAndGlyphs">LTX</text>
+  <text class="tone-2" x="92.33" y="137.5" textLength="42.67" lengthAdjust="spacingAndGlyphs">TIME</text>
+  <text class="tone-0" x="113.67" y="157.5" textLength="21.33" lengthAdjust="spacingAndGlyphs">LR</text>
+  <text class="tone-1" x="113.67" y="177.5" textLength="21.33" lengthAdjust="spacingAndGlyphs">DL</text>
+  <text class="tone-1" x="113.67" y="197.5" textLength="21.33" lengthAdjust="spacingAndGlyphs">TX</text>
+  <text class="tone-1" x="103.00" y="217.5" textLength="32.00" lengthAdjust="spacingAndGlyphs">API</text>
+  <text class="tone-2" x="92.33" y="237.5" textLength="42.67" lengthAdjust="spacingAndGlyphs">STAR</text>
+  <text class="tone-2" x="103.00" y="257.5" textLength="32.00" lengthAdjust="spacingAndGlyphs">CDN</text>
+  <text class="tone-2" x="103.00" y="277.5" textLength="32.00" lengthAdjust="spacingAndGlyphs">SDK</text>
+</g>
+<g class="word-column" data-column="3">
+  <text class="tone-2" x="126.89" y="37.5" textLength="73.11" lengthAdjust="spacingAndGlyphs">MINIMAX</text>
+  <text class="tone-0" x="126.89" y="57.5" textLength="73.11" lengthAdjust="spacingAndGlyphs">ORBITAL</text>
+</g>
+<g class="word-column" data-column="4">
+  <text class="tone-3" x="157.18" y="17.5" textLength="42.82" lengthAdjust="spacingAndGlyphs">MIMO</text>
+</g>
+<g class="word-column" data-column="5">
+  <text class="tone-0" x="234.00" y="137.5" textLength="53.67" lengthAdjust="spacingAndGlyphs">TOKEN</text>
+  <text class="tone-2" x="234.00" y="157.5" textLength="53.67" lengthAdjust="spacingAndGlyphs">INFRA</text>
+</g>
+<g class="word-column" data-column="6">
+  <text class="tone-1" x="234.00" y="17.5" textLength="62.67" lengthAdjust="spacingAndGlyphs">NEURAL</text>
+  <text class="tone-0" x="234.00" y="37.5" textLength="62.67" lengthAdjust="spacingAndGlyphs">LATENT</text>
+  <text class="tone-0" x="234.00" y="57.5" textLength="73.11" lengthAdjust="spacingAndGlyphs">SHUTTER</text>
+  <text class="tone-1" x="234.00" y="77.5" textLength="65.00" lengthAdjust="spacingAndGlyphs">SPACEX</text>
+  <text class="tone-0" x="234.00" y="97.5" textLength="65.00" lengthAdjust="spacingAndGlyphs">DOMAIN</text>
+  <text class="tone-3" x="234.00" y="117.5" textLength="65.00" lengthAdjust="spacingAndGlyphs">CODING</text>
+  <text class="tone-2" x="234.00" y="177.5" textLength="65.00" lengthAdjust="spacingAndGlyphs">CONFIG</text>
+  <text class="tone-2" x="234.00" y="197.5" textLength="65.00" lengthAdjust="spacingAndGlyphs">EUROPA</text>
+  <text class="tone-1" x="234.00" y="217.5" textLength="65.00" lengthAdjust="spacingAndGlyphs">AGENTS</text>
+  <text class="tone-1" x="234.00" y="237.5" textLength="62.67" lengthAdjust="spacingAndGlyphs">CAMERA</text>
+  <text class="tone-1" x="234.00" y="257.5" textLength="62.67" lengthAdjust="spacingAndGlyphs">SHADOW</text>
+  <text class="tone-0" x="234.00" y="277.5" textLength="62.67" lengthAdjust="spacingAndGlyphs">OPENAI</text>
+</g>
+<g class="word-column" data-column="7">
+  <text class="tone-0" x="302.67" y="17.5" textLength="62.67" lengthAdjust="spacingAndGlyphs">SERIES</text>
+  <text class="tone-0" x="302.67" y="37.5" textLength="62.67" lengthAdjust="spacingAndGlyphs">TOKENS</text>
+  <text class="tone-0" x="313.11" y="57.5" textLength="62.67" lengthAdjust="spacingAndGlyphs">BRANCH</text>
+  <text class="tone-0" x="293.67" y="137.5" textLength="53.67" lengthAdjust="spacingAndGlyphs">APPLE</text>
+  <text class="tone-0" x="293.67" y="157.5" textLength="53.67" lengthAdjust="spacingAndGlyphs">CLEAR</text>
+  <text class="tone-1" x="302.67" y="237.5" textLength="62.67" lengthAdjust="spacingAndGlyphs">REPLAY</text>
+  <text class="tone-0" x="302.67" y="257.5" textLength="62.67" lengthAdjust="spacingAndGlyphs">XIAOMI</text>
+  <text class="tone-1" x="302.67" y="277.5" textLength="62.67" lengthAdjust="spacingAndGlyphs">VECTOR</text>
+</g>
+<g class="word-column" data-column="8">
+  <text class="tone-0" x="353.33" y="137.5" textLength="53.67" lengthAdjust="spacingAndGlyphs">BLACK</text>
+  <text class="tone-0" x="353.33" y="157.5" textLength="53.67" lengthAdjust="spacingAndGlyphs">WRITE</text>
+</g>
+<g class="word-column" data-column="9">
+  <text class="tone-0" x="371.33" y="17.5" textLength="62.67" lengthAdjust="spacingAndGlyphs">GOOGLE</text>
+  <text class="tone-0" x="371.33" y="37.5" textLength="62.67" lengthAdjust="spacingAndGlyphs">SENSOR</text>
+  <text class="tone-2" x="381.78" y="57.5" textLength="52.22" lengthAdjust="spacingAndGlyphs">MONTY</text>
+  <text class="tone-2" x="371.33" y="237.5" textLength="62.67" lengthAdjust="spacingAndGlyphs">MATRIX</text>
+  <text class="tone-1" x="371.33" y="257.5" textLength="62.67" lengthAdjust="spacingAndGlyphs">RASTER</text>
+  <text class="tone-2" x="371.33" y="277.5" textLength="62.67" lengthAdjust="spacingAndGlyphs">ASPECT</text>
+</g>
+<g class="word-column" data-column="11">
+  <text class="tone-1" x="498.00" y="97.5" textLength="55.00" lengthAdjust="spacingAndGlyphs">PULSE</text>
+  <text class="tone-0" x="494.00" y="117.5" textLength="55.00" lengthAdjust="spacingAndGlyphs">MACRO</text>
+  <text class="tone-2" x="490.00" y="137.5" textLength="55.00" lengthAdjust="spacingAndGlyphs">WAVES</text>
+  <text class="tone-1" x="486.00" y="157.5" textLength="55.00" lengthAdjust="spacingAndGlyphs">INDEX</text>
+  <text class="tone-2" x="481.00" y="177.5" textLength="41.71" lengthAdjust="spacingAndGlyphs">WARP</text>
+  <text class="tone-1" x="477.00" y="197.5" textLength="85.33" lengthAdjust="spacingAndGlyphs">DEEPSEEK</text>
+  <text class="tone-0" x="473.00" y="217.5" textLength="52.50" lengthAdjust="spacingAndGlyphs">BUILD</text>
+  <text class="tone-0" x="469.00" y="237.5" textLength="32.40" lengthAdjust="spacingAndGlyphs">VLM</text>
+  <text class="tone-0" x="507.40" y="237.5" textLength="21.60" lengthAdjust="spacingAndGlyphs">LP</text>
+  <text class="tone-0" x="465.00" y="257.5" textLength="60.00" lengthAdjust="spacingAndGlyphs">MIXERS</text>
+  <text class="tone-1" x="460.00" y="277.5" textLength="60.00" lengthAdjust="spacingAndGlyphs">FRAMES</text>
+</g>
+<g class="word-column" data-column="12">
+  <text class="tone-2" x="516.00" y="17.5" textLength="41.00" lengthAdjust="spacingAndGlyphs">MASS</text>
+  <text class="tone-0" x="512.00" y="37.5" textLength="96.00" lengthAdjust="spacingAndGlyphs">ANDROMEDA</text>
+  <text class="tone-1" x="508.00" y="57.5" textLength="43.56" lengthAdjust="spacingAndGlyphs">RUST</text>
+  <text class="tone-0" x="504.00" y="77.5" textLength="53.00" lengthAdjust="spacingAndGlyphs">TASKS</text>
+  <text class="tone-1" x="528.71" y="177.5" textLength="52.14" lengthAdjust="spacingAndGlyphs">STATE</text>
+</g>
+<g class="word-column" data-column="13">
+  <text class="tone-0" x="563.00" y="17.5" textLength="41.00" lengthAdjust="spacingAndGlyphs">NODE</text>
+  <text class="tone-2" x="557.56" y="57.5" textLength="54.44" lengthAdjust="spacingAndGlyphs">PATCH</text>
+  <text class="tone-0" x="563.00" y="77.5" textLength="53.00" lengthAdjust="spacingAndGlyphs">ANGLE</text>
+  <text class="tone-2" x="567.00" y="97.5" textLength="55.00" lengthAdjust="spacingAndGlyphs">SCENE</text>
+  <text class="tone-2" x="571.00" y="117.5" textLength="55.00" lengthAdjust="spacingAndGlyphs">EMBED</text>
+  <text class="tone-0" x="575.00" y="137.5" textLength="55.00" lengthAdjust="spacingAndGlyphs">DEPTH</text>
+  <text class="tone-0" x="579.00" y="157.5" textLength="55.00" lengthAdjust="spacingAndGlyphs">PIXEL</text>
+  <text class="tone-1" x="586.86" y="177.5" textLength="52.14" lengthAdjust="spacingAndGlyphs">ORBIT</text>
+  <text class="tone-1" x="568.33" y="197.5" textLength="74.67" lengthAdjust="spacingAndGlyphs">FOUNDRY</text>
+  <text class="tone-1" x="531.50" y="217.5" textLength="115.50" lengthAdjust="spacingAndGlyphs">PHOTOGRAPHY</text>
+</g>
+<g class="word-column" data-column="14">
+  <text class="tone-2" x="591.00" y="237.5" textLength="60.00" lengthAdjust="spacingAndGlyphs">RENDER</text>
+  <text class="tone-1" x="595.00" y="257.5" textLength="60.00" lengthAdjust="spacingAndGlyphs">SIGNAL</text>
+  <text class="tone-1" x="600.00" y="277.5" textLength="60.00" lengthAdjust="spacingAndGlyphs">RETINA</text>
+</g>
+<g class="word-column" data-column="15">
+  <text class="tone-0" x="675.00" y="17.5" textLength="20.80" lengthAdjust="spacingAndGlyphs">CE</text>
+  <text class="tone-2" x="679.00" y="37.5" textLength="20.80" lengthAdjust="spacingAndGlyphs">WD</text>
+  <text class="tone-1" x="683.00" y="57.5" textLength="20.80" lengthAdjust="spacingAndGlyphs">DB</text>
+  <text class="tone-1" x="687.00" y="77.5" textLength="20.80" lengthAdjust="spacingAndGlyphs">TP</text>
+</g>
+<g class="word-column" data-column="16">
+  <text class="tone-1" x="701.80" y="17.5" textLength="31.20" lengthAdjust="spacingAndGlyphs">HDR</text>
+  <text class="tone-0" x="705.80" y="37.5" textLength="31.20" lengthAdjust="spacingAndGlyphs">XML</text>
+  <text class="tone-0" x="709.80" y="57.5" textLength="31.20" lengthAdjust="spacingAndGlyphs">YU7</text>
+  <text class="tone-2" x="713.80" y="77.5" textLength="31.20" lengthAdjust="spacingAndGlyphs">CGI</text>
+  <text class="tone-0" x="691.00" y="97.5" textLength="31.20" lengthAdjust="spacingAndGlyphs">VFX</text>
+  <text class="tone-2" x="728.20" y="97.5" textLength="20.80" lengthAdjust="spacingAndGlyphs">CV</text>
+  <text class="tone-1" x="695.00" y="117.5" textLength="20.80" lengthAdjust="spacingAndGlyphs">KL</text>
+  <text class="tone-1" x="721.80" y="117.5" textLength="31.20" lengthAdjust="spacingAndGlyphs">RAG</text>
+  <text class="tone-2" x="699.00" y="137.5" textLength="31.20" lengthAdjust="spacingAndGlyphs">SFX</text>
+  <text class="tone-2" x="736.20" y="137.5" textLength="20.80" lengthAdjust="spacingAndGlyphs">FX</text>
+  <text class="tone-1" x="703.00" y="157.5" textLength="31.20" lengthAdjust="spacingAndGlyphs">NLP</text>
+  <text class="tone-1" x="707.00" y="177.5" textLength="20.80" lengthAdjust="spacingAndGlyphs">DP</text>
+  <text class="tone-2" x="711.00" y="197.5" textLength="31.64" lengthAdjust="spacingAndGlyphs">JDK</text>
+  <text class="tone-0" x="716.00" y="217.5" textLength="42.40" lengthAdjust="spacingAndGlyphs">LOOP</text>
+  <text class="tone-2" x="726.00" y="257.5" textLength="40.89" lengthAdjust="spacingAndGlyphs">LENS</text>
+</g>
+<g class="word-column" data-column="17">
+  <text class="tone-2" x="740.20" y="157.5" textLength="20.80" lengthAdjust="spacingAndGlyphs">RL</text>
+  <text class="tone-0" x="733.80" y="177.5" textLength="31.20" lengthAdjust="spacingAndGlyphs">NER</text>
+  <text class="tone-0" x="748.64" y="197.5" textLength="42.18" lengthAdjust="spacingAndGlyphs">TOOL</text>
+  <text class="tone-1" x="764.40" y="217.5" textLength="21.20" lengthAdjust="spacingAndGlyphs">FP</text>
+  <text class="tone-1" x="721.00" y="237.5" textLength="108.00" lengthAdjust="spacingAndGlyphs">THREE-BODY</text>
+  <text class="tone-3" x="731.00" y="277.5" textLength="41.00" lengthAdjust="spacingAndGlyphs">CUTS</text>
+</g>
+<g class="word-column" data-column="18">
+  <text class="tone-1" x="817.00" y="17.5" textLength="20.80" lengthAdjust="spacingAndGlyphs">VR</text>
+  <text class="tone-0" x="813.00" y="37.5" textLength="20.80" lengthAdjust="spacingAndGlyphs">IP</text>
+  <text class="tone-2" x="809.00" y="57.5" textLength="31.20" lengthAdjust="spacingAndGlyphs">SU7</text>
+  <text class="tone-2" x="805.00" y="77.5" textLength="31.20" lengthAdjust="spacingAndGlyphs">VOX</text>
+  <text class="tone-1" x="801.00" y="97.5" textLength="31.20" lengthAdjust="spacingAndGlyphs">JVM</text>
+  <text class="tone-1" x="797.00" y="117.5" textLength="20.80" lengthAdjust="spacingAndGlyphs">AE</text>
+  <text class="tone-1" x="793.00" y="137.5" textLength="20.80" lengthAdjust="spacingAndGlyphs">VM</text>
+  <text class="tone-2" x="819.80" y="137.5" textLength="31.20" lengthAdjust="spacingAndGlyphs">SYS</text>
+  <text class="tone-0" x="789.00" y="157.5" textLength="20.80" lengthAdjust="spacingAndGlyphs">AC</text>
+  <text class="tone-1" x="815.80" y="157.5" textLength="31.20" lengthAdjust="spacingAndGlyphs">LLM</text>
+  <text class="tone-0" x="785.00" y="177.5" textLength="31.20" lengthAdjust="spacingAndGlyphs">GPU</text>
+  <text class="tone-0" x="822.20" y="177.5" textLength="20.80" lengthAdjust="spacingAndGlyphs">CG</text>
+  <text class="tone-0" x="796.82" y="197.5" textLength="42.18" lengthAdjust="spacingAndGlyphs">STEP</text>
+  <text class="tone-2" x="791.60" y="217.5" textLength="42.40" lengthAdjust="spacingAndGlyphs">JAVA</text>
+  <text class="tone-1" x="772.89" y="257.5" textLength="51.11" lengthAdjust="spacingAndGlyphs">FRAME</text>
+  <text class="tone-0" x="778.00" y="277.5" textLength="41.00" lengthAdjust="spacingAndGlyphs">DUST</text>
+</g>
+<g class="word-column" data-column="19">
+  <text class="tone-0" x="843.80" y="17.5" textLength="31.20" lengthAdjust="spacingAndGlyphs">CLI</text>
+  <text class="tone-1" x="839.80" y="37.5" textLength="31.20" lengthAdjust="spacingAndGlyphs">IDE</text>
+  <text class="tone-0" x="846.20" y="57.5" textLength="20.80" lengthAdjust="spacingAndGlyphs">AR</text>
+  <text class="tone-1" x="842.20" y="77.5" textLength="20.80" lengthAdjust="spacingAndGlyphs">AS</text>
+  <text class="tone-1" x="838.20" y="97.5" textLength="20.80" lengthAdjust="spacingAndGlyphs">KV</text>
+  <text class="tone-2" x="823.80" y="117.5" textLength="31.20" lengthAdjust="spacingAndGlyphs">TCP</text>
+</g>
+<g class="word-column" data-column="20">
+  <text class="tone-0" x="895.00" y="257.5" textLength="32.40" lengthAdjust="spacingAndGlyphs">PRD</text>
+  <text class="tone-0" x="890.00" y="277.5" textLength="21.60" lengthAdjust="spacingAndGlyphs">IO</text>
+</g>
+<g class="word-column" data-column="21">
+  <text class="tone-1" x="946.00" y="17.5" textLength="41.00" lengthAdjust="spacingAndGlyphs">ROLL</text>
+  <text class="tone-0" x="938.00" y="57.5" textLength="43.56" lengthAdjust="spacingAndGlyphs">REEL</text>
+  <text class="tone-1" x="934.00" y="77.5" textLength="53.00" lengthAdjust="spacingAndGlyphs">WHITE</text>
+  <text class="tone-1" x="928.00" y="97.5" textLength="55.00" lengthAdjust="spacingAndGlyphs">CLIPS</text>
+  <text class="tone-2" x="924.00" y="117.5" textLength="55.00" lengthAdjust="spacingAndGlyphs">WIDEN</text>
+  <text class="tone-0" x="920.00" y="137.5" textLength="55.00" lengthAdjust="spacingAndGlyphs">LAYER</text>
+  <text class="tone-0" x="916.00" y="157.5" textLength="55.00" lengthAdjust="spacingAndGlyphs">LATHE</text>
+  <text class="tone-1" x="911.00" y="177.5" textLength="52.14" lengthAdjust="spacingAndGlyphs">CODEC</text>
+  <text class="tone-0" x="907.00" y="197.5" textLength="74.67" lengthAdjust="spacingAndGlyphs">HARNESS</text>
+  <text class="tone-0" x="903.00" y="217.5" textLength="73.50" lengthAdjust="spacingAndGlyphs">CONTEXT</text>
+  <text class="tone-1" x="899.00" y="237.5" textLength="60.00" lengthAdjust="spacingAndGlyphs">CREDIT</text>
+  <text class="tone-0" x="933.40" y="257.5" textLength="21.60" lengthAdjust="spacingAndGlyphs">UI</text>
+  <text class="tone-2" x="917.60" y="277.5" textLength="32.40" lengthAdjust="spacingAndGlyphs">FOV</text>
+</g>
+<g class="word-column" data-column="22">
+  <text class="tone-1" x="942.00" y="37.5" textLength="96.00" lengthAdjust="spacingAndGlyphs">BLACK CAT</text>
+  <text class="tone-3" x="969.14" y="177.5" textLength="52.14" lengthAdjust="spacingAndGlyphs">RERUN</text>
+</g>
+<g class="word-column" data-column="23">
+  <text class="tone-2" x="993.00" y="17.5" textLength="41.00" lengthAdjust="spacingAndGlyphs">QWEN</text>
+  <text class="tone-0" x="987.56" y="57.5" textLength="54.44" lengthAdjust="spacingAndGlyphs">TRAIN</text>
+  <text class="tone-0" x="993.00" y="77.5" textLength="53.00" lengthAdjust="spacingAndGlyphs">LUNAR</text>
+  <text class="tone-1" x="997.00" y="97.5" textLength="55.00" lengthAdjust="spacingAndGlyphs">MODEL</text>
+  <text class="tone-0" x="1001.00" y="117.5" textLength="55.00" lengthAdjust="spacingAndGlyphs">STACK</text>
+  <text class="tone-1" x="1005.00" y="137.5" textLength="55.00" lengthAdjust="spacingAndGlyphs">VIDEO</text>
+  <text class="tone-0" x="1009.00" y="157.5" textLength="55.00" lengthAdjust="spacingAndGlyphs">SOLAR</text>
+  <text class="tone-0" x="1027.29" y="177.5" textLength="41.71" lengthAdjust="spacingAndGlyphs">PLAN</text>
+  <text class="tone-1" x="987.67" y="197.5" textLength="85.33" lengthAdjust="spacingAndGlyphs">HANDHELD</text>
+  <text class="tone-1" x="982.50" y="217.5" textLength="94.50" lengthAdjust="spacingAndGlyphs">SPACETIME</text>
+  <text class="tone-0" x="1021.00" y="237.5" textLength="32.40" lengthAdjust="spacingAndGlyphs">K8S</text>
+  <text class="tone-0" x="1025.00" y="257.5" textLength="21.60" lengthAdjust="spacingAndGlyphs">UX</text>
+</g>
+<g class="word-column" data-column="24">
+  <text class="tone-0" x="1059.40" y="237.5" textLength="21.60" lengthAdjust="spacingAndGlyphs">ML</text>
+  <text class="tone-0" x="1052.60" y="257.5" textLength="32.40" lengthAdjust="spacingAndGlyphs">WSL</text>
+  <text class="tone-0" x="1030.00" y="277.5" textLength="60.00" lengthAdjust="spacingAndGlyphs">BUDGET</text>
+</g>
+<g class="word-column" data-column="26">
+  <text class="tone-0" x="1120.00" y="17.5" textLength="55.00" lengthAdjust="spacingAndGlyphs">AGENT</text>
+  <text class="tone-0" x="1120.00" y="37.5" textLength="65.00" lengthAdjust="spacingAndGlyphs">CLIENT</text>
+  <text class="tone-0" x="1120.00" y="57.5" textLength="75.00" lengthAdjust="spacingAndGlyphs">RUNTIME</text>
+  <text class="tone-0" x="1120.00" y="77.5" textLength="85.00" lengthAdjust="spacingAndGlyphs">WORKFLOW</text>
+  <text class="tone-0" x="1120.00" y="97.5" textLength="62.67" lengthAdjust="spacingAndGlyphs">DEPLOY</text>
+  <text class="tone-1" x="1120.00" y="117.5" textLength="62.67" lengthAdjust="spacingAndGlyphs">MODELS</text>
+  <text class="tone-2" x="1120.00" y="137.5" textLength="52.00" lengthAdjust="spacingAndGlyphs">LIGHT</text>
+  <text class="tone-1" x="1120.00" y="157.5" textLength="50.00" lengthAdjust="spacingAndGlyphs">INFER</text>
+  <text class="tone-0" x="1120.00" y="177.5" textLength="50.00" lengthAdjust="spacingAndGlyphs">MUTEX</text>
+  <text class="tone-1" x="1120.00" y="197.5" textLength="51.00" lengthAdjust="spacingAndGlyphs">FOCUS</text>
+  <text class="tone-0" x="1120.00" y="217.5" textLength="51.00" lengthAdjust="spacingAndGlyphs">LUMEN</text>
+  <text class="tone-0" x="1120.00" y="237.5" textLength="51.00" lengthAdjust="spacingAndGlyphs">TESLA</text>
+  <text class="tone-1" x="1120.00" y="257.5" textLength="51.00" lengthAdjust="spacingAndGlyphs">GRAPH</text>
+  <text class="tone-2" x="1120.00" y="277.5" textLength="51.00" lengthAdjust="spacingAndGlyphs">TERRA</text>
+</g>
+<g class="word-column" data-column="27">
+  <text class="tone-2" x="1188.67" y="97.5" textLength="62.67" lengthAdjust="spacingAndGlyphs">SCHEMA</text>
+  <text class="tone-2" x="1188.67" y="117.5" textLength="52.22" lengthAdjust="spacingAndGlyphs">QUEUE</text>
+  <text class="tone-1" x="1182.00" y="137.5" textLength="76.00" lengthAdjust="spacingAndGlyphs">PHYSICS</text>
+  <text class="tone-1" x="1191.00" y="157.5" textLength="20.80" lengthAdjust="spacingAndGlyphs">OS</text>
+  <text class="tone-1" x="1199.00" y="177.5" textLength="42.00" lengthAdjust="spacingAndGlyphs">MARS</text>
+</g>
+<g class="word-column" data-column="28">
+  <text class="tone-2" x="1217.80" y="157.5" textLength="31.20" lengthAdjust="spacingAndGlyphs">MCP</text>
+</g>
+<g class="word-column" data-column="29">
+  <text class="tone-1" x="1265.00" y="17.5" textLength="55.00" lengthAdjust="spacingAndGlyphs">CODEX</text>
+  <text class="tone-0" x="1255.00" y="37.5" textLength="65.00" lengthAdjust="spacingAndGlyphs">MOTION</text>
+  <text class="tone-0" x="1245.00" y="57.5" textLength="75.00" lengthAdjust="spacingAndGlyphs">LATTICE</text>
+  <text class="tone-0" x="1235.00" y="77.5" textLength="85.00" lengthAdjust="spacingAndGlyphs">TIMELINE</text>
+  <text class="tone-3" x="1257.33" y="97.5" textLength="62.67" lengthAdjust="spacingAndGlyphs">OBJECT</text>
+  <text class="tone-1" x="1246.89" y="117.5" textLength="73.11" lengthAdjust="spacingAndGlyphs">SANDBOX</text>
+  <text class="tone-1" x="1268.00" y="137.5" textLength="52.00" lengthAdjust="spacingAndGlyphs">ASTRA</text>
+  <text class="tone-0" x="1270.00" y="157.5" textLength="50.00" lengthAdjust="spacingAndGlyphs">ATLAS</text>
+  <text class="tone-0" x="1270.00" y="177.5" textLength="50.00" lengthAdjust="spacingAndGlyphs">NODES</text>
+  <text class="tone-0" x="1269.00" y="197.5" textLength="51.00" lengthAdjust="spacingAndGlyphs">SPLIT</text>
+  <text class="tone-2" x="1269.00" y="217.5" textLength="51.00" lengthAdjust="spacingAndGlyphs">VOICE</text>
+  <text class="tone-0" x="1269.00" y="237.5" textLength="51.00" lengthAdjust="spacingAndGlyphs">TOOLS</text>
+  <text class="tone-2" x="1269.00" y="257.5" textLength="51.00" lengthAdjust="spacingAndGlyphs">AUDIO</text>
+  <text class="tone-2" x="1269.00" y="277.5" textLength="51.00" lengthAdjust="spacingAndGlyphs">CACHE</text>
+</g>
+<g class="word-column" data-column="31">
+  <text class="tone-0" x="1368.00" y="57.5" textLength="62.67" lengthAdjust="spacingAndGlyphs">TENSOR</text>
+  <text class="tone-2" x="1369.00" y="77.5" textLength="60.00" lengthAdjust="spacingAndGlyphs">SCOPES</text>
+  <text class="tone-0" x="1368.00" y="97.5" textLength="65.00" lengthAdjust="spacingAndGlyphs">ROUTER</text>
+  <text class="tone-2" x="1368.00" y="117.5" textLength="65.00" lengthAdjust="spacingAndGlyphs">ACTION</text>
+  <text class="tone-1" x="1368.00" y="137.5" textLength="65.00" lengthAdjust="spacingAndGlyphs">MEMORY</text>
+  <text class="tone-0" x="1368.00" y="157.5" textLength="65.00" lengthAdjust="spacingAndGlyphs">NVIDIA</text>
+  <text class="tone-3" x="1368.00" y="177.5" textLength="65.00" lengthAdjust="spacingAndGlyphs">SERVER</text>
+  <text class="tone-0" x="1368.00" y="197.5" textLength="65.00" lengthAdjust="spacingAndGlyphs">GRAINS</text>
+  <text class="tone-0" x="1369.00" y="217.5" textLength="60.00" lengthAdjust="spacingAndGlyphs">ASSERT</text>
+  <text class="tone-1" x="1368.00" y="237.5" textLength="62.67" lengthAdjust="spacingAndGlyphs">TITANS</text>
+  <text class="tone-0" x="1377.00" y="257.5" textLength="52.65" lengthAdjust="spacingAndGlyphs">LATCH</text>
+</g>
+<g class="word-column" data-column="32">
+  <text class="tone-1" x="1392.00" y="17.5" textLength="74.50" lengthAdjust="spacingAndGlyphs">INERTIA</text>
+  <text class="tone-1" x="1377.00" y="37.5" textLength="63.18" lengthAdjust="spacingAndGlyphs">SOURCE</text>
+  <text class="tone-0" x="1392.00" y="277.5" textLength="74.50" lengthAdjust="spacingAndGlyphs">GRAVITY</text>
+</g>
+<g class="word-column" data-column="33">
+  <text class="tone-1" x="1436.67" y="57.5" textLength="62.67" lengthAdjust="spacingAndGlyphs">PIXELS</text>
+  <text class="tone-2" x="1436.67" y="237.5" textLength="52.22" lengthAdjust="spacingAndGlyphs">BENCH</text>
+</g>
+<g class="word-column" data-column="34">
+  <text class="tone-1" x="1472.50" y="17.5" textLength="74.50" lengthAdjust="spacingAndGlyphs">VIRTUAL</text>
+  <text class="tone-1" x="1446.18" y="37.5" textLength="115.82" lengthAdjust="spacingAndGlyphs">CLAUDE CODE</text>
+  <text class="tone-1" x="1505.33" y="57.5" textLength="62.67" lengthAdjust="spacingAndGlyphs">REVIEW</text>
+  <text class="tone-1" x="1510.00" y="77.5" textLength="20.80" lengthAdjust="spacingAndGlyphs">RX</text>
+  <text class="tone-2" x="1510.00" y="217.5" textLength="20.80" lengthAdjust="spacingAndGlyphs">AD</text>
+  <text class="tone-0" x="1494.89" y="237.5" textLength="73.11" lengthAdjust="spacingAndGlyphs">LOGBOOK</text>
+  <text class="tone-2" x="1435.65" y="257.5" textLength="126.35" lengthAdjust="spacingAndGlyphs">INTERSTELLAR</text>
+  <text class="tone-0" x="1472.50" y="277.5" textLength="74.50" lengthAdjust="spacingAndGlyphs">GPT-6.3</text>
+</g>
+<g class="word-column" data-column="35">
+  <text class="tone-0" x="1536.80" y="77.5" textLength="31.20" lengthAdjust="spacingAndGlyphs">ISO</text>
+  <text class="tone-0" x="1536.80" y="217.5" textLength="31.20" lengthAdjust="spacingAndGlyphs">LUT</text>
+</g>
 </g></svg></button></h1>
 <p class="tagline">Read the source. Share the findings.</p>
 <div class="work">
@@ -145,7 +410,7 @@ h1{max-width:64rem}
     queued = 0;
     if (reduced.matches) return;
     const box = svg.getBoundingClientRect();
-    const center = (cursorX - box.left) * 1560 / box.width;
+    const center = (cursorX - box.left) * svg.viewBox.baseVal.width / box.width;
     for (const column of columns) {
       const dx = Math.abs(center - (Number(column.dataset.column) + .5)*44);
       const p = Math.max(0,1-dx/220);
