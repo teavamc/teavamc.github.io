@@ -29,3 +29,5 @@ Use Search or Ctrl/⌘ K on any reader page. The dialog starts in the current se
 
 The renderer regenerates `search.json` from article pages. Publish it alongside the HTML on every rebuild. Search loads this file on first use and runs locally in the browser. Wiki edits appear in search after the next site build.
 The local build also checks search scope, result links and keyboard navigation. Run `python _build/check_search.py https://teavamc.github.io` to check the published site.
+
+The homepage lists merged contributions to the upstream projects configured in `_build/contributors.py`. The site build refreshes counts from GitHub's public search API. Run `python _build/contributors.py` to refresh just this row. A failed or incomplete response preserves the previous snapshot. Visitors load both project marks from the site.

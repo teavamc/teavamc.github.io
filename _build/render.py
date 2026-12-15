@@ -1,4 +1,4 @@
-"""Prerender the public Wiki using the site's bundled reader. No external requests."""
+"""Prerender the public Wiki using the site's bundled reader. Refresh public contribution counts when available."""
 import hashlib
 import io
 import json
@@ -17,6 +17,7 @@ from PIL import Image, ImageDraw, ImageFont
 from playwright.sync_api import sync_playwright
 
 from check_figures import verify_build
+from contributors import refresh
 
 ROOT = Path(__file__).resolve().parents[1]
 WIKI = Path(sys.argv[1]).resolve()
@@ -243,7 +244,7 @@ with sync_playwright() as pw:
     page.goto(ORIGIN+'/index.html')
     logo = Image.open(io.BytesIO(page.locator('.mark').screenshot())).convert('L').resize((320,59),Image.Resampling.LANCZOS)
     home = ROOT/'index.html'
-    text = home.read_text()
+    text = refresh(home.read_text())
     head = metadata('/','teavamc','Teavamc · Engineering Notes','Agent infrastructure',page.locator('meta[name=description]').get_attribute('content'),logo)
     text = re.sub(r'<title>.*?(?=<style>)',lambda _:head+'\n',text,flags=re.S)
     text = re.sub(r'/(notes|contributions)/\?page=([\w-]+)',lambda m:route(m[1],m[2]),text)

@@ -1,0 +1,1 @@
+The homepage uses the [OpenSandbox mark](https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/docs/public/images/logo.svg) and the [DeerFlow mark](https://github.com/bytedance/deer-flow/blob/main/frontend/public/images/deer.svg) to identify upstream projects. The SVGs are stored locally. CSS displays them in grayscale.
