@@ -19,7 +19,7 @@
   }
   function prepare() {
     sections = [...article.querySelectorAll('h2[id]')];
-    const long = sections.length >= 3;
+    const long = article.dataset.id !== 'Home' && sections.length >= 3;
     article.classList.toggle('long', long);
     outline.hidden = !long;
     if (!long) sections = [];

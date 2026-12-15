@@ -6,6 +6,7 @@ import re
 import shutil
 import subprocess
 import sys
+from string import Template
 from datetime import datetime, timedelta, timezone
 from email.utils import format_datetime
 from html import escape
@@ -26,6 +27,11 @@ SLUGS = {
     'agent-infra-localmcp': 'localmcp-java-reflection-spring-ai',
 }
 records = []
+SECTIONS = {
+    'notes': ('Research-Notes', 'Research Notes', 'All notes'),
+    'contributions': ('Home', 'Open Source Contributions', 'All contributions'),
+}
+READER = Template((ROOT / '_build/reader.html').read_text())
 
 
 def git(*args):
@@ -102,6 +108,13 @@ def metadata(path, key, title, label, desc, mark, dates=None):
     return '\n'.join(tags)
 
 
+def reader(section):
+    root, title, label = SECTIONS[section]
+    active = {key: ' aria-current="page"' if section == key else '' for key in SECTIONS}
+    return READER.substitute(root=root, title=title, label=label, updated=updated,
+                             suffix='' if root == 'Home' else '/' + root, **active)
+
+
 def serve(req):
     url = req.request.url.split('?')[0]
     if url.startswith(RAW):
@@ -110,10 +123,13 @@ def serve(req):
         req.fulfill(body=(WIKI/name).read_bytes(),headers={'Access-Control-Allow-Origin':'*'},content_type='text/plain')
     elif url.startswith(ORIGIN+'/'):
         name = url[len(ORIGIN)+1:]
-        if name in ['notes/','contributions/']:
-            body = (ROOT/'_build'/f'{name[:-1]}.html').read_text().replace('<script src="/notes/notes.js?v=2" defer></script>', '')
+        if name.endswith('/') and name[:-1] in SECTIONS:
+            body = reader(name[:-1])
             req.fulfill(body=body,content_type='text/html')
-        elif name in ('wiki/reader.js','wiki/markdown-it.min.js','index.html','wiki/reader.css','notes/notes.css'):
+        elif name == 'wiki/outline.js':
+            # Apply interactive enhancements only in the visitor's browser.
+            req.fulfill(body='', content_type='application/javascript')
+        elif name in ('wiki/reader.js','wiki/markdown-it.min.js','index.html','wiki/reader.css','fonts/type.css','fonts/space-grotesk.woff2','fonts/dm-sans.woff2'):
             req.fulfill(path=ROOT/name)
         else:
             req.abort()
@@ -122,10 +138,7 @@ def serve(req):
 
 
 def pages(page, section, root, logo):
-    template = (ROOT/'_build'/f'{section}.html').read_text()
-    stamp = datetime.fromisoformat(git('log','-1','--format=%cI')).astimezone(timezone(timedelta(hours=8)))
-    updated = f'<time id="wiki-updated" datetime="{stamp.isoformat()}" data-revision="{git("rev-parse","HEAD")}">{stamp:%b %d, %H:%M}</time>'
-    template = re.sub(r'<time id="wiki-updated".*?</time>', updated, template)
+    template = reader(section)
     base = ORIGIN+'/'+section+'/'
     page.goto(base)
     page.wait_for_selector('#index .group')
@@ -196,6 +209,8 @@ def feeds():
 
 if git('rev-parse','--is-shallow-repository') != 'false':
     sys.exit('Clone the Wiki with full history for publication dates.')
+stamp = datetime.fromisoformat(git('log','-1','--format=%cI')).astimezone(timezone(timedelta(hours=8)))
+updated = f'<time id="wiki-updated" datetime="{stamp.isoformat()}" data-revision="{git("rev-parse","HEAD")}">{stamp:%b %d, %H:%M}</time>'
 (ROOT/'social').mkdir(exist_ok=True)
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=shutil.which('chromium'),args=['--no-sandbox'])
@@ -209,8 +224,8 @@ with sync_playwright() as pw:
     text = re.sub(r'<title>.*?(?=<style>)',lambda _:head+'\n',text,flags=re.S)
     text = re.sub(r'/(notes|contributions)/\?page=([\w-]+)',lambda m:route(m[1],m[2]),text)
     home.write_text(text)
-    pages(page,'notes','Research-Notes',logo)
-    pages(page,'contributions','Home',logo)
+    for section, (root, _, _) in SECTIONS.items():
+        pages(page, section, root, logo)
     browser.close()
 feeds()
 print('Rendered', len(records), 'URLs')

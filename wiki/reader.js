@@ -199,6 +199,7 @@
       }
       const fragment = parsed(source);
       decorate(fragment,id);
+      article.dataset.id = id;
       article.replaceChildren(fragment);
       article.setAttribute('aria-busy','false');
       const heading = article.querySelector('h1');
@@ -215,7 +216,8 @@
     }
   }
   // Native navigation updates head metadata, history and fragment links together.
-  if (mobile.matches) menu.open = false;
+  menu.open = !mobile.matches;
+  mobile.addEventListener('change', () => { menu.open = !mobile.matches; });
   (async () => {
     try {
       if (!engine) throw new Error('Markdown renderer unavailable');

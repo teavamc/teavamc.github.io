@@ -14,6 +14,6 @@ python _build/render.py ../engineering-notes.wiki
 git status --short
 ```
 
-The renderer uses the site's bundled Markdown-it with raw HTML disabled. Edit section templates in _build, the homepage in index.html, and page summaries in _build/descriptions.json. Check any custom slug in SLUGS before publishing. Review the generated HTML, social images, sitemap.xml and feed.xml together and push to main. Review obsolete URLs manually when removing or renaming an article.
+The renderer uses the site's bundled Markdown-it with raw HTML disabled. Both sections use _build/reader.html, wiki/reader.css, wiki/reader.js and wiki/outline.js. Edit section labels in _build/render.py, the homepage in index.html, and page summaries in _build/descriptions.json. Check any custom slug in SLUGS before publishing. Review the generated HTML, social images, sitemap.xml and feed.xml together and push to main. Review obsolete URLs manually when removing or renaming an article.
 
 Browsers can fetch newer Markdown between builds. Crawlers and link previews use the published snapshots. Share the clean article paths listed in [the sitemap](https://teavamc.github.io/sitemap.xml). Legacy /wiki/ and ?page= links use JavaScript redirects that preserve fragments and tracking parameters.
