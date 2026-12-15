@@ -1,14 +1,19 @@
-# TEAVAMC
+# Teavamc · Engineering Notes
 
-- The homepage is the link map.
-- Legacy /wiki/ links forward to /contributions/ and preserve page and section links.
-- The reader at /contributions/ reads the [public GitHub Wiki](https://github.com/teavamc/engineering-notes/wiki) as Markdown. Update its Home page with second-level project headings and report lists to update the reader's index. No report files are duplicated here.
-- If the reader cannot load a page, it links to the original on GitHub.
-- The reader bundles Markdown-it 15.1.0 under the MIT license, with raw HTML disabled.
+The [public GitHub Wiki](https://github.com/teavamc/engineering-notes/wiki) is the source of articles. Edit Home for contributions and Research-Notes for research. Each h2 links to a project page followed by a list of full Wiki links to articles. Keep the page IDs stable.
 
-## Research Notes
+## Publish after a Wiki change
 
-The [Research Notes](https://teavamc.github.io/notes/) reader uses [the Research Notes index](https://github.com/teavamc/engineering-notes/wiki/Research-Notes) in the same GitHub Wiki. It does not read the contributions index or duplicate any note content.
+Use Python 3.10+, Playwright, Pillow, Chromium, fontconfig and Liberation Sans. Clone the Wiki with its history for RSS and structured article dates. For subsequent builds, pull the latest Wiki commits instead of cloning again.
 
-- Create a Wiki page for the project and one Wiki page per note. Prefer an ASCII slug such as `Agent-Harness-Notes` for the page address; the link text and article title can be in any language.
-- In `Research-Notes`, add each project as a second-level heading linked to its Wiki page. Under that heading, link the project's notes as a list. Use the full GitHub Wiki page links.
+```sh
+git clone https://github.com/teavamc/engineering-notes.wiki.git ../engineering-notes.wiki
+python -m pip install playwright pillow
+python -m playwright install chromium
+python _build/render.py ../engineering-notes.wiki
+git status --short
+```
+
+The renderer uses the site's bundled Markdown-it with raw HTML disabled. Edit section templates in _build, the homepage in index.html, and page summaries in _build/descriptions.json. Check any custom slug in SLUGS before publishing. Review the generated HTML, social images, sitemap.xml and feed.xml together and push to main. Review obsolete URLs manually when removing or renaming an article.
+
+Browsers can fetch newer Markdown between builds. Crawlers and link previews use the published snapshots. Share the clean article paths listed in [the sitemap](https://teavamc.github.io/sitemap.xml). Legacy /wiki/ and ?page= links use JavaScript redirects that preserve fragments and tracking parameters.

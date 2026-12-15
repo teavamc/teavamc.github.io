@@ -1,0 +1,216 @@
+"""Prerender the public Wiki using the site's bundled reader. No external requests."""
+import hashlib
+import io
+import json
+import re
+import shutil
+import subprocess
+import sys
+from datetime import datetime, timedelta, timezone
+from email.utils import format_datetime
+from html import escape
+from pathlib import Path
+from xml.etree import ElementTree as ET
+
+from PIL import Image, ImageDraw, ImageFont
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+WIKI = Path(sys.argv[1]).resolve()
+ORIGIN = 'https://teavamc.github.io'
+RAW = 'https://raw.githubusercontent.com/wiki/teavamc/engineering-notes/'
+DESC = json.loads((ROOT / '_build/descriptions.json').read_text())
+AUTHOR = {'@type': 'Person', 'name': 'Teavamc', 'url': ORIGIN + '/', 'sameAs': 'https://github.com/teavamc'}
+SLUGS = {
+    'agent-infra-opensandbox': 'opensandbox-architecture-and-internals',
+    'agent-infra-localmcp': 'localmcp-java-reflection-spring-ai',
+}
+records = []
+
+
+def git(*args):
+    return subprocess.check_output(['git', '-C', WIKI, *args], text=True).strip()
+
+
+def route(section, key):
+    if key == 'Home':
+        return f'/{section}/'
+    slug = SLUGS.get(key, key.lower())
+    assert re.fullmatch('[a-z0-9][a-z0-9_-]*', slug)
+    return f'/{section}/{slug}/'
+
+
+def font(size, style='Regular'):
+    path = subprocess.check_output(['fc-match', '-f', '%{file}', f'Liberation Sans:style={style}'], text=True)
+    return ImageFont.truetype(path, size)
+
+
+def cover(path, label, heading, mark):
+    image = Image.new('L', (1200, 630), 252)
+    image.paste(mark, (70, 54))
+    draw = ImageDraw.Draw(image)
+    draw.text((1128, 83), 'TEAVAMC.GITHUB.IO', font=font(21,'Bold'), fill=65, anchor='rm')
+    draw.line((70, 140, 1130, 140), fill=45, width=2)
+    draw.text((70, 178), label.upper(), font=font(26,'Bold'), fill=82)
+    for size in range(80, 32, -2):
+        face = font(size,'Bold')
+        lines = ['']
+        for word in heading.replace('Spring AI', 'Spring~AI').replace('Engineering Notes','Engineering~Notes').split():
+            word = word.replace('~', ' ')
+            test = (lines[-1] + ' ' + word).strip()
+            if draw.textlength(test, font=face) > 1050:
+                lines.append(word)
+            else:
+                lines[-1] = test
+        if len(lines) <= 3 and all(draw.textlength(l, font=face) < 1060 for l in lines):
+            break
+    assert all(lines) and len(lines) <= 3
+    for i, line in enumerate(lines):
+        draw.text((67, 233 + i * (size + 8)), line, font=face, fill=20)
+    draw.line((70, 530, 1130, 530), fill=185)
+    draw.text((70, 555), 'Read the source. Share the findings.', font=font(27), fill=60)
+    image.save(ROOT / path.lstrip('/'), optimize=True)
+
+
+def metadata(path, key, title, label, desc, mark, dates=None):
+    article = dates is not None
+    url = ORIGIN + path
+    image = '/social/' + key.lower() + '.png'
+    cover(image, label, title, mark)
+    headline = title if path == '/' else title + ' · Teavamc'
+    if article and path.startswith('/contributions/'):
+        headline = label + ' · ' + title
+    schema = {'@context':'https://schema.org', '@type':'Article' if article else ('WebSite' if path=='/' else 'CollectionPage'),
+              'url':url, 'name':title, 'description':desc, 'author':AUTHOR, 'image':ORIGIN+image, 'inLanguage':'en'}
+    if article:
+        schema.update(headline=title, mainEntityOfPage=url, datePublished=dates[0], dateModified=dates[1], articleSection=label)
+    records.append(schema)
+    meta = {'description':desc, 'author':'Teavamc', 'og:title':headline, 'og:description':desc,
+            'og:type':'article' if article else 'website', 'og:site_name':'Teavamc · Engineering Notes',
+            'og:url':url, 'og:image':ORIGIN+image, 'og:image:width':'1200', 'og:image:height':'630',
+            'og:image:type':'image/png', 'og:image:alt':label+' — '+title, 'twitter:card':'summary_large_image',
+            'twitter:title':headline, 'twitter:description':desc, 'twitter:image':ORIGIN+image, 'twitter:image:alt':label+' — '+title}
+    if dates:
+        meta.update({'article:published_time':dates[0], 'article:modified_time':dates[1]})
+    tags = [f'<title>{escape(headline)}</title>', f'<link rel="canonical" href="{url}">',
+            '<link rel="alternate" type="application/rss+xml" title="Engineering Notes" href="/feed.xml">']
+    for k,v in meta.items():
+        attr = 'property' if k.startswith(('og:', 'article:')) else 'name'
+        tags.append(f'<meta {attr}="{k}" content="{escape(v)}">')
+    data = json.dumps(schema,ensure_ascii=False).replace('<',r'\u003c')
+    tags.append(f'<script type="application/ld+json">{data}</script>')
+    return '\n'.join(tags)
+
+
+def serve(req):
+    url = req.request.url.split('?')[0]
+    if url.startswith(RAW):
+        name = url[len(RAW):]
+        assert re.fullmatch(r'[a-zA-Z0-9_-]+\.md', name)
+        req.fulfill(body=(WIKI/name).read_bytes(),headers={'Access-Control-Allow-Origin':'*'},content_type='text/plain')
+    elif url.startswith(ORIGIN+'/'):
+        name = url[len(ORIGIN)+1:]
+        if name in ['notes/','contributions/']:
+            body = (ROOT/'_build'/f'{name[:-1]}.html').read_text().replace('<script src="/notes/notes.js?v=2" defer></script>', '')
+            req.fulfill(body=body,content_type='text/html')
+        elif name in ('wiki/reader.js','wiki/markdown-it.min.js','index.html','wiki/reader.css','notes/notes.css'):
+            req.fulfill(path=ROOT/name)
+        else:
+            req.abort()
+    else:
+        req.abort()
+
+
+def pages(page, section, root, logo):
+    template = (ROOT/'_build'/f'{section}.html').read_text()
+    stamp = datetime.fromisoformat(git('log','-1','--format=%cI')).astimezone(timezone(timedelta(hours=8)))
+    updated = f'<time id="wiki-updated" datetime="{stamp.isoformat()}" data-revision="{git("rev-parse","HEAD")}">{stamp:%b %d, %H:%M}</time>'
+    template = re.sub(r'<time id="wiki-updated".*?</time>', updated, template)
+    base = ORIGIN+'/'+section+'/'
+    page.goto(base)
+    page.wait_for_selector('#index .group')
+    ids = page.locator('#index a[data-page]').evaluate_all('as => as.map(a => a.dataset.page)')
+    urls = {key:route(section,key) for key in ids}
+    assert len(set(urls.values())) == len(ids)
+    for key,path in urls.items():
+        if key != 'Home':
+            page.goto(base+'?page='+key)
+        page.wait_for_selector('article[aria-busy=false] h1[id]',timeout=6000)
+        source_id = root if key=='Home' else key
+        src = (WIKI/(source_id+'.md')).read_bytes()
+        sha = hashlib.sha256(src).hexdigest()
+        result = page.evaluate("""urls => {
+          const article = document.querySelector('article');
+          const current = document.querySelector('#index [aria-current]');
+          const group = current.closest('.group');
+          for (const a of document.querySelectorAll('a[data-page]')) {
+            a.href = urls[a.dataset.page] + a.hash;
+          }
+          const paragraphs = [...article.querySelectorAll('p')].map(p=>p.textContent.trim());
+          return {index:document.querySelector('#index').innerHTML, content:article.innerHTML,
+            context:document.querySelector('#context').textContent, title:article.querySelector('h1').textContent,
+            label:group?.querySelector('a').textContent, number:current.querySelector('.pr-number')?.textContent,
+            story:!!current.closest('li'), intro:paragraphs.find(s=>s.length>60 && !s.includes(' · '))};
+        }""",urls)
+        label = result['label'] or 'Engineering Notes'
+        if result['number']:
+            label += ' #'+result['number']
+        dates = None
+        if result['story']:
+            history = git('log','--format=%cI','--',source_id+'.md').splitlines()
+            dates = history[-1],history[0]
+        desc = DESC.get(source_id) or (result['intro'] or result['title'])[:160]
+        head = metadata(path,source_id,result['title'],label,desc,logo,dates)
+        html = re.sub(r'<title>.*?</title>',lambda _:head,template)
+        for tag,id_,value in [('nav','index',result['index']),('p','context',escape(result['context'])),('article','article',result['content'])]:
+            html = re.sub(f'(<{tag} [^>]*id="{id_}"[^>]*>).*?</{tag}>',
+                          lambda m:m[1]+value+f'</{tag}>',html,flags=re.S)
+        html = html.replace('aria-busy="true"',f'aria-busy="false" data-id="{key}" data-snapshot="{sha}"')
+        target = ROOT/path.strip('/')/'index.html'
+        target.parent.mkdir(exist_ok=True)
+        target.write_text(html)
+
+
+def feeds():
+    sitemap = ET.Element('urlset',xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
+    ET.register_namespace('atom','http://www.w3.org/2005/Atom')
+    rss = ET.Element('rss',version='2.0')
+    channel = ET.SubElement(rss,'channel')
+    ET.SubElement(channel,'{http://www.w3.org/2005/Atom}link',href=ORIGIN+'/feed.xml',rel='self',type='application/rss+xml')
+    for k,v in [('title','Teavamc · Engineering Notes'),('link',ORIGIN+'/'),('description','Agent infrastructure research and open source contributions.'),('language','en')]:
+        ET.SubElement(channel,k).text=v
+    for entry in sorted(records,key=lambda x:x['url']):
+        n=ET.SubElement(sitemap,'url')
+        ET.SubElement(n,'loc').text=entry['url']
+        if 'dateModified' in entry:
+            ET.SubElement(n,'lastmod').text=entry['dateModified']
+    for entry in sorted((e for e in records if 'datePublished' in e),key=lambda x:datetime.fromisoformat(x['datePublished']),reverse=True):
+        item=ET.SubElement(channel,'item')
+        for k,v in [('title',entry['headline']),('link',entry['url']),('guid',entry['url']),('description',entry['description']),
+                    ('category',entry['articleSection']),('pubDate',format_datetime(datetime.fromisoformat(entry['datePublished'])))]:
+            ET.SubElement(item,k).text=v
+    for filename,node in [('sitemap.xml',sitemap),('feed.xml',rss)]:
+        ET.indent(node)
+        ET.ElementTree(node).write(ROOT/filename,encoding='utf-8',xml_declaration=True)
+
+
+if git('rev-parse','--is-shallow-repository') != 'false':
+    sys.exit('Clone the Wiki with full history for publication dates.')
+(ROOT/'social').mkdir(exist_ok=True)
+with sync_playwright() as pw:
+    browser = pw.chromium.launch(executable_path=shutil.which('chromium'),args=['--no-sandbox'])
+    page = browser.new_page(reduced_motion='reduce',color_scheme='light')
+    page.route('**/*',serve)
+    page.goto(ORIGIN+'/index.html')
+    logo = Image.open(io.BytesIO(page.locator('.mark').screenshot())).convert('L').resize((320,59),Image.Resampling.LANCZOS)
+    home = ROOT/'index.html'
+    text = home.read_text()
+    head = metadata('/','teavamc','Teavamc · Engineering Notes','Agent infrastructure',page.locator('meta[name=description]').get_attribute('content'),logo)
+    text = re.sub(r'<title>.*?(?=<style>)',lambda _:head+'\n',text,flags=re.S)
+    text = re.sub(r'/(notes|contributions)/\?page=([\w-]+)',lambda m:route(m[1],m[2]),text)
+    home.write_text(text)
+    pages(page,'notes','Research-Notes',logo)
+    pages(page,'contributions','Home',logo)
+    browser.close()
+feeds()
+print('Rendered', len(records), 'URLs')

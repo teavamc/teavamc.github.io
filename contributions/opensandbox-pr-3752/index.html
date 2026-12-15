@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src https: data:; connect-src https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>OpenSandbox #3752 · A sandbox state the CLI could display but could not filter</title>
+<link rel="canonical" href="https://teavamc.github.io/contributions/opensandbox-pr-3752/">
+<link rel="alternate" type="application/rss+xml" title="Engineering Notes" href="/feed.xml">
+<meta name="description" content="The OpenSandbox CLI displayed Resuming but rejected it as a state filter. Compare local validation, request counts, and returned records.">
+<meta name="author" content="Teavamc">
+<meta property="og:title" content="OpenSandbox #3752 · A sandbox state the CLI could display but could not filter">
+<meta property="og:description" content="The OpenSandbox CLI displayed Resuming but rejected it as a state filter. Compare local validation, request counts, and returned records.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Teavamc · Engineering Notes">
+<meta property="og:url" content="https://teavamc.github.io/contributions/opensandbox-pr-3752/">
+<meta property="og:image" content="https://teavamc.github.io/social/opensandbox-pr-3752.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="OpenSandbox #3752 — A sandbox state the CLI could display but could not filter">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OpenSandbox #3752 · A sandbox state the CLI could display but could not filter">
+<meta name="twitter:description" content="The OpenSandbox CLI displayed Resuming but rejected it as a state filter. Compare local validation, request counts, and returned records.">
+<meta name="twitter:image" content="https://teavamc.github.io/social/opensandbox-pr-3752.png">
+<meta name="twitter:image:alt" content="OpenSandbox #3752 — A sandbox state the CLI could display but could not filter">
+<meta property="article:published_time" content="2026-12-15T07:51:22Z">
+<meta property="article:modified_time" content="2026-12-15T08:10:18Z">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/contributions/opensandbox-pr-3752/", "name": "A sandbox state the CLI could display but could not filter", "description": "The OpenSandbox CLI displayed Resuming but rejected it as a state filter. Compare local validation, request counts, and returned records.", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/opensandbox-pr-3752.png", "inLanguage": "en", "headline": "A sandbox state the CLI could display but could not filter", "mainEntityOfPage": "https://teavamc.github.io/contributions/opensandbox-pr-3752/", "datePublished": "2026-12-15T07:51:22Z", "dateModified": "2026-12-15T08:10:18Z", "articleSection": "OpenSandbox #3752"}</script>
+<link rel="stylesheet" href="/wiki/reader.css?v=5">
+<script src="/wiki/markdown-it.min.js" defer></script>
+<script src="/wiki/reader.js?v=6" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+<a class="wordmark" href="/" aria-label="TEAVAMC home">TEAVAMC</a>
+<nav class="top-nav" aria-label="Site navigation">
+<a href="https://github.com/teavamc">GitHub Profile <span aria-hidden="true">↗</span></a>
+<a href="/">Home</a>
+<a href="/contributions/" aria-current="page" aria-label="Open Source Contributions"><span class="nav-full">Open Source Contributions</span><span class="nav-short" aria-hidden="true">Contributions</span></a>
+<a href="/notes/" aria-label="Research Notes"><span class="nav-full">Research Notes</span><span class="nav-short" aria-hidden="true">Notes</span></a>
+</nav>
+</header>
+<main class="layout">
+<aside class="aside">
+<details id="menu" open>
+<summary>Index</summary>
+<p class="wiki-updated">Last updated · <time id="wiki-updated" datetime="2026-12-15T19:48:14+08:00" data-revision="478712693d145efd47f24b34e86ae7d0f839bac1">Dec 15, 19:48</time><span class="wiki-time-zone"> UTC+8</span></p>
+<nav aria-label="Wiki index" id="index"><a href="/contributions/" data-page="Home" title="All contributions">All contributions</a><section class="group"><a href="/contributions/deepagents/" data-page="deepagents" title="Deep Agents">Deep Agents</a><ul><li><a href="/contributions/deepagents-history-read-failure/" data-page="deepagents-history-read-failure" title="How a failed read erased earlier conversation history">How a failed read erased earlier conversation history</a></li><li><a href="/contributions/deepagents-state-nul-upload/" data-page="deepagents-state-nul-upload" title="A one-digit edit breaks a UTF-16LE upload">A one-digit edit breaks a UTF-16LE upload</a></li></ul></section><section class="group"><a href="/contributions/dubbo/" data-page="dubbo" title="Apache Dubbo">Apache Dubbo</a><ul><li><a href="/contributions/dubbo-pr-16721/" data-page="dubbo-PR-16721" title="When a successful Triple request lost its trace" data-numbered=""><span class="pr-number" aria-hidden="true">16721</span><span>When a successful Triple request lost its trace</span></a></li><li><a href="/contributions/dubbo-pr-16716/" data-page="dubbo-PR-16716" title="When one failed registry export breaks another registry's listener" data-numbered=""><span class="pr-number" aria-hidden="true">16716</span><span>When one failed registry export breaks another registry's listener</span></a></li></ul></section><section class="group"><a href="/contributions/opensandbox/" data-page="opensandbox" title="OpenSandbox">OpenSandbox</a><ul><li><a href="/contributions/opensandbox-pr-3753/" data-page="opensandbox-PR-3753" title="A cancelled cleanup left an empty pool and a live record" data-numbered=""><span class="pr-number" aria-hidden="true">3753</span><span>A cancelled cleanup left an empty pool and a live record</span></a></li><li><a href="/contributions/opensandbox-pr-3752/" data-page="opensandbox-PR-3752" title="A sandbox state the CLI could display but could not filter" data-numbered="" aria-current="page"><span class="pr-number" aria-hidden="true">3752</span><span>A sandbox state the CLI could display but could not filter</span></a></li><li><a href="/contributions/opensandbox-pr-3751/" data-page="opensandbox-PR-3751" title="A metrics warning broke JSON lines and quietly changed a YAML sample" data-numbered=""><span class="pr-number" aria-hidden="true">3751</span><span>A metrics warning broke JSON lines and quietly changed a YAML sample</span></a></li><li><a href="/contributions/opensandbox-pr-3730/" data-page="opensandbox-PR-3730" title="Why the snapshot repository only imported in a warm interpreter" data-numbered=""><span class="pr-number" aria-hidden="true">3730</span><span>Why the snapshot repository only imported in a warm interpreter</span></a></li><li><a href="/contributions/opensandbox-pr-3729/" data-page="opensandbox-PR-3729" title="A third request after the wake deadline" data-numbered=""><span class="pr-number" aria-hidden="true">3729</span><span>A third request after the wake deadline</span></a></li><li><a href="/contributions/opensandbox-pr-3728/" data-page="opensandbox-PR-3728" title="A committed snapshot that stayed in Creating" data-numbered=""><span class="pr-number" aria-hidden="true">3728</span><span>A committed snapshot that stayed in Creating</span></a></li><li><a href="/contributions/opensandbox-pr-3726/" data-page="opensandbox-PR-3726" title="When a database lock turns a ready snapshot into a failed one" data-numbered=""><span class="pr-number" aria-hidden="true">3726</span><span>When a database lock turns a ready snapshot into a failed one</span></a></li></ul></section><section class="group"><a href="/contributions/spring-ai/" data-page="spring-ai" title="Spring AI">Spring AI</a><ul><li><a href="/contributions/spring-ai-pr-7625/" data-page="spring-ai-PR-7625" title="Why the model never saw a tool call limit error" data-numbered=""><span class="pr-number" aria-hidden="true">7625</span><span>Why the model never saw a tool call limit error</span></a></li><li><a href="/contributions/spring-ai-pr-7624/" data-page="spring-ai-PR-7624" title="How adding a request tag erased a tool error flag and its image" data-numbered=""><span class="pr-number" aria-hidden="true">7624</span><span>How adding a request tag erased a tool error flag and its image</span></a></li></ul></section></nav>
+</details>
+</aside>
+<section class="pane" aria-label="Wiki content" id="content" tabindex="-1">
+<p class="eyebrow" id="context">Wiki / OpenSandbox / PR 3752</p>
+<article id="article" aria-busy="false" data-id="opensandbox-PR-3752" data-snapshot="3446c7cbbc49729ef897d7c68704bb62e4c261941272c7bb5f46283c8a8bc6bd"><p><a href="/contributions/" data-page="Home">All reports</a> · <a href="/contributions/opensandbox/" data-page="opensandbox">OpenSandbox</a></p>
+<h1 id="a-sandbox-state-the-cli-could-display-but-could-not-filter">A sandbox state the CLI could display but could not filter</h1>
+<p>By <a href="https://github.com/teavamc/engineering-notes">teavamc</a></p>
+<p>OpenSandbox · 2026-12-15 · <a href="https://github.com/opensandbox-group/OpenSandbox/pull/3752">PR #3752</a></p>
+<p>I copied <code>Resuming</code> from the output of <code>osb sandbox list</code> into the same command's <code>--state</code> option. The CLI rejected it. The most useful clue was the request count. The server received nothing.</p>
+<h2 id="before-the-fix">Before the fix</h2>
+<p><img src="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/opensandbox-3752-before.svg" alt="No filter — Both records returned; Paused — One request, one match; Resuming — Rejected locally, no request; Both states — Rejected locally, no request" loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 1. The CLI displays Resuming but rejects both filters that include it. Paused alone reaches the local HTTP fixture.</em></p>
+<p>I used two fixed records so a sandbox finishing its resume between requests could not affect the result. With the <a href="https://github.com/opensandbox-group/OpenSandbox/tree/d2aed6c8a29e182efeabfc6228e81cb74eeb4472">baseline CLI and Python SDK</a>, I saw the following behavior.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Filter</th>
+<th>Request observed</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No filter</td>
+<td><code>GET /v1/sandboxes</code></td>
+<td>Resuming and Paused</td>
+</tr>
+<tr>
+<td><code>--state paused</code></td>
+<td><code>GET /v1/sandboxes?state=Paused</code></td>
+<td>Paused</td>
+</tr>
+<tr>
+<td><code>--state Resuming</code></td>
+<td>None</td>
+<td>Exit 1, invalid state</td>
+</tr>
+<tr>
+<td><code>--state paused --state resuming</code></td>
+<td>None</td>
+<td>Exit 1, invalid state</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="how-i-reproduced-it">How I reproduced it</h2>
+<p>I pointed the CLI at a local HTTP fixture that recorded requests and returned matching sandbox records. These commands also reproduce the validation difference against a configured lifecycle service. The service does not need a sandbox actively resuming to trigger the original error.</p>
+<pre><code class="language-sh">osb sandbox list -o json
+osb sandbox list --state paused -o json
+osb sandbox list --state Resuming -o json
+osb sandbox list --state paused --state resuming -o json
+</code></pre>
+<p>As a control, I passed <code>SandboxFilter(states=["Resuming"])</code> directly to the Python SDK manager. It sent <code>state=Resuming</code> and returned the matching record. I also checked the server's <code>matches_filter</code> helper with a Resuming record. It accepted both <code>Resuming</code> and <code>resuming</code> and rejected <code>Paused</code>.</p>
+<h2 id="root-cause">Root cause</h2>
+<p>The <a href="https://github.com/opensandbox-group/OpenSandbox/blob/d2aed6c8a29e182efeabfc6228e81cb74eeb4472/specs/sandbox-lifecycle.yml#L2117-L2135">lifecycle specification</a> describes the transition from Paused through Resuming to Running. The SDK can read a status string from the response. For input, the <a href="https://github.com/opensandbox-group/OpenSandbox/blob/d2aed6c8a29e182efeabfc6228e81cb74eeb4472/cli/src/opensandbox_cli/commands/sandbox.py#L62-L81">CLI</a> builds its list of accepted spellings from the Python SDK's <code>SandboxState.values()</code>. That list omitted Resuming.</p>
+<h2 id="after-the-fix">After the fix</h2>
+<p><img src="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/opensandbox-3752-after.svg" alt="No filter — Both records returned; Paused — One request, one match; Resuming — One request, one match; Both states — One request, two matches" loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 2. Both filters now reach the same fixture. A single request with two state parameters returns both records, while Paused alone still returns one.</em></p>
+<p><a href="https://github.com/opensandbox-group/OpenSandbox/pull/3752/commits/d2289730a40592362a34679aab11762fcfd47e50">The patch</a> adds <code>SandboxState.RESUMING</code> to the handwritten SDK model. The existing CLI code now converts <code>ReSuMiNg</code> to <code>Resuming</code>. Combining the two filters produced one request and returned both records.</p>
+<pre><code class="language-http">GET /v1/sandboxes?state=Paused&amp;state=Resuming
+</code></pre>
+<p>An unknown state still failed locally with exit code 1. The CLI needs an SDK version containing the new constant for this behavior.</p>
+<h2 id="verification-and-limits">Verification and limits</h2>
+<p>The SDK model test and the extended CLI test both failed before the change. Afterward, all 1,363 Python SDK tests and 300 CLI tests passed. Ruff, Pyright and the SDK build passed. I verified the request paths with real CLI processes and a local HTTP fixture. I did not run a Kubernetes pause and resume cycle. The PR was open when I published this report.</p>
+</article>
+<p id="status" class="visually-hidden" role="status"></p>
+</section>
+</main>
+</body>
+</html>

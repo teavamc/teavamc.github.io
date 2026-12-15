@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src https: data:; connect-src https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>OpenSandbox Architecture and Internals · Teavamc</title>
+<link rel="canonical" href="https://teavamc.github.io/notes/opensandbox-architecture-and-internals/">
+<link rel="alternate" type="application/rss+xml" title="Engineering Notes" href="/feed.xml">
+<meta name="description" content="Trace a Java request through OpenSandbox, Kubernetes, and execd. Compare two Spring AI integrations, sandbox lifecycles, and workspace persistence.">
+<meta name="author" content="Teavamc">
+<meta property="og:title" content="OpenSandbox Architecture and Internals · Teavamc">
+<meta property="og:description" content="Trace a Java request through OpenSandbox, Kubernetes, and execd. Compare two Spring AI integrations, sandbox lifecycles, and workspace persistence.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Teavamc · Engineering Notes">
+<meta property="og:url" content="https://teavamc.github.io/notes/opensandbox-architecture-and-internals/">
+<meta property="og:image" content="https://teavamc.github.io/social/agent-infra-opensandbox.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Agent Infra — OpenSandbox Architecture and Internals">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OpenSandbox Architecture and Internals · Teavamc">
+<meta name="twitter:description" content="Trace a Java request through OpenSandbox, Kubernetes, and execd. Compare two Spring AI integrations, sandbox lifecycles, and workspace persistence.">
+<meta name="twitter:image" content="https://teavamc.github.io/social/agent-infra-opensandbox.png">
+<meta name="twitter:image:alt" content="Agent Infra — OpenSandbox Architecture and Internals">
+<meta property="article:published_time" content="2026-12-15T19:48:14+08:00">
+<meta property="article:modified_time" content="2026-12-15T19:48:14+08:00">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/notes/opensandbox-architecture-and-internals/", "name": "OpenSandbox Architecture and Internals", "description": "Trace a Java request through OpenSandbox, Kubernetes, and execd. Compare two Spring AI integrations, sandbox lifecycles, and workspace persistence.", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/agent-infra-opensandbox.png", "inLanguage": "en", "headline": "OpenSandbox Architecture and Internals", "mainEntityOfPage": "https://teavamc.github.io/notes/opensandbox-architecture-and-internals/", "datePublished": "2026-12-15T19:48:14+08:00", "dateModified": "2026-12-15T19:48:14+08:00", "articleSection": "Agent Infra"}</script>
+<link rel="stylesheet" href="/wiki/reader.css?v=5">
+<link rel="stylesheet" href="/notes/notes.css">
+<script src="/wiki/markdown-it.min.js" defer></script>
+<script src="/wiki/reader.js?v=6" defer></script>
+<script src="/notes/notes.js?v=2" defer></script>
+</head>
+<body data-wiki-root="Research-Notes" data-wiki-title="Research Notes" data-wiki-index-label="All notes">
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+<a class="wordmark" href="/" aria-label="TEAVAMC home">TEAVAMC</a>
+<nav class="top-nav" aria-label="Site navigation">
+<a href="https://github.com/teavamc">GitHub Profile <span aria-hidden="true">↗</span></a>
+<a href="/">Home</a>
+<a href="/contributions/" aria-label="Open Source Contributions"><span class="nav-full">Open Source Contributions</span><span class="nav-short" aria-hidden="true">Contributions</span></a>
+<a href="/notes/" aria-current="page" aria-label="Research Notes"><span class="nav-full">Research Notes</span><span class="nav-short" aria-hidden="true">Notes</span></a>
+</nav>
+</header>
+<main class="layout">
+<aside class="aside">
+<details id="menu" open>
+<summary>Note index</summary>
+<nav aria-label="Wiki index" id="index"><a href="/notes/" data-page="Home" title="All notes">All notes</a><section class="group"><a href="/notes/agent-infra/" data-page="agent-infra" title="Agent Infra">Agent Infra</a><ul><li><a href="/notes/opensandbox-architecture-and-internals/" data-page="agent-infra-opensandbox" title="OpenSandbox Architecture and Internals" aria-current="page">OpenSandbox Architecture and Internals</a></li><li><a href="/notes/localmcp-java-reflection-spring-ai/" data-page="agent-infra-localmcp" title="Building LocalMCP with Java Reflection and Spring AI">Building LocalMCP with Java Reflection and Spring AI</a></li></ul></section></nav>
+</details>
+</aside>
+<section class="pane" aria-label="Wiki content" id="content" tabindex="-1">
+<p class="eyebrow" id="context">Wiki / Agent Infra</p>
+<article id="article" aria-busy="false" data-id="agent-infra-opensandbox" data-snapshot="83b45bde6ea3042a79529aa4e24d4e3bf9a88c420d89208b051dde9a934d2710"><h1 id="opensandbox-architecture-and-internals">OpenSandbox Architecture and Internals</h1>
+<p>I wanted to give an agent a working directory and a shell. We already had a way to start containers, mount storage, run commands, and set resource limits. What would I be buying, in engineering terms, by putting OpenSandbox between my application and Kubernetes?</p>
+<p>The question became more interesting when I started using Codex CLI alongside a Java agent. In one path, the Java application needs the result of a single command so the model can decide what to do next. In the other, that command starts a second harness that can spend an entire run deciding what to do next. Both paths can begin with the same call to <code>sandbox.commands().run(...)</code>.</p>
+<p>I followed that call back to the Java builder, through the Python lifecycle server and Kubernetes controller, and down to the Go execution daemon. The distinction I kept coming back to was <strong>who owns the next decision, and which state has to survive it</strong>.</p>
+<p>This is a source reading of <a href="https://github.com/opensandbox-group/OpenSandbox/tree/a70955806d24d374754e7d2cd3f0d431775630bf">OpenSandbox at a709558</a> and <a href="https://github.com/spring-projects/spring-ai/tree/eb3992ca27a9931ca79d7e2a817badfbb0fa6867">Spring AI 1.1.8</a>. I traced the image-based Kubernetes BatchSandbox path without a warm pool. The Spring AI integrations and resource model below are designs I would evaluate. I have not benchmarked the runtimes or run this integration on a cluster.</p>
+<h2 id="what-a-pod-already-gives-me">What a Pod already gives me</h2>
+<p>For a controlled workload with one image and a known lifetime, I would start with a Pod and a persistent volume claim (PVC). The Pod gives me a place to run processes. The claim lets a replacement Pod mount the same files. Kubernetes also gives me a way to execute a command in a running container.</p>
+<p>The work starts when I want the following operations to have consistent meanings across requests.</p>
+<ul>
+<li><strong>Connect.</strong> Given an environment ID, find its current execution endpoint and establish whether it can accept work.</li>
+<li><strong>Execute.</strong> Separate output, completion, and failure. Keep track of a background process after the client that started it disconnects.</li>
+<li><strong>Resume.</strong> Tell the caller whether it will recover files, a shell session, a running process, or only the configuration needed to start again.</li>
+<li><strong>Release.</strong> Close a client, end a run, give up compute, and delete storage at different times.</li>
+</ul>
+<p>A team can implement all four with its existing cluster. I would compare that engineering work with adopting OpenSandbox. Counting how many lines it takes to create a Pod misses most of the cost.</p>
+<h2 id="the-control-plane-and-the-execution-endpoint">The control plane and the execution endpoint</h2>
+<p><img src="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/opensandbox-architecture-960x741.svg" alt="The Java SDK calls the lifecycle server for provisioning and resolves a separate execd endpoint for commands and files." loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 1. The application has two logical destinations. The arrow to execd can pass through an ingress gateway or a server proxy.</em></p>
+<p>My first reading mistake would have been to follow every request through the Python server. The SDK needs that server to create a sandbox and locate its services. Once it has the endpoint, the command adapter speaks the execution protocol. The Go daemon inside the sandbox handles the command.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>What it owns</th>
+<th>Where I started reading</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JVM SDK</td>
+<td>A local handle and clients for remote services</td>
+<td><a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/Sandbox.kt#L211-L310">Sandbox.kt</a></td>
+</tr>
+<tr>
+<td>Lifecycle server</td>
+<td>Create, inspect, renew, pause, resume, and delete</td>
+<td><a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/server/opensandbox_server/api/lifecycle.py#L69-L110">FastAPI routes</a></td>
+</tr>
+<tr>
+<td>Runtime selection</td>
+<td>Choose a configured backend and route requests</td>
+<td><a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/server/opensandbox_server/services/factory.py#L33-L65">Service factory</a></td>
+</tr>
+<tr>
+<td>Kubernetes provider</td>
+<td>Translate a create request into a workload</td>
+<td><a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/server/opensandbox_server/services/k8s/batchsandbox_provider.py#L427">BatchSandboxProvider</a></td>
+</tr>
+<tr>
+<td>Controller</td>
+<td>Reconcile a BatchSandbox resource with Pods</td>
+<td><a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/kubernetes/internal/controller/batchsandbox_controller.go#L109">BatchSandboxReconciler</a></td>
+</tr>
+<tr>
+<td>Execution daemon</td>
+<td>Commands, files, and sessions inside the environment</td>
+<td><a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/components/execd/pkg/web/router.go#L65-L145">execd routes</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>The <a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/server/opensandbox_server/services/factory.py#L33">service factory</a> makes one decision at initialization. A Docker deployment uses the Docker service. A Kubernetes deployment constructs a composite service. That composite makes a second decision <a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/server/opensandbox_server/services/composite_service.py#L82-L93">on each create request</a>. A template ID or a snapshot resolved to the Fast Sandbox backend selects the microVM path. Other creates go to the Kubernetes workload service.</p>
+<p>That detail changes how I read the API. The same client can request a sandbox and later call <code>pause()</code> on it. I still need to know how it was provisioned to predict what will survive that pause.</p>
+<h2 id="from-the-java-builder-to-a-usable-environment">From the Java builder to a usable environment</h2>
+<p>The <a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/sdks/sandbox/kotlin/README.md#L36-L69">JVM quick start</a> fits on one screen. The part I care about is the gap between the builder returning a Java object and the server creating a remote resource.</p>
+<pre><code class="language-java">try (Sandbox sandbox = Sandbox.builder()
+        .connectionConfig(config)
+        .image(image)
+        .build()) {
+    String sandboxId = sandbox.getId();
+    // Record the binding before handing work to the sandbox.
+    Execution result = sandbox.commands().run(request);
+    // Inspect the terminal result before completing the run.
+}
+</code></pre>
+<p>This is an abbreviated call path. The application supplies the connection, image, and command request. I deliberately leave remote deletion out of the block. The lifecycle owner must arrange cleanup or expiration separately.</p>
+<p><img src="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/opensandbox-sequence-960x1195.svg" alt="The SDK creates a workload, receives its ID, resolves the execution endpoint, checks health, and runs a command. A later client can reconnect." loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 2. The normal foreground path. Dashed arrows show responses. The lower branches illustrate later decisions using a live client.</em></p>
+<h3 id="what-the-server-waits-for">What the server waits for</h3>
+<p><a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/Sandbox.kt#L1579">Builder.build()</a> enters the SDK’s <a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/Sandbox.kt#L379-L445">create path</a>. The request carries the image, entrypoint, environment, resource settings, volumes, and lifecycle options. The server exposes the lifecycle routes <a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/server/opensandbox_server/main.py#L357-L376">at the root and under <code>/v1</code></a>.</p>
+<p>In <a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/server/opensandbox_server/api/lifecycle.py#L94-L110">create_sandbox</a>, the route validates the request and resolves a snapshot source when necessary. The <a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/server/opensandbox_server/services/k8s/kubernetes_service.py#L1159-L1354">Kubernetes service</a> generates an ID, prepares the workload and volumes, and calls the provider. The provider submits a BatchSandbox custom resource. The controller reconciles it, and Kubernetes schedules the Pod.</p>
+<p>The HTTP status is <code>202 Accepted</code>. I would have underestimated the latency behind that response if I had read only the route declaration. This path actually calls <a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/server/opensandbox_server/services/k8s/kubernetes_service.py#L1305-L1322"><code>_wait_for_sandbox_ready</code></a> before constructing the response. Other backends can have different acknowledgment semantics.</p>
+<h3 id="what-the-sdk-waits-for">What the SDK waits for</h3>
+<p>The client takes the ID and asks for <a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/server/opensandbox_server/api/lifecycle.py#L479-L571"><code>GET /sandboxes/{id}/endpoints/{port}</code></a>. It builds the command, filesystem, metrics, session, and health clients from the resolved endpoint. The default <a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/Sandbox.kt#L812-L846">readiness check</a> pings execd unless the caller overrides or skips it.</p>
+<p>There are at least three useful timestamps here. When did the create API respond? When did the SDK return a healthy handle? When did the first useful command complete? I would put all three in a benchmark. Comparing one backend’s acknowledgment time with another backend’s first successful command would tell me very little.</p>
+<p>The SDK also distinguishes failure during creation from failure while reconnecting. In its <a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/Sandbox.kt#L297-L338">initialization cleanup</a>, it attempts to terminate a newly created sandbox if initialization fails after acquiring its ID. A failed connection to an existing environment does not give the new caller the same ownership. That distinction is worth carrying into an application-level retry policy.</p>
+<h3 id="what-actually-ends-at-the-closing-brace">What actually ends at the closing brace</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>JVM operation</th>
+<th>Remote effect</th>
+<th>What I keep</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>builder().build()</code></td>
+<td>Creates an environment</td>
+<td>Its ID and the new handle</td>
+</tr>
+<tr>
+<td><code>connector().sandboxId(id).connect()</code></td>
+<td>Attaches to an existing environment</td>
+<td>A fresh handle</td>
+</tr>
+<tr>
+<td><code>resumer().sandboxId(id).resume()</code></td>
+<td>Requests resume and reattaches</td>
+<td>The returned handle, since endpoints can change</td>
+</tr>
+<tr>
+<td><code>renew(duration)</code></td>
+<td>Updates expiration</td>
+<td>The revised deadline</td>
+</tr>
+<tr>
+<td><code>close()</code></td>
+<td>Releases local client resources</td>
+<td>The remote environment can remain available</td>
+</tr>
+<tr>
+<td><code>kill()</code></td>
+<td>Requests remote deletion</td>
+<td>A cleanup record until deletion is confirmed</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/Sandbox.kt#L764-L805">implementation of <code>close()</code> and <code>kill()</code></a> is why I can keep the Java agent request-scoped. I can let go of its handle and reconnect on another application instance. Conversely, closing every Java object correctly does not prevent a remote resource leak.</p>
+<h2 id="following-a-command-into-execd">Following a command into execd</h2>
+<p><a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/infrastructure/adapters/service/CommandsAdapter.kt#L137-L182">CommandsAdapter.runCommand</a> builds a request against the resolved execd base URL, appends <code>/command</code>, and passes the response to a streaming handler. The <a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/components/execd/pkg/web/router.go#L126-L132">Go router</a> dispatches that POST to <a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/components/execd/pkg/web/controller/command.go#L72-L132">RunCommand</a>.</p>
+<p><img src="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/opensandbox-events-960x726.svg" alt="The process emits output through runner hooks and execd sends SSE events. A foreground execution needs a terminal event." loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 3. Output can reach the caller before the process exits. A transport ending and a command finishing are separate observations.</em></p>
+<p>The controller installs event hooks, calls the runner, and waits for completion. It delays committing the server-sent event (SSE) headers until the first event. A synchronous startup failure can therefore still come back as a structured HTTP error. Once streaming begins, the application has to interpret the events.</p>
+<p>The most useful lines in the JVM adapter are the few lines after the streaming request returns. For a foreground command, <a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/infrastructure/adapters/service/CommandsAdapter.kt#L137-L152"><code>requireTerminalEvent</code></a> checks for either completion or an execution error. A stream that ends normally with neither produces <code>COMMAND_STREAM_INCOMPLETE</code>.</p>
+<p>That gives me three distinct outcomes to account for.</p>
+<ol>
+<li>The command completed. Inspect the result and exit information.</li>
+<li>The command reported an error. Preserve the error and any output already delivered.</li>
+<li>The client cannot establish the outcome. Record that uncertainty before deciding whether to retry. Repeating a command that has already changed the workspace can change it again.</li>
+</ol>
+<p>The <a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/domain/services/Commands.kt#L34-L145">Commands interface</a> also separates background execution from a stateful shell. A background command has an execution ID for status, logs, and interruption. A shell session has a session ID that lets successive commands share shell state such as the working directory. Neither ID tells me which user owns the files or which agent conversation produced them.</p>
+<h2 id="two-ways-to-use-opensandbox-with-spring-ai">Two ways to use OpenSandbox with Spring AI</h2>
+<p>The decision I would make before writing an adapter is the size of the unit I want to hand off. Does the caller want the result of <strong>one operation</strong>, or the outcome of <strong>a task that may require many operations</strong>?</p>
+<p><img src="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/opensandbox-harness-960x744.svg" alt="In the first design Spring AI chooses each action. In the second it delegates a task to Codex CLI and receives progress and a final outcome." loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 4. Two integration designs using the same execution environment. The location of the decision loop changes.</em></p>
+<h3 id="a-expose-sandbox-operations-as-spring-ai-tools">A. Expose sandbox operations as Spring AI tools</h3>
+<p>Here I keep the model and the tool loop in the Spring application. The model can request an operation, observe the result, and decide whether to call another tool. The sandbox supplies execution and storage.</p>
+<p>Spring AI already has the two inputs I need. <a href="https://github.com/spring-projects/spring-ai/blob/eb3992ca27a9931ca79d7e2a817badfbb0fa6867/spring-ai-client-chat/src/main/java/org/springframework/ai/chat/client/ChatClient.java#L215-L230"><code>ChatClient.tools(...)</code> and <code>toolContext(...)</code></a> let me register a tool and supply invocation context separately. The <a href="https://github.com/spring-projects/spring-ai/blob/eb3992ca27a9931ca79d7e2a817badfbb0fa6867/spring-ai-model/src/main/java/org/springframework/ai/util/json/schema/JsonSchemaGenerator.java#L129-L136">schema generator</a> excludes the <code>ToolContext</code> parameter from the model-facing JSON schema.</p>
+<p>I would start with a run-bound tool. This Java sketch shows the boundary. The application supplies the already authorized sandbox and the set of prepared OpenSandbox requests for this run. It is not a packaged integration.</p>
+<pre><code class="language-java">record RunScope(Sandbox sandbox,
+                Map&lt;String, RunCommandRequest&gt; operations) {}
+
+class SandboxTools {
+    @Tool(description = "Execute a named operation available to this run")
+    public String execute(String operation, ToolContext context) {
+        RunScope run = (RunScope) context.getContext().get("run");
+        RunCommandRequest request = run.operations().get(operation);
+        if (request == null) {
+            return "Operation unavailable for this run";
+        }
+        Execution result = run.sandbox().commands().run(request);
+        return summarize(result);
+    }
+}
+</code></pre>
+<pre><code class="language-java">String answer = chatClient.prompt()
+    .user(task)
+    .tools(sandboxTools)
+    .toolContext(Map.of("run", scope))
+    .call()
+    .content();
+</code></pre>
+<p>The application must also tell the model which operation names are available, through the task context or a per-run tool definition. The map lookup enforces the actual selection. The model supplies an operation name. It never needs to pick a tenant, a sandbox ID, or a volume. The <a href="https://github.com/spring-projects/spring-ai/blob/eb3992ca27a9931ca79d7e2a817badfbb0fa6867/spring-ai-model/src/main/java/org/springframework/ai/tool/method/MethodToolCallback.java#L100-L143">method callback</a> supplies the context when invoking the Java method.</p>
+<p>I left <code>summarize</code> application-specific. I would include terminal status, a bounded amount of output, and references to any larger artifacts. An incomplete stream has to reach the run owner as an uncertain outcome. If the application supports general shell commands, it also needs a policy for what the agent may execute. A map of prepared operations deliberately offers less freedom than a shell.</p>
+<p>I would keep the handle open across the entire tool loop. Opening a fresh sandbox inside every tool method would break continuity between calls. Killing it in a method’s <code>finally</code> block would give a single operation ownership of the entire run. With a streaming Spring response, the resource owner also has to follow completion, cancellation, and error signals beyond the method that returned the stream.</p>
+<h3 id="b-use-spring-ai-as-the-application-layer-and-delegate-the-loop">B. Use Spring AI as the application layer and delegate the loop</h3>
+<p>Here the Spring application accepts the task, resolves identity and workspace, selects a harness, and records the run. It can use Spring AI for routing or interpreting the final answer. Once it hands off a task to Codex CLI, the CLI owns the inner model calls, tool selection, file edits, and decisions about what to try next.</p>
+<p>The <a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/examples/codex-cli/main.py#L80-L122">upstream Codex CLI example</a> is a useful starting point. It creates one sandbox, installs the CLI, runs <code>codex exec --json</code>, extracts <code>thread_id</code> from the <code>thread.started</code> event, and passes that ID to <code>codex exec resume</code>. It finally kills the sandbox.</p>
+<p>For a Spring application, I would put the handoff in a run service. A fixed route can call it directly. If a model needs to choose whether to delegate, I would expose one task-level tool and let that tool call the same service. In both cases I would record the handoff before launching the process, so a client retry can find the existing run.</p>
+<p>The following argument lists show the boundary I would use in Java. The application resolves the executable, working directory, and task inputs. The SDK’s <a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/domain/models/execd/executions/RunCommandRequest.kt#L61-L102">request builder</a> accepts an argument vector, so the task text can stay a single argument.</p>
+<pre><code class="language-java">List&lt;String&gt; argv = threadId == null
+    ? List.of("codex", "exec", "--json", task)
+    : List.of("codex", "exec", "--json", "resume", threadId, task);
+
+RunCommandRequest request = RunCommandRequest.builder()
+    .argv(argv)
+    .workingDirectory(workspacePath)
+    .timeout(commandTimeout)
+    .build();
+
+Execution execution = sandbox.commands().run(request);
+</code></pre>
+<p>This sketch assumes the selected image already provides a configured CLI. In an application I would pin the CLI version in the runtime specification, verify its flags, and keep the task worker independent of the lifetime of the browser connection.</p>
+<p>Two protocols are nested here. The outer execd stream describes the command process. Inside its stdout, Codex writes JSON Lines describing the task. I would buffer stdout until I have complete JSONL records, keep stderr separate, and store the Codex thread ID beside the run. The upstream example parses collected output. Live forwarding would be additional application work.</p>
+<p>There are also two different meanings of <em>resume</em>. OpenSandbox resumes an execution environment. Codex resumes a conversation using its thread state. The example demonstrates the latter within one sandbox. It does not demonstrate that a thread ID alone can recover a conversation in a replacement sandbox. I would verify which harness files must persist before relying on that behavior.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Sandbox tools</th>
+<th>Delegated harness</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What crosses the boundary?</td>
+<td>One operation and its result</td>
+<td>A task, progress events, and artifacts</td>
+</tr>
+<tr>
+<td>Who chooses the next action?</td>
+<td>The Spring AI tool loop</td>
+<td>Codex CLI inside the environment</td>
+</tr>
+<tr>
+<td>What does Java retain?</td>
+<td>Tool history, run scope, and the sandbox binding</td>
+<td>Business run, sandbox binding, and harness thread reference</td>
+</tr>
+<tr>
+<td>What does cancellation mean?</td>
+<td>Interrupt the active operation and stop the loop</td>
+<td>Ask the harness to end the task and reconcile the process outcome</td>
+</tr>
+</tbody>
+</table></div>
+<p>I would choose A when the application needs to govern each decision. I would choose B when I want an existing harness to manage a long sequence of edits and checks. Wrapping the entire CLI in a Spring AI tool is possible too. It still belongs in B if the CLI makes the intermediate decisions.</p>
+<h2 id="what-pause-actually-preserves">What pause actually preserves</h2>
+<p>The reason I started comparing sandbox products was the cost of waiting. An agent can wait for model inference, an external service, or human approval while the environment sits unused. Rebuilding on every turn wastes startup work. Keeping every environment live reserves capacity even when there is nothing to execute.</p>
+<p>I used to ask whether a service supported pause. Now I ask what I get back on the next request and which resources I paid to keep during the gap.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Product and operation</th>
+<th>State on return</th>
+<th>What happens while idle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://docs.e2b.dev/sandbox/persistence">E2B, full-state pause</a></td>
+<td>In the normal memory-preserving path, files, memory, and running processes survive.</td>
+<td><a href="https://docs.e2b.dev/billing">Compute billing stops</a>. A configured <a href="https://docs.e2b.dev/sandbox/auto-resume">auto-resume</a> can wake it on access.</td>
+</tr>
+<tr>
+<td><a href="https://www.daytona.io/docs/en/linux-sandboxes/">Daytona, Linux VM pause</a></td>
+<td>The VM continues from its frozen process and memory state.</td>
+<td>Once paused, <a href="https://www.daytona.io/docs/en/billing/">reserved disk remains billable</a>. CPU and RAM charges stop.</td>
+</tr>
+<tr>
+<td>Daytona, stop on a persistent Linux sandbox</td>
+<td>The filesystem survives. Processes start afresh. Container sandboxes use stop rather than VM pause.</td>
+<td>Stopped instances retain disk charges. The transition itself can still incur compute charges.</td>
+</tr>
+<tr>
+<td><a href="https://modal.com/docs/guide/sandbox-persistence">Modal, Persistent Sandboxes</a></td>
+<td>The same identity and filesystem can return in a new container. The entrypoint runs again.</td>
+<td>Pausing ends a compute session. This feature was marked private alpha in the documentation I read.</td>
+</tr>
+<tr>
+<td><a href="https://modal.com/docs/guide/sandbox-snapshots">Modal, memory snapshot</a></td>
+<td>A new sandbox can start from saved process, memory, and filesystem state.</td>
+<td>The caller manages the original instance separately. Snapshot retention limits apply.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The product comparison reflects the linked documentation, not a performance ranking. Daytona exposes more states to the caller. That increases the number of transitions I have to reason about, but says little about command latency. Modal gives me several ways to combine storage and compute. E2B makes a continuing machine a convenient default mental model. Each offers ways to move beyond that starting point.</p>
+<p>OpenSandbox makes the difference especially visible because its <a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/docs/guides/pause-resume.md">pause contract</a> spans several backends.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>OpenSandbox backend</th>
+<th>What happens to compute</th>
+<th>What I can expect after resume</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Docker</td>
+<td>Processes freeze in place. Host resources remain allocated.</td>
+<td>The same process and memory state.</td>
+</tr>
+<tr>
+<td>Kubernetes BatchSandbox, default path</td>
+<td>The root filesystem is committed to an OCI image and the Pod is removed.</td>
+<td>The entrypoint runs again. External volumes have their own lifecycle. Optional QEMU VMState support is a separate path.</td>
+</tr>
+<tr>
+<td>Fast Sandbox</td>
+<td>A microVM checkpoint allows compute to be released.</td>
+<td>Disk, memory, and device state can be restored.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A stable sandbox ID can span all three behaviors. I would attach the required recovery semantics to the runtime configuration instead of inferring them from the ID. On my own cluster, freeing a Pod also does not automatically reduce the cloud bill. The capacity has to be reused or the node pool has to shrink.</p>
+<h3 id="idle-is-a-workload-policy">Idle is a workload policy</h3>
+<p>E2B documents that ordinary activity on a running sandbox does not reset its configured <a href="https://docs.e2b.dev/sandbox/auto-resume">timeout</a>. Modal’s <a href="https://modal.com/docs/guide/sandboxes#idle-timeouts">idle timeout</a> considers active commands, stdin writes, and open tunnel connections. Daytona exposes an explicit <a href="https://www.daytona.io/docs/en/sandboxes/#update-sandbox-last-activity">last-activity update</a> for work driven elsewhere.</p>
+<p>OpenSandbox’s <a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/docs/guides/auto-pause-wake.md">automatic pause and wake path</a> applies to configured Fast Sandbox instances behind the ingress gateway. A new request can trigger resume and wait within a bounded window. An already open SSE or WebSocket connection poses a subtler problem. Frames can keep arriving without generating new HTTP requests at ingress. A long-running command may also be completely silent.</p>
+<p>This directly affects the delegated Codex design. One HTTP request can start a long task. Measuring only the time since that request can classify the environment as idle while the harness is still working. An <code>activeProbe</code> can let the workload veto a pause. I would track active runs independently and treat the sandbox expiration deadline as a separate clock. Pausing does not freeze that deadline.</p>
+<h3 id="a-warm-pool-solves-a-different-problem">A warm pool solves a different problem</h3>
+<p>The experimental <a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/docs/guides/client-pool.md">SDK client pool</a> keeps a buffer of ready remote sandbox IDs. Acquiring one transfers ownership to the caller. There is no corresponding release operation that puts the used sandbox back in the idle pool. The maximum idle count limits the buffer, not the total number of active environments.</p>
+<p>That pool can improve time to first use. My <code>uid + agentId</code> lookup answers a different question. Where is this user’s working state? A fresh environment from a pool is useful only if I can also attach or reconstruct the right state.</p>
+<h2 id="a-persistent-workspace-with-replaceable-compute">A persistent workspace with replaceable compute</h2>
+<p>My first design was one sandbox per <code>uid + agentId</code>. I still like that pair as a way to locate a working environment within a tenant. I am less convinced that it should permanently identify a machine.</p>
+<p>I want the resources to persist. I also want to retain as much of the runtime configuration as I can reproduce. Preserving every process by default would make a stronger promise than I need for many tasks.</p>
+<p><img src="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/opensandbox-continuity-960x593.svg" alt="Two runs have different records, handles, and compute leases while the workspace and runtime specification persist." loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 5. A proposed replacement path. A later run can mount the same workspace even when the first sandbox has expired.</em></p>
+<p>I would keep four records separate.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Record</th>
+<th>What it identifies</th>
+<th>When it changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Workspace binding</td>
+<td>Tenant, user, agent, workspace ID, and storage reference</td>
+<td>Ownership or storage changes</td>
+</tr>
+<tr>
+<td>Runtime specification</td>
+<td>Versioned image, dependency manifest, mounts, resource requirements, and initialization policy</td>
+<td>A new environment revision is published</td>
+</tr>
+<tr>
+<td>Sandbox binding</td>
+<td>Current sandbox ID, runtime revision, expiration, and binding generation</td>
+<td>Compute is created, replaced, or retired</td>
+</tr>
+<tr>
+<td>Run record</td>
+<td>Run ID, session, harness type, execution or thread IDs, progress, and artifact references</td>
+<td>Work advances, finishes, or is interrupted</td>
+</tr>
+</tbody>
+</table></div>
+<p>A shell can mutate its own environment. Saving an image reference will not capture dependencies installed later in the writable layer. I would preserve user work in the workspace, promote repeatable runtime changes into a versioned build, and use a filesystem snapshot when reproducing the precise working state matters. I would pay for memory recovery only where restarting a process would lose work I cannot reconstruct.</p>
+<h3 id="the-pvc-flag-that-changes-the-ownership-model">The PVC flag that changes the ownership model</h3>
+<p>The <a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/server/opensandbox_server/api/schema.py#L874-L914">volume schema</a> defaults <code>createIfNotExists</code> to true and <code>deleteOnSandboxTermination</code> to false. The deletion option applies to volumes created by the server for that request. It does not adopt an existing volume for deletion.</p>
+<p>For workspaces that my application owns, I would provision the claim independently and consider setting <code>createIfNotExists</code> to false. If a binding points at a missing claim, I want a visible error. Silently creating an empty workspace would look like a successful recovery until the agent tried to find its files.</p>
+<p>The inverse case is interesting too. When the server owns a newly created claim and deletion was requested, the <a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/server/opensandbox_server/services/k8s/kubernetes_service.py#L1293-L1303">Kubernetes service attaches owner references</a>. Expiration can remove the custom resource through the controller without ever calling the server’s delete endpoint. Cleanup has to work on both paths.</p>
+<h3 id="how-i-would-acquire-and-release-a-run">How I would acquire and release a run</h3>
+<ol>
+<li>Resolve the authorized workspace and desired runtime revision. Create a separate run record even when two runs share a workspace.</li>
+<li>Check the current binding. Connect to a compatible running instance. Resume a paused one and use the new handle. If the old instance is gone, provision a replacement against the existing storage.</li>
+<li>Serialize competing allocations for the same binding or publish the winner with a version check. A losing allocator still owns cleanup of the extra resource it created.</li>
+<li>Execute through the selected harness. Persist enough progress to distinguish a disconnected client from a completed task. Close the local SDK handle when that client is done.</li>
+<li>Before retiring compute, check active runs and the binding generation again. A delayed cleanup operation must not delete a replacement created by a newer request.</li>
+</ol>
+<p>This still leaves file concurrency. A single allocation lock prevents duplicate provisioning. It does nothing to stop two live runs from overwriting the same file. For that I would choose explicitly between a single writer, run-specific working directories, and shared writes. The choice depends on which edits must be visible across runs.</p>
+<h2 id="where-i-would-draw-the-product-boundary">Where I would draw the product boundary</h2>
+<p>Three issues I worked on in OpenSandbox keep me cautious about treating a database record as the final word on resource state.</p>
+<ul>
+<li><a href="https://github.com/teavamc/engineering-notes/wiki/opensandbox-PR-3726">#3726</a> separated failure to record a successful snapshot from failure to create the snapshot.</li>
+<li><a href="https://github.com/teavamc/engineering-notes/wiki/opensandbox-PR-3728">#3728</a> showed how a completed snapshot could remain visible as <code>Creating</code> until the catalog caught up.</li>
+<li><a href="https://github.com/teavamc/engineering-notes/wiki/opensandbox-PR-3753">#3753</a> exposed the gap between removing an idle ID from a pool and deleting the remote resource.</li>
+</ul>
+<p>All three gaps matter when a Java request can end before the remote work does. If I own the control plane, I also own reconciliation when the record and the actual resource disagree.</p>
+<p>For a team with a mature scheduler, I would evaluate a narrower integration first. Could we retain our provisioning system and reuse the <a href="https://github.com/opensandbox-group/OpenSandbox/tree/a70955806d24d374754e7d2cd3f0d431775630bf/specs">OpenSandbox execution protocol</a> and <a href="https://github.com/opensandbox-group/OpenSandbox/tree/a70955806d24d374754e7d2cd3f0d431775630bf/components/execd">execd</a>? That would still require us to supply the execution endpoint, initialize the daemon, track readiness, and reconcile cleanup. The standard JVM builder expects lifecycle services, so an execution-only adapter would need its own integration work. I have not tested that deployment.</p>
+<p>I would adopt more of the platform when the requirements extend to several runtimes, warm capacity, checkpoint recovery, or automatic wake-up. I would keep the user-to-workspace mapping and the meaning of a completed business run in the application either way.</p>
+<p>My answer to the original Pod question is now more precise. A Pod can give the agent a place to work. The part I need to design first is <strong>what the next request is entitled to find there</strong>. That decision tells me whether I need a volume, a reproducible image, a process checkpoint, or a harness that can resume its own task.</p>
+<p><a href="/notes/agent-infra/" data-page="agent-infra">Back to Agent Infra</a></p>
+</article>
+<p id="status" class="visually-hidden" role="status"></p>
+</section>
+</main>
+</body>
+</html>

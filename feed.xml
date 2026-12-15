@@ -1,0 +1,130 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <atom:link href="https://teavamc.github.io/feed.xml" rel="self" type="application/rss+xml" />
+    <title>Teavamc · Engineering Notes</title>
+    <link>https://teavamc.github.io/</link>
+    <description>Agent infrastructure research and open source contributions.</description>
+    <language>en</language>
+    <item>
+      <title>OpenSandbox Architecture and Internals</title>
+      <link>https://teavamc.github.io/notes/opensandbox-architecture-and-internals/</link>
+      <guid>https://teavamc.github.io/notes/opensandbox-architecture-and-internals/</guid>
+      <description>Trace a Java request through OpenSandbox, Kubernetes, and execd. Compare two Spring AI integrations, sandbox lifecycles, and workspace persistence.</description>
+      <category>Agent Infra</category>
+      <pubDate>Tue, 15 Dec 2026 19:48:14 +0800</pubDate>
+    </item>
+    <item>
+      <title>Building LocalMCP with Java Reflection and Spring AI</title>
+      <link>https://teavamc.github.io/notes/localmcp-java-reflection-spring-ai/</link>
+      <guid>https://teavamc.github.io/notes/localmcp-java-reflection-spring-ai/</guid>
+      <description>How I exposed Spring beans through Java reflection and Spring AI ToolCallback, and what changed when an agent needed those tools outside the JVM.</description>
+      <category>Agent Infra</category>
+      <pubDate>Tue, 15 Dec 2026 18:00:14 +0800</pubDate>
+    </item>
+    <item>
+      <title>Why the model never saw a tool call limit error</title>
+      <link>https://teavamc.github.io/contributions/spring-ai-pr-7625/</link>
+      <guid>https://teavamc.github.io/contributions/spring-ai-pr-7625/</guid>
+      <description>Why a Spring AI tool call limit error never reached the model. Compare direct return with the second model call in blocking and streaming execution.</description>
+      <category>Spring AI #7625</category>
+      <pubDate>Tue, 15 Dec 2026 09:31:20 +0000</pubDate>
+    </item>
+    <item>
+      <title>How adding a request tag erased a tool error flag and its image</title>
+      <link>https://teavamc.github.io/contributions/spring-ai-pr-7624/</link>
+      <guid>https://teavamc.github.io/contributions/spring-ai-pr-7624/</guid>
+      <description>Adding a request tag dropped an image and cleared a tool error flag in Spring AI. Compare the direct and tagged paths before and after the patch.</description>
+      <category>Spring AI #7624</category>
+      <pubDate>Tue, 15 Dec 2026 09:08:55 +0000</pubDate>
+    </item>
+    <item>
+      <title>A cancelled cleanup left an empty pool and a live record</title>
+      <link>https://teavamc.github.io/contributions/opensandbox-pr-3753/</link>
+      <guid>https://teavamc.github.io/contributions/opensandbox-pr-3753/</guid>
+      <description>Cancelling OpenSandbox pool cleanup removed the idle ID but left a remote record alive. Follow the cancellation sequence and cleanup checks.</description>
+      <category>OpenSandbox #3753</category>
+      <pubDate>Tue, 15 Dec 2026 08:16:15 +0000</pubDate>
+    </item>
+    <item>
+      <title>When a successful Triple request lost its trace</title>
+      <link>https://teavamc.github.io/contributions/dubbo-pr-16721/</link>
+      <guid>https://teavamc.github.io/contributions/dubbo-pr-16721/</guid>
+      <description>A Dubbo Triple request succeeded on Spring Boot 4 but produced no server span. Follow the comparison with Boot 3 and the Zipkin verification.</description>
+      <category>Apache Dubbo #16721</category>
+      <pubDate>Mon, 14 Dec 2026 23:57:28 -0800</pubDate>
+    </item>
+    <item>
+      <title>A sandbox state the CLI could display but could not filter</title>
+      <link>https://teavamc.github.io/contributions/opensandbox-pr-3752/</link>
+      <guid>https://teavamc.github.io/contributions/opensandbox-pr-3752/</guid>
+      <description>The OpenSandbox CLI displayed Resuming but rejected it as a state filter. Compare local validation, request counts, and returned records.</description>
+      <category>OpenSandbox #3752</category>
+      <pubDate>Tue, 15 Dec 2026 07:51:22 +0000</pubDate>
+    </item>
+    <item>
+      <title>A metrics warning broke JSON lines and quietly changed a YAML sample</title>
+      <link>https://teavamc.github.io/contributions/opensandbox-pr-3751/</link>
+      <guid>https://teavamc.github.io/contributions/opensandbox-pr-3751/</guid>
+      <description>An OpenSandbox metrics warning broke JSON Lines and changed a YAML sample. See how separating stdout and stderr preserves both output formats.</description>
+      <category>OpenSandbox #3751</category>
+      <pubDate>Tue, 15 Dec 2026 07:43:17 +0000</pubDate>
+    </item>
+    <item>
+      <title>How a failed read erased earlier conversation history</title>
+      <link>https://teavamc.github.io/contributions/deepagents-history-read-failure/</link>
+      <guid>https://teavamc.github.io/contributions/deepagents-history-read-failure/</guid>
+      <description>A UTF-16 conversation archive lost earlier messages after a failed read. Follow the local reproduction and the checks for preserving history.</description>
+      <category>Deep Agents</category>
+      <pubDate>Tue, 15 Dec 2026 13:08:52 +0800</pubDate>
+    </item>
+    <item>
+      <title>A one-digit edit breaks a UTF-16LE upload</title>
+      <link>https://teavamc.github.io/contributions/deepagents-state-nul-upload/</link>
+      <guid>https://teavamc.github.io/contributions/deepagents-state-nul-upload/</guid>
+      <description>How a one-digit edit corrupted a UTF-16LE file in Deep Agents, with the byte counts and local checks that exposed the encoding mismatch.</description>
+      <category>Deep Agents</category>
+      <pubDate>Tue, 15 Dec 2026 12:33:11 +0800</pubDate>
+    </item>
+    <item>
+      <title>When one failed registry export breaks another registry's listener</title>
+      <link>https://teavamc.github.io/contributions/dubbo-pr-16716/</link>
+      <guid>https://teavamc.github.io/contributions/dubbo-pr-16716/</guid>
+      <description>Reproducing a registry rollback in Apache Dubbo that removed another registry’s listener. Compare the original callback with the proposed fix.</description>
+      <category>Apache Dubbo #16716</category>
+      <pubDate>Mon, 14 Dec 2026 18:12:34 -0800</pubDate>
+    </item>
+    <item>
+      <title>Why the snapshot repository only imported in a warm interpreter</title>
+      <link>https://teavamc.github.io/contributions/opensandbox-pr-3730/</link>
+      <guid>https://teavamc.github.io/contributions/opensandbox-pr-3730/</guid>
+      <description>A circular import broke OpenSandbox’s SQLite snapshot repository in a fresh Python interpreter. Trace the dependency cycle and delayed backend selection.</description>
+      <category>OpenSandbox #3730</category>
+      <pubDate>Tue, 15 Dec 2026 09:59:49 +0800</pubDate>
+    </item>
+    <item>
+      <title>A third request after the wake deadline</title>
+      <link>https://teavamc.github.io/contributions/opensandbox-pr-3729/</link>
+      <guid>https://teavamc.github.io/contributions/opensandbox-pr-3729/</guid>
+      <description>Testing the OpenSandbox Python SDK’s wake deadline with a 100 ms budget. Compare request counts and elapsed time before and after the fix.</description>
+      <category>OpenSandbox #3729</category>
+      <pubDate>Tue, 15 Dec 2026 09:59:49 +0800</pubDate>
+    </item>
+    <item>
+      <title>A committed snapshot that stayed in Creating</title>
+      <link>https://teavamc.github.io/contributions/opensandbox-pr-3728/</link>
+      <guid>https://teavamc.github.io/contributions/opensandbox-pr-3728/</guid>
+      <description>Why an OpenSandbox snapshot stayed in Creating after the worker finished, and how a read can reconcile the catalog with the runtime.</description>
+      <category>OpenSandbox #3728</category>
+      <pubDate>Tue, 15 Dec 2026 09:59:49 +0800</pubDate>
+    </item>
+    <item>
+      <title>When a database lock turns a ready snapshot into a failed one</title>
+      <link>https://teavamc.github.io/contributions/opensandbox-pr-3726/</link>
+      <guid>https://teavamc.github.io/contributions/opensandbox-pr-3726/</guid>
+      <description>A SQLite write lock turned a ready OpenSandbox snapshot into a failed record. See how the recovery path distinguishes storage errors from worker failures.</description>
+      <category>OpenSandbox #3726</category>
+      <pubDate>Tue, 15 Dec 2026 09:32:31 +0800</pubDate>
+    </item>
+  </channel>
+</rss>

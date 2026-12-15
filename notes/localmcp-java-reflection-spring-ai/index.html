@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src https: data:; connect-src https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>Building LocalMCP with Java Reflection and Spring AI · Teavamc</title>
+<link rel="canonical" href="https://teavamc.github.io/notes/localmcp-java-reflection-spring-ai/">
+<link rel="alternate" type="application/rss+xml" title="Engineering Notes" href="/feed.xml">
+<meta name="description" content="How I exposed Spring beans through Java reflection and Spring AI ToolCallback, and what changed when an agent needed those tools outside the JVM.">
+<meta name="author" content="Teavamc">
+<meta property="og:title" content="Building LocalMCP with Java Reflection and Spring AI · Teavamc">
+<meta property="og:description" content="How I exposed Spring beans through Java reflection and Spring AI ToolCallback, and what changed when an agent needed those tools outside the JVM.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Teavamc · Engineering Notes">
+<meta property="og:url" content="https://teavamc.github.io/notes/localmcp-java-reflection-spring-ai/">
+<meta property="og:image" content="https://teavamc.github.io/social/agent-infra-localmcp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Agent Infra — Building LocalMCP with Java Reflection and Spring AI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Building LocalMCP with Java Reflection and Spring AI · Teavamc">
+<meta name="twitter:description" content="How I exposed Spring beans through Java reflection and Spring AI ToolCallback, and what changed when an agent needed those tools outside the JVM.">
+<meta name="twitter:image" content="https://teavamc.github.io/social/agent-infra-localmcp.png">
+<meta name="twitter:image:alt" content="Agent Infra — Building LocalMCP with Java Reflection and Spring AI">
+<meta property="article:published_time" content="2026-12-15T18:00:14+08:00">
+<meta property="article:modified_time" content="2026-12-15T18:25:09+08:00">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/notes/localmcp-java-reflection-spring-ai/", "name": "Building LocalMCP with Java Reflection and Spring AI", "description": "How I exposed Spring beans through Java reflection and Spring AI ToolCallback, and what changed when an agent needed those tools outside the JVM.", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/agent-infra-localmcp.png", "inLanguage": "en", "headline": "Building LocalMCP with Java Reflection and Spring AI", "mainEntityOfPage": "https://teavamc.github.io/notes/localmcp-java-reflection-spring-ai/", "datePublished": "2026-12-15T18:00:14+08:00", "dateModified": "2026-12-15T18:25:09+08:00", "articleSection": "Agent Infra"}</script>
+<link rel="stylesheet" href="/wiki/reader.css?v=5">
+<link rel="stylesheet" href="/notes/notes.css">
+<script src="/wiki/markdown-it.min.js" defer></script>
+<script src="/wiki/reader.js?v=6" defer></script>
+<script src="/notes/notes.js?v=2" defer></script>
+</head>
+<body data-wiki-root="Research-Notes" data-wiki-title="Research Notes" data-wiki-index-label="All notes">
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+<a class="wordmark" href="/" aria-label="TEAVAMC home">TEAVAMC</a>
+<nav class="top-nav" aria-label="Site navigation">
+<a href="https://github.com/teavamc">GitHub Profile <span aria-hidden="true">↗</span></a>
+<a href="/">Home</a>
+<a href="/contributions/" aria-label="Open Source Contributions"><span class="nav-full">Open Source Contributions</span><span class="nav-short" aria-hidden="true">Contributions</span></a>
+<a href="/notes/" aria-current="page" aria-label="Research Notes"><span class="nav-full">Research Notes</span><span class="nav-short" aria-hidden="true">Notes</span></a>
+</nav>
+</header>
+<main class="layout">
+<aside class="aside">
+<details id="menu" open>
+<summary>Note index</summary>
+<nav aria-label="Wiki index" id="index"><a href="/notes/" data-page="Home" title="All notes">All notes</a><section class="group"><a href="/notes/agent-infra/" data-page="agent-infra" title="Agent Infra">Agent Infra</a><ul><li><a href="/notes/opensandbox-architecture-and-internals/" data-page="agent-infra-opensandbox" title="OpenSandbox Architecture and Internals">OpenSandbox Architecture and Internals</a></li><li><a href="/notes/localmcp-java-reflection-spring-ai/" data-page="agent-infra-localmcp" title="Building LocalMCP with Java Reflection and Spring AI" aria-current="page">Building LocalMCP with Java Reflection and Spring AI</a></li></ul></section></nav>
+</details>
+</aside>
+<section class="pane" aria-label="Wiki content" id="content" tabindex="-1">
+<p class="eyebrow" id="context">Wiki / Agent Infra</p>
+<article id="article" aria-busy="false" data-id="agent-infra-localmcp" data-snapshot="e56ad00704402b5bbc928afed7aa2b63bb41d544fd819cfa6b8068d2519b350e"><h1 id="building-localmcp-with-java-reflection-and-spring-ai">Building LocalMCP with Java Reflection and Spring AI</h1>
+<p>I could throw away an agent after every request because almost everything it needed was already running.</p>
+<p>I was working on SOFAAI, an internal framework built on Spring AI. Our original design treated an agent as a service with a process to manage. I wanted a cheaper way to create one. When a request came in, I loaded its <code>AgentConfig</code>, assembled an <code>AgentInstance</code>, ran it, and let the instance go.</p>
+<p>The Spring application stayed up. Its <code>ApplicationContext</code> already held the beans that implemented our business logic. I needed a way to select a few methods for the current agent, tell the model how to call them, and run each call under the right identity.</p>
+<p>I called the result <strong>LocalMCP</strong>. Invoking a method through reflection turned out to be the shortest part of the design. The harder decisions concerned what to register at startup, what to bind per request, and what to resolve only when the model actually called a tool.</p>
+<p>Later, I moved some pages to Codex CLI. That gave me a useful test of the design. How much of LocalMCP could another harness reuse once it no longer shared my JVM?</p>
+<h2 id="one-method-two-representations">One method, two representations</h2>
+<p>I used two annotations. A bean marked with <code>@LocalMcp</code> defines a namespace. Within that namespace, <code>@LocalMcpTool</code> marks the methods available for registration. I used the fully qualified class name as the namespace identifier, <code>serverCode</code>.</p>
+<p><img src="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/localmcp-binding-960x530.svg" alt="A callback exposes a serializable schema to the model and binds execution to a Spring bean in the JVM." loading="lazy" referrerpolicy="no-referrer"></p>
+<p>The model needs a name, a description, and an input schema. The executor needs a method it can invoke on an actual Spring bean. I can serialize the first representation and put it in a catalog. Resolving the second requires a running application.</p>
+<p>The name LocalMCP has caused some confusion. I borrowed the terms <em>server</em> and <em>tool</em> from MCP. In the <a href="https://modelcontextprotocol.io/specification/latest/architecture">MCP architecture</a>, a server is a protocol role. A single process can host several servers. My local path has no MCP client, initialization handshake, or JSON-RPC exchange for listing and calling tools.</p>
+<p>That distinction matters operationally. Disabling a LocalMCP “server” changes an availability flag in the database. The bean stays in the application context. What I built was an in-process tool registry.</p>
+<h2 id="three-decisions-at-three-different-times">Three decisions at three different times</h2>
+<p>Tool definitions change with a release. The set of available tools depends on the request. The identity used to execute a method belongs to an individual call. Keeping these decisions separate let me reuse the same beans across short-lived agents.</p>
+<p><img src="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/localmcp-sequence-960x986.svg" alt="Startup scans beans and updates the catalog. Each request binds authorized tools. Each direct call sets and clears the caller identity." loading="lazy" referrerpolicy="no-referrer"></p>
+<h3 id="startup-determines-what-exists">Startup determines what exists</h3>
+<p><code>LocalMcpScanner</code> reads class and method annotations. Then <code>LocalMcpRegistry.registerSmart</code> updates the database catalog. Startup reconciliation also handles definition migrations and removes orphaned entries.</p>
+<p>Why persist definitions I can already read from code? The administration UI needs to find and enable or disable tools. Request handling needs to look up tools within an authorized scope. Both can query the catalog without giving anyone a second place to edit a method signature.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Information</th>
+<th>Owner</th>
+<th>When it changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tool contract and implementation</td>
+<td>Java code and annotations</td>
+<td>A release</td>
+</tr>
+<tr>
+<td>Searchable metadata</td>
+<td>Startup scanner</td>
+<td>Catalog reconciliation</td>
+</tr>
+<tr>
+<td>Enabled status</td>
+<td>Administration UI</td>
+<td>An operator changes it</td>
+</tr>
+<tr>
+<td>Tools available to an agent</td>
+<td>Grants for the agent persona and its skills</td>
+<td>Resolved per request</td>
+</tr>
+</tbody>
+</table></div>
+<p>Optimistic locking helps with concurrent catalog updates. It cannot make every JVM load the same release at the same instant. A catalog entry alone gives me no guarantee that every running instance can execute the corresponding method.</p>
+<p>Using the class name as <code>serverCode</code> also made a Java refactor visible to the authorization system. A package rename can look like one tool namespace disappearing and another appearing. A diff can tell me which entries changed. It cannot tell me whether the grants attached to the old name should follow the new one.</p>
+<p>That puts a limit on what I mean by <em>code is the source of truth</em>. Code tells me what a release declares. Operators and authorization policies still decide which capabilities remain available and to whom.</p>
+<h3 id="a-request-determines-what-the-model-sees">A request determines what the model sees</h3>
+<p><code>AgentCapabilityCatalog.loadLocal</code> reads the authorized server codes and tools for the request. Once the scope is resolved, <code>ToolCallbackLoader</code> dispatches by tool type. A failed local lookup does not silently fall back to a remote tool, or vice versa.</p>
+<p>On the local path, <code>LocalMcpCallbackLoader</code> builds a <code>LocalMcpToolCallback</code>. Spring AI’s <a href="https://docs.spring.io/spring-ai/reference/api/tools.html">ToolCallback</a> interface gave me a place to bring the two representations of a method together.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Responsibility in LocalMCP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>getToolDefinition()</code></td>
+<td>Describe the operation and its inputs to the model.</td>
+</tr>
+<tr>
+<td><code>call(input, toolContext)</code></td>
+<td>Resolve the caller, dispatch according to the execution policy, and return the result.</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>ReActExecutionPreparer</code> passes the callbacks to SOFAAI’s ReAct loop through <code>withToolCallbacks(...)</code>. Local methods, remote MCP tools, knowledge retrieval, and sandbox tools can all appear in the same list. I could add a new tool provider without changing the chat model.</p>
+<p>The order matters. I resolve the scope before I build the callbacks. The model gets definitions for the tools selected for this request. I still need to establish who is calling when one of those tools actually runs.</p>
+<h3 id="a-call-determines-whose-identity-to-use">A call determines whose identity to use</h3>
+<p>The callback obtains an <code>AgentInvocationContext</code> from <code>ToolContext</code> or <code>McpRequestContext</code>. It puts the user and persona identities into thread-local context and dispatches according to <code>executionPolicy</code>, which distinguishes <code>DIRECT</code> and <code>SANDBOX</code>.</p>
+<p>On the direct path, <code>LocalMcpExecutor</code> invokes the registered bean method through reflection. The model supplies arguments. The registry and callback binding determine the target. A <code>finally</code> block clears the identity even if the method throws. The next request to use that thread could belong to a different user.</p>
+<p>This avoids a network round trip and MCP message encoding for local dispatch. There is still input parsing, and the business method itself may make remote calls.</p>
+<h3 id="reflection-and-spring-proxies">Reflection and Spring proxies</h3>
+<p>One detail worth checking is which object actually receives the call. The class carrying the annotation, the declaring class of the reflected <code>Method</code>, and the runtime type of the bean may differ.</p>
+<p>A JDK dynamic proxy exposes interfaces. A method declared on the implementation class cannot be invoked directly on a proxy that only implements the interface. Unwrapping the target to make reflection work can bypass transaction advice or other interceptors.</p>
+<p>I would verify two things independently. Can the scanner find the declaration on the target class? Can the executor invoke the corresponding method on the object Spring supplies while preserving the expected advice?</p>
+<p>Spring’s <a href="https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/aop/support/AopUtils.html#selectInvocableMethod(java.lang.reflect.Method,java.lang.Class)">AopUtils.selectInvocableMethod</a> addresses the method matching part. I have not verified each proxy type here.</p>
+<h2 id="calling-localmcp-from-another-process">Calling LocalMCP from another process</h2>
+<p>When I started using Codex CLI for some pages, I could carry over the skill instructions and tool schemas. I could not hand a harness in a sandbox a reference to a bean inside the original JVM.</p>
+<p>I built an MCP gateway exposing <code>list</code>, <code>discover</code>, <code>describe</code>, and <code>invoke</code>. An external MCP client can use those operations to find and call local tools. The diagram shows the two available paths. It makes no assumption about which pages have adopted the gateway.</p>
+<p><img src="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/localmcp-gateway-960x573.svg" alt="A local callback reaches a bean in process. An external harness uses an MCP gateway that resolves the requested target in the Java application." loading="lazy" referrerpolicy="no-referrer"></p>
+<p>Business methods still live in the application. Annotations still define them, and startup scanning still maintains the catalog. The gateway gives another process an entry point into this application. Discovery across applications and ownership of metadata remain separate problems.</p>
+<h3 id="what-an-invocation-log-can-hide">What an invocation log can hide</h3>
+<p>With direct binding, the callback already points to a business operation. With a gateway, the model selects <code>invoke</code> and identifies the business operation in its arguments. A log full of successful and failed calls to <code>invoke</code> tells me very little about the underlying methods.</p>
+<p>That changes what I would check at each boundary.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Direct binding</th>
+<th>Gateway</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What can the caller discover?</td>
+<td>Inspect the bound callbacks.</td>
+<td>Check what discovery and description return.</td>
+</tr>
+<tr>
+<td>What can the caller execute?</td>
+<td>Check the bound target and its authorization.</td>
+<td>Resolve the target and check it against the caller’s current grants.</td>
+</tr>
+<tr>
+<td>What failed?</td>
+<td>Map the callback to its method.</td>
+<td>Record the resolved target and the stage that failed.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Permission to use the gateway and permission to execute a particular business method are separate decisions. Thread-local state carries an identity inside the JVM. An external client needs a way to establish who delegated the call and what that delegation covers. These are review criteria, not a claim that every gateway check is complete.</p>
+<p>If I expose the same capabilities through a CLI, I would reuse this invocation path. A skill could describe the business procedure, the CLI could translate commands into calls, and the Java application would retain ownership of execution. That CLI adapter is still a design option.</p>
+<h2 id="tool-discovery-as-context-engineering">Tool discovery as context engineering</h2>
+<p>The gateway also gave me a choice about <strong>when to put tool definitions into the model’s context</strong>.</p>
+<p><img src="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/localmcp-discovery-960x522.svg" alt="Direct binding supplies scoped schemas before inference. Discovery defers the target schema until the model requests it." loading="lazy" referrerpolicy="no-referrer"></p>
+<p>With direct binding, the authorization scope influences how much the model reads on its first turn. For a small set of tools, seeing all their descriptions and argument constraints together can make selection easier. Searching and fetching descriptions would add work.</p>
+<p>For a large set where each run uses only a few tools, progressive disclosure looks more attractive. There is a catch. The model has to know what to search for <em>before</em> it reads the full descriptions. If two tools differ mainly in their parameter constraints, a list of names may hide precisely the information needed to choose between them.</p>
+<p>I would compare the strategies using the same model, tasks, and grants. I would measure three things.</p>
+<ul>
+<li><strong>Context cost.</strong> Count the initial tool definitions and cumulative input across the run, including discovery results and descriptions.</li>
+<li><strong>Time to the first correct business call.</strong> Count model turns separately from gateway requests.</li>
+<li><strong>Task outcome.</strong> Distinguish failure to find a tool, choosing the wrong one, invalid arguments, and execution errors.</li>
+</ul>
+<p>I do not have comparative measurements yet. A third option is to bind frequently used tools directly and let the model discover the rest. The important distinction is between the tools a user <strong>may use</strong> and the tools the model <strong>needs to see on this turn</strong>. I can optimize the latter without expanding the former.</p>
+<h2 id="business-tools-and-a-working-environment">Business tools and a working environment</h2>
+<p>Even with all those beans available, my agent still felt constrained. I wanted it to have a working directory, run commands, and decide how to organize scripts and intermediate results.</p>
+<p>When I register a Java method, I decide what the operation means and what arguments it accepts before I ship it. With a shell and a workspace, the agent can compose commands at runtime, save a script, inspect its output, and use that output to choose the next step. Both can fit behind a <code>ToolCallback</code>. The interface tells me little about how much freedom the agent has to combine operations.</p>
+<p>A workspace also changes how I manage context. A tool can return a path and a summary, leaving the model to read only the relevant parts of the file. That saves context only if a later step can locate the same file, identify the run that produced it, and decide whether it is still valid.</p>
+<p>This is why much of my work with Spring AI felt like context engineering. I was deciding what the model could see and how observations came back. SOFAAI’s ReAct loop could drive multiple turns. I still needed a harness to manage working state, observe processes, and decide how to resume interrupted work.</p>
+<h2 id="where-the-agent-loop-runs">Where the agent loop runs</h2>
+<p>My first idea was to keep the loop in Java and call Runtime Cloud Sandbox on demand. LocalMCP would keep its existing access to beans and caller context. The Java side would also have to decide when to allocate an environment, how long to keep it, and how a later request could reconnect to a running process.</p>
+<p>There are two independent decisions here. The callback’s <code>executionPolicy</code> routes one tool invocation. The harness owns the loop that decides what happens next. Seeing <code>SANDBOX</code> in the first decision tells me very little about the second.</p>
+<p>I eventually moved some pages to <a href="https://github.com/openai/codex">Codex CLI</a> and kept others on SOFAAI. That left the product with more than one harness.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>What I could reuse</th>
+<th>What I still had to decide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Direct calls in SOFAAI</td>
+<td>Spring beans and caller context</td>
+<td>Which task owns files and processes?</td>
+</tr>
+<tr>
+<td>Cloud sandbox called from Java, my initial proposal</td>
+<td>Local tools and the ReAct loop</td>
+<td>How should Java schedule environments and recover working state?</td>
+</tr>
+<tr>
+<td>Codex CLI on selected pages</td>
+<td>Its execution loop, shell, and file operations</td>
+<td>How should it reach business tools, carry identity, and return artifacts?</td>
+</tr>
+</tbody>
+</table></div>
+<p>If I add a common interface across harnesses, I would start with what callers need to know. Which harness accepted the run? Where are its results? Can I cancel it? What can I resume? I see less value in forcing both loops to make identical decisions about context compaction, file reads, or the number of model turns.</p>
+<h2 id="what-should-a-user-and-agent-id-identify">What should a user and agent ID identify?</h2>
+<p>My preference was one sandbox per <code>uid + agentId</code>. That gave me a natural unit of continuity when the same user returned to the same agent. It also avoided making every request the unit of environment allocation.</p>
+<p>But the pair answers “Whose workspace is this?” It cannot answer “Which run is this?” Concurrent runs may share a workspace owner without sharing cancellation, cleanup, or completion state.</p>
+<p>Another design I want to explore is to key a persistent workspace by that pair and lease compute separately.</p>
+<p><img src="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/localmcp-workspace-960x550.svg" alt="Proposed design with independent run state and sandbox leases sharing a persistent workspace. Files can survive lease release but process memory cannot." loading="lazy" referrerpolicy="no-referrer"></p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>State to preserve</th>
+<th>Is a persistent directory enough?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Files, scripts, and completed artifacts</td>
+<td>Yes, if later runs can locate them.</td>
+</tr>
+<tr>
+<td>Dependencies and environment settings</td>
+<td>Only for what was persisted or can be reconstructed.</td>
+</tr>
+<tr>
+<td>Running processes and memory</td>
+<td>No. They need a live environment or another recovery mechanism.</td>
+</tr>
+<tr>
+<td>Agent progress</td>
+<td>Files alone do not define a resume point. The run needs a recoverable record.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Separating storage from compute helps only when compute can actually be released. If processes need to stay alive, a lack of incoming requests is a poor signal for idleness. Keeping a sandbox alive indefinitely still leaves concurrent writes unresolved. Whether to isolate temporary files by run, serialize work, or allow shared writes depends on which intermediate results should be visible across runs. I have left that decision open.</p>
+<h2 id="two-kinds-of-reuse">Two kinds of reuse</h2>
+<p>LocalMCP let me build a short-lived agent around long-lived business objects. Reflection resolved the call inside the JVM. Spring AI callbacks let me assemble a different set of operations for each request.</p>
+<p>The contrast with a workspace is what stayed with me. <strong>I can reuse a bean across requests because I can supply a fresh identity on every call. I want to reuse a workspace precisely because the previous run changed it.</strong></p>
+<p>For the bean, I have to clear the state that must never leak into the next call. For the workspace, I have to keep the state the next run will need. Both can sit behind a tool interface. Deciding what survives, who owns it, and when to release it is the part the interface leaves to me.</p>
+<p><a href="/notes/agent-infra/" data-page="agent-infra">Back to Agent Infra</a></p>
+</article>
+<p id="status" class="visually-hidden" role="status"></p>
+</section>
+</main>
+</body>
+</html>

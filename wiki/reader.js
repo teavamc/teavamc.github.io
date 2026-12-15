@@ -9,13 +9,22 @@
   const engine = typeof window.markdownit === 'function' ? window.markdownit({html:false}) : null;
   const index = document.querySelector('#index');
   const article = document.querySelector('#article');
-  const pane = document.querySelector('#content');
   const context = document.querySelector('#context');
   const status = document.querySelector('#status');
   const menu = document.querySelector('#menu');
   const mobile = matchMedia('(max-width: 44rem)');
   const routes = new Map();
-  let revision = 0;
+  const section = root === 'Home' ? '/contributions/' : '/notes/';
+  const snapshot = article.dataset.snapshot;
+  const staticLinks = new Map([...index.querySelectorAll('a[data-page]')].map(a => [a.dataset.page, a.pathname]));
+  const selected = new URL(location.href).searchParams.get('page');
+  if (selected && staticLinks.has(selected)) {
+    const dest = new URL(location.href);
+    dest.pathname = staticLinks.get(selected);
+    dest.searchParams.delete('page');
+    location.replace(dest);
+    return;
+  }
   const byId = id => new URL(id === 'Home' && root === 'Home' ? wiki.href : wiki.href + '/' + (id === 'Home' ? root : id));
   function wikiId(href) {
     let url;
@@ -28,8 +37,8 @@
     return slugPattern.test(id) ? id : null;
   }
   function routeHref(id, hash = '') {
-    const url = new URL(location.pathname, location.origin);
-    if (id !== 'Home') url.searchParams.set('page', id);
+    const url = new URL(staticLinks.get(id) || section, location.origin);
+    if (!staticLinks.has(id) && id !== 'Home') url.searchParams.set('page', id);
     url.hash = hash;
     return url.pathname + url.search + url.hash;
   }
@@ -168,56 +177,53 @@
     status.textContent = 'Page unavailable in this reader.';
   }
   let homeMarkdown;
-  async function show(id, fromClick = false) {
-    const run = ++revision;
+  async function show(id) {
     for (const a of index.querySelectorAll('[data-page]')) {
       if (a.dataset.page === id) a.setAttribute('aria-current','page');
       else a.removeAttribute('aria-current');
     }
-    article.setAttribute('aria-busy','true');
+    if (!snapshot || selected) article.setAttribute('aria-busy','true');
     const entry = routes.get(id);
     context.textContent = ['Wiki',entry?.group || 'Page',entry?.number && 'PR ' + entry.number].filter(Boolean).join(' / ');
     status.textContent = 'Loading page.';
     try {
       if (!entry) throw new Error('Page not in index');
-      const fragment = parsed(id === 'Home' ? homeMarkdown : await markdown(id));
-      if (run !== revision) return;
+      const source = id === 'Home' ? homeMarkdown : await markdown(id);
+      // Keep the prerendered DOM (and the reader's scroll position) when current.
+      if (snapshot && !selected && crypto.subtle) {
+        const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(source));
+        if (snapshot === Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2,'0')).join('')) {
+          status.textContent = '';
+          return;
+        }
+      }
+      const fragment = parsed(source);
       decorate(fragment,id);
       article.replaceChildren(fragment);
       article.setAttribute('aria-busy','false');
       const heading = article.querySelector('h1');
       document.title = (heading?.textContent || entry.label) + ' · TEAVAMC';
       status.textContent = heading?.textContent || entry.label;
-      if (fromClick) pane.focus({preventScroll:true});
+
       let anchor;
       try { anchor = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch {}
       if (anchor && article.contains(anchor)) anchor.scrollIntoView();
-      else if (fromClick) (mobile.matches ? pane : document.querySelector('.top')).scrollIntoView();
+
     } catch {
-      if (run === revision) showFallback(id);
+      if (!snapshot || selected) showFallback(id);
+      else status.textContent = '';
     }
   }
-  const selected = () => new URL(location.href).searchParams.get('page') || 'Home';
-  document.addEventListener('click', event => {
-    const link = event.target instanceof Element && event.target.closest('a[data-page]');
-    if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    if (!routes.has(link.dataset.page)) return;
-    event.preventDefault();
-    const next = new URL(link.href);
-    if (next.href !== location.href) history.pushState(null,'',next);
-    if (mobile.matches) menu.open = false;
-    show(link.dataset.page,true);
-  });
-  window.addEventListener('popstate', () => { if (homeMarkdown) show(selected()); });
+  // Native navigation updates head metadata, history and fragment links together.
+  if (mobile.matches) menu.open = false;
   (async () => {
     try {
       if (!engine) throw new Error('Markdown renderer unavailable');
       homeMarkdown = await markdown('Home');
       buildIndex(parsed(homeMarkdown));
-      if (mobile.matches) menu.open = false;
-      await show(selected());
+      await show(selected || article.dataset.id || 'Home');
     } catch {
-      showFallback(selected());
+      if (!snapshot || selected) showFallback(selected || 'Home');
     }
   })();
 

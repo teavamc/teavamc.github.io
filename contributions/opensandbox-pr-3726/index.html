@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src https: data:; connect-src https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>OpenSandbox #3726 · When a database lock turns a ready snapshot into a failed one</title>
+<link rel="canonical" href="https://teavamc.github.io/contributions/opensandbox-pr-3726/">
+<link rel="alternate" type="application/rss+xml" title="Engineering Notes" href="/feed.xml">
+<meta name="description" content="A SQLite write lock turned a ready OpenSandbox snapshot into a failed record. See how the recovery path distinguishes storage errors from worker failures.">
+<meta name="author" content="Teavamc">
+<meta property="og:title" content="OpenSandbox #3726 · When a database lock turns a ready snapshot into a failed one">
+<meta property="og:description" content="A SQLite write lock turned a ready OpenSandbox snapshot into a failed record. See how the recovery path distinguishes storage errors from worker failures.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Teavamc · Engineering Notes">
+<meta property="og:url" content="https://teavamc.github.io/contributions/opensandbox-pr-3726/">
+<meta property="og:image" content="https://teavamc.github.io/social/opensandbox-pr-3726.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="OpenSandbox #3726 — When a database lock turns a ready snapshot into a failed one">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OpenSandbox #3726 · When a database lock turns a ready snapshot into a failed one">
+<meta name="twitter:description" content="A SQLite write lock turned a ready OpenSandbox snapshot into a failed record. See how the recovery path distinguishes storage errors from worker failures.">
+<meta name="twitter:image" content="https://teavamc.github.io/social/opensandbox-pr-3726.png">
+<meta name="twitter:image:alt" content="OpenSandbox #3726 — When a database lock turns a ready snapshot into a failed one">
+<meta property="article:published_time" content="2026-12-15T09:32:31+08:00">
+<meta property="article:modified_time" content="2026-12-14T20:03:49-08:00">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/contributions/opensandbox-pr-3726/", "name": "When a database lock turns a ready snapshot into a failed one", "description": "A SQLite write lock turned a ready OpenSandbox snapshot into a failed record. See how the recovery path distinguishes storage errors from worker failures.", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/opensandbox-pr-3726.png", "inLanguage": "en", "headline": "When a database lock turns a ready snapshot into a failed one", "mainEntityOfPage": "https://teavamc.github.io/contributions/opensandbox-pr-3726/", "datePublished": "2026-12-15T09:32:31+08:00", "dateModified": "2026-12-14T20:03:49-08:00", "articleSection": "OpenSandbox #3726"}</script>
+<link rel="stylesheet" href="/wiki/reader.css?v=5">
+<script src="/wiki/markdown-it.min.js" defer></script>
+<script src="/wiki/reader.js?v=6" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+<a class="wordmark" href="/" aria-label="TEAVAMC home">TEAVAMC</a>
+<nav class="top-nav" aria-label="Site navigation">
+<a href="https://github.com/teavamc">GitHub Profile <span aria-hidden="true">↗</span></a>
+<a href="/">Home</a>
+<a href="/contributions/" aria-current="page" aria-label="Open Source Contributions"><span class="nav-full">Open Source Contributions</span><span class="nav-short" aria-hidden="true">Contributions</span></a>
+<a href="/notes/" aria-label="Research Notes"><span class="nav-full">Research Notes</span><span class="nav-short" aria-hidden="true">Notes</span></a>
+</nav>
+</header>
+<main class="layout">
+<aside class="aside">
+<details id="menu" open>
+<summary>Index</summary>
+<p class="wiki-updated">Last updated · <time id="wiki-updated" datetime="2026-12-15T19:48:14+08:00" data-revision="478712693d145efd47f24b34e86ae7d0f839bac1">Dec 15, 19:48</time><span class="wiki-time-zone"> UTC+8</span></p>
+<nav aria-label="Wiki index" id="index"><a href="/contributions/" data-page="Home" title="All contributions">All contributions</a><section class="group"><a href="/contributions/deepagents/" data-page="deepagents" title="Deep Agents">Deep Agents</a><ul><li><a href="/contributions/deepagents-history-read-failure/" data-page="deepagents-history-read-failure" title="How a failed read erased earlier conversation history">How a failed read erased earlier conversation history</a></li><li><a href="/contributions/deepagents-state-nul-upload/" data-page="deepagents-state-nul-upload" title="A one-digit edit breaks a UTF-16LE upload">A one-digit edit breaks a UTF-16LE upload</a></li></ul></section><section class="group"><a href="/contributions/dubbo/" data-page="dubbo" title="Apache Dubbo">Apache Dubbo</a><ul><li><a href="/contributions/dubbo-pr-16721/" data-page="dubbo-PR-16721" title="When a successful Triple request lost its trace" data-numbered=""><span class="pr-number" aria-hidden="true">16721</span><span>When a successful Triple request lost its trace</span></a></li><li><a href="/contributions/dubbo-pr-16716/" data-page="dubbo-PR-16716" title="When one failed registry export breaks another registry's listener" data-numbered=""><span class="pr-number" aria-hidden="true">16716</span><span>When one failed registry export breaks another registry's listener</span></a></li></ul></section><section class="group"><a href="/contributions/opensandbox/" data-page="opensandbox" title="OpenSandbox">OpenSandbox</a><ul><li><a href="/contributions/opensandbox-pr-3753/" data-page="opensandbox-PR-3753" title="A cancelled cleanup left an empty pool and a live record" data-numbered=""><span class="pr-number" aria-hidden="true">3753</span><span>A cancelled cleanup left an empty pool and a live record</span></a></li><li><a href="/contributions/opensandbox-pr-3752/" data-page="opensandbox-PR-3752" title="A sandbox state the CLI could display but could not filter" data-numbered=""><span class="pr-number" aria-hidden="true">3752</span><span>A sandbox state the CLI could display but could not filter</span></a></li><li><a href="/contributions/opensandbox-pr-3751/" data-page="opensandbox-PR-3751" title="A metrics warning broke JSON lines and quietly changed a YAML sample" data-numbered=""><span class="pr-number" aria-hidden="true">3751</span><span>A metrics warning broke JSON lines and quietly changed a YAML sample</span></a></li><li><a href="/contributions/opensandbox-pr-3730/" data-page="opensandbox-PR-3730" title="Why the snapshot repository only imported in a warm interpreter" data-numbered=""><span class="pr-number" aria-hidden="true">3730</span><span>Why the snapshot repository only imported in a warm interpreter</span></a></li><li><a href="/contributions/opensandbox-pr-3729/" data-page="opensandbox-PR-3729" title="A third request after the wake deadline" data-numbered=""><span class="pr-number" aria-hidden="true">3729</span><span>A third request after the wake deadline</span></a></li><li><a href="/contributions/opensandbox-pr-3728/" data-page="opensandbox-PR-3728" title="A committed snapshot that stayed in Creating" data-numbered=""><span class="pr-number" aria-hidden="true">3728</span><span>A committed snapshot that stayed in Creating</span></a></li><li><a href="/contributions/opensandbox-pr-3726/" data-page="opensandbox-PR-3726" title="When a database lock turns a ready snapshot into a failed one" data-numbered="" aria-current="page"><span class="pr-number" aria-hidden="true">3726</span><span>When a database lock turns a ready snapshot into a failed one</span></a></li></ul></section><section class="group"><a href="/contributions/spring-ai/" data-page="spring-ai" title="Spring AI">Spring AI</a><ul><li><a href="/contributions/spring-ai-pr-7625/" data-page="spring-ai-PR-7625" title="Why the model never saw a tool call limit error" data-numbered=""><span class="pr-number" aria-hidden="true">7625</span><span>Why the model never saw a tool call limit error</span></a></li><li><a href="/contributions/spring-ai-pr-7624/" data-page="spring-ai-PR-7624" title="How adding a request tag erased a tool error flag and its image" data-numbered=""><span class="pr-number" aria-hidden="true">7624</span><span>How adding a request tag erased a tool error flag and its image</span></a></li></ul></section></nav>
+</details>
+</aside>
+<section class="pane" aria-label="Wiki content" id="content" tabindex="-1">
+<p class="eyebrow" id="context">Wiki / OpenSandbox / PR 3726</p>
+<article id="article" aria-busy="false" data-id="opensandbox-PR-3726" data-snapshot="47c198c7db5c44ecab6205735569aa99217631d06464f5be8da67fee1ee7c650"><p><a href="/contributions/" data-page="Home">All reports</a> · <a href="/contributions/opensandbox/" data-page="opensandbox">OpenSandbox</a></p>
+<h1 id="when-a-database-lock-turns-a-ready-snapshot-into-a-failed-one">When a database lock turns a ready snapshot into a failed one</h1>
+<p>By <a href="https://github.com/teavamc/engineering-notes">teavamc</a></p>
+<p>OpenSandbox · 2026-12-15 · <a href="https://github.com/opensandbox-group/OpenSandbox/pull/3726">PR #3726</a></p>
+<p>I found a way for OpenSandbox to lose track of a usable snapshot. The runtime reported that the image was ready. SQLite briefly refused a write. When the lock cleared, the service saved the wrong result, and even a restart left the snapshot marked as failed.</p>
+<h2 id="before-the-fix">Before the fix</h2>
+<p>One successful snapshot could disappear from recovery after a single failed database write. The catalog showed a terminal error, so future scans had no reason to check that image again.</p>
+<p><img src="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/3726.svg" alt="Before the fix, a blocked Ready write led to a successful Failed write and a skipped scan. After the fix the row stayed Creating until the next scan saved Ready." loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 1. I released the SQLite lock immediately after the first write failed. Only the error handler changed between the two runs.</em></p>
+<h2 id="the-second-write">The second write</h2>
+<p>I started with a question about <a href="https://github.com/opensandbox-group/OpenSandbox/blob/139b4c6e662e5fc58e04d4776ff5c083dcc39b9e/server/opensandbox_server/services/snapshot_service.py#L764-L798">the recovery loop</a>. If the server cannot save what it learned from the runtime, what does it know about the image?</p>
+<p>I traced two writes to the same row. The first tried to save the image reference and move the snapshot from <code>Creating</code> to <code>Ready</code>. When that write failed, the exception handler called the completion routine again, this time with a synthetic <code>Failed</code> result.</p>
+<p>That second write was the surprise. <strong>Releasing the lock sooner could make the damage last longer.</strong> If it cleared between writes, the fallback succeeded. The next scan skipped the row because the service considered it finished.</p>
+<h2 id="how-i-reproduced-it">How I reproduced it</h2>
+<p>I used the real SQLite repository and a stub runtime that reported a ready image for each of two snapshots. I set SQLite’s busy timeout to zero so I could control the order of events without relying on a sleep. A second connection held the writer lock with <code>BEGIN IMMEDIATE</code>.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Fault I introduced</th>
+<th>Original behavior</th>
+<th>With my patch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Release the lock after the first blocked write</td>
+<td>The fallback saved <code>Failed</code>.</td>
+<td>The first row stayed eligible for recovery. The second reached <code>Ready</code>.</td>
+</tr>
+<tr>
+<td>Keep the lock for the whole scan</td>
+<td>The fallback also failed and interrupted startup.</td>
+<td>The scan visited both rows. Both recovered on the next pass.</td>
+</tr>
+<tr>
+<td>Fail the metadata delete after runtime cleanup</td>
+<td>The handler called runtime cleanup again in the same pass.</td>
+<td>The service issued one delete that pass and retained <code>Deleting</code> for the next scan.</td>
+</tr>
+</tbody>
+</table></div>
+<p>For the deletion case I injected an error in the repository’s delete method. That let me count calls to the runtime separately from attempts to remove the row.</p>
+<h2 id="after-the-fix">After the fix</h2>
+<p>I removed the fallback call to <code>_complete_snapshot</code> from the per-row exception handler. The service logs the exception, keeps the last persisted state and continues with the next row. A failure reported by the runtime still takes the normal completion path.</p>
+<p>I checked that distinction by rejecting only writes to <code>Ready</code> with a SQLite trigger. Then I dropped the trigger and opened the same database with a new service instance. The original implementation left both the creating and publishing snapshots in <code>Failed</code>. With my patch, both recovered their final image references. A third snapshot that the runtime explicitly rejected kept its original <code>commit_failed</code> reason in both versions.</p>
+<h2 id="run-the-regression-tests">Run the regression tests</h2>
+<p>I ran the same three <a href="https://github.com/teavamc/OpenSandbox/blob/f3b5c40900c9ae2d206f0298d4b61e01fc3a78d8/server/tests/test_snapshot_service.py#L949-L1018">regression cases</a> against the original service and the patched service. All three failed on the baseline and passed on the patch. To repeat the comparison in a fresh checkout with Git, Python 3.12 and uv, run these commands in a shell.</p>
+<pre><code class="language-sh">git clone https://github.com/opensandbox-group/OpenSandbox.git
+cd OpenSandbox
+git fetch origin refs/pull/3726/head
+git switch --detach f3b5c40900c9ae2d206f0298d4b61e01fc3a78d8
+cd server
+uv sync --all-groups --frozen --python 3.12
+cases='write_is_locked or repeat_runtime_delete'
+uv run --frozen pytest -q tests/test_snapshot_service.py -k "$cases"
+
+# Keep the new tests and swap only the service back to the baseline.
+git restore --source=139b4c6e662e5fc58e04d4776ff5c083dcc39b9e -- opensandbox_server/services/snapshot_service.py
+uv run --frozen pytest -q tests/test_snapshot_service.py -k "$cases"
+# The three failures above are expected.
+git restore -- opensandbox_server/services/snapshot_service.py
+</code></pre>
+<h2 id="verification-and-limits">Verification and limits</h2>
+<p>On Windows, I ran the snapshot suites on Python 3.10 and 3.12. Each run had 239 passes and 22 skips. The full Python 3.12 server suite had 3,629 passes, 36 skips and one failure. A Windows symlink privilege check failed on the baseline too. With that one test excluded, coverage was 88.15%. I did not run live Docker, Kubernetes or PostgreSQL integration tests.</p>
+<p>The patch leaves unfinished rows available for the next scan. Deployments that scan only at startup may need another restart. It does not repair records already marked <code>Failed</code> or add retries to the normal snapshot creation worker.</p>
+<p><a href="https://github.com/opensandbox-group/OpenSandbox/pull/3726/files">Review the proposed change</a> · <a href="https://github.com/opensandbox-group/OpenSandbox/pull/3726">Check current review and merge status</a></p>
+</article>
+<p id="status" class="visually-hidden" role="status"></p>
+</section>
+</main>
+</body>
+</html>

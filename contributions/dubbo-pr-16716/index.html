@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src https: data:; connect-src https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>Apache Dubbo #16716 · When one failed registry export breaks another registry&#x27;s listener</title>
+<link rel="canonical" href="https://teavamc.github.io/contributions/dubbo-pr-16716/">
+<link rel="alternate" type="application/rss+xml" title="Engineering Notes" href="/feed.xml">
+<meta name="description" content="Reproducing a registry rollback in Apache Dubbo that removed another registry’s listener. Compare the original callback with the proposed fix.">
+<meta name="author" content="Teavamc">
+<meta property="og:title" content="Apache Dubbo #16716 · When one failed registry export breaks another registry&#x27;s listener">
+<meta property="og:description" content="Reproducing a registry rollback in Apache Dubbo that removed another registry’s listener. Compare the original callback with the proposed fix.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Teavamc · Engineering Notes">
+<meta property="og:url" content="https://teavamc.github.io/contributions/dubbo-pr-16716/">
+<meta property="og:image" content="https://teavamc.github.io/social/dubbo-pr-16716.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Apache Dubbo #16716 — When one failed registry export breaks another registry&#x27;s listener">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Apache Dubbo #16716 · When one failed registry export breaks another registry&#x27;s listener">
+<meta name="twitter:description" content="Reproducing a registry rollback in Apache Dubbo that removed another registry’s listener. Compare the original callback with the proposed fix.">
+<meta name="twitter:image" content="https://teavamc.github.io/social/dubbo-pr-16716.png">
+<meta name="twitter:image:alt" content="Apache Dubbo #16716 — When one failed registry export breaks another registry&#x27;s listener">
+<meta property="article:published_time" content="2026-12-14T18:12:34-08:00">
+<meta property="article:modified_time" content="2026-12-15T14:00:24+08:00">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/contributions/dubbo-pr-16716/", "name": "When one failed registry export breaks another registry's listener", "description": "Reproducing a registry rollback in Apache Dubbo that removed another registry’s listener. Compare the original callback with the proposed fix.", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/dubbo-pr-16716.png", "inLanguage": "en", "headline": "When one failed registry export breaks another registry's listener", "mainEntityOfPage": "https://teavamc.github.io/contributions/dubbo-pr-16716/", "datePublished": "2026-12-14T18:12:34-08:00", "dateModified": "2026-12-15T14:00:24+08:00", "articleSection": "Apache Dubbo #16716"}</script>
+<link rel="stylesheet" href="/wiki/reader.css?v=5">
+<script src="/wiki/markdown-it.min.js" defer></script>
+<script src="/wiki/reader.js?v=6" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+<a class="wordmark" href="/" aria-label="TEAVAMC home">TEAVAMC</a>
+<nav class="top-nav" aria-label="Site navigation">
+<a href="https://github.com/teavamc">GitHub Profile <span aria-hidden="true">↗</span></a>
+<a href="/">Home</a>
+<a href="/contributions/" aria-current="page" aria-label="Open Source Contributions"><span class="nav-full">Open Source Contributions</span><span class="nav-short" aria-hidden="true">Contributions</span></a>
+<a href="/notes/" aria-label="Research Notes"><span class="nav-full">Research Notes</span><span class="nav-short" aria-hidden="true">Notes</span></a>
+</nav>
+</header>
+<main class="layout">
+<aside class="aside">
+<details id="menu" open>
+<summary>Index</summary>
+<p class="wiki-updated">Last updated · <time id="wiki-updated" datetime="2026-12-15T19:48:14+08:00" data-revision="478712693d145efd47f24b34e86ae7d0f839bac1">Dec 15, 19:48</time><span class="wiki-time-zone"> UTC+8</span></p>
+<nav aria-label="Wiki index" id="index"><a href="/contributions/" data-page="Home" title="All contributions">All contributions</a><section class="group"><a href="/contributions/deepagents/" data-page="deepagents" title="Deep Agents">Deep Agents</a><ul><li><a href="/contributions/deepagents-history-read-failure/" data-page="deepagents-history-read-failure" title="How a failed read erased earlier conversation history">How a failed read erased earlier conversation history</a></li><li><a href="/contributions/deepagents-state-nul-upload/" data-page="deepagents-state-nul-upload" title="A one-digit edit breaks a UTF-16LE upload">A one-digit edit breaks a UTF-16LE upload</a></li></ul></section><section class="group"><a href="/contributions/dubbo/" data-page="dubbo" title="Apache Dubbo">Apache Dubbo</a><ul><li><a href="/contributions/dubbo-pr-16721/" data-page="dubbo-PR-16721" title="When a successful Triple request lost its trace" data-numbered=""><span class="pr-number" aria-hidden="true">16721</span><span>When a successful Triple request lost its trace</span></a></li><li><a href="/contributions/dubbo-pr-16716/" data-page="dubbo-PR-16716" title="When one failed registry export breaks another registry's listener" data-numbered="" aria-current="page"><span class="pr-number" aria-hidden="true">16716</span><span>When one failed registry export breaks another registry's listener</span></a></li></ul></section><section class="group"><a href="/contributions/opensandbox/" data-page="opensandbox" title="OpenSandbox">OpenSandbox</a><ul><li><a href="/contributions/opensandbox-pr-3753/" data-page="opensandbox-PR-3753" title="A cancelled cleanup left an empty pool and a live record" data-numbered=""><span class="pr-number" aria-hidden="true">3753</span><span>A cancelled cleanup left an empty pool and a live record</span></a></li><li><a href="/contributions/opensandbox-pr-3752/" data-page="opensandbox-PR-3752" title="A sandbox state the CLI could display but could not filter" data-numbered=""><span class="pr-number" aria-hidden="true">3752</span><span>A sandbox state the CLI could display but could not filter</span></a></li><li><a href="/contributions/opensandbox-pr-3751/" data-page="opensandbox-PR-3751" title="A metrics warning broke JSON lines and quietly changed a YAML sample" data-numbered=""><span class="pr-number" aria-hidden="true">3751</span><span>A metrics warning broke JSON lines and quietly changed a YAML sample</span></a></li><li><a href="/contributions/opensandbox-pr-3730/" data-page="opensandbox-PR-3730" title="Why the snapshot repository only imported in a warm interpreter" data-numbered=""><span class="pr-number" aria-hidden="true">3730</span><span>Why the snapshot repository only imported in a warm interpreter</span></a></li><li><a href="/contributions/opensandbox-pr-3729/" data-page="opensandbox-PR-3729" title="A third request after the wake deadline" data-numbered=""><span class="pr-number" aria-hidden="true">3729</span><span>A third request after the wake deadline</span></a></li><li><a href="/contributions/opensandbox-pr-3728/" data-page="opensandbox-PR-3728" title="A committed snapshot that stayed in Creating" data-numbered=""><span class="pr-number" aria-hidden="true">3728</span><span>A committed snapshot that stayed in Creating</span></a></li><li><a href="/contributions/opensandbox-pr-3726/" data-page="opensandbox-PR-3726" title="When a database lock turns a ready snapshot into a failed one" data-numbered=""><span class="pr-number" aria-hidden="true">3726</span><span>When a database lock turns a ready snapshot into a failed one</span></a></li></ul></section><section class="group"><a href="/contributions/spring-ai/" data-page="spring-ai" title="Spring AI">Spring AI</a><ul><li><a href="/contributions/spring-ai-pr-7625/" data-page="spring-ai-PR-7625" title="Why the model never saw a tool call limit error" data-numbered=""><span class="pr-number" aria-hidden="true">7625</span><span>Why the model never saw a tool call limit error</span></a></li><li><a href="/contributions/spring-ai-pr-7624/" data-page="spring-ai-PR-7624" title="How adding a request tag erased a tool error flag and its image" data-numbered=""><span class="pr-number" aria-hidden="true">7624</span><span>How adding a request tag erased a tool error flag and its image</span></a></li></ul></section></nav>
+</details>
+</aside>
+<section class="pane" aria-label="Wiki content" id="content" tabindex="-1">
+<p class="eyebrow" id="context">Wiki / Apache Dubbo / PR 16716</p>
+<article id="article" aria-busy="false" data-id="dubbo-PR-16716" data-snapshot="83dec2784c9a3617bd76c101108325213fe55e1f8850b93e3532cbb92bb3e478"><p><a href="/contributions/" data-page="Home">All reports</a> · <a href="/contributions/dubbo/" data-page="dubbo">Apache Dubbo</a></p>
+<h1 id="when-one-failed-registry-export-breaks-another-registrys-listener">When one failed registry export breaks another registry's listener</h1>
+<p>By <a href="https://github.com/teavamc/engineering-notes">teavamc</a></p>
+<p>Apache Dubbo · 2026-12-15 · <a href="https://github.com/apache/dubbo/pull/16716">PR #16716</a></p>
+<p>Registry A was still serving requests when registry B rejected registration for the same service. Rolling back B left A's exporter alive but removed the listener it needed for configuration changes. A's next override notification failed.</p>
+<p><strong>Review update · 15 December 2026.</strong> I confirmed that <a href="https://github.com/apache/dubbo/commit/84bbf6326909e79ee7b757500612301b48325397">Raman's revision of #16714</a> restored A's callback. Two concurrency tests still failed on both PRs. I added the tests and a <a href="https://github.com/apache/dubbo/pull/16716/commits/10b206937fa657469350e4eac6a665e1ab8385c0">candidate fix to #16716</a>. Both cases now pass locally. The PR remains a draft.</p>
+<h2 id="before-the-fix">Before the fix</h2>
+<p><img src="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-16716.svg" alt="B's rollback removed A's listener and the next callback failed. Preserving the listener allowed the same callback to succeed." loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 1. I invoked A's original callback before and after B failed. The right panel shows my first local experiment on #16714.</em></p>
+<p><a href="https://github.com/apache/dubbo/issues/16713">Issue #16713</a> tracks partial service export. I focused on the interval when one registry still has a live export and another has failed. The tests do not establish the cause of a Tomcat or Netty port conflict.</p>
+<h2 id="how-i-reproduced-it">How I reproduced it</h2>
+<p>I registered A, delivered an override to its subscription, then made B's registration throw. I checked that A remained registered and the shared local exporter stayed open. Finally, I delivered the same override to A's original subscription.</p>
+<p>On <a href="https://github.com/apache/dubbo/commit/8e04375cb4631c4d18e6995943dc7bbef658ff46">#16714 at <code>8e04375c</code></a>, the first callback succeeded. The second threw a <code>NullPointerException</code> in <code>RegistryProtocol.OverrideListener.doOverrideIfNecessary</code>.</p>
+<h2 id="root-cause">Root cause</h2>
+<p>A and B shared a service-level listener entry. B's cleanup removed the entry before rollback tried to restore A's listener. The restore ran only if the entry still pointed to B's listener. By then the entry was empty.</p>
+<h2 id="after-the-fix">After the fix</h2>
+<p>In my <a href="https://github.com/apache/dubbo/pull/16714#issuecomment-7719829059">first local experiment</a>, I kept B's registry-specific cleanup and skipped the service-wide removal during rollback. The callback passed, along with 127/127 registry tests on JDK 8. On my <a href="https://github.com/apache/dubbo/commit/bd6da56325a30084688fb39b6656e0173f3961ed">original #16716 branch</a>, the same test passed without production changes, with 126/126 registry tests passing.</p>
+<p>Raman took a different approach in <a href="https://github.com/apache/dubbo/commit/84bbf6326909e79ee7b757500612301b48325397"><code>84bbf632</code></a>. Rollback now restores A's listener if the entry is empty or still belongs to B. An entry pointing to a newer listener is left alone. I verified that both notifications reached <code>reExport</code> and that a failed retry against A left its registration intact.</p>
+<h2 id="how-the-review-progressed">How the review progressed</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>What changed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>14 Dec</td>
+<td>I <a href="https://github.com/apache/dubbo/pull/16714#issuecomment-7699659735">reported a leaked exporter reference</a>. <a href="https://github.com/apache/dubbo/pull/16714#issuecomment-7707028139">Raman added rollback inside RegistryProtocol</a>.</td>
+</tr>
+<tr>
+<td>15 Dec</td>
+<td><a href="https://github.com/apache/dubbo/pull/16714#pullrequestreview-6338166853">kimmking's review</a> identified the listener failure and two risks in reference counting. I reproduced the callback failure and shared the first experiment.</td>
+</tr>
+<tr>
+<td>15 Dec</td>
+<td><a href="https://github.com/apache/dubbo/pull/16714#issuecomment-7724836835">Raman invited another review</a>. I retested his revision, added eight tests to #16716 and <a href="https://github.com/apache/dubbo/pull/16714#issuecomment-7725169903">reported both concurrency results</a>.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="two-races-that-survived-the-listener-fix">Two races that survived the listener fix</h2>
+<p>I reproduced each race in <strong>three out of three runs on each head</strong> with JDK 8. The two heads were #16714 at <code>84bbf632</code> and #16716 at <code>bd6da563</code>. I controlled the order of the operations. The run counts show repeatability under that schedule, not how often it happens in production.</p>
+<h3 id="two-wrappers-for-one-registration">Two wrappers for one registration</h3>
+<p>With A active, I used a <a href="https://github.com/apache/dubbo/blob/10b206937fa657469350e4eac6a665e1ab8385c0/dubbo-registry/dubbo-registry-api/src/test/java/org/apache/dubbo/registry/integration/RegistryExportRollbackTest.java#L256-L293">barrier in the test</a> to hold both Java 8 lookups after they observed an empty slot for B.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Worker 1</th>
+<th>Worker 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Finds no wrapper for B</td>
+<td>Finds no wrapper for B</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Constructs a wrapper and adds one reference</td>
+<td>Constructs a wrapper and adds another reference</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Installs its wrapper</td>
+<td>Discards its candidate and uses the winner</td>
+</tr>
+</tbody>
+</table></div>
+<p>Only A and B remained in the registry map, but the count was three. Clearing the losing attempt's <code>acquired</code> field protected the winner while leaving the extra increment in place. Destroying the registry protocol called the underlying exporter's <code>unexport()</code> <strong>zero times</strong>.</p>
+<p>In <code>10b20693</code>, only the installed wrapper retains a reference. An attempt that reuses it releases its redundant acquisition. Destruction now closes the exporter <strong>once</strong>.</p>
+<h3 id="acquiring-an-exporter-during-its-last-release">Acquiring an exporter during its last release</h3>
+<p>I used a <a href="https://github.com/apache/dubbo/blob/10b206937fa657469350e4eac6a665e1ab8385c0/dubbo-registry/dubbo-registry-api/src/test/java/org/apache/dubbo/registry/integration/RegistryExportRollbackTest.java#L221-L254">latch in the delegate</a> to pause A's last release while B tried to export the same provider.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>A releases its last reference</th>
+<th>B registers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Count reaches zero. Cleanup pauses inside <code>unexport()</code>.</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>The old entry is still cached.</td>
+<td>Finds the retiring exporter and reuses it.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Cleanup resumes and removes the entry.</td>
+<td>Holds a reference to the exporter being closed.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The protocol's export count stayed at <strong>one</strong>. In <code>10b20693</code>, the last release evicts the entry before calling the delegate. Acquisition also rechecks the cached instance before incrementing its count. B now creates a fresh exporter, bringing the export count to <strong>two</strong>. Each delegate closes once.</p>
+<h2 id="verification-and-limits">Verification and limits</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Local check on <code>10b20693</code></th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JDK 8, Maven 3.10.2</td>
+<td><strong>133/133</strong> registry API tests and <strong>28/28</strong> <code>ServiceConfigTest</code> cases passed. No skips.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/apache/dubbo/blob/10b206937fa657469350e4eac6a665e1ab8385c0/dubbo-registry/dubbo-registry-api/src/test/java/org/apache/dubbo/registry/integration/RegistryExportRollbackTest.java">Eight new regression tests</a></td>
+<td>All eight passed in four runs on JDK 8 and two runs on JDK 17. They include retry, callback and cleanup failures.</td>
+</tr>
+<tr>
+<td>Spotless</td>
+<td>Registry API module passed.</td>
+</tr>
+</tbody>
+</table></div>
+<p>I used JaCoCo 0.8.15 to classify changed executable lines against <a href="https://github.com/apache/dubbo/commit/90aab9b116d128117825af2a0655747091400f5a">base <code>90aab9b1</code></a>. Both the patch and the test scope changed between measurements.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Local run</th>
+<th>Fully covered</th>
+<th>Partial</th>
+<th>Missed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bd6da563</code> · two test classes</td>
+<td>39/49 (79.59%)</td>
+<td>6</td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>10b20693</code> · registry suite and <code>ServiceConfigTest</code></td>
+<td>82/89 (92.13%)</td>
+<td>6</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p>The missed line retries a lookup when the cached holder has been replaced or removed. The <a href="https://github.com/apache/dubbo/pull/16716#issuecomment-7703159069">Codecov comment</a> still referred to <code>bd6da563</code> at the time of this update. The <a href="https://github.com/apache/dubbo/actions/runs/49474554114">new CI run</a> was pending.</p>
+<p>I used registry doubles and intercepted <code>reExport</code> at the callback boundary. I did not run a live registry or a load test. <a href="https://github.com/apache/dubbo/pull/16714#issuecomment-7724836835">Raman's update</a> also covers traffic draining, registration tracking and cleanup after subscription failure. I did not independently verify those paths. <a href="https://github.com/apache/dubbo/pull/16714">#16714</a> and <a href="https://github.com/apache/dubbo/pull/16716">#16716</a> remain separate proposals.</p>
+</article>
+<p id="status" class="visually-hidden" role="status"></p>
+</section>
+</main>
+</body>
+</html>

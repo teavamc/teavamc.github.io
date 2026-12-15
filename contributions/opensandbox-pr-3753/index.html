@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src https: data:; connect-src https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>OpenSandbox #3753 · A cancelled cleanup left an empty pool and a live record</title>
+<link rel="canonical" href="https://teavamc.github.io/contributions/opensandbox-pr-3753/">
+<link rel="alternate" type="application/rss+xml" title="Engineering Notes" href="/feed.xml">
+<meta name="description" content="Cancelling OpenSandbox pool cleanup removed the idle ID but left a remote record alive. Follow the cancellation sequence and cleanup checks.">
+<meta name="author" content="Teavamc">
+<meta property="og:title" content="OpenSandbox #3753 · A cancelled cleanup left an empty pool and a live record">
+<meta property="og:description" content="Cancelling OpenSandbox pool cleanup removed the idle ID but left a remote record alive. Follow the cancellation sequence and cleanup checks.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Teavamc · Engineering Notes">
+<meta property="og:url" content="https://teavamc.github.io/contributions/opensandbox-pr-3753/">
+<meta property="og:image" content="https://teavamc.github.io/social/opensandbox-pr-3753.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="OpenSandbox #3753 — A cancelled cleanup left an empty pool and a live record">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OpenSandbox #3753 · A cancelled cleanup left an empty pool and a live record">
+<meta name="twitter:description" content="Cancelling OpenSandbox pool cleanup removed the idle ID but left a remote record alive. Follow the cancellation sequence and cleanup checks.">
+<meta name="twitter:image" content="https://teavamc.github.io/social/opensandbox-pr-3753.png">
+<meta name="twitter:image:alt" content="OpenSandbox #3753 — A cancelled cleanup left an empty pool and a live record">
+<meta property="article:published_time" content="2026-12-15T08:16:15Z">
+<meta property="article:modified_time" content="2026-12-15T08:16:15Z">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/contributions/opensandbox-pr-3753/", "name": "A cancelled cleanup left an empty pool and a live record", "description": "Cancelling OpenSandbox pool cleanup removed the idle ID but left a remote record alive. Follow the cancellation sequence and cleanup checks.", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/opensandbox-pr-3753.png", "inLanguage": "en", "headline": "A cancelled cleanup left an empty pool and a live record", "mainEntityOfPage": "https://teavamc.github.io/contributions/opensandbox-pr-3753/", "datePublished": "2026-12-15T08:16:15Z", "dateModified": "2026-12-15T08:16:15Z", "articleSection": "OpenSandbox #3753"}</script>
+<link rel="stylesheet" href="/wiki/reader.css?v=5">
+<script src="/wiki/markdown-it.min.js" defer></script>
+<script src="/wiki/reader.js?v=6" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+<a class="wordmark" href="/" aria-label="TEAVAMC home">TEAVAMC</a>
+<nav class="top-nav" aria-label="Site navigation">
+<a href="https://github.com/teavamc">GitHub Profile <span aria-hidden="true">↗</span></a>
+<a href="/">Home</a>
+<a href="/contributions/" aria-current="page" aria-label="Open Source Contributions"><span class="nav-full">Open Source Contributions</span><span class="nav-short" aria-hidden="true">Contributions</span></a>
+<a href="/notes/" aria-label="Research Notes"><span class="nav-full">Research Notes</span><span class="nav-short" aria-hidden="true">Notes</span></a>
+</nav>
+</header>
+<main class="layout">
+<aside class="aside">
+<details id="menu" open>
+<summary>Index</summary>
+<p class="wiki-updated">Last updated · <time id="wiki-updated" datetime="2026-12-15T19:48:14+08:00" data-revision="478712693d145efd47f24b34e86ae7d0f839bac1">Dec 15, 19:48</time><span class="wiki-time-zone"> UTC+8</span></p>
+<nav aria-label="Wiki index" id="index"><a href="/contributions/" data-page="Home" title="All contributions">All contributions</a><section class="group"><a href="/contributions/deepagents/" data-page="deepagents" title="Deep Agents">Deep Agents</a><ul><li><a href="/contributions/deepagents-history-read-failure/" data-page="deepagents-history-read-failure" title="How a failed read erased earlier conversation history">How a failed read erased earlier conversation history</a></li><li><a href="/contributions/deepagents-state-nul-upload/" data-page="deepagents-state-nul-upload" title="A one-digit edit breaks a UTF-16LE upload">A one-digit edit breaks a UTF-16LE upload</a></li></ul></section><section class="group"><a href="/contributions/dubbo/" data-page="dubbo" title="Apache Dubbo">Apache Dubbo</a><ul><li><a href="/contributions/dubbo-pr-16721/" data-page="dubbo-PR-16721" title="When a successful Triple request lost its trace" data-numbered=""><span class="pr-number" aria-hidden="true">16721</span><span>When a successful Triple request lost its trace</span></a></li><li><a href="/contributions/dubbo-pr-16716/" data-page="dubbo-PR-16716" title="When one failed registry export breaks another registry's listener" data-numbered=""><span class="pr-number" aria-hidden="true">16716</span><span>When one failed registry export breaks another registry's listener</span></a></li></ul></section><section class="group"><a href="/contributions/opensandbox/" data-page="opensandbox" title="OpenSandbox">OpenSandbox</a><ul><li><a href="/contributions/opensandbox-pr-3753/" data-page="opensandbox-PR-3753" title="A cancelled cleanup left an empty pool and a live record" data-numbered="" aria-current="page"><span class="pr-number" aria-hidden="true">3753</span><span>A cancelled cleanup left an empty pool and a live record</span></a></li><li><a href="/contributions/opensandbox-pr-3752/" data-page="opensandbox-PR-3752" title="A sandbox state the CLI could display but could not filter" data-numbered=""><span class="pr-number" aria-hidden="true">3752</span><span>A sandbox state the CLI could display but could not filter</span></a></li><li><a href="/contributions/opensandbox-pr-3751/" data-page="opensandbox-PR-3751" title="A metrics warning broke JSON lines and quietly changed a YAML sample" data-numbered=""><span class="pr-number" aria-hidden="true">3751</span><span>A metrics warning broke JSON lines and quietly changed a YAML sample</span></a></li><li><a href="/contributions/opensandbox-pr-3730/" data-page="opensandbox-PR-3730" title="Why the snapshot repository only imported in a warm interpreter" data-numbered=""><span class="pr-number" aria-hidden="true">3730</span><span>Why the snapshot repository only imported in a warm interpreter</span></a></li><li><a href="/contributions/opensandbox-pr-3729/" data-page="opensandbox-PR-3729" title="A third request after the wake deadline" data-numbered=""><span class="pr-number" aria-hidden="true">3729</span><span>A third request after the wake deadline</span></a></li><li><a href="/contributions/opensandbox-pr-3728/" data-page="opensandbox-PR-3728" title="A committed snapshot that stayed in Creating" data-numbered=""><span class="pr-number" aria-hidden="true">3728</span><span>A committed snapshot that stayed in Creating</span></a></li><li><a href="/contributions/opensandbox-pr-3726/" data-page="opensandbox-PR-3726" title="When a database lock turns a ready snapshot into a failed one" data-numbered=""><span class="pr-number" aria-hidden="true">3726</span><span>When a database lock turns a ready snapshot into a failed one</span></a></li></ul></section><section class="group"><a href="/contributions/spring-ai/" data-page="spring-ai" title="Spring AI">Spring AI</a><ul><li><a href="/contributions/spring-ai-pr-7625/" data-page="spring-ai-PR-7625" title="Why the model never saw a tool call limit error" data-numbered=""><span class="pr-number" aria-hidden="true">7625</span><span>Why the model never saw a tool call limit error</span></a></li><li><a href="/contributions/spring-ai-pr-7624/" data-page="spring-ai-PR-7624" title="How adding a request tag erased a tool error flag and its image" data-numbered=""><span class="pr-number" aria-hidden="true">7624</span><span>How adding a request tag erased a tool error flag and its image</span></a></li></ul></section></nav>
+</details>
+</aside>
+<section class="pane" aria-label="Wiki content" id="content" tabindex="-1">
+<p class="eyebrow" id="context">Wiki / OpenSandbox / PR 3753</p>
+<article id="article" aria-busy="false" data-id="opensandbox-PR-3753" data-snapshot="285e588ae514193a9295f44ccadb3d0eb8d237ca6ce14d7e1fc791ed3fd1e3b4"><p><a href="/contributions/" data-page="Home">All reports</a> · <a href="/contributions/opensandbox/" data-page="opensandbox">OpenSandbox</a></p>
+<h1 id="a-cancelled-cleanup-left-an-empty-pool-and-a-live-record">A cancelled cleanup left an empty pool and a live record</h1>
+<p>By <a href="https://github.com/teavamc/engineering-notes">teavamc</a></p>
+<p>OpenSandbox · 2026-12-15 · <a href="https://github.com/opensandbox-group/OpenSandbox/pull/3753">PR #3753</a></p>
+<p>I cancelled a serial idle cleanup, then ran it again. The second pass reported zero idle sandboxes. My local HTTP fixture still held the original record and had received no DELETE request.</p>
+<h2 id="before-the-fix">Before the fix</h2>
+<p><img src="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/opensandbox-idle-cancel-before.svg" alt="The store removed one ID, the caller cancelled, and the fixture received no DELETE." loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 1. The idle count fell to zero before the request reached the fixture. An uninterrupted serial call deleted the record.</em></p>
+<h2 id="how-i-reproduced-it">How I reproduced it</h2>
+<p>I used the <a href="https://github.com/opensandbox-group/OpenSandbox/tree/d2aed6c8a29e182efeabfc6228e81cb74eeb4472/sdks/sandbox/python">baseline Python SDK</a> with a real in-memory state store, one idle ID and a loopback HTTP server that removed the matching record on DELETE. I set the idle target to zero.</p>
+<ol>
+<li>Start <code>release_all_idle()</code> as an asyncio task.</li>
+<li>Wait for an event inside the manager factory, cancel the task, then open the gate. In a separate run, use the default manager factory and put the gate in the HTTP transport just before dispatch.</li>
+<li>Observe cancellation, count DELETE requests, inspect the record and run cleanup again.</li>
+<li>Repeat without cancellation and with the parallel method as controls.</li>
+</ol>
+<h2 id="root-cause">Root cause</h2>
+<p>Once <code>try_take_idle()</code> returns, the pool has removed the ID from the idle store. Cancellation at the next await can interrupt manager creation or the delete operation. Closing the temporary manager frees local resources but cannot recover that ID.</p>
+<h2 id="after-the-fix">After the fix</h2>
+<p><img src="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/opensandbox-idle-cancel-after.svg" alt="The same cancellation now allows one DELETE before the caller receives cancellation." loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 2. The same request reached the fixture exactly once. The idle count and retry count stayed at zero, just as before.</em></p>
+<p><a href="https://github.com/teavamc/OpenSandbox/commit/dc0276d91506ad0f2beb1960b0d0d9a49bc28a0d">The patch</a> reuses the parallel method’s cancellation handling for one ID at a time. The caller waits for the current attempt and still receives <code>CancelledError</code>. A second idle ID remains available to another caller.</p>
+<h2 id="verification-and-limits">Verification and limits</h2>
+<p>Both regression cases failed before the patch. They exercise repeated cancellation and temporary manager closure. All 1,364 Python SDK tests passed afterward, with 21 warnings. Ruff, Pyright and the package build passed. The parallel and uninterrupted controls sent one DELETE each on both revisions.</p>
+<p>The HTTP server modeled resource records. I did not observe a real container exit. A stalled manager can delay cancellation, and a remote failure can still leave a record behind. This change covers cancellation after the store returns an ID.</p>
+</article>
+<p id="status" class="visually-hidden" role="status"></p>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src https: data:; connect-src https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>OpenSandbox #3728 · A committed snapshot that stayed in Creating</title>
+<link rel="canonical" href="https://teavamc.github.io/contributions/opensandbox-pr-3728/">
+<link rel="alternate" type="application/rss+xml" title="Engineering Notes" href="/feed.xml">
+<meta name="description" content="Why an OpenSandbox snapshot stayed in Creating after the worker finished, and how a read can reconcile the catalog with the runtime.">
+<meta name="author" content="Teavamc">
+<meta property="og:title" content="OpenSandbox #3728 · A committed snapshot that stayed in Creating">
+<meta property="og:description" content="Why an OpenSandbox snapshot stayed in Creating after the worker finished, and how a read can reconcile the catalog with the runtime.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Teavamc · Engineering Notes">
+<meta property="og:url" content="https://teavamc.github.io/contributions/opensandbox-pr-3728/">
+<meta property="og:image" content="https://teavamc.github.io/social/opensandbox-pr-3728.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="OpenSandbox #3728 — A committed snapshot that stayed in Creating">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OpenSandbox #3728 · A committed snapshot that stayed in Creating">
+<meta name="twitter:description" content="Why an OpenSandbox snapshot stayed in Creating after the worker finished, and how a read can reconcile the catalog with the runtime.">
+<meta name="twitter:image" content="https://teavamc.github.io/social/opensandbox-pr-3728.png">
+<meta name="twitter:image:alt" content="OpenSandbox #3728 — A committed snapshot that stayed in Creating">
+<meta property="article:published_time" content="2026-12-15T09:59:49+08:00">
+<meta property="article:modified_time" content="2026-12-14T20:03:54-08:00">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/contributions/opensandbox-pr-3728/", "name": "A committed snapshot that stayed in Creating", "description": "Why an OpenSandbox snapshot stayed in Creating after the worker finished, and how a read can reconcile the catalog with the runtime.", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/opensandbox-pr-3728.png", "inLanguage": "en", "headline": "A committed snapshot that stayed in Creating", "mainEntityOfPage": "https://teavamc.github.io/contributions/opensandbox-pr-3728/", "datePublished": "2026-12-15T09:59:49+08:00", "dateModified": "2026-12-14T20:03:54-08:00", "articleSection": "OpenSandbox #3728"}</script>
+<link rel="stylesheet" href="/wiki/reader.css?v=5">
+<script src="/wiki/markdown-it.min.js" defer></script>
+<script src="/wiki/reader.js?v=6" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+<a class="wordmark" href="/" aria-label="TEAVAMC home">TEAVAMC</a>
+<nav class="top-nav" aria-label="Site navigation">
+<a href="https://github.com/teavamc">GitHub Profile <span aria-hidden="true">↗</span></a>
+<a href="/">Home</a>
+<a href="/contributions/" aria-current="page" aria-label="Open Source Contributions"><span class="nav-full">Open Source Contributions</span><span class="nav-short" aria-hidden="true">Contributions</span></a>
+<a href="/notes/" aria-label="Research Notes"><span class="nav-full">Research Notes</span><span class="nav-short" aria-hidden="true">Notes</span></a>
+</nav>
+</header>
+<main class="layout">
+<aside class="aside">
+<details id="menu" open>
+<summary>Index</summary>
+<p class="wiki-updated">Last updated · <time id="wiki-updated" datetime="2026-12-15T19:48:14+08:00" data-revision="478712693d145efd47f24b34e86ae7d0f839bac1">Dec 15, 19:48</time><span class="wiki-time-zone"> UTC+8</span></p>
+<nav aria-label="Wiki index" id="index"><a href="/contributions/" data-page="Home" title="All contributions">All contributions</a><section class="group"><a href="/contributions/deepagents/" data-page="deepagents" title="Deep Agents">Deep Agents</a><ul><li><a href="/contributions/deepagents-history-read-failure/" data-page="deepagents-history-read-failure" title="How a failed read erased earlier conversation history">How a failed read erased earlier conversation history</a></li><li><a href="/contributions/deepagents-state-nul-upload/" data-page="deepagents-state-nul-upload" title="A one-digit edit breaks a UTF-16LE upload">A one-digit edit breaks a UTF-16LE upload</a></li></ul></section><section class="group"><a href="/contributions/dubbo/" data-page="dubbo" title="Apache Dubbo">Apache Dubbo</a><ul><li><a href="/contributions/dubbo-pr-16721/" data-page="dubbo-PR-16721" title="When a successful Triple request lost its trace" data-numbered=""><span class="pr-number" aria-hidden="true">16721</span><span>When a successful Triple request lost its trace</span></a></li><li><a href="/contributions/dubbo-pr-16716/" data-page="dubbo-PR-16716" title="When one failed registry export breaks another registry's listener" data-numbered=""><span class="pr-number" aria-hidden="true">16716</span><span>When one failed registry export breaks another registry's listener</span></a></li></ul></section><section class="group"><a href="/contributions/opensandbox/" data-page="opensandbox" title="OpenSandbox">OpenSandbox</a><ul><li><a href="/contributions/opensandbox-pr-3753/" data-page="opensandbox-PR-3753" title="A cancelled cleanup left an empty pool and a live record" data-numbered=""><span class="pr-number" aria-hidden="true">3753</span><span>A cancelled cleanup left an empty pool and a live record</span></a></li><li><a href="/contributions/opensandbox-pr-3752/" data-page="opensandbox-PR-3752" title="A sandbox state the CLI could display but could not filter" data-numbered=""><span class="pr-number" aria-hidden="true">3752</span><span>A sandbox state the CLI could display but could not filter</span></a></li><li><a href="/contributions/opensandbox-pr-3751/" data-page="opensandbox-PR-3751" title="A metrics warning broke JSON lines and quietly changed a YAML sample" data-numbered=""><span class="pr-number" aria-hidden="true">3751</span><span>A metrics warning broke JSON lines and quietly changed a YAML sample</span></a></li><li><a href="/contributions/opensandbox-pr-3730/" data-page="opensandbox-PR-3730" title="Why the snapshot repository only imported in a warm interpreter" data-numbered=""><span class="pr-number" aria-hidden="true">3730</span><span>Why the snapshot repository only imported in a warm interpreter</span></a></li><li><a href="/contributions/opensandbox-pr-3729/" data-page="opensandbox-PR-3729" title="A third request after the wake deadline" data-numbered=""><span class="pr-number" aria-hidden="true">3729</span><span>A third request after the wake deadline</span></a></li><li><a href="/contributions/opensandbox-pr-3728/" data-page="opensandbox-PR-3728" title="A committed snapshot that stayed in Creating" data-numbered="" aria-current="page"><span class="pr-number" aria-hidden="true">3728</span><span>A committed snapshot that stayed in Creating</span></a></li><li><a href="/contributions/opensandbox-pr-3726/" data-page="opensandbox-PR-3726" title="When a database lock turns a ready snapshot into a failed one" data-numbered=""><span class="pr-number" aria-hidden="true">3726</span><span>When a database lock turns a ready snapshot into a failed one</span></a></li></ul></section><section class="group"><a href="/contributions/spring-ai/" data-page="spring-ai" title="Spring AI">Spring AI</a><ul><li><a href="/contributions/spring-ai-pr-7625/" data-page="spring-ai-PR-7625" title="Why the model never saw a tool call limit error" data-numbered=""><span class="pr-number" aria-hidden="true">7625</span><span>Why the model never saw a tool call limit error</span></a></li><li><a href="/contributions/spring-ai-pr-7624/" data-page="spring-ai-PR-7624" title="How adding a request tag erased a tool error flag and its image" data-numbered=""><span class="pr-number" aria-hidden="true">7624</span><span>How adding a request tag erased a tool error flag and its image</span></a></li></ul></section></nav>
+</details>
+</aside>
+<section class="pane" aria-label="Wiki content" id="content" tabindex="-1">
+<p class="eyebrow" id="context">Wiki / OpenSandbox / PR 3728</p>
+<article id="article" aria-busy="false" data-id="opensandbox-PR-3728" data-snapshot="89f2bfd7fa9aa00be64a304aae90ffa6781de89d473f6783a31279bb25ca89f3"><p><a href="/contributions/" data-page="Home">All reports</a> · <a href="/contributions/opensandbox/" data-page="opensandbox">OpenSandbox</a></p>
+<h1 id="a-committed-snapshot-that-stayed-in-creating">A committed snapshot that stayed in Creating</h1>
+<p>By <a href="https://github.com/teavamc/engineering-notes">teavamc</a></p>
+<p>OpenSandbox · 2026-12-15 · <a href="https://github.com/opensandbox-group/OpenSandbox/pull/3728">PR #3728</a></p>
+<p>I found this while checking the limits of <a href="https://github.com/opensandbox-group/OpenSandbox/pull/3726">my earlier recovery patch</a>. This time I kept the service running. The worker had finished and the runtime could find the image, yet the catalog still told me to wait.</p>
+<h2 id="before-the-fix">Before the fix</h2>
+<p>The worker committed an image, then failed to save the result. The service removed the worker from its in-flight set. Reads skipped the runtime because Docker has no status watch. Three detail reads and a list read all returned <code>Creating</code>. A delete raised HTTP 409 at the service layer. Reopening the service let its startup scan find the image.</p>
+<p><img src="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/3728.svg" alt="The worker finishes once. A locked database prevents the catalog update. A read used to return Creating and now saves the worker result." loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 1. I held the writer lock through worker completion and released it before the first read.</em></p>
+<h2 id="how-i-reproduced-it">How I reproduced it</h2>
+<p>I used the Docker snapshot adapter with a simulated Docker client, a real thread pool and a real SQLite file. I paused the simulated commit, acquired a second connection’s writer lock with <code>BEGIN IMMEDIATE</code>, then released the commit. I kept the lock until the worker exhausted SQLite’s default 5,000 ms busy timeout and finished. I released the lock before querying the service. The unlocked control reached <code>Ready</code> immediately.</p>
+<h2 id="after-the-fix">After the fix</h2>
+<p>I retain terminal worker results whose completion failed. A later detail read, list read or delete can save the pending result with a conditional update while the row is still <code>Creating</code>. If another writer has already changed the state, I use the persisted winner. I never call the image commit a second time.</p>
+<p>In the same lock experiment, all three detail reads and the list returned <code>Ready</code> after the lock cleared. I tested direct deletion separately, along with a runtime failure and a competing update.</p>
+<h2 id="verification-and-limits">Verification and limits</h2>
+<p>Five regression cases failed on the baseline and passed with my patch. I ran the snapshot suites on Windows with Python 3.12. I saw 241 passes and 22 skips. I did not run a live Docker daemon. The pending results belong to the service process. They survive a failed write in that process, and the existing startup recovery path still handles restarts. The buffer holds up to 1,024 entries. Overflow defers the oldest entry to startup recovery.</p>
+<p><a href="https://github.com/opensandbox-group/OpenSandbox/commit/139b4c6e662e5fc58e04d4776ff5c083dcc39b9e">Baseline 139b4c6</a> · <a href="https://github.com/teavamc/OpenSandbox/commit/caf9aa3df284cefdd110969b831353da1eba89eb">Tested patch caf9aa3</a> · <a href="https://github.com/opensandbox-group/OpenSandbox/pull/3728">Review PR #3728</a></p>
+</article>
+<p id="status" class="visually-hidden" role="status"></p>
+</section>
+</main>
+</body>
+</html>

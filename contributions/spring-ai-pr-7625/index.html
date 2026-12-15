@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src https: data:; connect-src https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>Spring AI #7625 · Why the model never saw a tool call limit error</title>
+<link rel="canonical" href="https://teavamc.github.io/contributions/spring-ai-pr-7625/">
+<link rel="alternate" type="application/rss+xml" title="Engineering Notes" href="/feed.xml">
+<meta name="description" content="Why a Spring AI tool call limit error never reached the model. Compare direct return with the second model call in blocking and streaming execution.">
+<meta name="author" content="Teavamc">
+<meta property="og:title" content="Spring AI #7625 · Why the model never saw a tool call limit error">
+<meta property="og:description" content="Why a Spring AI tool call limit error never reached the model. Compare direct return with the second model call in blocking and streaming execution.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Teavamc · Engineering Notes">
+<meta property="og:url" content="https://teavamc.github.io/contributions/spring-ai-pr-7625/">
+<meta property="og:image" content="https://teavamc.github.io/social/spring-ai-pr-7625.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Spring AI #7625 — Why the model never saw a tool call limit error">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Spring AI #7625 · Why the model never saw a tool call limit error">
+<meta name="twitter:description" content="Why a Spring AI tool call limit error never reached the model. Compare direct return with the second model call in blocking and streaming execution.">
+<meta name="twitter:image" content="https://teavamc.github.io/social/spring-ai-pr-7625.png">
+<meta name="twitter:image:alt" content="Spring AI #7625 — Why the model never saw a tool call limit error">
+<meta property="article:published_time" content="2026-12-15T09:31:20Z">
+<meta property="article:modified_time" content="2026-12-15T09:31:20Z">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/contributions/spring-ai-pr-7625/", "name": "Why the model never saw a tool call limit error", "description": "Why a Spring AI tool call limit error never reached the model. Compare direct return with the second model call in blocking and streaming execution.", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/spring-ai-pr-7625.png", "inLanguage": "en", "headline": "Why the model never saw a tool call limit error", "mainEntityOfPage": "https://teavamc.github.io/contributions/spring-ai-pr-7625/", "datePublished": "2026-12-15T09:31:20Z", "dateModified": "2026-12-15T09:31:20Z", "articleSection": "Spring AI #7625"}</script>
+<link rel="stylesheet" href="/wiki/reader.css?v=5">
+<script src="/wiki/markdown-it.min.js" defer></script>
+<script src="/wiki/reader.js?v=6" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+<a class="wordmark" href="/" aria-label="TEAVAMC home">TEAVAMC</a>
+<nav class="top-nav" aria-label="Site navigation">
+<a href="https://github.com/teavamc">GitHub Profile <span aria-hidden="true">↗</span></a>
+<a href="/">Home</a>
+<a href="/contributions/" aria-current="page" aria-label="Open Source Contributions"><span class="nav-full">Open Source Contributions</span><span class="nav-short" aria-hidden="true">Contributions</span></a>
+<a href="/notes/" aria-label="Research Notes"><span class="nav-full">Research Notes</span><span class="nav-short" aria-hidden="true">Notes</span></a>
+</nav>
+</header>
+<main class="layout">
+<aside class="aside">
+<details id="menu" open>
+<summary>Index</summary>
+<p class="wiki-updated">Last updated · <time id="wiki-updated" datetime="2026-12-15T19:48:14+08:00" data-revision="478712693d145efd47f24b34e86ae7d0f839bac1">Dec 15, 19:48</time><span class="wiki-time-zone"> UTC+8</span></p>
+<nav aria-label="Wiki index" id="index"><a href="/contributions/" data-page="Home" title="All contributions">All contributions</a><section class="group"><a href="/contributions/deepagents/" data-page="deepagents" title="Deep Agents">Deep Agents</a><ul><li><a href="/contributions/deepagents-history-read-failure/" data-page="deepagents-history-read-failure" title="How a failed read erased earlier conversation history">How a failed read erased earlier conversation history</a></li><li><a href="/contributions/deepagents-state-nul-upload/" data-page="deepagents-state-nul-upload" title="A one-digit edit breaks a UTF-16LE upload">A one-digit edit breaks a UTF-16LE upload</a></li></ul></section><section class="group"><a href="/contributions/dubbo/" data-page="dubbo" title="Apache Dubbo">Apache Dubbo</a><ul><li><a href="/contributions/dubbo-pr-16721/" data-page="dubbo-PR-16721" title="When a successful Triple request lost its trace" data-numbered=""><span class="pr-number" aria-hidden="true">16721</span><span>When a successful Triple request lost its trace</span></a></li><li><a href="/contributions/dubbo-pr-16716/" data-page="dubbo-PR-16716" title="When one failed registry export breaks another registry's listener" data-numbered=""><span class="pr-number" aria-hidden="true">16716</span><span>When one failed registry export breaks another registry's listener</span></a></li></ul></section><section class="group"><a href="/contributions/opensandbox/" data-page="opensandbox" title="OpenSandbox">OpenSandbox</a><ul><li><a href="/contributions/opensandbox-pr-3753/" data-page="opensandbox-PR-3753" title="A cancelled cleanup left an empty pool and a live record" data-numbered=""><span class="pr-number" aria-hidden="true">3753</span><span>A cancelled cleanup left an empty pool and a live record</span></a></li><li><a href="/contributions/opensandbox-pr-3752/" data-page="opensandbox-PR-3752" title="A sandbox state the CLI could display but could not filter" data-numbered=""><span class="pr-number" aria-hidden="true">3752</span><span>A sandbox state the CLI could display but could not filter</span></a></li><li><a href="/contributions/opensandbox-pr-3751/" data-page="opensandbox-PR-3751" title="A metrics warning broke JSON lines and quietly changed a YAML sample" data-numbered=""><span class="pr-number" aria-hidden="true">3751</span><span>A metrics warning broke JSON lines and quietly changed a YAML sample</span></a></li><li><a href="/contributions/opensandbox-pr-3730/" data-page="opensandbox-PR-3730" title="Why the snapshot repository only imported in a warm interpreter" data-numbered=""><span class="pr-number" aria-hidden="true">3730</span><span>Why the snapshot repository only imported in a warm interpreter</span></a></li><li><a href="/contributions/opensandbox-pr-3729/" data-page="opensandbox-PR-3729" title="A third request after the wake deadline" data-numbered=""><span class="pr-number" aria-hidden="true">3729</span><span>A third request after the wake deadline</span></a></li><li><a href="/contributions/opensandbox-pr-3728/" data-page="opensandbox-PR-3728" title="A committed snapshot that stayed in Creating" data-numbered=""><span class="pr-number" aria-hidden="true">3728</span><span>A committed snapshot that stayed in Creating</span></a></li><li><a href="/contributions/opensandbox-pr-3726/" data-page="opensandbox-PR-3726" title="When a database lock turns a ready snapshot into a failed one" data-numbered=""><span class="pr-number" aria-hidden="true">3726</span><span>When a database lock turns a ready snapshot into a failed one</span></a></li></ul></section><section class="group"><a href="/contributions/spring-ai/" data-page="spring-ai" title="Spring AI">Spring AI</a><ul><li><a href="/contributions/spring-ai-pr-7625/" data-page="spring-ai-PR-7625" title="Why the model never saw a tool call limit error" data-numbered="" aria-current="page"><span class="pr-number" aria-hidden="true">7625</span><span>Why the model never saw a tool call limit error</span></a></li><li><a href="/contributions/spring-ai-pr-7624/" data-page="spring-ai-PR-7624" title="How adding a request tag erased a tool error flag and its image" data-numbered=""><span class="pr-number" aria-hidden="true">7624</span><span>How adding a request tag erased a tool error flag and its image</span></a></li></ul></section></nav>
+</details>
+</aside>
+<section class="pane" aria-label="Wiki content" id="content" tabindex="-1">
+<p class="eyebrow" id="context">Wiki / Spring AI / PR 7625</p>
+<article id="article" aria-busy="false" data-id="spring-ai-PR-7625" data-snapshot="40b87caad29772d91d8e45312f8008353c12651864d7b7c84fdaa2125a7169f3"><p><a href="/contributions/" data-page="Home">All reports</a> · <a href="/contributions/spring-ai/" data-page="spring-ai">Spring AI</a></p>
+<h1 id="why-the-model-never-saw-a-tool-call-limit-error">Why the model never saw a tool call limit error</h1>
+<p>By <a href="https://github.com/teavamc/engineering-notes">teavamc</a></p>
+<p>Spring AI · 2026-12-15 · <a href="https://github.com/spring-projects/spring-ai/pull/7625">PR #7625</a></p>
+<p>I asked for a quote and a check. The application displayed <code>quote OK</code> even though the check never ran. The full blocking response contained a second generation explaining the limit. The model never received that explanation, and <code>.content()</code> exposed only the first result.</p>
+<h2 id="before-the-fix">Before the fix</h2>
+<p><img src="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/spring-ai-7625-before.svg" alt="With direct return off, the model saw the error on call two. With it on, the loop ended after one model call." loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 1. I changed only the quote tool’s direct return flag. Both runs executed the quote once and skipped the check. Only the control gave the model a second turn.</em></p>
+<h2 id="how-i-reproduced-it">How I reproduced it</h2>
+<p>I used a real Spring AI <code>ChatClient</code> with a local model stub on <a href="https://github.com/spring-projects/spring-ai/tree/c63573860c4d3037d5aee531af98da07ff6c7af0">the upstream baseline</a>. I configured the tool manager with these settings.</p>
+<pre><code class="language-java">.maxTotalToolCalls(1)
+.onLimitExceeded(ToolCallLimitBehavior.RETURN_ERROR_RESPONSE)
+</code></pre>
+<ol>
+<li>Have the stub request <code>quote</code> and <code>check</code> in the same reply. Set <code>returnDirect=true</code> on the quote and leave it off for the check.</li>
+<li>Return <code>quote OK</code> from the first callback. Count both callbacks and record whether the model receives the limit message on its next invocation.</li>
+<li>Repeat with direct return off for the quote. Compare blocking and streaming output.</li>
+</ol>
+<h2 id="root-cause">Root cause</h2>
+<p><a href="https://github.com/spring-projects/spring-ai/blob/c63573860c4d3037d5aee531af98da07ff6c7af0/spring-ai-model/src/main/java/org/springframework/ai/model/tool/DefaultToolCallingManager.java#L326-L347">DefaultToolCallingManager</a> added the limit message to the batch and skipped the callback. Only executed callbacks contributed to the direct return decision. The successful quote therefore determined the destination of both results.</p>
+<p>I set <code>returnDirect = false</code> when the manager synthesizes a limit error. Later callbacks can still run if their limits allow it. They cannot switch the batch back to direct return. The default <code>THROW</code> path stays unchanged.</p>
+<h2 id="after-the-fix">After the fix</h2>
+<p><img src="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/spring-ai-7625-after.svg" alt="Both paths now invoke the model twice. It receives the quote and the limit error while the check stays skipped." loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 2. With <a href="https://github.com/spring-projects/spring-ai/pull/7625/commits/89a850c073ba0465437e25b1f0da17a304dda405">the patch</a>, the second model call receives both results. The tool execution count stays at one.</em></p>
+<h2 id="verification-and-limits">Verification and limits</h2>
+<p>I varied the client mode, the total limit (one or two), and each tool’s direct return flag independently. Four of the 16 combinations failed before the change. All 16 passed afterwards. When both tools ran and both requested direct return, the loop still finished in one model call.</p>
+<p>The two new regression tests cover a total limit after a direct result and a per-tool limit before a later direct result. Both failed on the baseline. All 34 manager tests passed with the patch.</p>
+<p>I ran <code>./mvnw -pl spring-ai-client-chat -am clean package</code> on JDK 17. The scoped build passed with 2,159 tests passing and 10 skipped. The stub verified delivery of the error. A live model decides how to respond to it.</p>
+</article>
+<p id="status" class="visually-hidden" role="status"></p>
+</section>
+</main>
+</body>
+</html>

@@ -5,7 +5,26 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Teavamc · Engineering Notes</title>
+<link rel="canonical" href="https://teavamc.github.io/">
+<link rel="alternate" type="application/rss+xml" title="Engineering Notes" href="/feed.xml">
 <meta name="description" content="I build infrastructure for AI agents. My research notes and open source contributions cover agent runtimes, tool calling, sandboxes, and distributed systems.">
+<meta name="author" content="Teavamc">
+<meta property="og:title" content="Teavamc · Engineering Notes">
+<meta property="og:description" content="I build infrastructure for AI agents. My research notes and open source contributions cover agent runtimes, tool calling, sandboxes, and distributed systems.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Teavamc · Engineering Notes">
+<meta property="og:url" content="https://teavamc.github.io/">
+<meta property="og:image" content="https://teavamc.github.io/social/teavamc.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Agent infrastructure — Teavamc · Engineering Notes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Teavamc · Engineering Notes">
+<meta name="twitter:description" content="I build infrastructure for AI agents. My research notes and open source contributions cover agent runtimes, tool calling, sandboxes, and distributed systems.">
+<meta name="twitter:image" content="https://teavamc.github.io/social/teavamc.png">
+<meta name="twitter:image:alt" content="Agent infrastructure — Teavamc · Engineering Notes">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "url": "https://teavamc.github.io/", "name": "Teavamc · Engineering Notes", "description": "I build infrastructure for AI agents. My research notes and open source contributions cover agent runtimes, tool calling, sandboxes, and distributed systems.", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/teavamc.png", "inLanguage": "en"}</script>
 <style>
 :root{color-scheme:light dark;--paper:#fcfcfb;--ink:#161616;--rule:#dededb;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 @media(prefers-color-scheme:dark){:root{--paper:#151515;--ink:#f1f1ee;--rule:#3d3d3a}}
@@ -18,7 +37,7 @@
 .top-nav a[aria-current]{font-weight:650}
 .top-nav a[aria-current]::after{content:"";position:absolute;inset:auto 0 0;height:2px;background:var(--ink)}
 main{display:grid;justify-items:center;align-content:start;padding:clamp(1.9rem,2.8vw,3.35rem) 1rem 3.5rem}
-h1{margin:0;line-height:1;width:min(76vw,98rem)}
+.identity{margin:0;line-height:1;width:min(76vw,98rem)}
 .mark{display:block;width:100%;border:0;background:none;color:inherit;padding:0;margin:0;cursor:pointer}
 .mark:disabled{cursor:default;opacity:1}
 .type-logo{display:block;width:100%;height:auto;overflow:visible}
@@ -27,7 +46,7 @@ h1{margin:0;line-height:1;width:min(76vw,98rem)}
 .tone-0{--tone:#111}.tone-1{--tone:#252525}.tone-2{--tone:#444}.tone-3{--tone:#606060}
 @media(prefers-color-scheme:dark){.tone-0{--tone:#f3f3f1}.tone-1{--tone:#dfdfdd}.tone-2{--tone:#b6b6b3}.tone-3{--tone:#969693}}
 .mark:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
-@media(max-width:44rem){h1{width:min(100%,89vw)}main{padding-top:clamp(4rem,15vh,7rem)} .top{min-height:auto;padding:0 .75rem}.top-nav{max-width:100%;gap:clamp(.55rem,3vw,1.3rem);font-size:.82rem;overflow:auto}.top-nav a{min-height:2.6rem;flex:none}}
+@media(max-width:44rem){.identity{width:min(100%,89vw)}main{padding-top:clamp(4rem,15vh,7rem)} .top{min-height:auto;padding:0 .75rem}.top-nav{max-width:100%;gap:clamp(.55rem,3vw,1.3rem);font-size:.82rem;overflow:auto}.top-nav a{min-height:2.6rem;flex:none}}
 
 
 .nav-short{display:none}
@@ -35,7 +54,7 @@ h1{margin:0;line-height:1;width:min(76vw,98rem)}
 
 :root{--secondary:#575757}
 @media(prefers-color-scheme:dark){:root{--secondary:#bcbcb9}}
-h1{max-width:64rem}
+.identity{max-width:64rem}
 .tagline{margin:clamp(1.1rem,2.2vw,2rem) 0 0;color:var(--secondary);font-size:clamp(.89rem,1.2vw,1.1rem);line-height:1.5;text-align:center;text-wrap:balance}
 .work{width:min(100%,60rem);display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5rem);margin-top:clamp(2.6rem,5vw,4.5rem)}
 .work h2{font-size:1.12rem;letter-spacing:-.02em;margin:0;border-bottom:1px solid var(--ink)}
@@ -62,7 +81,8 @@ h1{max-width:64rem}
 </nav>
 </header>
 <main>
-<h1><button class="mark" type="button" aria-label="TEAVAMC" disabled><svg class="type-logo" viewBox="0 0 1613 296" aria-hidden="true" focusable="false">
+<h1 style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">Teavamc · Engineering Notes</h1>
+<div class="identity" data-nosnippet><button class="mark" type="button" aria-label="TEAVAMC" disabled><svg class="type-logo" viewBox="0 0 1613 296" aria-hidden="true" focusable="false">
 <g transform="matrix(1 0 -.13 1 40 8)">
 <g class="letter" data-center="121">
 <g class="word-column" data-column="0">
@@ -374,21 +394,21 @@ h1{max-width:64rem}
   <text class="tone-0" x="1536.80" y="217.5" textLength="31.20" lengthAdjust="spacingAndGlyphs">LUT</text>
 </g>
 </g>
-</g></svg></button></h1>
+</g></svg></button></div>
 <p class="tagline">Read the source. Share the findings.</p>
 <div class="work">
 <section>
 <h2><a href="/notes/">Research Notes <span aria-hidden="true">→</span></a></h2>
 <ul>
-<li><a href="/notes/?page=agent-infra-opensandbox"><small>Runtimes &amp; sandboxes</small>OpenSandbox Architecture and Internals</a></li>
-<li><a href="/notes/?page=agent-infra-localmcp"><small>Tool calling &amp; agent harnesses</small>Building LocalMCP with Java Reflection and Spring AI</a></li>
+<li><a href="/notes/opensandbox-architecture-and-internals/"><small>Runtimes &amp; sandboxes</small>OpenSandbox Architecture and Internals</a></li>
+<li><a href="/notes/localmcp-java-reflection-spring-ai/"><small>Tool calling &amp; agent harnesses</small>Building LocalMCP with Java Reflection and Spring AI</a></li>
 </ul>
 </section>
 <section>
 <h2><a href="/contributions/">Open Source Contributions <span aria-hidden="true">→</span></a></h2>
 <ul>
-<li><a href="/contributions/?page=spring-ai-PR-7625"><small>Spring AI · #7625</small>Why the model never saw a tool call limit error</a></li>
-<li><a href="/contributions/?page=dubbo-PR-16721"><small>Apache Dubbo · #16721</small>When a successful Triple request lost its trace</a></li>
+<li><a href="/contributions/spring-ai-pr-7625/"><small>Spring AI · #7625</small>Why the model never saw a tool call limit error</a></li>
+<li><a href="/contributions/dubbo-pr-16721/"><small>Apache Dubbo · #16721</small>When a successful Triple request lost its trace</a></li>
 </ul>
 </section>
 </div>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src https: data:; connect-src https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>OpenSandbox #3751 · A metrics warning broke JSON lines and quietly changed a YAML sample</title>
+<link rel="canonical" href="https://teavamc.github.io/contributions/opensandbox-pr-3751/">
+<link rel="alternate" type="application/rss+xml" title="Engineering Notes" href="/feed.xml">
+<meta name="description" content="An OpenSandbox metrics warning broke JSON Lines and changed a YAML sample. See how separating stdout and stderr preserves both output formats.">
+<meta name="author" content="Teavamc">
+<meta property="og:title" content="OpenSandbox #3751 · A metrics warning broke JSON lines and quietly changed a YAML sample">
+<meta property="og:description" content="An OpenSandbox metrics warning broke JSON Lines and changed a YAML sample. See how separating stdout and stderr preserves both output formats.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Teavamc · Engineering Notes">
+<meta property="og:url" content="https://teavamc.github.io/contributions/opensandbox-pr-3751/">
+<meta property="og:image" content="https://teavamc.github.io/social/opensandbox-pr-3751.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="OpenSandbox #3751 — A metrics warning broke JSON lines and quietly changed a YAML sample">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OpenSandbox #3751 · A metrics warning broke JSON lines and quietly changed a YAML sample">
+<meta name="twitter:description" content="An OpenSandbox metrics warning broke JSON Lines and changed a YAML sample. See how separating stdout and stderr preserves both output formats.">
+<meta name="twitter:image" content="https://teavamc.github.io/social/opensandbox-pr-3751.png">
+<meta name="twitter:image:alt" content="OpenSandbox #3751 — A metrics warning broke JSON lines and quietly changed a YAML sample">
+<meta property="article:published_time" content="2026-12-15T07:43:17Z">
+<meta property="article:modified_time" content="2026-12-15T08:10:18Z">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/contributions/opensandbox-pr-3751/", "name": "A metrics warning broke JSON lines and quietly changed a YAML sample", "description": "An OpenSandbox metrics warning broke JSON Lines and changed a YAML sample. See how separating stdout and stderr preserves both output formats.", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/opensandbox-pr-3751.png", "inLanguage": "en", "headline": "A metrics warning broke JSON lines and quietly changed a YAML sample", "mainEntityOfPage": "https://teavamc.github.io/contributions/opensandbox-pr-3751/", "datePublished": "2026-12-15T07:43:17Z", "dateModified": "2026-12-15T08:10:18Z", "articleSection": "OpenSandbox #3751"}</script>
+<link rel="stylesheet" href="/wiki/reader.css?v=5">
+<script src="/wiki/markdown-it.min.js" defer></script>
+<script src="/wiki/reader.js?v=6" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+<a class="wordmark" href="/" aria-label="TEAVAMC home">TEAVAMC</a>
+<nav class="top-nav" aria-label="Site navigation">
+<a href="https://github.com/teavamc">GitHub Profile <span aria-hidden="true">↗</span></a>
+<a href="/">Home</a>
+<a href="/contributions/" aria-current="page" aria-label="Open Source Contributions"><span class="nav-full">Open Source Contributions</span><span class="nav-short" aria-hidden="true">Contributions</span></a>
+<a href="/notes/" aria-label="Research Notes"><span class="nav-full">Research Notes</span><span class="nav-short" aria-hidden="true">Notes</span></a>
+</nav>
+</header>
+<main class="layout">
+<aside class="aside">
+<details id="menu" open>
+<summary>Index</summary>
+<p class="wiki-updated">Last updated · <time id="wiki-updated" datetime="2026-12-15T19:48:14+08:00" data-revision="478712693d145efd47f24b34e86ae7d0f839bac1">Dec 15, 19:48</time><span class="wiki-time-zone"> UTC+8</span></p>
+<nav aria-label="Wiki index" id="index"><a href="/contributions/" data-page="Home" title="All contributions">All contributions</a><section class="group"><a href="/contributions/deepagents/" data-page="deepagents" title="Deep Agents">Deep Agents</a><ul><li><a href="/contributions/deepagents-history-read-failure/" data-page="deepagents-history-read-failure" title="How a failed read erased earlier conversation history">How a failed read erased earlier conversation history</a></li><li><a href="/contributions/deepagents-state-nul-upload/" data-page="deepagents-state-nul-upload" title="A one-digit edit breaks a UTF-16LE upload">A one-digit edit breaks a UTF-16LE upload</a></li></ul></section><section class="group"><a href="/contributions/dubbo/" data-page="dubbo" title="Apache Dubbo">Apache Dubbo</a><ul><li><a href="/contributions/dubbo-pr-16721/" data-page="dubbo-PR-16721" title="When a successful Triple request lost its trace" data-numbered=""><span class="pr-number" aria-hidden="true">16721</span><span>When a successful Triple request lost its trace</span></a></li><li><a href="/contributions/dubbo-pr-16716/" data-page="dubbo-PR-16716" title="When one failed registry export breaks another registry's listener" data-numbered=""><span class="pr-number" aria-hidden="true">16716</span><span>When one failed registry export breaks another registry's listener</span></a></li></ul></section><section class="group"><a href="/contributions/opensandbox/" data-page="opensandbox" title="OpenSandbox">OpenSandbox</a><ul><li><a href="/contributions/opensandbox-pr-3753/" data-page="opensandbox-PR-3753" title="A cancelled cleanup left an empty pool and a live record" data-numbered=""><span class="pr-number" aria-hidden="true">3753</span><span>A cancelled cleanup left an empty pool and a live record</span></a></li><li><a href="/contributions/opensandbox-pr-3752/" data-page="opensandbox-PR-3752" title="A sandbox state the CLI could display but could not filter" data-numbered=""><span class="pr-number" aria-hidden="true">3752</span><span>A sandbox state the CLI could display but could not filter</span></a></li><li><a href="/contributions/opensandbox-pr-3751/" data-page="opensandbox-PR-3751" title="A metrics warning broke JSON lines and quietly changed a YAML sample" data-numbered="" aria-current="page"><span class="pr-number" aria-hidden="true">3751</span><span>A metrics warning broke JSON lines and quietly changed a YAML sample</span></a></li><li><a href="/contributions/opensandbox-pr-3730/" data-page="opensandbox-PR-3730" title="Why the snapshot repository only imported in a warm interpreter" data-numbered=""><span class="pr-number" aria-hidden="true">3730</span><span>Why the snapshot repository only imported in a warm interpreter</span></a></li><li><a href="/contributions/opensandbox-pr-3729/" data-page="opensandbox-PR-3729" title="A third request after the wake deadline" data-numbered=""><span class="pr-number" aria-hidden="true">3729</span><span>A third request after the wake deadline</span></a></li><li><a href="/contributions/opensandbox-pr-3728/" data-page="opensandbox-PR-3728" title="A committed snapshot that stayed in Creating" data-numbered=""><span class="pr-number" aria-hidden="true">3728</span><span>A committed snapshot that stayed in Creating</span></a></li><li><a href="/contributions/opensandbox-pr-3726/" data-page="opensandbox-PR-3726" title="When a database lock turns a ready snapshot into a failed one" data-numbered=""><span class="pr-number" aria-hidden="true">3726</span><span>When a database lock turns a ready snapshot into a failed one</span></a></li></ul></section><section class="group"><a href="/contributions/spring-ai/" data-page="spring-ai" title="Spring AI">Spring AI</a><ul><li><a href="/contributions/spring-ai-pr-7625/" data-page="spring-ai-PR-7625" title="Why the model never saw a tool call limit error" data-numbered=""><span class="pr-number" aria-hidden="true">7625</span><span>Why the model never saw a tool call limit error</span></a></li><li><a href="/contributions/spring-ai-pr-7624/" data-page="spring-ai-PR-7624" title="How adding a request tag erased a tool error flag and its image" data-numbered=""><span class="pr-number" aria-hidden="true">7624</span><span>How adding a request tag erased a tool error flag and its image</span></a></li></ul></section></nav>
+</details>
+</aside>
+<section class="pane" aria-label="Wiki content" id="content" tabindex="-1">
+<p class="eyebrow" id="context">Wiki / OpenSandbox / PR 3751</p>
+<article id="article" aria-busy="false" data-id="opensandbox-PR-3751" data-snapshot="a838beff488b1d640fdbf2ba3bb15ce8448449c982dce33343ee7c39a99efbcc"><p><a href="/contributions/" data-page="Home">All reports</a> · <a href="/contributions/opensandbox/" data-page="opensandbox">OpenSandbox</a></p>
+<h1 id="a-metrics-warning-broke-json-lines-and-quietly-changed-a-yaml-sample">A metrics warning broke JSON lines and quietly changed a YAML sample</h1>
+<p>By <a href="https://github.com/teavamc/engineering-notes">teavamc</a></p>
+<p>OpenSandbox · 2026-12-15 · <a href="https://github.com/opensandbox-group/OpenSandbox/pull/3751">PR #3751</a></p>
+<p>I sent two valid samples through <code>osb sandbox metrics --watch</code> and inserted a single sampling error between them. A JSON reader stopped at the warning. A YAML reader returned two samples, exactly the count I expected. Only a comparison with a clean run showed that the first sample had gained two fields.</p>
+<h2 id="before-the-fix">Before the fix</h2>
+<p><img src="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/opensandbox-3751-before.svg" alt="JSON lines — Reader fails at the opening brace; YAML — First sample gains two fields; Warning — Written to stdout; Clean input — Two valid samples" loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 1. One warning interrupts JSON parsing and adds status and message to the first YAML document. The clean stream still yields two samples.</em></p>
+<p>The same error had different effects on stdout. These excerpts show the boundary between samples.</p>
+<pre><code class="language-text">JSON lines                          YAML documents
+                                    timestamp: 1710000000000
+{                                   message: 'Metrics stream error: sample unavailable'
+  "status": "warning",              status: warning
+  "message": "Metrics stream ..."   ---
+}                                   cpu_count: 2.0
+</code></pre>
+<p>The JSON warning spanned four lines. A reader calling <code>json.loads</code> on each line failed on the opening brace. YAML accepted the warning as part of the preceding document because there was no document separator before it. A successful parse and a count of two both missed the corruption.</p>
+<h2 id="how-i-reproduced-it">How I reproduced it</h2>
+<p>I ran the CLI from <a href="https://github.com/opensandbox-group/OpenSandbox/tree/d2aed6c8a29e182efeabfc6228e81cb74eeb4472/cli">the baseline</a> with its Python SDK against a loopback HTTP server. It returned its own address for endpoint discovery and served these newline-delimited frames at <code>/metrics/watch</code> with content type <code>text/event-stream</code>.</p>
+<pre><code class="language-jsonl">{"cpu_count":2,"cpu_used_pct":12.5,"mem_total_mib":1024,"mem_used_mib":256,"timestamp":1710000000000}
+{"error":"sample unavailable"}
+{"cpu_count":2,"cpu_used_pct":12.5,"mem_total_mib":1024,"mem_used_mib":256,"timestamp":1710000001000}
+</code></pre>
+<p>I captured stdout and stderr separately for each format. For the control, I removed only the middle line.</p>
+<pre><code class="language-sh">osb --domain "$FIXTURE_HOST_PORT" --protocol http sandbox metrics test-box --watch -o json &gt; samples.jsonl 2&gt; warnings.log
+osb --domain "$FIXTURE_HOST_PORT" --protocol http sandbox metrics test-box --watch -o yaml &gt; samples.yaml 2&gt; warnings-yaml.log
+</code></pre>
+<h2 id="root-cause">Root cause</h2>
+<p><a href="https://github.com/opensandbox-group/OpenSandbox/blob/d2aed6c8a29e182efeabfc6228e81cb74eeb4472/components/execd/pkg/web/controller/metric.go#L62-L93">The execd controller</a> can emit an error frame and keep sampling. The CLI already continued after a bad frame. Its watch loop sent samples through a stream renderer, but sent warnings through the general output formatter. For JSON and YAML that formatter serialized a standalone response to stdout before it reached the code that selects stderr.</p>
+<h2 id="after-the-fix">After the fix</h2>
+<p><img src="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/opensandbox-3751-after.svg" alt="JSON lines — Two valid records; YAML — Two clean documents; Warning — Written to stderr; Clean input — Two valid samples" loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 2. The same warning goes to stderr. Both parsers recover the same two samples as the clean control.</em></p>
+<p><a href="https://github.com/opensandbox-group/OpenSandbox/pull/3751/commits/4e7a48c7dee381d2e5fbd1a4349b223f96bdb107">The patch</a> sends warnings to stderr for both structured watch formats. The two samples stay on stdout, in order. The diagnostic remains visible separately.</p>
+<pre><code class="language-text">WARN: Metrics stream error: sample unavailable
+</code></pre>
+<h2 id="verification-and-limits">Verification and limits</h2>
+<p>Both regression cases failed on the baseline. After the change, all 302 CLI tests passed, along with Ruff and Pyright. In the HTTP check I also put errors before the first sample and after the last, mixed in malformed JSON and an incomplete object, and repeated the run with color disabled. In each format stdout matched the clean control byte for byte. An error-only stream produced no stdout. Raw and table output matched the baseline.</p>
+<p>I used a local HTTP fixture with real CLI processes and the Python SDK. I did not induce a sampling failure inside a running container. The PR was open when I published this report.</p>
+</article>
+<p id="status" class="visually-hidden" role="status"></p>
+</section>
+</main>
+</body>
+</html>
