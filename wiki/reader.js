@@ -8,7 +8,6 @@
   const article = document.querySelector('#article');
   const pane = document.querySelector('#content');
   const context = document.querySelector('#context');
-  const source = document.querySelector('#source');
   const status = document.querySelector('#status');
   const menu = document.querySelector('#menu');
   const mobile = matchMedia('(max-width: 44rem)');
@@ -50,7 +49,9 @@
     a.dataset.page = id;
     a.title = label;
     if (number) {
+      a.dataset.numbered = '';
       const num = document.createElement('span');
+      num.className = 'pr-number';
       num.textContent = number;
       num.setAttribute('aria-hidden', 'true');
       const text = document.createElement('span');
@@ -152,7 +153,6 @@
     }
     article.setAttribute('aria-busy','true');
     const entry = routes.get(id);
-    source.href = byId(slugPattern.test(id) ? id : 'Home');
     context.textContent = ['Wiki',entry?.group || 'Page',entry?.number && 'PR ' + entry.number].filter(Boolean).join(' / ');
     status.textContent = 'Loading page.';
     try {
