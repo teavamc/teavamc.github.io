@@ -1,0 +1,37 @@
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("space-grotesk.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("dm-sans.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+body {
+  font-family: "DM Sans", system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.top, .work, .tagline, h1, h2, h3, h4, #index > a, .group > a {
+  font-family: "Space Grotesk", "DM Sans", system-ui, sans-serif;
+}
+.top-nav, .work li, .tagline { font-weight: 500 }
+article h1 {
+  font-weight: 620;
+  letter-spacing: -.035em;
+  line-height: 1.14;
+  text-wrap: balance;
+}
+article :is(h2,h3), .work h2 { font-weight: 620 }
+.work li a, #index li a { text-wrap: balance }
+.wordmark + .top-nav a[href="https://github.com/teavamc"] span {
+  display: inline-block;
+  width: .65em;
+  height: .65em;
+  overflow: hidden;
+  text-indent: 100%;
+  border-top: .1em solid;
+  border-right: .1em solid;
+  background: linear-gradient(135deg, transparent 44%, currentColor 45% 55%, transparent 56%);
+}
