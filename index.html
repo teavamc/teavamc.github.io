@@ -6,26 +6,50 @@
 <meta name="color-scheme" content="light dark">
 <title>TEAVAMC</title>
 <style>
-:root{color-scheme:light dark;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--bg:#fff;--fg:#161616;--line:#dedede}
-@media(prefers-color-scheme:dark){:root{--bg:#161616;--fg:#f4f4f4;--line:#414141}}
+:root{color-scheme:light dark;--paper:#fcfcfb;--ink:#161616;--muted:#5e5e5e;--wire:#a5a5a1;--rule:#dededb;--hover:#f0f0ee;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+@media(prefers-color-scheme:dark){:root{--paper:#151515;--ink:#f1f1ee;--muted:#a9a9a6;--wire:#6d6d68;--rule:#3d3d3a;--hover:#222}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg)}
-main{max-width:36rem;margin:auto;padding:clamp(3.5rem,16vh,9rem) 1.5rem 3rem}
-h1{margin:0 0 1.65rem;font-size:1.65rem;letter-spacing:-.035em;font-style:italic}
-ul{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
-li{border-bottom:1px solid var(--line)}
-a{display:flex;align-items:center;justify-content:space-between;gap:1em;min-height:3.25rem;padding:.65rem .25rem;color:inherit;text-decoration:none;font-weight:550}
-a:hover{text-decoration:underline;text-underline-offset:.22em}
-a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+body{margin:0;background:var(--paper);color:var(--ink)}
+main{width:min(100% - 3rem,54rem);margin-inline:auto;min-height:100svh;display:grid;align-content:center;padding-block:3rem}
+.map{--branch:3.8rem;--backbone:1.65rem;--row:5.25rem;display:grid;grid-template-columns:12.5rem minmax(0,1fr);align-items:center}
+h1{font-size:clamp(1.65rem,4.4vw,2.55rem);font-weight:800;letter-spacing:-.068em;font-style:italic;line-height:1.1;margin:0;position:relative}
+h1::after{content:"";position:absolute;left:100%;top:50%;width:var(--backbone);border-top:1px solid var(--wire)}
+nav{padding-left:var(--branch)}
+ul{list-style:none;margin:0;padding:0;position:relative}
+ul::before{content:"";position:absolute;left:calc(var(--backbone) - var(--branch));top:calc(var(--row) / 2);bottom:calc(var(--row) / 2);border-left:1px solid var(--wire)}
+li{position:relative}
+li::before{content:"";position:absolute;right:100%;top:50%;width:calc(var(--branch) - var(--backbone));border-top:1px solid var(--wire)}
+li::after{content:"";position:absolute;left:0;top:50%;width:.42rem;height:.42rem;border-radius:50%;background:var(--ink);transform:translate(-50%,-50%);pointer-events:none}
+a{min-height:var(--row);display:grid;grid-template-columns:1.75rem minmax(0,1fr) 1rem;align-items:center;gap:.6rem;border-bottom:1px solid var(--rule);padding:.7rem .55rem .7rem 1rem;text-decoration:none;color:inherit}
+li:first-child a{border-top:1px solid var(--rule);min-height:calc(var(--row) - 1px)}
+.route-name{font-weight:650;font-size:clamp(1rem,2.5vw,1.55rem);letter-spacing:-.035em;line-height:1.22}
+.num,.arrow{font:500 .82rem/1.2 ui-monospace,SFMono-Regular,Consolas,monospace}
+.num{color:var(--muted)}
+.arrow{justify-self:end}
+a:hover{background:var(--hover)}
+a:hover .route-name{text-decoration:underline;text-underline-offset:.23em}
+a:focus-visible{outline:2px solid currentColor;outline-offset:3px;position:relative;z-index:1}
+@media(max-width:660px){
+  main{align-content:start;padding-block:clamp(5rem,19svh,9rem) 3rem}
+  .map{display:block;--branch:2rem;--backbone:.52rem;--row:4.4rem}
+  h1{margin-bottom:2.6rem}
+  h1::after{left:var(--backbone);top:calc(100% + .65rem);width:0;height:1.95rem;border-top:0;border-left:1px solid var(--wire)}
+  ul::before{top:0}
+  a{padding-left:.8rem;grid-template-columns:1.45rem minmax(0,1fr) 1rem}
+}
 </style>
 </head>
 <body>
 <main>
+<div class="map">
 <h1>TEAVAMC</h1>
-<nav aria-label="Links"><ul>
-<li><a href="https://github.com/teavamc">GitHub Profile<span aria-hidden="true">↗</span></a></li>
-<li><a href="https://github.com/teavamc/bugfix-reports/wiki">Open Source Contributions<span aria-hidden="true">↗</span></a></li>
-</ul></nav>
+<nav aria-label="Links">
+<ul>
+<li><a href="https://github.com/teavamc"><span class="num" aria-hidden="true">01</span><span class="route-name">GitHub Profile</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li><a href="https://github.com/teavamc/bugfix-reports/wiki"><span class="num" aria-hidden="true">02</span><span class="route-name">Open Source Contributions</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+</ul>
+</nav>
+</div>
 </main>
 </body>
 </html>
