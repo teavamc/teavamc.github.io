@@ -7,46 +7,40 @@
   const props = [...room.querySelectorAll('.cat-prop')];
   const frames = [...room.querySelectorAll('[data-pose]')];
   const sound = room.querySelector('#cat-sound');
-  const floor = room.querySelector('.cat-floor');
   const button = room.querySelector('.cat-toggle');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const narrow = matchMedia('(max-width: 44rem)');
-  const ground = 218;
-  const desktop = [156,420,690,990,1260];
-  const mobile = [69,220,351,505,646];
+  const ground = 224;
+  const roomX = [144,306,458,563,675];
   let centers, route, span, previous = 0, clock = 0, raf = 0, pose = '';
   let playing = !motion.matches;
   const smooth = x => x*x*(3-2*x);
   function layout() {
-    centers = narrow.matches ? mobile : desktop;
-    const w = narrow.matches ? 720 : 1440;
-    stage.setAttribute('viewBox','0 0 '+w+' 269');
-    floor.setAttribute('d','M15 219H'+(w-15));
-    props.forEach((prop,i) => prop.setAttribute('transform','translate('+centers[i]+' '+ground+')'));
+    centers = roomX;
+    props.forEach((prop,i) => prop.setAttribute('transform','translate('+centers[i]+' '+ground+') scale(.85)'));
     const [bed, tree, pan, water, food]=centers;
     const frames = [
-      [bed+59,0, 1.1,'sit'],
-      [tree-46,0, 1.9,'run'],
-      [tree+21,50, .8,'jump',16],
-      [tree-29,91, .65,'jump',16],
-      [tree+25,134, .65,'jump',15],
-      [tree+25,134, 2.7,'sit'],
-      [tree+50,50, .65,'jump',14],
-      [tree+65,0, .6,'jump',8],
-      [pan-30,0, 1.25,'walk'],
-      [pan-30,0, .95,'sit'],
-      [water-45,0, 1.8,'run'],
-      [water-45,0, 2.4,'drink'],
-      [food-43,0, 1.5,'walk'],
-      [food-43,0, 2.2,'eat'],
-      [tree+103,0, 3.4,'run'],
-      [bed+18,0, 1.8,'walk'],
-      [bed+18,0, 4.8,'sleep'],
-      [bed+59,0, .7,'walk']
+      [bed+43,0,.8,'sit'],
+      [tree-39,0,1.25,'run'],
+      [tree+34,44,.62,'jump',11],
+      [tree-28,78,.56,'jump',14],
+      [tree+24,116,.67,'jump',12],
+      [tree+24,116,2.3,'sit'],
+      [tree+41,43,.64,'jump',13],
+      [tree+63,0,.53,'jump',7],
+      [pan-34,0,1,'walk'],
+      [pan-34,0,.83,'sit'],
+      [water-35,0,1.24,'run'],
+      [water-35,0,2.05,'drink'],
+      [food-38,0,1.13,'walk'],
+      [food-38,0,1.8,'eat'],
+      [tree+54,0,2.25,'run'],
+      [bed+16,0,1.55,'walk'],
+      [bed+16,0,4.6,'sleep'],
+      [bed+43,0,.73,'walk']
     ];
     route = [];
     span=0;
-    let from = [bed+59,0];
+    let from = [bed+43,0];
     let dir = 1;
     for(const [x,h,seconds,action,arc=0] of frames){
       if (Math.abs(x-from[0])>1) dir=x>from[0]?1:-1;
@@ -94,7 +88,6 @@
   }
   button.addEventListener('click',()=>setPlaying(!playing));
   motion.addEventListener('change',()=>setPlaying(!motion.matches));
-  narrow.addEventListener('change',layout);
   layout();
   button.hidden=false;
   setPlaying(playing);
