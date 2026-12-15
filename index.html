@@ -21,7 +21,7 @@ main{display:grid;place-items:center;padding:1.25rem 1rem 3.5rem}
 h1{margin:0;line-height:1}
 .mark{display:block;border:0;background:none;color:inherit;padding:.65rem;margin:0;cursor:pointer}
 .mark:disabled{cursor:default;opacity:1}
-.mark pre{display:block;margin:0;text-align:left;font:650 clamp(.33rem,3.05vw,1.65rem)/1.12 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:0;font-variant-ligatures:none;white-space:pre}
+.mark pre{display:block;margin:0;text-align:left;font:650 clamp(.2rem,1.22vw,.71rem)/.86 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:0;font-variant-ligatures:none;white-space:pre}
 .mark:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 @media(max-width:44rem){.top{grid-template-columns:1fr;gap:0;padding:.75rem 1.125rem 0}.top-nav{grid-row:2;gap:clamp(.6rem,4vw,1.3rem);font-size:.82rem;overflow:auto}.top-nav a{min-height:2.6rem;flex:none}}
 </style>
@@ -36,19 +36,34 @@ h1{margin:0;line-height:1}
 </nav>
 </header>
 <main>
-<h1><button class="mark" type="button" aria-label="TEAVAMC" disabled><pre aria-hidden="true">#####  #####   ###   #   #   ###   #   #   ####
-  #    #      #   #  #   #  #   #  ## ##  #    
-  #    #      #   #  #   #  #   #  # # #  #    
-  #    ####   #####  #   #  #####  # # #  #    
-  #    #      #   #  #   #  #   #  #   #  #    
-  #    #      #   #   # #   #   #  #   #  #    
-  #    #####  #   #    #    #   #  #   #   ####</pre></button></h1>
+<h1><button class="mark" type="button" aria-label="TEAVAMC" disabled><pre aria-hidden="true">#############   #############        ###        ###       ###        ###        ###       ###        ####    
+#############   #############       #####       ###       ###       #####       ###       ###      #######   
+#############   #############       #####       ###       ###       #####       ###       ###     #########  
+     ###        ###                 #####        ###     ###        #####       ####     ####     ####  #### 
+     ###        ###                 #####        ###     ###        #####       ####     ####    ###         
+     ###        ###                #######       ###     ###       #######      #####   #####    ###         
+     ###        ###                ### ###       ###     ###       ### ###      #####   #####    ##          
+     ###        ###                ### ###        ###   ###        ### ###      ###### ######   ###          
+     ###        ###                ### ###        ###   ###        ### ###      ### ## ## ###   ###          
+     ###        ###########       #### ####       ###   ###       #### ####     ### ##### ###   ###          
+     ###        ###########       ###   ###        ### ###        ###   ###     ###  ###  ###   ###          
+     ###        ###########       ###   ###        ### ###        ###   ###     ###  ###  ###   ###          
+     ###        ###               #########        ### ###        #########     ###   #   ###   ###          
+     ###        ###               #########        ### ###        #########     ###       ###   ###          
+     ###        ###              ###########        #####        ###########    ###       ###    ##          
+     ###        ###              ###     ###        #####        ###     ###    ###       ###    ###         
+     ###        ###              ###     ###        #####        ###     ###    ###       ###    ###         
+     ###        ###              ###     ###        #####        ###     ###    ###       ###     ####  #### 
+     ###        #############   ###       ###        ###        ###       ###   ###       ###     #########  
+     ###        #############   ###       ###        ###        ###       ###   ###       ###      #######   
+     ###        #############   ###       ###        ###        ###       ###   ###       ###        ####    </pre></button></h1>
 </main>
 <script>
 (() => {
   const mark = document.querySelector('.mark');
   const art = mark.querySelector('pre');
   const locked = art.textContent;
+  const edge = locked.indexOf('\n') - 1;
   const theme = matchMedia('(prefers-reduced-motion: reduce)');
   const noise = ['.',':','+','=','*','/'];
   let raf = 0;
@@ -70,9 +85,9 @@ h1{margin:0;line-height:1}
         last = step;
         art.textContent = locked.split('\n').map((row,y) => [...row].map((ch,x) => {
           const grain = ((x*53 + y*37 + x*y*11) % 101) / 100;
-          const settle = .18 + .37*(x/46) + .36*grain;
+          const settle = .18 + .37*(x/edge) + .36*grain;
           if (t >= settle) return ch;
-          if (ch === ' ' && (grain < .89 || t > .52)) return ' ';
+          if (ch === ' ' && (grain < .94 || t > .52)) return ' ';
           if (t < .12 && grain < .42) return ' ';
           return noise[(x*7 + y*11 + step*3 + Math.floor(grain*13)) % noise.length];
         }).join('')).join('\n');
