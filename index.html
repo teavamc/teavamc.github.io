@@ -72,9 +72,9 @@ main{display:grid;justify-items:center;align-content:start;padding:clamp(1.9rem,
   main{padding:clamp(2.5rem,8vw,4rem) 1.25rem 3rem}
   .work{max-width:34rem;grid-template-columns:1fr;gap:1.6rem;margin-top:1.6rem}
 }
-.credits,.upstreams,.upstreams a{display:flex;align-items:center;justify-content:center}
+.credits,.upstreams{display:flex;align-items:flex-start;justify-content:center}
 .credits{
-  --gold-edge:#704808;--gold-mid:#895d13;--gold-glint:#986b18;
+  --project-row:1.75rem;--gold-edge:#704808;--gold-mid:#895d13;--gold-glint:#986b18;
   margin-top:1.05rem;gap:1.65rem;max-width:100%;color:var(--gold-mid)
 }
 @media(prefers-color-scheme:dark){
@@ -92,30 +92,33 @@ main{display:grid;justify-items:center;align-content:start;padding:clamp(1.9rem,
 @media(forced-colors:active){
   .credits :is(span,sup){background:none;color:inherit}
 }
-.credits>span{font:600 .69rem/1.4 ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase}
+.credits>span{font:600 .69rem/var(--project-row) ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase}
 .upstreams{flex-wrap:wrap;gap:1.65rem}
-.upstreams a{position:relative;gap:.46rem;min-height:44px;font:650 1.09rem/1 "Space Grotesk",sans-serif;letter-spacing:-.035em;text-decoration:none;color:inherit;transition:color .2s,transform .25s}
-.upstreams img{filter:grayscale(1);transition:transform .32s}
-.upstreams img[src*="deer-flow"]{width:21px}
-@media(prefers-color-scheme:dark){.upstreams img{filter:grayscale(1) invert(1)}}
+.upstreams a{display:grid;grid-template-columns:26px max-content 1rem;grid-template-rows:var(--project-row) 1.2rem;align-items:center;column-gap:.34rem;font:650 1.09rem/1 "Space Grotesk",sans-serif;letter-spacing:-.035em;text-decoration:none;color:inherit}
+.upstreams img{justify-self:center;filter:grayscale(1);transition:transform .32s}
+.upstreams img[src*="deer-flow"]{width:20px;height:24px}
+@media(prefers-color-scheme:dark){.upstreams img{justify-self:center;filter:grayscale(1) invert(1)}}
 .upstreams sup{font:500 .72rem/1 ui-monospace,monospace;transform:translate(-.2rem,-.36rem);transition:transform .2s,opacity .2s}
-.merge-count{position:absolute;white-space:nowrap;top:calc(100% - .34rem);left:-.5rem;right:-.5rem;text-align:center;font:500 .73rem/1.45 ui-monospace,monospace;letter-spacing:0;opacity:0;transform:translateY(-5px) rotateX(75deg);transition:opacity .18s,transform .28s;pointer-events:none}
-.upstreams a:is(:hover,:focus-visible){transform:translateY(-3px)}
+.upstreams small,.merge-count{grid-area:2/2/3/4;white-space:nowrap;letter-spacing:.01em;transition:opacity .12s}
+.upstreams small{font:500 .78rem/1.4 "DM Sans",sans-serif;color:var(--secondary);transition-delay:.12s}
+.merge-count{width:max-content;font:500 .72rem/1.4 ui-monospace,monospace;opacity:0;pointer-events:none}
+.upstreams a:is(:hover,:focus-visible) small{opacity:0;transition-delay:0s}
 .upstreams a:is(:hover,:focus-visible) img{transform:translate(var(--mx,0px),var(--my,0px)) scale(1.13) rotate(-7deg)}
 .upstreams a:is(:hover,:focus-visible) sup{opacity:0;transform:translate(-.2rem,-.9rem)}
-.upstreams a:is(:hover,:focus-visible) .merge-count{opacity:1;transform:none}
+.upstreams a:is(:hover,:focus-visible) .merge-count{opacity:1;transition-delay:.12s}
 @media(max-width:36rem){
-  .credits{flex-direction:column;gap:.25rem;margin-top:1.4rem}
+  .credits{flex-direction:column;align-items:center;gap:.25rem;margin-top:1.4rem}
   .upstreams{gap:1rem}
-  .upstreams a{font-size:1rem;gap:.28rem}
+  .upstreams a{font-size:1rem;column-gap:.24rem}
 }
 @media(hover:none){
-  .merge-count{opacity:1;transform:none}
+  .upstreams a{grid-template-columns:26px auto;grid-template-rows:var(--project-row) 1.2rem 1.1rem}
+  .upstreams a small,.upstreams a:is(:hover,:focus-visible) small{grid-column:2;opacity:1}
+  .merge-count{grid-area:3/2;opacity:1}
   .upstreams sup{display:none}
-  .credits{padding-bottom:.9rem}
 }
 @media(prefers-reduced-motion:reduce){
-  .upstreams a,.upstreams img,.upstreams sup,.merge-count{transition:none!important;transform:none!important}
+  .upstreams a,.upstreams img,.upstreams sup,.upstreams small,.merge-count{transition:none!important;transform:none!important}
 }
 </style>
 <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
@@ -449,14 +452,16 @@ main{display:grid;justify-items:center;align-content:start;padding:clamp(1.9rem,
 <nav class="credits" aria-label="Merged open source contributions">
 <span>Contributor to</span>
 <div class="upstreams">
-<a href="https://github.com/opensandbox-group/OpenSandbox/pulls?q=is%3Apr+is%3Amerged+author%3Ateavamc" aria-label="OpenSandbox, 2 merged PRs on GitHub">
+<a href="https://github.com/opensandbox-group/OpenSandbox/pulls?q=is%3Apr+is%3Amerged+author%3Ateavamc" aria-label="OpenSandbox by Alibaba, 2 merged PRs on GitHub">
   <img src="/brands/opensandbox.svg" alt="" width="26" height="26">
   <span>OpenSandbox</span><sup aria-hidden="true">2</sup>
+  <small>Alibaba</small>
   <span class="merge-count" aria-hidden="true">2 merged PRs ↗</span>
 </a>
-<a href="https://github.com/bytedance/deer-flow/pulls?q=is%3Apr+is%3Amerged+author%3Ateavamc" aria-label="DeerFlow, 2 merged PRs on GitHub">
+<a href="https://github.com/bytedance/deer-flow/pulls?q=is%3Apr+is%3Amerged+author%3Ateavamc" aria-label="DeerFlow by ByteDance, 2 merged PRs on GitHub">
   <img src="/brands/deer-flow.svg" alt="" width="26" height="26">
   <span>DeerFlow</span><sup aria-hidden="true">2</sup>
+  <small>ByteDance</small>
   <span class="merge-count" aria-hidden="true">2 merged PRs ↗</span>
 </a>
 </div>

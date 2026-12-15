@@ -7,14 +7,14 @@ from urllib.parse import urlencode
 from urllib.request import urlopen
 
 PROJECTS = [
-    ('opensandbox-group/OpenSandbox', 'OpenSandbox', 'opensandbox'),
-    ('bytedance/deer-flow', 'DeerFlow', 'deer-flow'),
+    ('opensandbox-group/OpenSandbox', 'OpenSandbox', 'Alibaba', 'opensandbox'),
+    ('bytedance/deer-flow', 'DeerFlow', 'ByteDance', 'deer-flow'),
 ]
 
 
 def refresh(html):
     links = []
-    for repo, title, logo in PROJECTS:
+    for repo, title, company, logo in PROJECTS:
         query = 'is:pr is:merged author:teavamc'
         params = urlencode({'q': f'repo:{repo} {query}', 'per_page': 1})
         try:
@@ -30,9 +30,10 @@ def refresh(html):
             continue
         label = f"{count} merged PR{'s' if count != 1 else ''}"
         href = f'https://github.com/{repo}/pulls?' + urlencode({'q': query})
-        links.append(f'''<a href="{href}" aria-label="{title}, {label} on GitHub">
+        links.append(f'''<a href="{href}" aria-label="{title} by {company}, {label} on GitHub">
   <img src="/brands/{logo}.svg" alt="" width="26" height="26">
   <span>{title}</span><sup aria-hidden="true">{count}</sup>
+  <small>{company}</small>
   <span class="merge-count" aria-hidden="true">{label} ↗</span>
 </a>''')
     if not links:
