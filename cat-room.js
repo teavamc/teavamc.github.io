@@ -50,7 +50,7 @@
     const lift=h+4*f*(1-f)*p.arc;
     const step=p.action==='run'||p.action==='walk';
     const travel=Math.hypot(x-p.from[0],ground-p.from[1]);
-    const stride=p.action==='run'?48:35;
+    const stride=(p.action==='run'?48:35)*scale;
     const beat=travel/stride;
     const chew=Math.sin((t-p.start)*19);
     const a=p.action;
