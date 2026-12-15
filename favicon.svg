@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <title>Teavamc</title>
+  <style>
+    rect { fill: #161616 }
+    path { fill: #fcfcfb }
+    @media (prefers-color-scheme: dark) {
+      rect { fill: #fcfcfb }
+      path { fill: #161616 }
+    }
+  </style>
+  <rect width="32" height="32" rx="7"/>
+  <path d="M7 6H28L25 12H20L16 26H9L13 12H5Z"/>
+</svg>
