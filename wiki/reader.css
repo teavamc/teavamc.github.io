@@ -94,3 +94,35 @@ article > :last-child{margin-block-end:0}
 }
 .nav-short{display:none}
 @media(max-width:30rem){.nav-full{display:none}.nav-short{display:inline}.top-nav{gap:clamp(.5rem,2.65vw,.9rem)}}
+
+/* Search stays available even when the mobile index is collapsed. */
+#open-search,#search button{color:var(--ink);cursor:pointer;border:0;background:none;font:inherit}
+#open-search:not([hidden]){display:flex;align-items:center;gap:.5rem;justify-self:end;padding:.5rem .7rem;font-size:.87rem;border:1px solid var(--rule);border-radius:.5rem}
+#open-search kbd{font: .72rem ui-monospace,monospace;color:var(--muted);margin-left:.55rem}
+#open-search:hover,#search button:hover,#matches a:hover,#matches a:focus{background:var(--wash)}
+#search{width:min(39rem,94vw);margin:10dvh auto auto;padding:0;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:.85rem;box-shadow:0 16px 72px #0002}
+#search[open]{display:flex;flex-direction:column;max-height:78dvh}
+#search::backdrop{background:#1117}
+body:has(#search[open]){overflow:hidden}
+.search-bar,.scopes{display:flex;align-items:center;gap:.5rem;padding:.75rem 1rem 0}
+.search-bar{border-bottom:1px solid var(--rule);padding-block:.65rem}
+.search-bar input{min-width:0;flex:1;background:transparent;color:inherit;font:inherit;border:0;padding:.6rem .25rem}
+.search-bar input:focus{outline:none}
+.search-bar:focus-within{border-color:var(--ink)}
+#search .search-bar button{font-size:.88rem;padding:.6rem;border-radius:.4rem}
+#search .scopes button{border-radius:2rem;font-size:.85rem;padding:.5rem .8rem}
+#search .scopes [aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#search-status{font-size:.8rem;color:var(--muted);padding:.75rem 1.25rem;margin:0}
+#matches{overflow:auto;overscroll-behavior:contain}
+#matches a{display:grid;gap:.25rem;padding:.85rem 1.25rem;text-decoration:none;border-top:1px solid var(--rule);overflow-wrap:anywhere;line-height:1.45;outline-offset:-3px}
+#matches small,#matches span{color:var(--muted);font-size:.84rem}
+#matches strong{font-weight:600}
+#matches mark{background:transparent;color:var(--ink);text-decoration:underline;text-underline-offset:.15em}
+@media(max-width:60rem){#open-search kbd{display:none}}
+@media(max-width:44rem){
+  .top{grid-template-columns:1fr auto}
+  #open-search{grid-column:2;grid-row:1}
+  #search{margin-top:3dvh}
+  #search[open]{max-height:92dvh}
+  .scopes{gap:.15rem;padding-inline:.55rem}
+}

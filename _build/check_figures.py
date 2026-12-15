@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+from check_search import verify_search
 
 root = Path(__file__).resolve().parents[1]
 
@@ -94,6 +95,7 @@ def verify_build(browser):
         thread.start()
         try:
             verify(browser, f'http://127.0.0.1:{server.server_port}')
+            verify_search(browser, f'http://127.0.0.1:{server.server_port}')
         finally:
             server.shutdown()
             thread.join()

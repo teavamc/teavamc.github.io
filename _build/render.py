@@ -30,6 +30,7 @@ SLUGS = {
     'agent-infra-localmcp': 'localmcp-java-reflection-spring-ai',
 }
 records = []
+search_entries = []
 SECTIONS = {
     'notes': ('Research-Notes', 'Research Notes', 'All notes'),
     'contributions': ('Home', 'Open Source Contributions', 'All contributions'),
@@ -143,7 +144,7 @@ def serve(req):
         if name.endswith('/') and name[:-1] in SECTIONS:
             body = reader(name[:-1])
             req.fulfill(body=body,content_type='text/html')
-        elif name == 'wiki/outline.js':
+        elif name in ('wiki/outline.js', 'wiki/search.js'):
             # Apply interactive enhancements only in the visitor's browser.
             req.fulfill(body='', content_type='application/javascript')
         elif name in ('wiki/reader.js','wiki/markdown-it.min.js','index.html','wiki/reader.css','fonts/type.css','fonts/space-grotesk.woff2','fonts/dm-sans.woff2'):
@@ -181,6 +182,7 @@ def pages(page, section, root, logo):
             index:document.querySelector('#index').innerHTML, content:article.innerHTML,
             context:document.querySelector('#context').textContent, title:article.querySelector('h1').textContent,
             label:group?.querySelector('a').textContent, number:current.querySelector('.pr-number')?.textContent,
+            text:article.innerText,
             story:!!current.closest('li'), intro:paragraphs.find(s=>s.length>60 && !s.includes(' · '))};
         }""",urls)
         for src in result['figures']:
@@ -190,6 +192,8 @@ def pages(page, section, root, logo):
             label += ' #'+result['number']
         dates = None
         if result['story']:
+            search_entries.append(dict(section=section, url=path, title=result['title'], project=label,
+                                       text=' '.join(result['text'].split())))
             history = git('log','--format=%cI','--',source_id+'.md').splitlines()
             dates = history[-1],history[0]
         desc = DESC.get(source_id) or (result['intro'] or result['title'])[:160]
@@ -247,6 +251,7 @@ with sync_playwright() as pw:
     for section, (root, _, _) in SECTIONS.items():
         pages(page, section, root, logo)
     page.close()
+    (ROOT/'search.json').write_text(json.dumps(search_entries, ensure_ascii=False, indent=2)+'\n')
     verify_build(browser)
     browser.close()
 feeds()
