@@ -4,48 +4,36 @@
   const stage = room.querySelector('.cat-stage');
   const actor = room.querySelector('#cat-actor');
   const facing = room.querySelector('#cat-facing');
-  const props = [...room.querySelectorAll('.cat-prop')];
   const frames = [...room.querySelectorAll('[data-pose]')];
   const sound = room.querySelector('#cat-sound');
   const button = room.querySelector('.cat-toggle');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const ground = 224;
-  const roomX = [144,306,458,563,675];
-  let centers, route, span, previous = 0, clock = 0, raf = 0, pose = '';
+  const shadow = room.querySelector('#cat-shadow');
+  const roomXY = [[173,250],[367,216],[652,205],[795,253],[953,269]];
+  let route, span, previous = 0, clock = 0, raf = 0, pose = '';
   let playing = !motion.matches;
   const smooth = x => x*x*(3-2*x);
   function layout() {
-    centers = roomX;
-    props.forEach((prop,i) => prop.setAttribute('transform','translate('+centers[i]+' '+ground+') scale(.85)'));
-    const [bed, tree, pan, water, food]=centers;
-    const frames = [
-      [bed+43,0,.8,'sit'],
-      [tree-39,0,1.25,'run'],
-      [tree+34,44,.62,'jump',11],
-      [tree-28,78,.56,'jump',14],
-      [tree+24,116,.67,'jump',12],
-      [tree+24,116,2.3,'sit'],
-      [tree+41,43,.64,'jump',13],
-      [tree+63,0,.53,'jump',7],
-      [pan-34,0,1,'walk'],
-      [pan-34,0,.83,'sit'],
-      [water-35,0,1.24,'run'],
-      [water-35,0,2.05,'drink'],
-      [food-38,0,1.13,'walk'],
-      [food-38,0,1.8,'eat'],
-      [tree+54,0,2.25,'run'],
-      [bed+16,0,1.55,'walk'],
-      [bed+16,0,4.6,'sleep'],
-      [bed+43,0,.73,'walk']
+    const [[bx,by],[tx,ty],[lx,ly],[wx,wy],[fx,fy]]=roomXY;
+    const frames=[
+      [bx+53,by,0,1.2,'sit'], [tx-56,ty+12,0,1.3,'run'],
+      [tx+43,ty,39,.63,'jump',14], [tx-35,ty,80,.54,'jump',14],
+      [tx+21,ty,129,.66,'jump',15], [tx+21,ty,129,2.4,'sit'],
+      [tx+54,ty,43,.66,'jump',13], [tx+58,ty+31,0,.54,'jump',10],
+      [lx-76,ly+24,0,1.6,'walk'], [lx-76,ly+24,0,.8,'sit'],
+      [wx-44,wy,0,1.4,'run'], [wx-44,wy,0,2.1,'drink'],
+      [fx-46,fy,0,1.05,'walk'], [fx-46,fy,0,1.85,'eat'],
+      [tx+48,263,0,2.6,'run'], [bx+18,by,0,1.45,'walk'],
+      [bx+18,by,0,4.5,'sleep'], [bx+53,by,0,.7,'walk']
     ];
-    route = [];
+    route=[];
     span=0;
-    let from = [bed+43,0];
-    let dir = 1;
-    for(const [x,h,seconds,action,arc=0] of frames){
+    let from=[bx+53,0,by];
+    let dir=1;
+    for(const [x,y,h,seconds,action,arc=0] of frames){
       if (Math.abs(x-from[0])>1) dir=x>from[0]?1:-1;
-      route.push({from,x,h,start:span,end:span+seconds,action,arc,dir});
-      span+=seconds;from=[x,h];
+      route.push({from,x,y,h,start:span,end:span+seconds,action,arc,dir});
+      span+=seconds;from=[x,h,y];
     }
     paint();
   }
@@ -57,11 +45,13 @@
     const pace=p.action==='jump'?f:smooth(f);
     const x=p.from[0]+(p.x-p.from[0])*pace;
     const lift=p.from[1]+(p.h-p.from[1])*pace+Math.sin(f*Math.PI)*p.arc;
+    const ground=p.from[2]+(p.y-p.from[2])*pace;
     const walk=p.action==='walk'||p.action==='run';
     const foot=Math.floor(clock/(p.action==='run'?105:165))%2;
     const bob=walk&&p.x!==p.from[0]?foot*1.8:0;
-    const next=p.action==='sleep'?'sleep':(p.action==='drink'||p.action==='eat')?(foot?'low':'sit'):p.action==='sit'?'sit':p.action==='walk'?(foot?'walk':'run1'):(foot?'run1':'run2');
+    const next=p.action==='sleep'?'sleep':(p.action==='drink'||p.action==='eat')?(foot?'low':'sit'):p.action==='sit'?(clock%2700>2510?'sitBlink':'sit'):p.action==='walk'?(foot?'walk':'run1'):(foot?'run1':'run2');
     actor.setAttribute('transform','translate('+x.toFixed(2)+' '+(ground-lift-bob).toFixed(2)+')');
+    shadow.setAttribute('cx',x.toFixed(2));shadow.setAttribute('cy',(ground+1).toFixed(2));shadow.setAttribute('opacity',(1-lift/180).toFixed(2));
     actor.dataset.action=p.action;
     facing.setAttribute('transform','scale('+p.dir+' 1)');
     if(pose!==next){pose=next;frames.forEach(frame=>frame.style.display=frame.dataset.pose===pose?'':'none');}
