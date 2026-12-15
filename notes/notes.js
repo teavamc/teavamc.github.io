@@ -40,7 +40,7 @@
     }
     for (const img of article.querySelectorAll('img:only-child')) {
       // Reserve space for diagrams named with their pixel dimensions before lazy loading.
-      const size = img.src.match(/-(\d+)x(\d+)\.png$/);
+      const size = img.src.match(/-(\d+)x(\d+)\.(?:png|svg)$/);
       if (size) { img.width = Number(size[1]); img.height = Number(size[2]); }
       if (img.closest('a')) continue;
       const a = document.createElement('a');
