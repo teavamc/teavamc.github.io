@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>TEAVAMC</title>
+<title>Teavamc · Agent Infrastructure Engineer</title>
+<meta name="description" content="I build infrastructure for AI agents. My research notes and open source contributions cover agent runtimes, tool calling, sandboxes, and distributed systems.">
 <style>
 :root{color-scheme:light dark;--paper:#fcfcfb;--ink:#161616;--rule:#dededb;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 @media(prefers-color-scheme:dark){:root{--paper:#151515;--ink:#f1f1ee;--rule:#3d3d3a}}
@@ -31,12 +32,33 @@ h1{margin:0;line-height:1;width:min(76vw,98rem)}
 
 .nav-short{display:none}
 @media(max-width:30rem){.nav-full{display:none}.nav-short{display:inline}.top-nav{gap:clamp(.5rem,2.65vw,.9rem)}}
+
+:root{--secondary:#575757}
+@media(prefers-color-scheme:dark){:root{--secondary:#bcbcb9}}
+h1{max-width:64rem}
+.bio{text-align:center;margin:clamp(1.5rem,3vw,3rem) auto 0}
+.bio h2{font-size:clamp(1.6rem,3vw,2.6rem);letter-spacing:-.04em;line-height:1.16;margin:0;text-wrap:balance}
+.bio p{max-width:43rem;color:var(--secondary);font-size:clamp(1rem,1.3vw,1.125rem);line-height:1.65;margin:1rem auto 0;text-wrap:balance}
+.work{width:min(100%,60rem);display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5rem);margin-top:clamp(2.6rem,5vw,4.5rem)}
+.work h2{font-size:1.12rem;letter-spacing:-.02em;margin:0;border-bottom:1px solid var(--ink)}
+.work a{display:block;color:inherit;text-decoration:none;padding:.95rem 0;line-height:1.45}
+.work h2 a{display:flex;align-items:center;justify-content:space-between}
+.work a:hover{text-decoration:underline;text-underline-offset:.21em}
+.work h2 span{font-weight:400}
+.work ul{list-style:none;margin:0;padding:0}
+.work li{border-bottom:1px solid var(--rule)}
+.work small{display:block;font:500 .76rem/1.55 ui-monospace,Consolas,monospace;color:var(--secondary);margin-bottom:.25rem}
+@media(max-width:44rem){
+  main{padding:clamp(2.5rem,8vw,4rem) 1.25rem 3rem}
+  .bio{max-width:34rem}
+  .work{max-width:34rem;grid-template-columns:1fr;gap:1.6rem;margin-top:1.6rem}
+}
 </style>
 </head>
 <body>
 <header class="top">
 <nav class="top-nav" aria-label="Site navigation">
-<a href="https://github.com/teavamc">GitHub Profile <span aria-hidden="true">↗</span></a>
+<a href="https://github.com/teavamc">GitHub Profile <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 10L10 2M3 2H10V9" fill="none" stroke="currentColor" stroke-width="1.25"/></svg></a>
 <a href="/" aria-current="page">Home</a>
 <a href="/contributions/" aria-label="Open Source Contributions"><span class="nav-full">Open Source Contributions</span><span class="nav-short" aria-hidden="true">Contributions</span></a>
 <a href="/notes/" aria-label="Research Notes"><span class="nav-full">Research Notes</span><span class="nav-short" aria-hidden="true">Notes</span></a>
@@ -77,6 +99,26 @@ h1{margin:0;line-height:1;width:min(76vw,98rem)}
 <g class="word-column" data-column="31"><text class="tone-0" x="1348.51" y="56.16" style="font-size:23px" textLength="94.99" lengthAdjust="spacingAndGlyphs">HARNESS</text><text class="tone-0" x="1403.58" y="268.60" style="font-size:23px" textLength="67.85" lengthAdjust="spacingAndGlyphs">WAVES</text><text class="tone-2" x="1407.28" y="287.82" style="font-size:17px" textLength="50.15" lengthAdjust="spacingAndGlyphs">LUMEN</text></g>
 <g class="word-column" data-column="32"><text class="tone-2" x="1389.51" y="33.72" style="font-size:11px" textLength="12.98" lengthAdjust="spacingAndGlyphs">IP</text><text class="tone-2" x="1437.37" y="75.82" style="font-size:17px" textLength="30.09" lengthAdjust="spacingAndGlyphs">PRD</text><text class="tone-2" x="1407.83" y="93.26" style="font-size:13px" textLength="15.34" lengthAdjust="spacingAndGlyphs">AS</text></g>
 </g></svg></button></h1>
+<section class="bio" aria-labelledby="role">
+<h2 id="role">Agent Infrastructure Engineer</h2>
+<p>I’m Teavamc. I build runtimes and tools for AI agents. I contribute to open source and write about how agents use context, run code in sandboxes, and pick up where they left off.</p>
+</section>
+<div class="work">
+<section>
+<h2><a href="/notes/">Research Notes <span aria-hidden="true">→</span></a></h2>
+<ul>
+<li><a href="/notes/?page=agent-infra-opensandbox"><small>Runtimes &amp; sandboxes</small>OpenSandbox Architecture and Internals</a></li>
+<li><a href="/notes/?page=agent-infra-localmcp"><small>Tool calling &amp; agent harnesses</small>Building LocalMCP with Java Reflection and Spring AI</a></li>
+</ul>
+</section>
+<section>
+<h2><a href="/contributions/">Open Source Contributions <span aria-hidden="true">→</span></a></h2>
+<ul>
+<li><a href="/contributions/?page=spring-ai-PR-7625"><small>Spring AI · #7625</small>Why the model never saw a tool call limit error</a></li>
+<li><a href="/contributions/?page=dubbo-PR-16721"><small>Apache Dubbo · #16721</small>When a successful Triple request lost its trace</a></li>
+</ul>
+</section>
+</div>
 </main>
 <script>
 (() => {
