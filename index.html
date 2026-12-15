@@ -21,9 +21,9 @@ main{display:grid;justify-items:center;align-content:start;padding:clamp(1.9rem,
 h1{margin:0;line-height:1;width:min(76vw,98rem)}
 .mark{display:block;width:100%;border:0;background:none;color:inherit;padding:0;margin:0;cursor:pointer}
 .mark:disabled{cursor:default;opacity:1}
-.type-logo{display:block;width:100%;height:auto;overflow:hidden}
-.word-column{translate:0 var(--lift,0px);transition:translate .22s cubic-bezier(.22,.72,.22,1)}
-.word-column text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:22px;font-weight:900;stroke:var(--tone);stroke-width:.55px;stroke-linejoin:round;font-variant-ligatures:none;fill:var(--tone);fill:color-mix(in srgb,var(--tone),var(--ink) var(--charge,0%));transition:fill .24s ease}
+.type-logo{display:block;width:100%;height:auto;overflow:visible}
+.letter{translate:0 var(--lift,0px);opacity:var(--shade,1)}
+.word-column text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:22px;font-weight:900;stroke:var(--tone);stroke-width:.55px;stroke-linejoin:round;font-variant-ligatures:none;fill:var(--tone);fill:color-mix(in srgb,var(--tone),var(--ink) var(--charge,0%))}
 .tone-0{--tone:#111}.tone-1{--tone:#252525}.tone-2{--tone:#444}.tone-3{--tone:#606060}
 @media(prefers-color-scheme:dark){.tone-0{--tone:#f3f3f1}.tone-1{--tone:#dfdfdd}.tone-2{--tone:#b6b6b3}.tone-3{--tone:#969693}}
 .mark:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
@@ -64,6 +64,7 @@ h1{max-width:64rem}
 <main>
 <h1><button class="mark" type="button" aria-label="TEAVAMC" disabled><svg class="type-logo" viewBox="0 0 1613 296" aria-hidden="true" focusable="false">
 <g transform="matrix(1 0 -.13 1 40 8)">
+<g class="letter" data-center="121">
 <g class="word-column" data-column="0">
   <text class="tone-1" x="0.00" y="17.5" textLength="42.82" lengthAdjust="spacingAndGlyphs">MOON</text>
   <text class="tone-0" x="0.00" y="37.5" textLength="52.22" lengthAdjust="spacingAndGlyphs">TRACE</text>
@@ -106,6 +107,8 @@ h1{max-width:64rem}
 <g class="word-column" data-column="4">
   <text class="tone-3" x="157.18" y="17.5" textLength="42.82" lengthAdjust="spacingAndGlyphs">MIMO</text>
 </g>
+</g>
+<g class="letter" data-center="355">
 <g class="word-column" data-column="5">
   <text class="tone-0" x="234.00" y="137.5" textLength="53.67" lengthAdjust="spacingAndGlyphs">TOKEN</text>
   <text class="tone-2" x="234.00" y="157.5" textLength="53.67" lengthAdjust="spacingAndGlyphs">INFRA</text>
@@ -146,6 +149,8 @@ h1{max-width:64rem}
   <text class="tone-1" x="371.33" y="257.5" textLength="62.67" lengthAdjust="spacingAndGlyphs">RASTER</text>
   <text class="tone-2" x="371.33" y="277.5" textLength="62.67" lengthAdjust="spacingAndGlyphs">ASPECT</text>
 </g>
+</g>
+<g class="letter" data-center="581">
 <g class="word-column" data-column="11">
   <text class="tone-1" x="498.00" y="97.5" textLength="55.00" lengthAdjust="spacingAndGlyphs">PULSE</text>
   <text class="tone-0" x="494.00" y="117.5" textLength="55.00" lengthAdjust="spacingAndGlyphs">MACRO</text>
@@ -183,6 +188,8 @@ h1{max-width:64rem}
   <text class="tone-1" x="595.00" y="257.5" textLength="60.00" lengthAdjust="spacingAndGlyphs">SIGNAL</text>
   <text class="tone-1" x="600.00" y="277.5" textLength="60.00" lengthAdjust="spacingAndGlyphs">RETINA</text>
 </g>
+</g>
+<g class="letter" data-center="796">
 <g class="word-column" data-column="15">
   <text class="tone-0" x="675.00" y="17.5" textLength="20.80" lengthAdjust="spacingAndGlyphs">CE</text>
   <text class="tone-2" x="679.00" y="37.5" textLength="20.80" lengthAdjust="spacingAndGlyphs">WD</text>
@@ -240,6 +247,8 @@ h1{max-width:64rem}
   <text class="tone-1" x="838.20" y="97.5" textLength="20.80" lengthAdjust="spacingAndGlyphs">KV</text>
   <text class="tone-2" x="823.80" y="117.5" textLength="31.20" lengthAdjust="spacingAndGlyphs">TCP</text>
 </g>
+</g>
+<g class="letter" data-center="1011">
 <g class="word-column" data-column="20">
   <text class="tone-0" x="895.00" y="257.5" textLength="32.40" lengthAdjust="spacingAndGlyphs">PRD</text>
   <text class="tone-0" x="890.00" y="277.5" textLength="21.60" lengthAdjust="spacingAndGlyphs">IO</text>
@@ -282,6 +291,8 @@ h1{max-width:64rem}
   <text class="tone-0" x="1052.60" y="257.5" textLength="32.40" lengthAdjust="spacingAndGlyphs">WSL</text>
   <text class="tone-0" x="1030.00" y="277.5" textLength="60.00" lengthAdjust="spacingAndGlyphs">BUDGET</text>
 </g>
+</g>
+<g class="letter" data-center="1241">
 <g class="word-column" data-column="26">
   <text class="tone-0" x="1120.00" y="17.5" textLength="55.00" lengthAdjust="spacingAndGlyphs">AGENT</text>
   <text class="tone-0" x="1120.00" y="37.5" textLength="65.00" lengthAdjust="spacingAndGlyphs">CLIENT</text>
@@ -324,6 +335,8 @@ h1{max-width:64rem}
   <text class="tone-2" x="1269.00" y="257.5" textLength="51.00" lengthAdjust="spacingAndGlyphs">AUDIO</text>
   <text class="tone-2" x="1269.00" y="277.5" textLength="51.00" lengthAdjust="spacingAndGlyphs">CACHE</text>
 </g>
+</g>
+<g class="letter" data-center="1489">
 <g class="word-column" data-column="31">
   <text class="tone-0" x="1368.00" y="57.5" textLength="62.67" lengthAdjust="spacingAndGlyphs">TENSOR</text>
   <text class="tone-2" x="1369.00" y="77.5" textLength="60.00" lengthAdjust="spacingAndGlyphs">SCOPES</text>
@@ -360,6 +373,7 @@ h1{max-width:64rem}
   <text class="tone-0" x="1536.80" y="77.5" textLength="31.20" lengthAdjust="spacingAndGlyphs">ISO</text>
   <text class="tone-0" x="1536.80" y="217.5" textLength="31.20" lengthAdjust="spacingAndGlyphs">LUT</text>
 </g>
+</g>
 </g></svg></button></h1>
 <p class="tagline">Read the source. Share the findings.</p>
 <div class="work">
@@ -385,7 +399,10 @@ h1{max-width:64rem}
   const svg = mark.querySelector('svg');
   const columns = [...mark.querySelectorAll('.word-column')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let current = [], queued = 0, cursorX;
+  let current = [], queued = 0, previous = 0, cursor = null;
+  const wave = [...svg.querySelectorAll('.letter')].map(letter => ({
+    letter, x:Number(letter.dataset.center), height:0, speed:0
+  }));
   function stop() {
     for (const animation of current) animation.cancel();
     current = [];
@@ -400,23 +417,50 @@ h1{max-width:64rem}
   }
   function clearWave() {
     cancelAnimationFrame(queued);
-    queued = 0;
-    for (const column of columns) {
-      column.style.removeProperty('--lift');
-      column.style.removeProperty('--charge');
+    queued = previous = 0;
+    cursor = null;
+    for (const state of wave) {
+      state.height = state.speed = 0;
+      state.letter.removeAttribute('style');
     }
   }
-  function sweep() {
+  function schedule() {
+    if (!queued) queued = requestAnimationFrame(sweep);
+  }
+  function sweep(now) {
     queued = 0;
-    if (reduced.matches) return;
-    const box = svg.getBoundingClientRect();
-    const center = (cursorX - box.left) * svg.viewBox.baseVal.width / box.width;
-    for (const column of columns) {
-      const dx = Math.abs(center - (Number(column.dataset.column) + .5)*44);
-      const p = Math.max(0,1-dx/220);
-      column.style.setProperty('--lift', (-4 * p * p).toFixed(2) + 'px');
-      column.style.setProperty('--charge', (p * 82).toFixed(0) + '%');
+    const dt = previous ? Math.min(0.04,(now - previous) / 1000) : 1/60;
+    previous = now;
+    let moving = false;
+    for (const state of wave) {
+      // A crest under the pointer with a shallow trough on either side.
+      const d = cursor === null ? 5 : Math.min(5, Math.abs(cursor - state.x) / 167);
+      const target = d >= 4 ? 0 : (1 - 1.02*d*d) * Math.exp(-.5*d*d);
+      if (state.height === target && !state.speed) continue;
+      // Integrate a damped spring in small steps, independent of display refresh rate.
+      const steps = Math.ceil(dt * 120);
+      for (let i = 0; i < steps; i++) {
+        state.speed += (630 * (target - state.height) - 25 * state.speed) * dt / steps;
+        state.height += state.speed * dt / steps;
+      }
+      if (Math.abs(target - state.height) < .001 && Math.abs(state.speed) < .025) {
+        state.height = target;
+        state.speed = 0;
+      } else moving = true;
+      const h = state.height;
+      const lift = (-34 * h).toFixed(2);
+      const charge = Math.min(100,Math.max(0,h * 135)).toFixed(0);
+      const shade = Math.min(1,Math.max(.45,1 + .88 * h)).toFixed(3);
+      state.letter.style.cssText = `--lift:${lift}px;--charge:${charge}%;--shade:${shade}`;
     }
+    if (moving) schedule();
+    else if (cursor === null) clearWave();
+    else previous = 0;
+  }
+  function release() {
+    if (cursor === null) return;
+    cursor = null;
+    schedule();
   }
   function sync() {
     stop();
@@ -426,10 +470,14 @@ h1{max-width:64rem}
   }
   mark.addEventListener('pointermove', event => {
     if (reduced.matches || event.pointerType !== 'mouse') return;
-    cursorX = event.clientX;
-    if (!queued) queued = requestAnimationFrame(sweep);
+    const box = svg.getBoundingClientRect();
+    const x = (event.clientX - box.left) * svg.viewBox.baseVal.width / box.width;
+    cursor = Math.max(wave[0].x, Math.min(wave[wave.length - 1].x, x));
+    schedule();
   }, {passive:true});
-  mark.addEventListener('pointerleave', clearWave);
+  mark.addEventListener('pointerleave', release);
+  mark.addEventListener('pointercancel', release);
+  window.addEventListener('blur', release);
   mark.addEventListener('click', play);
   reduced.addEventListener('change', sync);
   sync();
