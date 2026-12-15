@@ -197,4 +197,37 @@
       showFallback(selected());
     }
   })();
+
+  // Show the verified wiki commit time first. GitHub's public activity feed
+  // may lag; it can only advance, never clear or roll back the visible date.
+  (async function refreshWikiTime() {
+    const time = document.querySelector('#wiki-updated');
+    if (!time) return;
+    try {
+      const response = await fetch('https://api.github.com/repos/teavamc/bugfix-reports/events?per_page=30', {
+        credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(4500)
+      });
+      if (!response.ok) return;
+      const events = await response.json();
+      if (!Array.isArray(events)) return;
+      const shown = Date.parse(time.dateTime);
+      const newest = events.reduce((latest,event) => {
+        const pages = event?.payload?.pages;
+        if (event?.type !== 'GollumEvent' || !Array.isArray(pages) || !pages.length ||
+            pages.some(page => page.sha === time.dataset.revision)) return latest;
+        const stamp = Date.parse(event.created_at);
+        return Number.isFinite(stamp) && stamp <= Date.now() && stamp > latest ? stamp : latest;
+      }, shown);
+      if (newest <= shown) return;
+      const parts = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Shanghai', month: 'short', day: 'numeric',
+        hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+      }).formatToParts(newest);
+      const part = name => parts.find(p => p.type === name).value;
+      time.textContent = part('month') + ' ' + part('day') + ', ' + part('hour') + ':' + part('minute');
+      time.dateTime = new Date(newest).toISOString();
+    } catch {
+      // Keep the verified snapshot if the unauthenticated API is unavailable.
+    }
+  })();
 })();
