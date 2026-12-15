@@ -53,3 +53,6 @@ td,th{text-align:left;vertical-align:top;padding:.45rem .65rem;border-bottom:1px
 .pane,article [id]{scroll-margin-top:1rem}
 #index{padding-bottom:.45rem}
 }
+
+.nav-short{display:none}
+@media(max-width:30rem){.nav-full{display:none}.nav-short{display:inline}.top-nav{gap:clamp(.5rem,2.65vw,.9rem)}}

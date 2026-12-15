@@ -28,6 +28,9 @@ h1{margin:0;line-height:1;width:min(76vw,98rem)}
 .mark:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 @media(max-width:44rem){h1{width:min(100%,89vw)}main{padding-top:clamp(4rem,15vh,7rem)} .top{min-height:auto;padding:0 .75rem}.top-nav{max-width:100%;gap:clamp(.55rem,3vw,1.3rem);font-size:.82rem;overflow:auto}.top-nav a{min-height:2.6rem;flex:none}}
 
+
+.nav-short{display:none}
+@media(max-width:30rem){.nav-full{display:none}.nav-short{display:inline}.top-nav{gap:clamp(.5rem,2.65vw,.9rem)}}
 </style>
 </head>
 <body>
@@ -35,7 +38,8 @@ h1{margin:0;line-height:1;width:min(76vw,98rem)}
 <nav class="top-nav" aria-label="Site navigation">
 <a href="https://github.com/teavamc">GitHub Profile <span aria-hidden="true">↗</span></a>
 <a href="/" aria-current="page">Home</a>
-<a href="/wiki/">Open Source Contributions</a>
+<a href="/wiki/" aria-label="Open Source Contributions"><span class="nav-full">Open Source Contributions</span><span class="nav-short" aria-hidden="true">Contributions</span></a>
+<a href="/notes/" aria-label="Research Notes"><span class="nav-full">Research Notes</span><span class="nav-short" aria-hidden="true">Notes</span></a>
 </nav>
 </header>
 <main>

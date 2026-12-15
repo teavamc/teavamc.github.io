@@ -1,7 +1,10 @@
 (() => {
   'use strict';
-  const wiki = new URL('https://github.com/teavamc/bugfix-reports/wiki');
-  const raw = 'https://raw.githubusercontent.com/wiki/teavamc/bugfix-reports/';
+  const wiki = new URL('https://github.com/teavamc/engineering-notes/wiki');
+  const root = document.body.dataset.wikiRoot || 'Home';
+  const sectionTitle = document.body.dataset.wikiTitle || 'Open Source Contributions';
+  const indexLabel = document.body.dataset.wikiIndexLabel || 'All contributions';
+  const raw = 'https://raw.githubusercontent.com/wiki/teavamc/engineering-notes/';
   const slugPattern = /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,100}$/;
   const engine = typeof window.markdownit === 'function' ? window.markdownit({html:false}) : null;
   const index = document.querySelector('#index');
@@ -13,14 +16,15 @@
   const mobile = matchMedia('(max-width: 44rem)');
   const routes = new Map();
   let revision = 0;
-  const byId = id => new URL(id === 'Home' ? wiki.href : wiki.href + '/' + id);
+  const byId = id => new URL(id === 'Home' && root === 'Home' ? wiki.href : wiki.href + '/' + (id === 'Home' ? root : id));
   function wikiId(href) {
     let url;
     try { url = new URL(href, wiki.href + '/'); } catch { return null; }
     if (url.origin !== wiki.origin) return null;
-    if (url.pathname === wiki.pathname || url.pathname === wiki.pathname + '/') return 'Home';
+    if (url.pathname === wiki.pathname || url.pathname === wiki.pathname + '/') return root === 'Home' ? 'Home' : null;
     if (!url.pathname.startsWith(wiki.pathname + '/')) return null;
     const id = url.pathname.slice(wiki.pathname.length + 1);
+    if (id === root) return 'Home';
     return slugPattern.test(id) ? id : null;
   }
   function routeHref(id, hash = '') {
@@ -31,16 +35,35 @@
   }
   async function markdown(id) {
     if (id !== 'Home' && !slugPattern.test(id)) throw new Error('Invalid page');
-    const response = await fetch(raw + id + '.md', {
+    const response = await fetch(raw + (id === 'Home' ? root : id) + '.md', {
       cache: 'no-cache', credentials: 'omit', signal: AbortSignal.timeout(12000)
     });
     if (!response.ok) throw new Error('Wiki request failed');
     return response.text();
   }
+  // The native Wiki still contains links written before the repository rename.
+  function canonicalLink(value) {
+    let link;
+    try { link = new URL(value); } catch { return value; }
+    const old = link.origin === wiki.origin ? '/teavamc/bugfix-reports' :
+      link.origin === 'https://raw.githubusercontent.com' ?
+      (link.pathname.startsWith('/wiki/') ? '/wiki/teavamc/bugfix-reports' : '/teavamc/bugfix-reports') : '';
+    if (old && (link.pathname === old || link.pathname.startsWith(old + '/'))) {
+      link.pathname = old.slice(0, -'bugfix-reports'.length) + 'engineering-notes' + link.pathname.slice(old.length);
+      return link.href;
+    }
+    return value;
+  }
   function parsed(text) {
     if (!engine) throw new Error('Markdown renderer unavailable');
     const fragment = document.createElement('template');
     fragment.innerHTML = engine.render(text);
+    for (const node of fragment.content.querySelectorAll('a[href], img[src]')) {
+      const attr = node.tagName === 'A' ? 'href' : 'src';
+      const value = node.getAttribute(attr);
+      const moved = canonicalLink(value);
+      if (moved !== value) node.setAttribute(attr, moved);
+    }
     return fragment.content;
   }
   function navLink(id, label, number = '') {
@@ -65,7 +88,7 @@
   function buildIndex(home) {
     const out = document.createDocumentFragment();
     routes.set('Home', {label:'Index', group:'Index'});
-    out.append(navLink('Home', 'All contributions'));
+    out.append(navLink('Home', indexLabel));
     for (const heading of home.querySelectorAll('h2')) {
       const project = heading.querySelector('a[href]');
       const id = project && wikiId(project.getAttribute('href'));
@@ -94,7 +117,7 @@
       if (list.children.length) group.append(list);
       out.append(group);
     }
-    if (routes.size < 2) throw new Error('Wiki index not found');
+    if (root === 'Home' && routes.size < 2) throw new Error('Wiki index not found');
     index.replaceChildren(out);
   }
   function decorate(fragment, id) {
@@ -110,7 +133,7 @@
       if (href.startsWith('#')) continue;
       const target = wikiId(href);
       if (target && routes.has(target)) {
-        const hash = new URL(href, byId(id)).hash;
+        const hash = new URL(href, wiki.href + '/').hash;
         link.href = routeHref(target, hash);
         link.dataset.page = target;
       } else if (!/^[a-z][a-z0-9+.-]*:/i.test(href)) {
@@ -133,7 +156,7 @@
   }
   function showFallback(id) {
     const h = document.createElement('h1');
-    h.textContent = routes.get(id)?.label || 'Open Source Contributions';
+    h.textContent = routes.get(id)?.label || sectionTitle;
     const p = document.createElement('p');
     p.textContent = 'The reader could not load this page. ';
     const a = document.createElement('a');
@@ -204,7 +227,7 @@
     const time = document.querySelector('#wiki-updated');
     if (!time) return;
     try {
-      const response = await fetch('https://api.github.com/repos/teavamc/bugfix-reports/events?per_page=30', {
+      const response = await fetch('https://api.github.com/repos/teavamc/engineering-notes/events?per_page=30', {
         credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(4500)
       });
       if (!response.ok) return;
