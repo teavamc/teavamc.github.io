@@ -7,6 +7,14 @@
     <description>Agent infrastructure research and open source contributions.</description>
     <language>en</language>
     <item>
+      <title>Snapshot Recovery and Retry Eligibility in OpenSandbox</title>
+      <link>https://teavamc.github.io/notes/opensandbox-snapshot-recovery/</link>
+      <guid>https://teavamc.github.io/notes/opensandbox-snapshot-recovery/</guid>
+      <description>How a transient SQLite lock removed a snapshot from future recovery scans. State transitions and regression evidence for OpenSandbox PRs #3726 and #3730.</description>
+      <category>Agent Infra</category>
+      <pubDate>Tue, 15 Dec 2026 20:56:22 +0800</pubDate>
+    </item>
+    <item>
       <title>OpenSandbox Architecture and Internals</title>
       <link>https://teavamc.github.io/notes/opensandbox-architecture-and-internals/</link>
       <guid>https://teavamc.github.io/notes/opensandbox-architecture-and-internals/</guid>

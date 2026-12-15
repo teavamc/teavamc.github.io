@@ -48,16 +48,17 @@
 <aside class="aside">
 <details id="menu" open>
 <summary>Index</summary>
-<p class="wiki-updated">Last updated · <time id="wiki-updated" datetime="2026-12-15T19:48:14+08:00" data-revision="478712693d145efd47f24b34e86ae7d0f839bac1">Dec 15, 19:48</time><span class="wiki-time-zone"> UTC+8</span></p>
-<nav aria-label="Wiki index" id="index"><a href="/notes/" data-page="Home" title="All notes">All notes</a><section class="group"><a href="/notes/agent-infra/" data-page="agent-infra" title="Agent Infra" aria-current="page">Agent Infra</a><ul><li><a href="/notes/opensandbox-architecture-and-internals/" data-page="agent-infra-opensandbox" title="OpenSandbox Architecture and Internals">OpenSandbox Architecture and Internals</a></li><li><a href="/notes/localmcp-java-reflection-spring-ai/" data-page="agent-infra-localmcp" title="Building LocalMCP with Java Reflection and Spring AI">Building LocalMCP with Java Reflection and Spring AI</a></li></ul></section></nav>
+<p class="wiki-updated">Last updated · <time id="wiki-updated" datetime="2026-12-15T20:56:22+08:00" data-revision="fabb9fa4cceaea7f98a8a3c3d41124fc3edd42ef">Dec 15, 20:56</time><span class="wiki-time-zone"> UTC+8</span></p>
+<nav aria-label="Wiki index" id="index"><a href="/notes/" data-page="Home" title="All notes">All notes</a><section class="group"><a href="/notes/agent-infra/" data-page="agent-infra" title="Agent Infra" aria-current="page">Agent Infra</a><ul><li><a href="/notes/opensandbox-snapshot-recovery/" data-page="opensandbox-snapshot-recovery" title="Snapshot Recovery and Retry Eligibility in OpenSandbox">Snapshot Recovery and Retry Eligibility in OpenSandbox</a></li><li><a href="/notes/opensandbox-architecture-and-internals/" data-page="agent-infra-opensandbox" title="OpenSandbox Architecture and Internals">OpenSandbox Architecture and Internals</a></li><li><a href="/notes/localmcp-java-reflection-spring-ai/" data-page="agent-infra-localmcp" title="Building LocalMCP with Java Reflection and Spring AI">Building LocalMCP with Java Reflection and Spring AI</a></li></ul></section></nav>
 </details>
 </aside>
 <section class="pane" aria-label="Wiki content" id="content" tabindex="-1">
 <p class="eyebrow" id="context">Wiki / Agent Infra</p>
-<article id="article" aria-busy="false" data-id="agent-infra" data-snapshot="8304d416450a6be15eba44f7a70b7880c3672fb1a623da2b770f68ea70da854d"><h1 id="agent-infra">Agent Infra</h1>
+<article id="article" aria-busy="false" data-id="agent-infra" data-snapshot="d8c427b0d3edf0ad88a1370b9460e6f0567dfca3d190abff668a379b3ad518f3"><h1 id="agent-infra">Agent Infra</h1>
 <p>Notes on how agents discover tools, run tasks, and keep a working environment across requests.</p>
 <h2 id="engineering-notes">Engineering notes</h2>
 <ul>
+<li><a href="/notes/opensandbox-snapshot-recovery/" data-page="opensandbox-snapshot-recovery">Snapshot Recovery and Retry Eligibility in OpenSandbox</a> — How a failed SQLite write could exclude a snapshot from every later scan, with regression tests for two merged fixes.</li>
 <li><a href="/notes/opensandbox-architecture-and-internals/" data-page="agent-infra-opensandbox">OpenSandbox Architecture and Internals</a> — Tracing a Java request through Kubernetes and execd, then comparing sandbox tools with harness delegation in Spring AI.</li>
 <li><a href="/notes/localmcp-java-reflection-spring-ai/" data-page="agent-infra-localmcp">Building LocalMCP with Java Reflection and Spring AI</a> — How I exposed Spring beans as tools and what changed when a second harness needed to call them.</li>
 </ul>

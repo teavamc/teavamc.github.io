@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src https: data:; connect-src https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>Snapshot Recovery and Retry Eligibility in OpenSandbox · Teavamc</title>
+<link rel="canonical" href="https://teavamc.github.io/notes/opensandbox-snapshot-recovery/">
+<link rel="alternate" type="application/rss+xml" title="Engineering Notes" href="/feed.xml">
+<meta name="description" content="How a transient SQLite lock removed a snapshot from future recovery scans. State transitions and regression evidence for OpenSandbox PRs #3726 and #3730.">
+<meta name="author" content="Teavamc">
+<meta property="og:title" content="Snapshot Recovery and Retry Eligibility in OpenSandbox · Teavamc">
+<meta property="og:description" content="How a transient SQLite lock removed a snapshot from future recovery scans. State transitions and regression evidence for OpenSandbox PRs #3726 and #3730.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Teavamc · Engineering Notes">
+<meta property="og:url" content="https://teavamc.github.io/notes/opensandbox-snapshot-recovery/">
+<meta property="og:image" content="https://teavamc.github.io/social/opensandbox-snapshot-recovery.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Agent Infra — Snapshot Recovery and Retry Eligibility in OpenSandbox">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Snapshot Recovery and Retry Eligibility in OpenSandbox · Teavamc">
+<meta name="twitter:description" content="How a transient SQLite lock removed a snapshot from future recovery scans. State transitions and regression evidence for OpenSandbox PRs #3726 and #3730.">
+<meta name="twitter:image" content="https://teavamc.github.io/social/opensandbox-snapshot-recovery.png">
+<meta name="twitter:image:alt" content="Agent Infra — Snapshot Recovery and Retry Eligibility in OpenSandbox">
+<meta property="article:published_time" content="2026-12-15T20:56:22+08:00">
+<meta property="article:modified_time" content="2026-12-15T20:56:22+08:00">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/notes/opensandbox-snapshot-recovery/", "name": "Snapshot Recovery and Retry Eligibility in OpenSandbox", "description": "How a transient SQLite lock removed a snapshot from future recovery scans. State transitions and regression evidence for OpenSandbox PRs #3726 and #3730.", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/opensandbox-snapshot-recovery.png", "inLanguage": "en", "headline": "Snapshot Recovery and Retry Eligibility in OpenSandbox", "mainEntityOfPage": "https://teavamc.github.io/notes/opensandbox-snapshot-recovery/", "datePublished": "2026-12-15T20:56:22+08:00", "dateModified": "2026-12-15T20:56:22+08:00", "articleSection": "Agent Infra"}</script>
+<link rel="stylesheet" href="/wiki/reader.css?v=2f94282111e9">
+<script src="/wiki/markdown-it.min.js" defer></script>
+<script src="/wiki/reader.js?v=7" defer></script>
+<script src="/wiki/outline.js" defer></script>
+<link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/type.css">
+</head>
+<body data-wiki-root="Research-Notes" data-wiki-title="Research Notes" data-wiki-index-label="All notes">
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+<a class="wordmark" href="/" aria-label="TEAVAMC home">TEAVAMC</a>
+<nav class="top-nav" aria-label="Site navigation">
+<a href="https://github.com/teavamc">GitHub Profile <span aria-hidden="true">↗</span></a>
+<a href="/">Home</a>
+<a href="/contributions/" aria-label="Open Source Contributions"><span class="nav-full">Open Source Contributions</span><span class="nav-short" aria-hidden="true">Contributions</span></a>
+<a href="/notes/" aria-current="page" aria-label="Research Notes"><span class="nav-full">Research Notes</span><span class="nav-short" aria-hidden="true">Notes</span></a>
+</nav>
+</header>
+<main class="layout">
+<aside class="aside">
+<details id="menu" open>
+<summary>Index</summary>
+<p class="wiki-updated">Last updated · <time id="wiki-updated" datetime="2026-12-15T20:56:22+08:00" data-revision="fabb9fa4cceaea7f98a8a3c3d41124fc3edd42ef">Dec 15, 20:56</time><span class="wiki-time-zone"> UTC+8</span></p>
+<nav aria-label="Wiki index" id="index"><a href="/notes/" data-page="Home" title="All notes">All notes</a><section class="group"><a href="/notes/agent-infra/" data-page="agent-infra" title="Agent Infra">Agent Infra</a><ul><li><a href="/notes/opensandbox-snapshot-recovery/" data-page="opensandbox-snapshot-recovery" title="Snapshot Recovery and Retry Eligibility in OpenSandbox" aria-current="page">Snapshot Recovery and Retry Eligibility in OpenSandbox</a></li><li><a href="/notes/opensandbox-architecture-and-internals/" data-page="agent-infra-opensandbox" title="OpenSandbox Architecture and Internals">OpenSandbox Architecture and Internals</a></li><li><a href="/notes/localmcp-java-reflection-spring-ai/" data-page="agent-infra-localmcp" title="Building LocalMCP with Java Reflection and Spring AI">Building LocalMCP with Java Reflection and Spring AI</a></li></ul></section></nav>
+</details>
+</aside>
+<section class="pane" aria-label="Wiki content" id="content" tabindex="-1">
+<p class="eyebrow" id="context">Wiki / Agent Infra</p>
+<article id="article" aria-busy="false" data-id="opensandbox-snapshot-recovery" data-snapshot="9b749295d9631025c7e57b3bdde66793decfa9da33f77cde4b009fc39b05ace8"><h1 id="snapshot-recovery-and-retry-eligibility-in-opensandbox">Snapshot Recovery and Retry Eligibility in OpenSandbox</h1>
+<p>I released a SQLite writer lock as soon as it blocked the first update. That gave OpenSandbox just enough time to save the wrong answer.</p>
+<p>The runtime had reported a ready image. On the next recovery pass, I counted <strong>zero calls to inspect that image</strong>. The database was writable again, the service was running, and the recovery loop was doing exactly what its query asked it to do.</p>
+<p>I traced this behavior in <a href="https://github.com/opensandbox-group/OpenSandbox/pull/3726">OpenSandbox #3726</a>. While working with the snapshot repository, I also found that a fresh Python interpreter could fail before it opened a database. I fixed that separately in <a href="https://github.com/opensandbox-group/OpenSandbox/pull/3730">#3730</a>. Both changes merged on December 15, 2026. To check what landed, I replayed the regression tests against each merge and its first parent.</p>
+<h2 id="the-recovery-query-defines-what-can-be-retried">The recovery query defines what can be retried</h2>
+<p>I started at the read side. The <a href="https://github.com/opensandbox-group/OpenSandbox/blob/10daf76c68c7655af08bbac5f97d3817604a364d/server/opensandbox_server/services/snapshot_service.py#L462-L466">unfinished snapshot filters</a> select two sets of rows. Written as a single predicate, they amount to this.</p>
+<pre><code class="language-sql">state IN ('Creating', 'Deleting')
+OR (state = 'Ready' AND reason = 'snapshot_runtime_publishing')
+</code></pre>
+<p>That second clause matters. A snapshot can already be marked <code>Ready</code> while the runtime is still publishing it. The reason keeps it visible to recovery. An ordinary <code>Ready</code> row drops out of the scan. So does every <code>Failed</code> row.</p>
+<p>For this loop, writing a state also decides whether the service will ask the runtime another question. Once the service commits <code>Failed</code>, another restart runs the same query against the same row and gets the same empty result. The image can still exist.</p>
+<h2 id="how-a-second-write-made-the-failure-permanent">How a second write made the failure permanent</h2>
+<p>In the reproduction, the repository starts with a single <code>Creating</code> row. A stub runtime returns <code>Ready</code> and the image reference <code>registry/test:snap-a</code>. I used the real SQLite repository and held a writer lock from a second connection with <code>BEGIN IMMEDIATE</code>. Setting the busy timeout to zero made the first blocked write observable without a sleep.</p>
+<p>The <a href="https://github.com/opensandbox-group/OpenSandbox/blob/10daf76c68c7655af08bbac5f97d3817604a364d/server/opensandbox_server/services/snapshot_service.py#L712-L762">completion routine</a> reads the current row and prepares a conditional update. SQLite rejects the write with <code>SQLITE_BUSY</code>. I release the lock <strong>before re-raising the exception</strong>. At that precise point, the runtime has reported success and the database still says <code>Creating</code>.</p>
+<p><img src="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/opensandbox-retry-960x666.svg" alt="After the blocked Ready write, the old handler saves Failed. The merged handler keeps Creating eligible for a second inspection that saves Ready." loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 1. Each box shows the persisted state. Both branches start with the same runtime observation and the same lock release. The inspection counts refer to the second scan only.</em></p>
+<p>The <a href="https://github.com/opensandbox-group/OpenSandbox/blob/1ff87f47cdd1cefca365c51709f777b0759e7570/server/opensandbox_server/services/snapshot_service.py#L783-L796">old exception handler</a> built a new <code>SnapshotRuntimeStatus</code> with state <code>Failed</code> and reason <code>snapshot_recovery_failed</code>. It passed that value back to <code>_complete_snapshot</code>. The second write succeeded because I had released the lock.</p>
+<p>Why did the conditional update allow the fallback to succeed? The <a href="https://github.com/opensandbox-group/OpenSandbox/blob/10daf76c68c7655af08bbac5f97d3817604a364d/server/opensandbox_server/repositories/snapshots/sqlite.py#L210-L241">SQLite predicate</a> checks the ID and expected state, with an optional reason. The first write never committed, so the row still matched <code>Creating</code>. The check correctly protected against a competing state transition. It had no way to tell that the caller had manufactured the second outcome from a storage exception.</p>
+<p>That distinction determined the size of the patch. In <a href="https://github.com/opensandbox-group/OpenSandbox/blob/10daf76c68c7655af08bbac5f97d3817604a364d/server/opensandbox_server/services/snapshot_service.py#L764-L828">the merged loop</a>, I kept the warning and removed the fallback completion. The scan continues to the next record. In this lock case the last durable state survives, and a later pass can inspect the runtime again.</p>
+<h2 id="what-the-second-scan-actually-did">What the second scan actually did</h2>
+<p>I added a <a href="https://github.com/teavamc/engineering-notes/blob/8a4c96c1620ce3dcc2d42ac5da5c4edbc9235aa5/docs/evidence/snapshot_trace.py">diagnostic probe</a> outside the upstream patch. It wraps the real conditional update, counts calls to the stub's <code>inspect_snapshot</code>, and reads the row back after each scan. Service construction runs the first scan. I invoke the second one explicitly and reset the counters between them.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Revision and pass</th>
+<th style="text-align:right">Inspections</th>
+<th>Writes in order</th>
+<th>Stored state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Parent, first</td>
+<td style="text-align:right">1</td>
+<td><code>Ready</code> blocked, <code>Failed</code> saved</td>
+<td><code>Failed</code></td>
+</tr>
+<tr>
+<td>Parent, second</td>
+<td style="text-align:right">0</td>
+<td>None</td>
+<td><code>Failed</code></td>
+</tr>
+<tr>
+<td>Merge, first</td>
+<td style="text-align:right">1</td>
+<td><code>Ready</code> blocked</td>
+<td><code>Creating</code></td>
+</tr>
+<tr>
+<td>Merge, second</td>
+<td style="text-align:right">1</td>
+<td><code>Ready</code> saved</td>
+<td><code>Ready</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The parent left the image field empty on both passes. The merged service stored <code>registry/test:snap-a</code> on pass two. I also checked the runtime's create and delete call lists. Both stayed empty. The service recovered the reference to the existing artifact without rebuilding it.</p>
+<p>For a control, I inserted the upstream test's <code>snap-missing</code> row. This time the stub explicitly returned <code>Failed</code> with reason <code>snapshot_recovery_missing_image</code>. Both revisions persisted that reason. The source of the failure is what matters here. The runtime can report that the artifact is missing. A blocked database write cannot establish that fact.</p>
+<h2 id="two-more-ways-the-fallback-could-hurt">Two more ways the fallback could hurt</h2>
+<p>The <a href="https://github.com/opensandbox-group/OpenSandbox/blob/10daf76c68c7655af08bbac5f97d3817604a364d/server/tests/test_snapshot_service.py#L950-L1018">three upstream regression cases</a> cover more than the single-row trace. The lock tests use two rows so a failure on one can expose what happens to the rest of the scan.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Fault</th>
+<th>Before #3726</th>
+<th>After #3726</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Release the lock after one blocked update</td>
+<td>The handler saves <code>Failed</code> for that row.</td>
+<td>It stays <code>Creating</code>. The other row reaches <code>Ready</code> in the same pass.</td>
+</tr>
+<tr>
+<td>Hold the lock through the scan</td>
+<td>The fallback write also raises. The exception escapes service construction.</td>
+<td>Both rows encounter the lock. The next unlocked scan saves both image references.</td>
+</tr>
+<tr>
+<td>Raise an error deleting metadata after runtime cleanup</td>
+<td>Completion enters the delete branch again. The metadata error escapes.</td>
+<td>One runtime delete occurs in that pass. The row stays <code>Deleting</code> until the next pass removes it.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The third case changed how I read the name <code>_complete_snapshot</code>. The function re-reads the row. If it finds <code>Deleting</code>, it performs runtime cleanup before deleting metadata. Calling it from a generic exception handler can therefore repeat an external operation even when all I meant to do was record an error.</p>
+<p>The test asserts one runtime delete <strong>during the first pass</strong>. A later pass may call cleanup again. Any design that needs exactly-once deletion would have to address the gap between external cleanup and the metadata commit separately.</p>
+<h2 id="a-fresh-interpreter-exposed-a-second-problem">A fresh interpreter exposed a second problem</h2>
+<p>My recovery test imports the repository inside an already initialized server test process. That is a poor place to check whether the repository can load on its own. The <a href="https://github.com/opensandbox-group/OpenSandbox/blob/32b7f878f360f64f4e334bcc6eb4a788810067c6/server/tests/conftest.py#L25-L32">test setup</a> imports the application before the test runs. Python can satisfy imports from modules that are already in memory.</p>
+<p>I started a new interpreter with the SQLite repository as the first OpenSandbox import. The traceback followed the backend into the service models. Python initialized the services package, which loaded the Docker service, snapshot restore, and finally the repository factory. The factory tried to import <code>SQLiteSnapshotRepository</code> from the module that was still defining it.</p>
+<p><img src="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/opensandbox-cold-import-960x488.svg" alt="The factory closes an import cycle by requesting SQLite too early. After the fix it resolves the backend only when constructing the repository." loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 2. The upper path compresses service initialization into one box. The lower path runs when a caller asks for a repository.</em></p>
+<p>In <a href="https://github.com/opensandbox-group/OpenSandbox/blob/32b7f878f360f64f4e334bcc6eb4a788810067c6/server/opensandbox_server/repositories/snapshots/factory.py#L19-L52">#3730</a>, I moved each backend import into the branch that constructs it. I put the repository protocol behind <code>TYPE_CHECKING</code> because the factory only uses it in annotations. The <a href="https://github.com/opensandbox-group/OpenSandbox/blob/32b7f878f360f64f4e334bcc6eb4a788810067c6/server/tests/test_module_imports.py#L26-L55">regression test</a> launches a separate process for each entry point. Before the merge, those processes failed on three different names.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>First module imported under <code>repositories.snapshots</code></th>
+<th>Name unavailable during initialization</th>
+<th>After #3730</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sqlite</code></td>
+<td><code>SQLiteSnapshotRepository</code></td>
+<td>Exit 0</td>
+</tr>
+<tr>
+<td><code>postgresql</code></td>
+<td><code>PostgreSQLSnapshotRepository</code></td>
+<td>Exit 0</td>
+</tr>
+<tr>
+<td><code>factory</code></td>
+<td><code>get_snapshot_repository</code></td>
+<td>Exit 0</td>
+</tr>
+</tbody>
+</table></div>
+<p>The import cycle did not cause the lost retry. The connection between the two fixes is how I tested them. To see what the database remembered, I had to let the lock go and run another scan. To see what Python had been remembering for me, I had to start another interpreter.</p>
+<h2 id="merge-records-and-reproducible-evidence">Merge records and reproducible evidence</h2>
+<p>I ran both comparisons on Linux with CPython 3.12.14. For each PR I took the test file from the merge and used it on both revisions. Running the parent’s original suite alone would leave out the very cases I wanted to measure.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Upstream merge, UTC</th>
+<th>First parent</th>
+<th>Merged commit</th>
+<th>Focused tests</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/opensandbox-group/OpenSandbox/pull/3726">#3726</a> · Dec 15, 2026 10:03</td>
+<td><a href="https://github.com/opensandbox-group/OpenSandbox/commit/1ff87f47cdd1cefca365c51709f777b0759e7570">1ff87f4</a></td>
+<td><a href="https://github.com/opensandbox-group/OpenSandbox/commit/10daf76c68c7655af08bbac5f97d3817604a364d">10daf76</a></td>
+<td>3 failed → 3 passed</td>
+</tr>
+<tr>
+<td><a href="https://github.com/opensandbox-group/OpenSandbox/pull/3730">#3730</a> · Dec 15, 2026 10:09</td>
+<td><a href="https://github.com/opensandbox-group/OpenSandbox/commit/a110beda84470045ff4e261d656928eb335dfeb0">a110bed</a></td>
+<td><a href="https://github.com/opensandbox-group/OpenSandbox/commit/32b7f878f360f64f4e334bcc6eb4a788810067c6">32b7f87</a></td>
+<td>3 failed → 3 passed</td>
+</tr>
+</tbody>
+</table></div>
+<p>I ran both complete test files together at <code>32b7f87</code> and recorded <a href="https://github.com/teavamc/engineering-notes/blob/8a4c96c1620ce3dcc2d42ac5da5c4edbc9235aa5/docs/evidence/opensandbox-results.txt">77 passes and 113 warnings</a>. This run used a real SQLite file, stubbed runtime responses and mocked Docker initialization. It did not exercise live Docker, Kubernetes or PostgreSQL.</p>
+<p>To repeat the comparison, I use Git, Bash, tar and uv with Python 3.12. The <a href="https://github.com/teavamc/engineering-notes/blob/8a4c96c1620ce3dcc2d42ac5da5c4edbc9235aa5/docs/evidence/replay-opensandbox.sh">replay script</a> extracts temporary trees and prints the directory containing the logs. It leaves the OpenSandbox checkout untouched.</p>
+<pre><code class="language-sh">git clone https://github.com/teavamc/engineering-notes.git
+git clone --filter=blob:none --no-checkout https://github.com/opensandbox-group/OpenSandbox.git
+bash engineering-notes/docs/evidence/replay-opensandbox.sh OpenSandbox
+</code></pre>
+<h2 id="what-still-has-to-happen-for-recovery-to-work">What still has to happen for recovery to work</h2>
+<p>Leaving a row eligible buys the service another chance. A caller still has to run the scan. The <a href="https://github.com/opensandbox-group/OpenSandbox/blob/10daf76c68c7655af08bbac5f97d3817604a364d/server/opensandbox_server/services/snapshot_service.py#L127-L154">persisted service</a> scans at construction by default. The <a href="https://github.com/opensandbox-group/OpenSandbox/blob/10daf76c68c7655af08bbac5f97d3817604a364d/server/opensandbox_server/services/snapshot_service.py#L1083-L1119">PostgreSQL and Kubernetes combination</a> also has a periodic recovery loop. A deployment that only scans at startup may need another restart. The patch adds no timer, changes no creation-worker retry policy and cannot recover rows already excluded as <code>Failed</code>.</p>
+<p>The measurement I would keep is the inspection count after the fault clears. Checking that the service survived the lock would have missed the shorter, more damaging failure. I want to know whether the next healthy pass can still find the work.</p>
+</article>
+<p id="status" class="visually-hidden" role="status"></p>
+</section>
+</main>
+</body>
+</html>
