@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https: data:; connect-src 'self' https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<title>Why DeerFlow ran the same tool twice after one wake-up · Teavamc</title>
+<link rel="canonical" href="https://teavamc.github.io/notes/deer-flow-goal-wakeups/">
+<link rel="alternate" type="application/rss+xml" title="Engineering Notes" href="/feed.xml">
+<meta name="description" content="Trace a DeerFlow goal from external wait to a second tool call. Compare worker checkpoints, evaluation counts and batch retry order across three revisions.">
+<meta name="author" content="Teavamc">
+<meta property="og:title" content="Why DeerFlow ran the same tool twice after one wake-up · Teavamc">
+<meta property="og:description" content="Trace a DeerFlow goal from external wait to a second tool call. Compare worker checkpoints, evaluation counts and batch retry order across three revisions.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Teavamc · Engineering Notes">
+<meta property="og:url" content="https://teavamc.github.io/notes/deer-flow-goal-wakeups/">
+<meta property="og:image" content="https://teavamc.github.io/social/deer-flow-goal-wakeups.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Agent Infra — Why DeerFlow ran the same tool twice after one wake-up">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why DeerFlow ran the same tool twice after one wake-up · Teavamc">
+<meta name="twitter:description" content="Trace a DeerFlow goal from external wait to a second tool call. Compare worker checkpoints, evaluation counts and batch retry order across three revisions.">
+<meta name="twitter:image" content="https://teavamc.github.io/social/deer-flow-goal-wakeups.png">
+<meta name="twitter:image:alt" content="Agent Infra — Why DeerFlow ran the same tool twice after one wake-up">
+<meta property="article:published_time" content="2026-12-15T23:00:58+08:00">
+<meta property="article:modified_time" content="2026-12-15T23:00:58+08:00">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/notes/deer-flow-goal-wakeups/", "name": "Why DeerFlow ran the same tool twice after one wake-up", "description": "Trace a DeerFlow goal from external wait to a second tool call. Compare worker checkpoints, evaluation counts and batch retry order across three revisions.", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/deer-flow-goal-wakeups.png", "inLanguage": "en", "headline": "Why DeerFlow ran the same tool twice after one wake-up", "mainEntityOfPage": "https://teavamc.github.io/notes/deer-flow-goal-wakeups/", "datePublished": "2026-12-15T23:00:58+08:00", "dateModified": "2026-12-15T23:00:58+08:00", "articleSection": "Agent Infra"}</script>
+<link rel="stylesheet" href="/wiki/reader.css?v=cf30a7aabd65">
+<script src="/wiki/markdown-it.min.js" defer></script>
+<script src="/wiki/reader.js?v=8" defer></script>
+<script src="/wiki/search.js?v=1" defer></script>
+<script src="/wiki/outline.js?v=2" defer></script>
+<link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/type.css">
+</head>
+<body data-wiki-root="Research-Notes" data-wiki-title="Research Notes" data-wiki-index-label="All notes">
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+<a class="wordmark" href="/" aria-label="TEAVAMC home">TEAVAMC</a>
+<nav class="top-nav" aria-label="Site navigation">
+<a href="https://github.com/teavamc">GitHub Profile <span aria-hidden="true">↗</span></a>
+<a href="/">Home</a>
+<a href="/contributions/" aria-label="Open Source Contributions"><span class="nav-full">Open Source Contributions</span><span class="nav-short" aria-hidden="true">Contributions</span></a>
+<a href="/notes/" aria-current="page" aria-label="Research Notes"><span class="nav-full">Research Notes</span><span class="nav-short" aria-hidden="true">Notes</span></a>
+</nav>
+<button id="open-search" type="button" hidden aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k">
+<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+Search <kbd>Ctrl K</kbd></button>
+</header>
+<dialog id="search" aria-label="Search articles">
+<div class="search-bar">
+<input type="search" aria-label="Search articles" placeholder="Title, project, PR or text" maxlength="150" autocomplete="off" autofocus>
+<button type="button" aria-label="Close search">Close</button>
+</div>
+<div class="scopes" role="group" aria-label="Search in">
+<button type="button" data-scope="all">All</button>
+<button type="button" data-scope="notes">Notes</button>
+<button type="button" data-scope="contributions">Contributions</button>
+</div>
+<p role="status" id="search-status"></p>
+<div id="matches"></div>
+</dialog>
+<main class="layout">
+<aside class="aside">
+<details id="menu" open>
+<summary>Index</summary>
+<p class="wiki-updated">Last updated · <time id="wiki-updated" datetime="2026-12-15T23:00:58+08:00" data-revision="15b54454929fbfb47a2a8b6687e0cc9e7ff2d4a5">Dec 15, 23:00</time><span class="wiki-time-zone"> UTC+8</span></p>
+<nav aria-label="Wiki index" id="index"><a href="/notes/" data-page="Home" title="All notes">All notes</a><section class="group"><a href="/notes/agent-infra/" data-page="agent-infra" title="Agent Infra">Agent Infra</a><ul><li><a href="/notes/deer-flow-goal-wakeups/" data-page="deer-flow-goal-wakeups" title="Why DeerFlow ran the same tool twice after one wake-up" aria-current="page">Why DeerFlow ran the same tool twice after one wake-up</a></li><li><a href="/notes/opensandbox-snapshot-recovery/" data-page="opensandbox-snapshot-recovery" title="Snapshot Recovery and Retry Eligibility in OpenSandbox">Snapshot Recovery and Retry Eligibility in OpenSandbox</a></li><li><a href="/notes/opensandbox-architecture-and-internals/" data-page="agent-infra-opensandbox" title="OpenSandbox Architecture and Internals">OpenSandbox Architecture and Internals</a></li><li><a href="/notes/localmcp-java-reflection-spring-ai/" data-page="agent-infra-localmcp" title="Building LocalMCP with Java Reflection and Spring AI">Building LocalMCP with Java Reflection and Spring AI</a></li></ul></section></nav>
+</details>
+</aside>
+<section class="pane" aria-label="Wiki content" id="content" tabindex="-1">
+<p class="eyebrow" id="context">Wiki / Agent Infra</p>
+<article id="article" aria-busy="false" data-id="deer-flow-goal-wakeups" data-snapshot="87a4a0e370b331fdb98133be6867cea46c828c660d7e09a665aad9830df86899"><h1 id="why-deerflow-ran-the-same-tool-twice-after-one-wake-up">Why DeerFlow ran the same tool twice after one wake-up</h1>
+<p>I gave a waiting goal two more turns. A background batch finished, the agent checked its status, and the tool returned directly. Then the agent checked the status again. Both turns were gone.</p>
+<p>The clue was a two-word string in the evaluator input, <code>finished:source</code>. I had put it in the test graph as the assistant’s reply <strong>before</strong> the batch finished. It was still the only nonempty assistant reply <strong>after</strong> the tool ran.</p>
+<p>I had been counting how often the worker woke up. I needed to check which turn the worker was reading.</p>
+<h2 id="one-wake-up-two-decisions">One wake-up, two decisions</h2>
+<p>In DeerFlow, a goal can pause with the blocker <code>external_wait</code>. A native batch can carry a follow-up that the user already requested. When the batch finishes, the Gateway checks that the original thread and goal still match, that the source run succeeded, and that the goal is still waiting for the result. It can then admit a follow-up run.</p>
+<p>I followed that run through two separate decisions.</p>
+<ol>
+<li><strong>Can the goal wake up?</strong> <a href="https://github.com/bytedance/deer-flow/blob/50023f34fa8472450cd80ed470105a359b9234f2/backend/packages/harness/deerflow/runtime/goal.py#L644-L665">The wake-up function</a> increments <code>continuation_count</code> and stores <code>last_batch_wakeup_run_id</code>. If it sees the same admitted run ID again, it returns without charging the goal twice.</li>
+<li><strong>Should the agent take another turn?</strong> After the graph finishes, <a href="https://github.com/bytedance/deer-flow/blob/50023f34fa8472450cd80ed470105a359b9234f2/backend/packages/harness/deerflow/runtime/runs/worker.py#L3058-L3076">the worker checks the saved messages</a>. If it finds a completed assistant reply, the evaluator can decide that more work is needed.</li>
+</ol>
+<p>The first decision spent one allowance, exactly as intended. The second spent the other one because my scripted evaluator returned an unmet verdict. The run ID check had done its job. The second turn was a new decision.</p>
+<h2 id="the-reply-was-durable-was-it-current">The reply was durable. Was it current?</h2>
+<p>The worker needs a checkpoint ID and no pending writes. Those checks establish that the saved state is available. A checkpoint can still contain a perfectly valid answer to an earlier question.</p>
+<p>I first ran into this with ordinary automatic continuations. A hidden message told the agent to continue. The agent used a direct-return tool and produced no new assistant text. Searching for the last visible text crossed the hidden message and landed on the previous assistant reply.</p>
+<p>In <a href="https://github.com/bytedance/deer-flow/pull/9345">#9345</a>, I made the worker stop its backward search when it reaches the beginning of the current turn. With a changing tool result, the local graph went from eight tool executions to one. A manual follow-up stayed at one. Those counts include the first tool call.</p>
+<p><a href="https://github.com/bytedance/deer-flow/pull/9345#pullrequestreview-6353196037">Totoro-qaq independently reproduced the result</a> and reported 513 passing focused tests. Then came the observation that led to this note. A batch waking a goal after <code>external_wait</code> still reused the previous reply on both versions.</p>
+<h2 id="the-two-hidden-messages-looked-alike">The two hidden messages looked alike</h2>
+<p>I compared the messages created by the two entry points. Both were hidden from the conversation view. Only <a href="https://github.com/bytedance/deer-flow/blob/50023f34fa8472450cd80ed470105a359b9234f2/backend/packages/harness/deerflow/runtime/goal.py#L757-L765">the ordinary continuation</a> carried the marker that <a href="https://github.com/bytedance/deer-flow/blob/50023f34fa8472450cd80ed470105a359b9234f2/backend/packages/harness/deerflow/runtime/goal_progress.py#L35-L46">the turn check</a> recognizes.</p>
+<p><img src="/figures/deer-flow-turn-search-760x376.svg" alt="The worker reads backward from the tool result. The batch marker ends the search before the old assistant reply." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/deer-flow-turn-search-760x376.svg" loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 1. Read the checkpoint from top to bottom in time order. The solid arrow traces the backward search. The dashed segment shows how the older path reached the source reply.</em></p>
+<p>The Gateway already knows whether a follow-up is waking a goal. In <a href="https://github.com/bytedance/deer-flow/pull/9348">#9348</a>, I used that decision at <a href="https://github.com/bytedance/deer-flow/blob/159701abcc38583a8bc8220c8fe5a1fd30540e0e/backend/app/subagent_batches/continuation.py#L106-L115">the point where the message is built</a>.</p>
+<pre><code class="language-python">if goal_wakeup is not None:
+    metadata["deerflow_goal_continuation"] = True
+</code></pre>
+<p>This keeps the existing visibility and input metadata intact. A batch follow-up with no waiting goal receives no extra marker. When the graph ends with a tool result alone, the worker stops with <code>no_durable_end_of_turn</code>. If the agent writes a fresh answer, the worker encounters that answer before it reaches the marker and can still evaluate it.</p>
+<h2 id="counting-the-calls">Counting the calls</h2>
+<p>I used SQLite and PostgreSQL with the local Gateway admission path, a LangGraph checkpointer, a scripted model and a direct-return status tool. I fixed the limit at two continuations and made the evaluator return an unmet verdict whenever it was called. Both databases gave the same counts.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Revision</th>
+<th style="text-align:right">Tool calls</th>
+<th style="text-align:right">Evaluations using the old reply</th>
+<th style="text-align:right">Allowances spent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/bytedance/deer-flow/tree/ab300b69d060f261a080ff5b38beb37123703395">Before #9345</a></td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td><a href="https://github.com/bytedance/deer-flow/commit/50023f34fa8472450cd80ed470105a359b9234f2">#9345 behavior</a></td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td><a href="https://github.com/bytedance/deer-flow/commit/159701abcc38583a8bc8220c8fe5a1fd30540e0e">#9348 patch</a></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+</tr>
+</tbody>
+</table></div>
+<p>The middle row explains why counting only the calls was misleading. The first stale evaluation had already authorized the second turn. That turn used an ordinary continuation, so #9345 stopped the next evaluation. By then both allowances were gone.</p>
+<p>I also tried adding the marker to the revision before #9345. Both database cases still failed. The message producer has to identify the new turn, and the worker has to honor that boundary.</p>
+<p>For a positive control, I let the agent write a new assistant reply and returned a satisfied verdict. The goal reached <code>achieved</code> with one allowance spent. Replaying the same dispatch did not add another turn. These are controlled outcomes with a local model stub. They tell me which branch ran, not how often a live model will choose it.</p>
+<h2 id="a-second-question-about-time">A second question about time</h2>
+<p>A separate review of <a href="https://github.com/bytedance/deer-flow/pull/9346">#9346</a> raised a related question. If I retry one failed prerequisite, should a worker poll decide whether its dependents run too?</p>
+<p>With A failed and B waiting for A, an immediate retry could reset A before the worker had recorded B’s failure. If A succeeded, B could run. Waiting for a poll first left B failed. I proposed <a href="https://github.com/bytedance/deer-flow/commit/03521b6e58d0372be362d5d21774a4dade107444">recording both failures in one transaction</a> when A exhausts its retries.</p>
+<p><a href="https://github.com/bytedance/deer-flow/pull/9346#pullrequestreview-6353185323">Totoro-qaq pointed out a limit</a> that a clean database would miss. An older Gateway could already have saved a paused batch with A failed and B pending. The new transaction cannot change the past.</p>
+<p><img src="/figures/deer-flow-retry-order-760x356.svg" alt="Retrying A first can release B. Resuming first and waiting for B to fail keeps B stopped when A succeeds." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/deer-flow-retry-order-760x356.svg" loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 2. Both paths start with the same stored state. The key event is the worker recording B’s failure before A is reset. Clicking resume alone does not establish that order.</em></p>
+<p>I simulated that stored state and checked both orders on both databases. If B must stay stopped, <a href="https://github.com/bytedance/deer-flow/commit/3cf09b79311d269806e66174c7d0621c27f5aac1">the recovery note</a> recommends resuming while A remains failed, waiting until B visibly fails, then retrying A. <strong>Resuming can start independent work.</strong> I would check what else is ready before taking that step.</p>
+<h2 id="how-i-would-test-the-next-continuation">How I would test the next continuation</h2>
+<p>I now put a recognizable string in the previous assistant reply and keep the new tool result different. Then I record the run ID, the continuation count before and after the graph, the tool invocation count and the assistant text passed to the evaluator. Finally I repeat the run with a genuine new answer.</p>
+<p>That last control matters. A worker that never evaluates anything would pass the tool-only test. It would also fail to recognize the fresh answer that completes the goal.</p>
+<p>For the exact regression cases, see <a href="https://github.com/bytedance/deer-flow/blob/159701abcc38583a8bc8220c8fe5a1fd30540e0e/backend/tests/test_batch_followup_host.py#L523-L575">the batch wake-up tests</a> and <a href="https://github.com/bytedance/deer-flow/blob/03521b6e58d0372be362d5d21774a4dade107444/backend/tests/test_batch_dependencies.py#L123-L146">the prerequisite retry tests</a>. As of December 15, 2026, #9345 had merged. The batch retry and wake-up changes described here were still under review.</p>
+</article>
+<p id="status" class="visually-hidden" role="status"></p>
+</section>
+</main>
+</body>
+</html>

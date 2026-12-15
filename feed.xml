@@ -7,6 +7,22 @@
     <description>Agent infrastructure research and open source contributions.</description>
     <language>en</language>
     <item>
+      <title>Why DeerFlow ran the same tool twice after one wake-up</title>
+      <link>https://teavamc.github.io/notes/deer-flow-goal-wakeups/</link>
+      <guid>https://teavamc.github.io/notes/deer-flow-goal-wakeups/</guid>
+      <description>Trace a DeerFlow goal from external wait to a second tool call. Compare worker checkpoints, evaluation counts and batch retry order across three revisions.</description>
+      <category>Agent Infra</category>
+      <pubDate>Tue, 15 Dec 2026 23:00:58 +0800</pubDate>
+    </item>
+    <item>
+      <title>Why a completed batch ran the status tool twice</title>
+      <link>https://teavamc.github.io/contributions/deer-flow-pr-9348/</link>
+      <guid>https://teavamc.github.io/contributions/deer-flow-pr-9348/</guid>
+      <description>A completed batch woke a waiting goal and the same tool ran twice. Follow the regression test and the change that marks a new turn.</description>
+      <category>DeerFlow #9348</category>
+      <pubDate>Tue, 15 Dec 2026 22:59:49 +0800</pubDate>
+    </item>
+    <item>
       <title>A worker poll decided which subagents a manual retry restarted</title>
       <link>https://teavamc.github.io/contributions/deer-flow-pr-9342/</link>
       <guid>https://teavamc.github.io/contributions/deer-flow-pr-9342/</guid>

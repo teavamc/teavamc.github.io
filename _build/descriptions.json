@@ -28,5 +28,7 @@
   "spring-ai-PR-7628": "I subscribed twice to one aggregated Flux. Each subscriber received its own chunks, yet one completion callback returned text from both answers.",
   "opensandbox-PR-3758": "I saw one idle ID in the pool and two live sandboxes on the mock server. The pool had met its target even though the server still held both resources.",
   "deer-flow-PR-9341": "I watched a direct-return status tool run eight times during automatic goal follow-ups. The current turn had produced no assistant text to evaluate.",
-  "deer-flow-PR-9342": "I retried only the failed prerequisite. If I did it before the next worker poll, two downstream agents could run too. Waiting for a poll kept both stopped."
+  "deer-flow-PR-9342": "I retried only the failed prerequisite. If I did it before the next worker poll, two downstream agents could run too. Waiting for a poll kept both stopped.",
+  "deer-flow-goal-wakeups": "Trace a DeerFlow goal from external wait to a second tool call. Compare worker checkpoints, evaluation counts and batch retry order across three revisions.",
+  "deer-flow-PR-9348": "A completed batch woke a waiting goal and the same tool ran twice. Follow the regression test and the change that marks a new turn."
 }
