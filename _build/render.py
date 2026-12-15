@@ -31,6 +31,7 @@ SECTIONS = {
     'notes': ('Research-Notes', 'Research Notes', 'All notes'),
     'contributions': ('Home', 'Open Source Contributions', 'All contributions'),
 }
+STYLE_VERSION = hashlib.sha256((ROOT / 'wiki/reader.css').read_bytes()).hexdigest()[:12]
 READER = Template((ROOT / '_build/reader.html').read_text())
 
 
@@ -111,7 +112,7 @@ def metadata(path, key, title, label, desc, mark, dates=None):
 def reader(section):
     root, title, label = SECTIONS[section]
     active = {key: ' aria-current="page"' if section == key else '' for key in SECTIONS}
-    return READER.substitute(root=root, title=title, label=label, updated=updated,
+    return READER.substitute(root=root, title=title, label=label, updated=updated, style_version=STYLE_VERSION,
                              suffix='' if root == 'Home' else '/' + root, **active)
 
 
