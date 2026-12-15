@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src https: data:; connect-src https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https: data:; connect-src https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'">
 <title>OpenSandbox #3728 · A committed snapshot that stayed in Creating</title>
 <link rel="canonical" href="https://teavamc.github.io/contributions/opensandbox-pr-3728/">
 <link rel="alternate" type="application/rss+xml" title="Engineering Notes" href="/feed.xml">
@@ -30,8 +30,8 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/contributions/opensandbox-pr-3728/", "name": "A committed snapshot that stayed in Creating", "description": "Why an OpenSandbox snapshot stayed in Creating after the worker finished, and how a read can reconcile the catalog with the runtime.", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/opensandbox-pr-3728.png", "inLanguage": "en", "headline": "A committed snapshot that stayed in Creating", "mainEntityOfPage": "https://teavamc.github.io/contributions/opensandbox-pr-3728/", "datePublished": "2026-12-15T09:59:49+08:00", "dateModified": "2026-12-14T20:03:54-08:00", "articleSection": "OpenSandbox #3728"}</script>
 <link rel="stylesheet" href="/wiki/reader.css?v=2f94282111e9">
 <script src="/wiki/markdown-it.min.js" defer></script>
-<script src="/wiki/reader.js?v=7" defer></script>
-<script src="/wiki/outline.js" defer></script>
+<script src="/wiki/reader.js?v=8" defer></script>
+<script src="/wiki/outline.js?v=2" defer></script>
 <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/type.css">
 </head>
@@ -63,7 +63,7 @@
 <p>I found this while checking the limits of <a href="https://github.com/opensandbox-group/OpenSandbox/pull/3726">my earlier recovery patch</a>. This time I kept the service running. The worker had finished and the runtime could find the image, yet the catalog still told me to wait.</p>
 <h2 id="before-the-fix">Before the fix</h2>
 <p>The worker committed an image, then failed to save the result. The service removed the worker from its in-flight set. Reads skipped the runtime because Docker has no status watch. Three detail reads and a list read all returned <code>Creating</code>. A delete raised HTTP 409 at the service layer. Reopening the service let its startup scan find the image.</p>
-<p><img src="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/3728.svg" alt="The worker finishes once. A locked database prevents the catalog update. A read used to return Creating and now saves the worker result." loading="lazy" referrerpolicy="no-referrer"></p>
+<p><img src="/figures/3728.svg" alt="The worker finishes once. A locked database prevents the catalog update. A read used to return Creating and now saves the worker result." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/3728.svg" loading="lazy" referrerpolicy="no-referrer"></p>
 <p><em>Figure 1. I held the writer lock through worker completion and released it before the first read.</em></p>
 <h2 id="how-i-reproduced-it">How I reproduced it</h2>
 <p>I used the Docker snapshot adapter with a simulated Docker client, a real thread pool and a real SQLite file. I paused the simulated commit, acquired a second connection’s writer lock with <code>BEGIN IMMEDIATE</code>, then released the commit. I kept the lock until the worker exhausted SQLite’s default 5,000 ms busy timeout and finished. I released the lock before querying the service. The unlocked control reached <code>Ready</code> immediately.</p>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src https: data:; connect-src https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https: data:; connect-src https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'">
 <title>Building LocalMCP with Java Reflection and Spring AI · Teavamc</title>
 <link rel="canonical" href="https://teavamc.github.io/notes/localmcp-java-reflection-spring-ai/">
 <link rel="alternate" type="application/rss+xml" title="Engineering Notes" href="/feed.xml">
@@ -30,8 +30,8 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/notes/localmcp-java-reflection-spring-ai/", "name": "Building LocalMCP with Java Reflection and Spring AI", "description": "How I exposed Spring beans through Java reflection and Spring AI ToolCallback, and what changed when an agent needed those tools outside the JVM.", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/agent-infra-localmcp.png", "inLanguage": "en", "headline": "Building LocalMCP with Java Reflection and Spring AI", "mainEntityOfPage": "https://teavamc.github.io/notes/localmcp-java-reflection-spring-ai/", "datePublished": "2026-12-15T18:00:14+08:00", "dateModified": "2026-12-15T18:25:09+08:00", "articleSection": "Agent Infra"}</script>
 <link rel="stylesheet" href="/wiki/reader.css?v=2f94282111e9">
 <script src="/wiki/markdown-it.min.js" defer></script>
-<script src="/wiki/reader.js?v=7" defer></script>
-<script src="/wiki/outline.js" defer></script>
+<script src="/wiki/reader.js?v=8" defer></script>
+<script src="/wiki/outline.js?v=2" defer></script>
 <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/type.css">
 </head>
@@ -64,13 +64,13 @@
 <p>Later, I moved some pages to Codex CLI. That gave me a useful test of the design. How much of LocalMCP could another harness reuse once it no longer shared my JVM?</p>
 <h2 id="one-method-two-representations">One method, two representations</h2>
 <p>I used two annotations. A bean marked with <code>@LocalMcp</code> defines a namespace. Within that namespace, <code>@LocalMcpTool</code> marks the methods available for registration. I used the fully qualified class name as the namespace identifier, <code>serverCode</code>.</p>
-<p><img src="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/localmcp-binding-960x530.svg" alt="A callback exposes a serializable schema to the model and binds execution to a Spring bean in the JVM." loading="lazy" referrerpolicy="no-referrer"></p>
+<p><img src="/figures/localmcp-binding-960x530.svg" alt="A callback exposes a serializable schema to the model and binds execution to a Spring bean in the JVM." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/localmcp-binding-960x530.svg" loading="lazy" referrerpolicy="no-referrer"></p>
 <p>The model needs a name, a description, and an input schema. The executor needs a method it can invoke on an actual Spring bean. I can serialize the first representation and put it in a catalog. Resolving the second requires a running application.</p>
 <p>The name LocalMCP has caused some confusion. I borrowed the terms <em>server</em> and <em>tool</em> from MCP. In the <a href="https://modelcontextprotocol.io/specification/latest/architecture">MCP architecture</a>, a server is a protocol role. A single process can host several servers. My local path has no MCP client, initialization handshake, or JSON-RPC exchange for listing and calling tools.</p>
 <p>That distinction matters operationally. Disabling a LocalMCP “server” changes an availability flag in the database. The bean stays in the application context. What I built was an in-process tool registry.</p>
 <h2 id="three-decisions-at-three-different-times">Three decisions at three different times</h2>
 <p>Tool definitions change with a release. The set of available tools depends on the request. The identity used to execute a method belongs to an individual call. Keeping these decisions separate let me reuse the same beans across short-lived agents.</p>
-<p><img src="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/localmcp-sequence-960x986.svg" alt="Startup scans beans and updates the catalog. Each request binds authorized tools. Each direct call sets and clears the caller identity." loading="lazy" referrerpolicy="no-referrer"></p>
+<p><img src="/figures/localmcp-sequence-960x986.svg" alt="Startup scans beans and updates the catalog. Each request binds authorized tools. Each direct call sets and clears the caller identity." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/localmcp-sequence-960x986.svg" loading="lazy" referrerpolicy="no-referrer"></p>
 <h3 id="startup-determines-what-exists">Startup determines what exists</h3>
 <p><code>LocalMcpScanner</code> reads class and method annotations. Then <code>LocalMcpRegistry.registerSmart</code> updates the database catalog. Startup reconciliation also handles definition migrations and removes orphaned entries.</p>
 <p>Why persist definitions I can already read from code? The administration UI needs to find and enable or disable tools. Request handling needs to look up tools within an authorized scope. Both can query the catalog without giving anyone a second place to edit a method signature.</p>
@@ -143,7 +143,7 @@
 <h2 id="calling-localmcp-from-another-process">Calling LocalMCP from another process</h2>
 <p>When I started using Codex CLI for some pages, I could carry over the skill instructions and tool schemas. I could not hand a harness in a sandbox a reference to a bean inside the original JVM.</p>
 <p>I built an MCP gateway exposing <code>list</code>, <code>discover</code>, <code>describe</code>, and <code>invoke</code>. An external MCP client can use those operations to find and call local tools. The diagram shows the two available paths. It makes no assumption about which pages have adopted the gateway.</p>
-<p><img src="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/localmcp-gateway-960x573.svg" alt="A local callback reaches a bean in process. An external harness uses an MCP gateway that resolves the requested target in the Java application." loading="lazy" referrerpolicy="no-referrer"></p>
+<p><img src="/figures/localmcp-gateway-960x573.svg" alt="A local callback reaches a bean in process. An external harness uses an MCP gateway that resolves the requested target in the Java application." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/localmcp-gateway-960x573.svg" loading="lazy" referrerpolicy="no-referrer"></p>
 <p>Business methods still live in the application. Annotations still define them, and startup scanning still maintains the catalog. The gateway gives another process an entry point into this application. Discovery across applications and ownership of metadata remain separate problems.</p>
 <h3 id="what-an-invocation-log-can-hide">What an invocation log can hide</h3>
 <p>With direct binding, the callback already points to a business operation. With a gateway, the model selects <code>invoke</code> and identifies the business operation in its arguments. A log full of successful and failed calls to <code>invoke</code> tells me very little about the underlying methods.</p>
@@ -178,7 +178,7 @@
 <p>If I expose the same capabilities through a CLI, I would reuse this invocation path. A skill could describe the business procedure, the CLI could translate commands into calls, and the Java application would retain ownership of execution. That CLI adapter is still a design option.</p>
 <h2 id="tool-discovery-as-context-engineering">Tool discovery as context engineering</h2>
 <p>The gateway also gave me a choice about <strong>when to put tool definitions into the model’s context</strong>.</p>
-<p><img src="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/localmcp-discovery-960x522.svg" alt="Direct binding supplies scoped schemas before inference. Discovery defers the target schema until the model requests it." loading="lazy" referrerpolicy="no-referrer"></p>
+<p><img src="/figures/localmcp-discovery-960x522.svg" alt="Direct binding supplies scoped schemas before inference. Discovery defers the target schema until the model requests it." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/localmcp-discovery-960x522.svg" loading="lazy" referrerpolicy="no-referrer"></p>
 <p>With direct binding, the authorization scope influences how much the model reads on its first turn. For a small set of tools, seeing all their descriptions and argument constraints together can make selection easier. Searching and fetching descriptions would add work.</p>
 <p>For a large set where each run uses only a few tools, progressive disclosure looks more attractive. There is a catch. The model has to know what to search for <em>before</em> it reads the full descriptions. If two tools differ mainly in their parameter constraints, a list of names may hide precisely the information needed to choose between them.</p>
 <p>I would compare the strategies using the same model, tasks, and grants. I would measure three things.</p>
@@ -228,7 +228,7 @@
 <p>My preference was one sandbox per <code>uid + agentId</code>. That gave me a natural unit of continuity when the same user returned to the same agent. It also avoided making every request the unit of environment allocation.</p>
 <p>But the pair answers “Whose workspace is this?” It cannot answer “Which run is this?” Concurrent runs may share a workspace owner without sharing cancellation, cleanup, or completion state.</p>
 <p>Another design I want to explore is to key a persistent workspace by that pair and lease compute separately.</p>
-<p><img src="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/localmcp-workspace-960x550.svg" alt="Proposed design with independent run state and sandbox leases sharing a persistent workspace. Files can survive lease release but process memory cannot." loading="lazy" referrerpolicy="no-referrer"></p>
+<p><img src="/figures/localmcp-workspace-960x550.svg" alt="Proposed design with independent run state and sandbox leases sharing a persistent workspace. Files can survive lease release but process memory cannot." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/localmcp-workspace-960x550.svg" loading="lazy" referrerpolicy="no-referrer"></p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
 <thead>
 <tr>

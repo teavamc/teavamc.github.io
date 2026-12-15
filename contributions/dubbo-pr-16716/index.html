@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src https: data:; connect-src https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https: data:; connect-src https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'">
 <title>Apache Dubbo #16716 · When one failed registry export breaks another registry&#x27;s listener</title>
 <link rel="canonical" href="https://teavamc.github.io/contributions/dubbo-pr-16716/">
 <link rel="alternate" type="application/rss+xml" title="Engineering Notes" href="/feed.xml">
@@ -30,8 +30,8 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/contributions/dubbo-pr-16716/", "name": "When one failed registry export breaks another registry's listener", "description": "Reproducing a registry rollback in Apache Dubbo that removed another registry’s listener. Compare the original callback with the proposed fix.", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/dubbo-pr-16716.png", "inLanguage": "en", "headline": "When one failed registry export breaks another registry's listener", "mainEntityOfPage": "https://teavamc.github.io/contributions/dubbo-pr-16716/", "datePublished": "2026-12-14T18:12:34-08:00", "dateModified": "2026-12-15T14:00:24+08:00", "articleSection": "Apache Dubbo #16716"}</script>
 <link rel="stylesheet" href="/wiki/reader.css?v=2f94282111e9">
 <script src="/wiki/markdown-it.min.js" defer></script>
-<script src="/wiki/reader.js?v=7" defer></script>
-<script src="/wiki/outline.js" defer></script>
+<script src="/wiki/reader.js?v=8" defer></script>
+<script src="/wiki/outline.js?v=2" defer></script>
 <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/type.css">
 </head>
@@ -63,7 +63,7 @@
 <p>Registry A was still serving requests when registry B rejected registration for the same service. Rolling back B left A's exporter alive but removed the listener it needed for configuration changes. A's next override notification failed.</p>
 <p><strong>Review update · 15 December 2026.</strong> I confirmed that <a href="https://github.com/apache/dubbo/commit/84bbf6326909e79ee7b757500612301b48325397">Raman's revision of #16714</a> restored A's callback. Two concurrency tests still failed on both PRs. I added the tests and a <a href="https://github.com/apache/dubbo/pull/16716/commits/10b206937fa657469350e4eac6a665e1ab8385c0">candidate fix to #16716</a>. Both cases now pass locally. The PR remains a draft.</p>
 <h2 id="before-the-fix">Before the fix</h2>
-<p><img src="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-16716.svg" alt="B's rollback removed A's listener and the next callback failed. Preserving the listener allowed the same callback to succeed." loading="lazy" referrerpolicy="no-referrer"></p>
+<p><img src="/figures/dubbo-16716.svg" alt="B's rollback removed A's listener and the next callback failed. Preserving the listener allowed the same callback to succeed." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-16716.svg" loading="lazy" referrerpolicy="no-referrer"></p>
 <p><em>Figure 1. I invoked A's original callback before and after B failed. The right panel shows my first local experiment on #16714.</em></p>
 <p><a href="https://github.com/apache/dubbo/issues/16713">Issue #16713</a> tracks partial service export. I focused on the interval when one registry still has a live export and another has failed. The tests do not establish the cause of a Tomcat or Netty port conflict.</p>
 <h2 id="how-i-reproduced-it">How I reproduced it</h2>

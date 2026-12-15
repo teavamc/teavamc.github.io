@@ -18,6 +18,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 WIKI = Path(sys.argv[1]).resolve()
+ARCHIVE = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else WIKI.parent / 'engineering-notes'
 ORIGIN = 'https://teavamc.github.io'
 RAW = 'https://raw.githubusercontent.com/wiki/teavamc/engineering-notes/'
 DESC = json.loads((ROOT / '_build/descriptions.json').read_text())
@@ -109,6 +110,19 @@ def metadata(path, key, title, label, desc, mark, dates=None):
     return '\n'.join(tags)
 
 
+def publish_figure(src):
+    match = re.fullmatch(r'/figures/([a-zA-Z0-9_-]+[.]svg)', src)
+    if not match:
+        raise ValueError(f'Expected a local figure, got {src}. Add the diagram to docs/figures first.')
+    source = ARCHIVE / 'docs/figures' / match[1]
+    data = source.read_bytes()
+    if ET.fromstring(data).tag != '{http://www.w3.org/2000/svg}svg':
+        raise ValueError(f'Invalid diagram: {source}')
+    target = ROOT / 'figures' / match[1]
+    target.parent.mkdir(exist_ok=True)
+    target.write_bytes(data)
+
+
 def reader(section):
     root, title, label = SECTIONS[section]
     active = {key: ' aria-current="page"' if section == key else '' for key in SECTIONS}
@@ -161,11 +175,14 @@ def pages(page, section, root, logo):
             a.href = urls[a.dataset.page] + a.hash;
           }
           const paragraphs = [...article.querySelectorAll('p')].map(p=>p.textContent.trim());
-          return {index:document.querySelector('#index').innerHTML, content:article.innerHTML,
+          return {figures:[...article.querySelectorAll('img')].map(img=>img.getAttribute('src')),
+            index:document.querySelector('#index').innerHTML, content:article.innerHTML,
             context:document.querySelector('#context').textContent, title:article.querySelector('h1').textContent,
             label:group?.querySelector('a').textContent, number:current.querySelector('.pr-number')?.textContent,
             story:!!current.closest('li'), intro:paragraphs.find(s=>s.length>60 && !s.includes(' · '))};
         }""",urls)
+        for src in result['figures']:
+            publish_figure(src)
         label = result['label'] or 'Engineering Notes'
         if result['number']:
             label += ' #'+result['number']

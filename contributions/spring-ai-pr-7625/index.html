@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src https: data:; connect-src https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https: data:; connect-src https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'">
 <title>Spring AI #7625 · Why the model never saw a tool call limit error</title>
 <link rel="canonical" href="https://teavamc.github.io/contributions/spring-ai-pr-7625/">
 <link rel="alternate" type="application/rss+xml" title="Engineering Notes" href="/feed.xml">
@@ -30,8 +30,8 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/contributions/spring-ai-pr-7625/", "name": "Why the model never saw a tool call limit error", "description": "Why a Spring AI tool call limit error never reached the model. Compare direct return with the second model call in blocking and streaming execution.", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/spring-ai-pr-7625.png", "inLanguage": "en", "headline": "Why the model never saw a tool call limit error", "mainEntityOfPage": "https://teavamc.github.io/contributions/spring-ai-pr-7625/", "datePublished": "2026-12-15T09:31:20Z", "dateModified": "2026-12-15T09:31:20Z", "articleSection": "Spring AI #7625"}</script>
 <link rel="stylesheet" href="/wiki/reader.css?v=2f94282111e9">
 <script src="/wiki/markdown-it.min.js" defer></script>
-<script src="/wiki/reader.js?v=7" defer></script>
-<script src="/wiki/outline.js" defer></script>
+<script src="/wiki/reader.js?v=8" defer></script>
+<script src="/wiki/outline.js?v=2" defer></script>
 <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/type.css">
 </head>
@@ -62,7 +62,7 @@
 <p>Spring AI · 2026-12-15 · <a href="https://github.com/spring-projects/spring-ai/pull/7625">PR #7625</a></p>
 <p>I asked for a quote and a check. The application displayed <code>quote OK</code> even though the check never ran. The full blocking response contained a second generation explaining the limit. The model never received that explanation, and <code>.content()</code> exposed only the first result.</p>
 <h2 id="before-the-fix">Before the fix</h2>
-<p><img src="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/spring-ai-7625-before.svg" alt="With direct return off, the model saw the error on call two. With it on, the loop ended after one model call." loading="lazy" referrerpolicy="no-referrer"></p>
+<p><img src="/figures/spring-ai-7625-before.svg" alt="With direct return off, the model saw the error on call two. With it on, the loop ended after one model call." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/spring-ai-7625-before.svg" loading="lazy" referrerpolicy="no-referrer"></p>
 <p><em>Figure 1. I changed only the quote tool’s direct return flag. Both runs executed the quote once and skipped the check. Only the control gave the model a second turn.</em></p>
 <h2 id="how-i-reproduced-it">How I reproduced it</h2>
 <p>I used a real Spring AI <code>ChatClient</code> with a local model stub on <a href="https://github.com/spring-projects/spring-ai/tree/c63573860c4d3037d5aee531af98da07ff6c7af0">the upstream baseline</a>. I configured the tool manager with these settings.</p>
@@ -78,7 +78,7 @@
 <p><a href="https://github.com/spring-projects/spring-ai/blob/c63573860c4d3037d5aee531af98da07ff6c7af0/spring-ai-model/src/main/java/org/springframework/ai/model/tool/DefaultToolCallingManager.java#L326-L347">DefaultToolCallingManager</a> added the limit message to the batch and skipped the callback. Only executed callbacks contributed to the direct return decision. The successful quote therefore determined the destination of both results.</p>
 <p>I set <code>returnDirect = false</code> when the manager synthesizes a limit error. Later callbacks can still run if their limits allow it. They cannot switch the batch back to direct return. The default <code>THROW</code> path stays unchanged.</p>
 <h2 id="after-the-fix">After the fix</h2>
-<p><img src="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/spring-ai-7625-after.svg" alt="Both paths now invoke the model twice. It receives the quote and the limit error while the check stays skipped." loading="lazy" referrerpolicy="no-referrer"></p>
+<p><img src="/figures/spring-ai-7625-after.svg" alt="Both paths now invoke the model twice. It receives the quote and the limit error while the check stays skipped." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/spring-ai-7625-after.svg" loading="lazy" referrerpolicy="no-referrer"></p>
 <p><em>Figure 2. With <a href="https://github.com/spring-projects/spring-ai/pull/7625/commits/89a850c073ba0465437e25b1f0da17a304dda405">the patch</a>, the second model call receives both results. The tool execution count stays at one.</em></p>
 <h2 id="verification-and-limits">Verification and limits</h2>
 <p>I varied the client mode, the total limit (one or two), and each tool’s direct return flag independently. Four of the 16 combinations failed before the change. All 16 passed afterwards. When both tools ran and both requested direct return, the loop still finished in one model call.</p>

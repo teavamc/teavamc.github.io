@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src https: data:; connect-src https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https: data:; connect-src https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'">
 <title>OpenSandbox #3729 · A third request after the wake deadline</title>
 <link rel="canonical" href="https://teavamc.github.io/contributions/opensandbox-pr-3729/">
 <link rel="alternate" type="application/rss+xml" title="Engineering Notes" href="/feed.xml">
@@ -30,8 +30,8 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/contributions/opensandbox-pr-3729/", "name": "A third request after the wake deadline", "description": "Testing the OpenSandbox Python SDK’s wake deadline with a 100 ms budget. Compare request counts and elapsed time before and after the fix.", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/opensandbox-pr-3729.png", "inLanguage": "en", "headline": "A third request after the wake deadline", "mainEntityOfPage": "https://teavamc.github.io/contributions/opensandbox-pr-3729/", "datePublished": "2026-12-15T09:59:49+08:00", "dateModified": "2026-12-14T20:03:59-08:00", "articleSection": "OpenSandbox #3729"}</script>
 <link rel="stylesheet" href="/wiki/reader.css?v=2f94282111e9">
 <script src="/wiki/markdown-it.min.js" defer></script>
-<script src="/wiki/reader.js?v=7" defer></script>
-<script src="/wiki/outline.js" defer></script>
+<script src="/wiki/reader.js?v=8" defer></script>
+<script src="/wiki/outline.js?v=2" defer></script>
 <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/type.css">
 </head>
@@ -63,7 +63,7 @@
 <p>I followed a <a href="https://github.com/opensandbox-group/OpenSandbox/pull/2611">Go SDK fix</a> into the Python transports. The question was simple. With only 100 ms to wake a sandbox, would Python still wait a full second to send another request?</p>
 <h2 id="before-the-fix">Before the fix</h2>
 <p>I sent a GET through the SDK. My HTTPX test transport returned a marked <code>503</code> with <code>Retry-After: 0</code>, followed by an ordinary <code>502</code>. The third response was a synthetic <code>200</code> that let me detect an extra dispatch. Both transports reached it.</p>
-<p><img src="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/3729.svg" alt="The configured 100 ms budget ends before all four original third requests, measured at 406, 406, 1000 and 1016 ms. The patch sends no third request." loading="lazy" referrerpolicy="no-referrer"></p>
+<p><img src="/figures/3729.svg" alt="The configured 100 ms budget ends before all four original third requests, measured at 406, 406, 1000 and 1016 ms. The patch sends no third request." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/3729.svg" loading="lazy" referrerpolicy="no-referrer"></p>
 <p><em>Figure 1. I measured elapsed time at dispatch using a monotonic clock. The vertical rule marks the configured deadline.</em></p>
 <h2 id="how-i-reproduced-it">How I reproduced it</h2>
 <p>I set one general retry, disabled jitter and used either a 400 ms backoff or a one-second <code>Retry-After</code> on the second response. The wake decision checked the budget. The generic retry branch checked the general deadline but missed the active wake budget.</p>

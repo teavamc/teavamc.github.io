@@ -17,6 +17,28 @@
       else link.removeAttribute('aria-current');
     });
   }
+  // Deferred scripts can run after an image has already failed.
+  const watched = new WeakSet();
+  function watchFigure(img) {
+    if (!img.dataset.original || watched.has(img)) return;
+    watched.add(img);
+    function recover() {
+      const zoom = img.closest('a[data-zoom]');
+      if (img.src !== img.dataset.original) {
+        img.src = img.dataset.original;
+        if (zoom) zoom.href = img.src;
+        return;
+      }
+      // Preserve the description and a manual link without an empty canvas.
+      (zoom || img).replaceWith(Object.assign(document.createElement('a'), {
+        href: img.dataset.original,
+        textContent: (img.alt || 'Diagram') + ' (Open original ↗)',
+        target: '_blank', rel: 'noopener'
+      }));
+    }
+    img.addEventListener('error', recover);
+    if (img.complete && !img.naturalWidth) recover();
+  }
   function prepare() {
     sections = [...article.querySelectorAll('h2[id]')];
     const long = article.dataset.id !== 'Home' && sections.length >= 3;
@@ -44,6 +66,7 @@
       if (size) { img.width = Number(size[1]); img.height = Number(size[2]); }
       if (img.closest('a')) continue;
       const a = document.createElement('a');
+      a.dataset.zoom = '';
       a.href = img.src;
       a.target = '_blank';
       a.rel = 'noopener';
@@ -51,6 +74,7 @@
       img.replaceWith(a);
       a.append(img);
     }
+    article.querySelectorAll('img[data-original]').forEach(watchFigure);
     current = null;
     track();
   }

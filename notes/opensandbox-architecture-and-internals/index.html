@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src https: data:; connect-src https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https: data:; connect-src https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'">
 <title>OpenSandbox Architecture and Internals · Teavamc</title>
 <link rel="canonical" href="https://teavamc.github.io/notes/opensandbox-architecture-and-internals/">
 <link rel="alternate" type="application/rss+xml" title="Engineering Notes" href="/feed.xml">
@@ -30,8 +30,8 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/notes/opensandbox-architecture-and-internals/", "name": "OpenSandbox Architecture and Internals", "description": "Trace a Java request through OpenSandbox, Kubernetes, and execd. Compare two Spring AI integrations, sandbox lifecycles, and workspace persistence.", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/agent-infra-opensandbox.png", "inLanguage": "en", "headline": "OpenSandbox Architecture and Internals", "mainEntityOfPage": "https://teavamc.github.io/notes/opensandbox-architecture-and-internals/", "datePublished": "2026-12-15T19:48:14+08:00", "dateModified": "2026-12-15T19:48:14+08:00", "articleSection": "Agent Infra"}</script>
 <link rel="stylesheet" href="/wiki/reader.css?v=2f94282111e9">
 <script src="/wiki/markdown-it.min.js" defer></script>
-<script src="/wiki/reader.js?v=7" defer></script>
-<script src="/wiki/outline.js" defer></script>
+<script src="/wiki/reader.js?v=8" defer></script>
+<script src="/wiki/outline.js?v=2" defer></script>
 <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/type.css">
 </head>
@@ -72,7 +72,7 @@
 </ul>
 <p>A team can implement all four with its existing cluster. I would compare that engineering work with adopting OpenSandbox. Counting how many lines it takes to create a Pod misses most of the cost.</p>
 <h2 id="the-control-plane-and-the-execution-endpoint">The control plane and the execution endpoint</h2>
-<p><img src="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/opensandbox-architecture-960x741.svg" alt="The Java SDK calls the lifecycle server for provisioning and resolves a separate execd endpoint for commands and files." loading="lazy" referrerpolicy="no-referrer"></p>
+<p><img src="/figures/opensandbox-architecture-960x741.svg" alt="The Java SDK calls the lifecycle server for provisioning and resolves a separate execd endpoint for commands and files." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/opensandbox-architecture-960x741.svg" loading="lazy" referrerpolicy="no-referrer"></p>
 <p><em>Figure 1. The application has two logical destinations. The arrow to execd can pass through an ingress gateway or a server proxy.</em></p>
 <p>My first reading mistake would have been to follow every request through the Python server. The SDK needs that server to create a sandbox and locate its services. Once it has the endpoint, the command adapter speaks the execution protocol. The Go daemon inside the sandbox handles the command.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
@@ -131,7 +131,7 @@
 }
 </code></pre>
 <p>This is an abbreviated call path. The application supplies the connection, image, and command request. I deliberately leave remote deletion out of the block. The lifecycle owner must arrange cleanup or expiration separately.</p>
-<p><img src="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/opensandbox-sequence-960x1195.svg" alt="The SDK creates a workload, receives its ID, resolves the execution endpoint, checks health, and runs a command. A later client can reconnect." loading="lazy" referrerpolicy="no-referrer"></p>
+<p><img src="/figures/opensandbox-sequence-960x1195.svg" alt="The SDK creates a workload, receives its ID, resolves the execution endpoint, checks health, and runs a command. A later client can reconnect." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/opensandbox-sequence-960x1195.svg" loading="lazy" referrerpolicy="no-referrer"></p>
 <p><em>Figure 2. The normal foreground path. Dashed arrows show responses. The lower branches illustrate later decisions using a live client.</em></p>
 <h3 id="what-the-server-waits-for">What the server waits for</h3>
 <p><a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/Sandbox.kt#L1579">Builder.build()</a> enters the SDK’s <a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/Sandbox.kt#L379-L445">create path</a>. The request carries the image, entrypoint, environment, resource settings, volumes, and lifecycle options. The server exposes the lifecycle routes <a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/server/opensandbox_server/main.py#L357-L376">at the root and under <code>/v1</code></a>.</p>
@@ -186,7 +186,7 @@
 <p>The <a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/Sandbox.kt#L764-L805">implementation of <code>close()</code> and <code>kill()</code></a> is why I can keep the Java agent request-scoped. I can let go of its handle and reconnect on another application instance. Conversely, closing every Java object correctly does not prevent a remote resource leak.</p>
 <h2 id="following-a-command-into-execd">Following a command into execd</h2>
 <p><a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/infrastructure/adapters/service/CommandsAdapter.kt#L137-L182">CommandsAdapter.runCommand</a> builds a request against the resolved execd base URL, appends <code>/command</code>, and passes the response to a streaming handler. The <a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/components/execd/pkg/web/router.go#L126-L132">Go router</a> dispatches that POST to <a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/components/execd/pkg/web/controller/command.go#L72-L132">RunCommand</a>.</p>
-<p><img src="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/opensandbox-events-960x726.svg" alt="The process emits output through runner hooks and execd sends SSE events. A foreground execution needs a terminal event." loading="lazy" referrerpolicy="no-referrer"></p>
+<p><img src="/figures/opensandbox-events-960x726.svg" alt="The process emits output through runner hooks and execd sends SSE events. A foreground execution needs a terminal event." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/opensandbox-events-960x726.svg" loading="lazy" referrerpolicy="no-referrer"></p>
 <p><em>Figure 3. Output can reach the caller before the process exits. A transport ending and a command finishing are separate observations.</em></p>
 <p>The controller installs event hooks, calls the runner, and waits for completion. It delays committing the server-sent event (SSE) headers until the first event. A synchronous startup failure can therefore still come back as a structured HTTP error. Once streaming begins, the application has to interpret the events.</p>
 <p>The most useful lines in the JVM adapter are the few lines after the streaming request returns. For a foreground command, <a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/infrastructure/adapters/service/CommandsAdapter.kt#L137-L152"><code>requireTerminalEvent</code></a> checks for either completion or an execution error. A stream that ends normally with neither produces <code>COMMAND_STREAM_INCOMPLETE</code>.</p>
@@ -199,7 +199,7 @@
 <p>The <a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/domain/services/Commands.kt#L34-L145">Commands interface</a> also separates background execution from a stateful shell. A background command has an execution ID for status, logs, and interruption. A shell session has a session ID that lets successive commands share shell state such as the working directory. Neither ID tells me which user owns the files or which agent conversation produced them.</p>
 <h2 id="two-ways-to-use-opensandbox-with-spring-ai">Two ways to use OpenSandbox with Spring AI</h2>
 <p>The decision I would make before writing an adapter is the size of the unit I want to hand off. Does the caller want the result of <strong>one operation</strong>, or the outcome of <strong>a task that may require many operations</strong>?</p>
-<p><img src="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/opensandbox-harness-960x744.svg" alt="In the first design Spring AI chooses each action. In the second it delegates a task to Codex CLI and receives progress and a final outcome." loading="lazy" referrerpolicy="no-referrer"></p>
+<p><img src="/figures/opensandbox-harness-960x744.svg" alt="In the first design Spring AI chooses each action. In the second it delegates a task to Codex CLI and receives progress and a final outcome." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/opensandbox-harness-960x744.svg" loading="lazy" referrerpolicy="no-referrer"></p>
 <p><em>Figure 4. Two integration designs using the same execution environment. The location of the decision loop changes.</em></p>
 <h3 id="a-expose-sandbox-operations-as-spring-ai-tools">A. Expose sandbox operations as Spring AI tools</h3>
 <p>Here I keep the model and the tool loop in the Spring application. The model can request an operation, observe the result, and decide whether to call another tool. The sandbox supplies execution and storage.</p>
@@ -361,7 +361,7 @@ Execution execution = sandbox.commands().run(request);
 <h2 id="a-persistent-workspace-with-replaceable-compute">A persistent workspace with replaceable compute</h2>
 <p>My first design was one sandbox per <code>uid + agentId</code>. I still like that pair as a way to locate a working environment within a tenant. I am less convinced that it should permanently identify a machine.</p>
 <p>I want the resources to persist. I also want to retain as much of the runtime configuration as I can reproduce. Preserving every process by default would make a stronger promise than I need for many tasks.</p>
-<p><img src="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/opensandbox-continuity-960x593.svg" alt="Two runs have different records, handles, and compute leases while the workspace and runtime specification persist." loading="lazy" referrerpolicy="no-referrer"></p>
+<p><img src="/figures/opensandbox-continuity-960x593.svg" alt="Two runs have different records, handles, and compute leases while the workspace and runtime specification persist." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/opensandbox-continuity-960x593.svg" loading="lazy" referrerpolicy="no-referrer"></p>
 <p><em>Figure 5. A proposed replacement path. A later run can mount the same workspace even when the first sandbox has expired.</em></p>
 <p>I would keep four records separate.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src https: data:; connect-src https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https: data:; connect-src https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'">
 <title>OpenSandbox #3726 · When a database lock turns a ready snapshot into a failed one</title>
 <link rel="canonical" href="https://teavamc.github.io/contributions/opensandbox-pr-3726/">
 <link rel="alternate" type="application/rss+xml" title="Engineering Notes" href="/feed.xml">
@@ -30,8 +30,8 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/contributions/opensandbox-pr-3726/", "name": "When a database lock turns a ready snapshot into a failed one", "description": "A SQLite write lock turned a ready OpenSandbox snapshot into a failed record. See how the recovery path distinguishes storage errors from worker failures.", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/opensandbox-pr-3726.png", "inLanguage": "en", "headline": "When a database lock turns a ready snapshot into a failed one", "mainEntityOfPage": "https://teavamc.github.io/contributions/opensandbox-pr-3726/", "datePublished": "2026-12-15T09:32:31+08:00", "dateModified": "2026-12-14T20:03:49-08:00", "articleSection": "OpenSandbox #3726"}</script>
 <link rel="stylesheet" href="/wiki/reader.css?v=2f94282111e9">
 <script src="/wiki/markdown-it.min.js" defer></script>
-<script src="/wiki/reader.js?v=7" defer></script>
-<script src="/wiki/outline.js" defer></script>
+<script src="/wiki/reader.js?v=8" defer></script>
+<script src="/wiki/outline.js?v=2" defer></script>
 <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/type.css">
 </head>
@@ -63,7 +63,7 @@
 <p>I found a way for OpenSandbox to lose track of a usable snapshot. The runtime reported that the image was ready. SQLite briefly refused a write. When the lock cleared, the service saved the wrong result, and even a restart left the snapshot marked as failed.</p>
 <h2 id="before-the-fix">Before the fix</h2>
 <p>One successful snapshot could disappear from recovery after a single failed database write. The catalog showed a terminal error, so future scans had no reason to check that image again.</p>
-<p><img src="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/3726.svg" alt="Before the fix, a blocked Ready write led to a successful Failed write and a skipped scan. After the fix the row stayed Creating until the next scan saved Ready." loading="lazy" referrerpolicy="no-referrer"></p>
+<p><img src="/figures/3726.svg" alt="Before the fix, a blocked Ready write led to a successful Failed write and a skipped scan. After the fix the row stayed Creating until the next scan saved Ready." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/3726.svg" loading="lazy" referrerpolicy="no-referrer"></p>
 <p><em>Figure 1. I released the SQLite lock immediately after the first write failed. Only the error handler changed between the two runs.</em></p>
 <h2 id="the-second-write">The second write</h2>
 <p>I started with a question about <a href="https://github.com/opensandbox-group/OpenSandbox/blob/139b4c6e662e5fc58e04d4776ff5c083dcc39b9e/server/opensandbox_server/services/snapshot_service.py#L764-L798">the recovery loop</a>. If the server cannot save what it learned from the runtime, what does it know about the image?</p>

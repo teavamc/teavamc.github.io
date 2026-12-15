@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="430" viewBox="0 0 1000 430" role="img" aria-labelledby="title desc">
+  <title id="title">Registry rollback and listener ownership in Apache Dubbo</title>
+  <desc id="desc">Registry B rejects registration in both runs. The original cleanup removes A’s listener and A’s callback throws. The first local fix restores A’s listener and the same callback succeeds.</desc>
+  <rect width="1000" height="430" fill="white"/>
+  <g font-family="Arial, Liberation Sans, sans-serif" fill="#151515">
+    <text x="32" y="39" font-size="16" font-weight="700" letter-spacing="1.6">APACHE DUBBO   /   #16716</text>
+    <text x="32" y="83" font-size="32" font-weight="700">How rollback affects registry A’s listener</text>
+    <path d="M32 105H968" stroke="#222" stroke-width="2"/>
+    <rect x="32" y="165" width="936" height="56" fill="#f2f2f2"/>
+    <path d="M32 286H968M32 358H968M192 119V358M580 119V358" stroke="#bbb"/>
+    <g font-size="21" font-weight="700">
+      <text x="218" y="143">Before the fix</text>
+      <text x="606" y="143">First local fix</text>
+    </g>
+    <g font-size="17" font-weight="700" fill="#444">
+      <text x="46" y="200">Trigger</text>
+      <text x="46" y="261">Rollback</text>
+      <text x="46" y="329">A’s callback</text>
+    </g>
+    <g font-size="22">
+      <text x="218" y="201">B rejects registration</text>
+      <text x="606" y="201">B rejects registration</text>
+      <text x="218" y="262">Removes A’s listener</text>
+      <text x="606" y="262">Restores A’s listener</text>
+    </g>
+    <g fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="231" cy="321" r="13"/><path d="M226 316l10 10m0-10l-10 10"/>
+      <circle cx="619" cy="321" r="13"/><path d="M612 321l5 5 9-10"/>
+    </g>
+    <g font-size="24" font-weight="700">
+      <text x="258" y="329">Throws</text>
+      <text x="646" y="329">Succeeds</text>
+    </g>
+    <text x="32" y="400" fill="#444" font-size="19">Both runs use the same injected failure and the same callback on A’s original subscription.</text>
+  </g>
+</svg>

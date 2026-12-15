@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src https: data:; connect-src https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https: data:; connect-src https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'">
 <title>OpenSandbox #3753 · A cancelled cleanup left an empty pool and a live record</title>
 <link rel="canonical" href="https://teavamc.github.io/contributions/opensandbox-pr-3753/">
 <link rel="alternate" type="application/rss+xml" title="Engineering Notes" href="/feed.xml">
@@ -30,8 +30,8 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/contributions/opensandbox-pr-3753/", "name": "A cancelled cleanup left an empty pool and a live record", "description": "Cancelling OpenSandbox pool cleanup removed the idle ID but left a remote record alive. Follow the cancellation sequence and cleanup checks.", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/opensandbox-pr-3753.png", "inLanguage": "en", "headline": "A cancelled cleanup left an empty pool and a live record", "mainEntityOfPage": "https://teavamc.github.io/contributions/opensandbox-pr-3753/", "datePublished": "2026-12-15T08:16:15Z", "dateModified": "2026-12-15T08:16:15Z", "articleSection": "OpenSandbox #3753"}</script>
 <link rel="stylesheet" href="/wiki/reader.css?v=2f94282111e9">
 <script src="/wiki/markdown-it.min.js" defer></script>
-<script src="/wiki/reader.js?v=7" defer></script>
-<script src="/wiki/outline.js" defer></script>
+<script src="/wiki/reader.js?v=8" defer></script>
+<script src="/wiki/outline.js?v=2" defer></script>
 <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/type.css">
 </head>
@@ -62,7 +62,7 @@
 <p>OpenSandbox · 2026-12-15 · <a href="https://github.com/opensandbox-group/OpenSandbox/pull/3753">PR #3753</a></p>
 <p>I cancelled a serial idle cleanup, then ran it again. The second pass reported zero idle sandboxes. My local HTTP fixture still held the original record and had received no DELETE request.</p>
 <h2 id="before-the-fix">Before the fix</h2>
-<p><img src="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/opensandbox-idle-cancel-before.svg" alt="The store removed one ID, the caller cancelled, and the fixture received no DELETE." loading="lazy" referrerpolicy="no-referrer"></p>
+<p><img src="/figures/opensandbox-idle-cancel-before.svg" alt="The store removed one ID, the caller cancelled, and the fixture received no DELETE." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/opensandbox-idle-cancel-before.svg" loading="lazy" referrerpolicy="no-referrer"></p>
 <p><em>Figure 1. The idle count fell to zero before the request reached the fixture. An uninterrupted serial call deleted the record.</em></p>
 <h2 id="how-i-reproduced-it">How I reproduced it</h2>
 <p>I used the <a href="https://github.com/opensandbox-group/OpenSandbox/tree/d2aed6c8a29e182efeabfc6228e81cb74eeb4472/sdks/sandbox/python">baseline Python SDK</a> with a real in-memory state store, one idle ID and a loopback HTTP server that removed the matching record on DELETE. I set the idle target to zero.</p>
@@ -75,7 +75,7 @@
 <h2 id="root-cause">Root cause</h2>
 <p>Once <code>try_take_idle()</code> returns, the pool has removed the ID from the idle store. Cancellation at the next await can interrupt manager creation or the delete operation. Closing the temporary manager frees local resources but cannot recover that ID.</p>
 <h2 id="after-the-fix">After the fix</h2>
-<p><img src="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/opensandbox-idle-cancel-after.svg" alt="The same cancellation now allows one DELETE before the caller receives cancellation." loading="lazy" referrerpolicy="no-referrer"></p>
+<p><img src="/figures/opensandbox-idle-cancel-after.svg" alt="The same cancellation now allows one DELETE before the caller receives cancellation." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/opensandbox-idle-cancel-after.svg" loading="lazy" referrerpolicy="no-referrer"></p>
 <p><em>Figure 2. The same request reached the fixture exactly once. The idle count and retry count stayed at zero, just as before.</em></p>
 <p><a href="https://github.com/teavamc/OpenSandbox/commit/dc0276d91506ad0f2beb1960b0d0d9a49bc28a0d">The patch</a> reuses the parallel method’s cancellation handling for one ID at a time. The caller waits for the current attempt and still receives <code>CancelledError</code>. A second idle ID remains available to another caller.</p>
 <h2 id="verification-and-limits">Verification and limits</h2>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src https: data:; connect-src https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https: data:; connect-src https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'">
 <title>OpenSandbox #3752 · A sandbox state the CLI could display but could not filter</title>
 <link rel="canonical" href="https://teavamc.github.io/contributions/opensandbox-pr-3752/">
 <link rel="alternate" type="application/rss+xml" title="Engineering Notes" href="/feed.xml">
@@ -30,8 +30,8 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/contributions/opensandbox-pr-3752/", "name": "A sandbox state the CLI could display but could not filter", "description": "The OpenSandbox CLI displayed Resuming but rejected it as a state filter. Compare local validation, request counts, and returned records.", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/opensandbox-pr-3752.png", "inLanguage": "en", "headline": "A sandbox state the CLI could display but could not filter", "mainEntityOfPage": "https://teavamc.github.io/contributions/opensandbox-pr-3752/", "datePublished": "2026-12-15T07:51:22Z", "dateModified": "2026-12-15T08:10:18Z", "articleSection": "OpenSandbox #3752"}</script>
 <link rel="stylesheet" href="/wiki/reader.css?v=2f94282111e9">
 <script src="/wiki/markdown-it.min.js" defer></script>
-<script src="/wiki/reader.js?v=7" defer></script>
-<script src="/wiki/outline.js" defer></script>
+<script src="/wiki/reader.js?v=8" defer></script>
+<script src="/wiki/outline.js?v=2" defer></script>
 <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/type.css">
 </head>
@@ -62,7 +62,7 @@
 <p>OpenSandbox · 2026-12-15 · <a href="https://github.com/opensandbox-group/OpenSandbox/pull/3752">PR #3752</a></p>
 <p>I copied <code>Resuming</code> from the output of <code>osb sandbox list</code> into the same command's <code>--state</code> option. The CLI rejected it. The most useful clue was the request count. The server received nothing.</p>
 <h2 id="before-the-fix">Before the fix</h2>
-<p><img src="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/opensandbox-3752-before.svg" alt="No filter — Both records returned; Paused — One request, one match; Resuming — Rejected locally, no request; Both states — Rejected locally, no request" loading="lazy" referrerpolicy="no-referrer"></p>
+<p><img src="/figures/opensandbox-3752-before.svg" alt="No filter — Both records returned; Paused — One request, one match; Resuming — Rejected locally, no request; Both states — Rejected locally, no request" data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/opensandbox-3752-before.svg" loading="lazy" referrerpolicy="no-referrer"></p>
 <p><em>Figure 1. The CLI displays Resuming but rejects both filters that include it. Paused alone reaches the local HTTP fixture.</em></p>
 <p>I used two fixed records so a sandbox finishing its resume between requests could not affect the result. With the <a href="https://github.com/opensandbox-group/OpenSandbox/tree/d2aed6c8a29e182efeabfc6228e81cb74eeb4472">baseline CLI and Python SDK</a>, I saw the following behavior.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
@@ -107,7 +107,7 @@ osb sandbox list --state paused --state resuming -o json
 <h2 id="root-cause">Root cause</h2>
 <p>The <a href="https://github.com/opensandbox-group/OpenSandbox/blob/d2aed6c8a29e182efeabfc6228e81cb74eeb4472/specs/sandbox-lifecycle.yml#L2117-L2135">lifecycle specification</a> describes the transition from Paused through Resuming to Running. The SDK can read a status string from the response. For input, the <a href="https://github.com/opensandbox-group/OpenSandbox/blob/d2aed6c8a29e182efeabfc6228e81cb74eeb4472/cli/src/opensandbox_cli/commands/sandbox.py#L62-L81">CLI</a> builds its list of accepted spellings from the Python SDK's <code>SandboxState.values()</code>. That list omitted Resuming.</p>
 <h2 id="after-the-fix">After the fix</h2>
-<p><img src="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/opensandbox-3752-after.svg" alt="No filter — Both records returned; Paused — One request, one match; Resuming — One request, one match; Both states — One request, two matches" loading="lazy" referrerpolicy="no-referrer"></p>
+<p><img src="/figures/opensandbox-3752-after.svg" alt="No filter — Both records returned; Paused — One request, one match; Resuming — One request, one match; Both states — One request, two matches" data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/opensandbox-3752-after.svg" loading="lazy" referrerpolicy="no-referrer"></p>
 <p><em>Figure 2. Both filters now reach the same fixture. A single request with two state parameters returns both records, while Paused alone still returns one.</em></p>
 <p><a href="https://github.com/opensandbox-group/OpenSandbox/pull/3752/commits/d2289730a40592362a34679aab11762fcfd47e50">The patch</a> adds <code>SandboxState.RESUMING</code> to the handwritten SDK model. The existing CLI code now converts <code>ReSuMiNg</code> to <code>Resuming</code>. Combining the two filters produced one request and returned both records.</p>
 <pre><code class="language-http">GET /v1/sandboxes?state=Paused&amp;state=Resuming

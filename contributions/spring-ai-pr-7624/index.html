@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src https: data:; connect-src https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https: data:; connect-src https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'">
 <title>Spring AI #7624 · How adding a request tag erased a tool error flag and its image</title>
 <link rel="canonical" href="https://teavamc.github.io/contributions/spring-ai-pr-7624/">
 <link rel="alternate" type="application/rss+xml" title="Engineering Notes" href="/feed.xml">
@@ -30,8 +30,8 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/contributions/spring-ai-pr-7624/", "name": "How adding a request tag erased a tool error flag and its image", "description": "Adding a request tag dropped an image and cleared a tool error flag in Spring AI. Compare the direct and tagged paths before and after the patch.", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/spring-ai-pr-7624.png", "inLanguage": "en", "headline": "How adding a request tag erased a tool error flag and its image", "mainEntityOfPage": "https://teavamc.github.io/contributions/spring-ai-pr-7624/", "datePublished": "2026-12-15T09:08:55Z", "dateModified": "2026-12-15T09:08:55Z", "articleSection": "Spring AI #7624"}</script>
 <link rel="stylesheet" href="/wiki/reader.css?v=2f94282111e9">
 <script src="/wiki/markdown-it.min.js" defer></script>
-<script src="/wiki/reader.js?v=7" defer></script>
-<script src="/wiki/outline.js" defer></script>
+<script src="/wiki/reader.js?v=8" defer></script>
+<script src="/wiki/outline.js?v=2" defer></script>
 <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/type.css">
 </head>
@@ -62,7 +62,7 @@
 <p>Spring AI · 2026-12-15 · <a href="https://github.com/spring-projects/spring-ai/pull/7624">PR #7624</a></p>
 <p>I added a tag to a chat request and inspected the tool result that reached the model. The text still said <code>failed</code>, but the error flag had switched to <code>false</code> and the diagnostic image was gone. Both requests used the same simulated tool result. The change happened while copying the request.</p>
 <h2 id="before-the-fix">Before the fix</h2>
-<p><img src="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/spring-ai-7624-before.svg" alt="Both paths start with text and an image. Only the tagged request loses the image and clears the error flag." loading="lazy" referrerpolicy="no-referrer"></p>
+<p><img src="/figures/spring-ai-7624-before.svg" alt="Both paths start with text and an image. Only the tagged request loses the image and clears the error flag." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/spring-ai-7624-before.svg" loading="lazy" referrerpolicy="no-referrer"></p>
 <p><em>Figure 1. The model stub received both parts on the direct path. With the advisor, it received just the text and a cleared error flag.</em></p>
 <h2 id="how-i-reproduced-it">How I reproduced it</h2>
 <p>On <a href="https://github.com/spring-projects/spring-ai/tree/c63573860c4d3037d5aee531af98da07ff6c7af0">the baseline</a>, I built a <code>ToolResultPart</code> with text, an image URI, <code>isError=true</code>, a provider payload and an attribute. I wrapped it in a <code>ToolResponseMessage</code> and passed the same prompt through a real <code>ChatClient</code> twice. A local model stub inspected the last tool result.</p>
@@ -76,7 +76,7 @@
 + .parts(toolResponseMessage.getParts())
 </code></pre>
 <h2 id="after-the-fix">After the fix</h2>
-<p><img src="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/spring-ai-7624-after.svg" alt="Both the direct request and the tagged request preserve the two parts, the error flag, payload and attributes." loading="lazy" referrerpolicy="no-referrer"></p>
+<p><img src="/figures/spring-ai-7624-after.svg" alt="Both the direct request and the tagged request preserve the two parts, the error flag, payload and attributes." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/spring-ai-7624-after.svg" loading="lazy" referrerpolicy="no-referrer"></p>
 <p><em>Figure 2. With <a href="https://github.com/spring-projects/spring-ai/pull/7624/commits/a8f6a034a633658eb955d19ba10d63f13e349a48">the patch</a>, adding a tag preserved the entire result. The direct path stayed unchanged.</em></p>
 <h2 id="verification-and-limits">Verification and limits</h2>
 <p>Both new regression tests failed on the baseline. All 42 tests in the two affected test classes passed with the patch. I also checked six input shapes across four paths, covering copy and mutation of both prompts and requests. All 24 combinations passed, including legacy text, null response data, empty results, media alone, separate text fragments and ordered mixed parts.</p>

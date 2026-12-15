@@ -150,6 +150,14 @@
       }
     }
     for (const image of fragment.querySelectorAll('img')) {
+      // Both prerendered pages and live Wiki updates use the site's copy.
+      const source = 'https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/';
+      const url = image.getAttribute('src') || '';
+      const name = url.slice(source.length);
+      if (url.startsWith(source) && /^[a-zA-Z0-9_-]+[.]svg$/.test(name)) {
+        image.dataset.original = url;
+        image.src = '/figures/' + name;
+      }
       image.loading = 'lazy';
       image.referrerPolicy = 'no-referrer';
     }
