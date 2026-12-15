@@ -5,7 +5,8 @@
   const facing = room.querySelector('#cat-facing');
   const frames = new Map([...room.querySelectorAll('[data-pose]')].map(el=>[el.dataset.pose,el]));
   const sound = room.querySelector('#cat-sound');
-  const button = room.querySelector('.cat-toggle');
+  const button = room.querySelector('.cat-surface');
+  const set = room.querySelector('#cat-set');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const shadow = room.querySelector('#cat-shadow');
   const scale = Number(actor.dataset.scale) || 1.24;
@@ -13,7 +14,10 @@
   const perch = [[42,51],[-34,87],[22,128]].map(([x,h])=>[treeX+1.18*x,treeY,1.14*h]);
   const initial = [222,245,0];
   const path = [
-    [initial,2.3,'look',1], [[328,221,0],1.9,'walk'],
+    [initial,1.6,'look',1], [[458,273,0],1.85,'walk'],
+    [[543,318,0],1.0,'approach',1], [[554,329,0],.64,'lensSniff',1],
+    [[554,329,0],1.27,'lensTap',1], [[554,329,0],.58,'lensLook',1],
+    [[510,276,0],1.03,'backstep',1], [[324,223,0],1.65,'walk',-1],
     [[332,218,0],.38,'walk'],[[332,218,0],1.62,'scratch',1],
     [[447,231,0],1.53,'walk'],[[447,231,0],.36,'crouch',-1],
     [perch[0],.72,'jump',-1,12],[perch[0],.27,'settle',-1],
@@ -30,6 +34,7 @@
     [[182,235,0],1.05,'stretch',1],[initial,1.1,'walk',1]
   ];
   const curve=x=>x*x*(3-2*x);
+  const mixScale=([a,b],n)=>a+(b-a)*n;
   let from=initial,span=0,dir=1;
   const route=path.map(([to,duration,action,heading,arc=0])=>{
     if(heading) dir=heading;
@@ -55,8 +60,27 @@
     const chew=Math.sin((t-p.start)*19);
     const a=p.action;
     let next;
-    let dy=0,sx=p.dir,sy=1;
-    if(step){
+    let dy=0,sx=p.dir,sy=1,zoom=1,shake=0;
+    if(a==='approach'||a==='backstep'){
+      const toward=a==='approach';
+      const u=toward?pace:1-pace;
+      zoom=mixScale(toward?[1,1.88]:[1,2.14],u);
+      const stepCycle=Math.floor(travel/18*8)%8;
+      next='toward'+(toward?stepCycle:(8-stepCycle)%8);
+      sx=1;
+    }else if(a==='lensSniff'){
+      zoom=mixScale([1.88,2.14],pace);next=f>.22?'lensSniff':'lensLook';sx=1;
+    }else if(a==='lensTap'){
+      const hit=f<.52?.29:.71;
+      const delta=f-hit;
+      const contact=Math.max(0,1-Math.abs(delta)/.12);
+      zoom=2.14+.25*contact;
+      next=contact>.18?(hit<.5?'tapL':'tapR'):'lensLook';
+      if(delta>=0&&delta<.19)shake=(1-delta/.19)*Math.cos(delta*62)*3.9*(hit<.5?1:-1);
+      sx=1;dy=-contact*2.5;
+    }else if(a==='lensLook'){
+      zoom=2.14;sx=1;next=f>.26&&f<.63?'lensBlink':'lensLook';
+    }else if(step){
       const n=a==='run'?12:16;
       next=a+(Math.floor(beat*n)%n);
       // Ground steps stay close to the deck; only a gallop has suspension.
@@ -85,10 +109,11 @@
     }else next=a;
     actor.dataset.action=a;
     actor.dataset.frame=next;
-    actor.setAttribute('transform','translate('+x.toFixed(2)+' '+(ground-lift-dy).toFixed(2)+') scale('+scale+')');
-    shadow.setAttribute('cx',x.toFixed(2));
+    set.setAttribute('transform',shake?'translate('+(-shake*.7).toFixed(2)+' '+(Math.abs(shake)*.24).toFixed(2)+')':'');
+    actor.setAttribute('transform','translate('+(x+shake).toFixed(2)+' '+(ground-lift-dy-Math.abs(shake)*.30).toFixed(2)+') scale('+(scale*zoom).toFixed(3)+')');
+    shadow.setAttribute('cx',(x-shake*.7).toFixed(2));
     shadow.setAttribute('cy',(ground-h+1).toFixed(2));
-    shadow.setAttribute('opacity',(1-(lift-h)/24).toFixed(2));
+    shadow.setAttribute('opacity',((1-(lift-h)/24)*(1-(zoom-1)*.73)).toFixed(2));
     facing.setAttribute('transform','scale('+sx+' '+sy.toFixed(3)+')');
     if(pose!==next){frames.get(pose).style.display='none';frames.get(next).style.display='';pose=next;}
     sound.style.display=a==='drink'||a==='eat'||(a==='sleep'&&f>.24)?'':'none';
@@ -107,8 +132,6 @@
     playing=value;
     cancelAnimationFrame(raf);raf=0;previous=0;
     button.setAttribute('aria-label',playing?'Pause cat animation':'Play cat animation');
-    button.title=playing?'Pause animation':'Play animation';
-    button.textContent=playing?'Ⅱ':'▶';
     if(playing)raf=requestAnimationFrame(update);
   }
   button.addEventListener('click',()=>setPlaying(!playing));
