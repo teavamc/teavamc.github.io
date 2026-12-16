@@ -18,6 +18,7 @@ from playwright.sync_api import sync_playwright
 
 from check_figures import verify_build
 from contributors import refresh
+from readership import refresh_readership
 
 ROOT = Path(__file__).resolve().parents[1]
 WIKI = Path(sys.argv[1]).resolve()
@@ -262,4 +263,5 @@ with sync_playwright() as pw:
     verify_build(browser)
     browser.close()
 feeds()
+refresh_readership()
 print('Rendered', len(records), 'URLs')

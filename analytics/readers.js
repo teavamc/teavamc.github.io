@@ -13,9 +13,18 @@
     if (!r.ok) throw new Error('Unavailable');
     return r.json();
   });
-  function displayViews(data) {
+  const snapshot = (map || views) && fetch('/analytics/readership.json', {
+    credentials:'omit', referrerPolicy:'no-referrer', cache:'no-cache'
+  }).then(r=>r.ok ? r.json() : null).catch(()=>null);
+  let liveViews=false;
+  if (views) snapshot.then(saved=>{
+    if (!liveViews && saved?.articles) displayViews({views:saved.articles[page]},saved.asOf);
+  });
+  function displayViews(data, asOf) {
     if (views && Number.isSafeInteger(data.views)) {
       views.textContent = count(data.views) + (data.views === 1 ? ' view' : ' views');
+      liveViews=!asOf;
+      if (asOf) views.textContent+=' · As of '+asOf;
       views.hidden = false;
     }
   }
@@ -80,12 +89,12 @@
       const id=++serial;
       periods.forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.days===days)));
       out.textContent='Loading readership…';
-      try {
-        const data=await get('/summary?days='+days);
+      function render(data, asOf) {
         if(id!==serial)return;
         plane.replaceChildren();
         const peak=data.countries[0]?.views||1;
-        const summary=data.countries.length ? 'Explore a gold marker' : 'No regions recorded for this period';
+        const stamp=asOf ? ' · Snapshot '+asOf : '';
+        const summary=(data.countries.length ? 'Explore a gold marker' : 'No regions recorded for this period')+stamp;
         for (const {code,views,today} of data.countries) {
           if (!centers[code]) continue;
           const [x,y]=centers[code];
@@ -95,15 +104,28 @@
           pin.style.left=x/9.6+'%'; pin.style.top=y/4.36+'%';
           pin.style.setProperty('--size',(6+10*Math.sqrt(views/peak))+'px');
           pin.setAttribute('aria-label',label);
-          for (const event of ['focus','pointerenter','click']) pin.addEventListener(event,()=>out.textContent=label);
+          for (const event of ['focus','pointerenter','click']) pin.addEventListener(event,()=>out.textContent=label+stamp);
           for (const event of ['blur','pointerleave']) pin.addEventListener(event,()=>out.textContent=summary);
           plane.append(pin);
         }
         const totals=[data.countries.length,data.visits,data.views];
         map.querySelectorAll('dd').forEach((n,i)=>n.textContent=count(totals[i]));
         out.textContent=summary;
+      }
+      let live=false;
+      const fallback=snapshot.then(saved=>{
+        if (!live && saved?.periods?.[days]) {
+          render(saved.periods[days],saved.asOf);
+          return true;
+        }
+        return false;
+      }).catch(()=>false);
+      try {
+        const data=await get('/summary?days='+days);
+        render(data);
+        live=true;
       } catch {
-        if(id!==serial)return;
+        if(await fallback || id!==serial)return;
         plane.replaceChildren();
         map.querySelectorAll('dd').forEach(n=>n.textContent='—');
         out.textContent='Statistics temporarily unavailable';
