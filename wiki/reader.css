@@ -146,3 +146,14 @@ article[data-id="agent-loop-evidence"] td:first-child{width:30%;overflow-wrap:no
 article h1:has(+ .reading-info){margin-bottom:.75rem}
 .reading-info{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:0 0 1.8rem;color:var(--muted);font:500 .78rem/1.6 ui-monospace,monospace}
 .reading-info span::before{content:"·";margin-right:.4rem}
+.share-links{position:relative;margin-left:auto}
+.share-links summary{font:inherit;text-transform:none;letter-spacing:0;color:inherit;padding:.25rem 0}
+.share-links summary::after{display:none}
+.share-links summary:hover{color:var(--ink)}
+.share-links>div{position:absolute;z-index:2;top:100%;right:0;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:6px;box-shadow:0 6px 28px #0002;padding:.7rem;width:12rem}
+.share-links button,.share-links strong,.share-links output{display:block;font:inherit;text-align:left;width:100%;padding:.36rem .5rem}
+.share-links button{color:inherit;cursor:pointer;border:none;background:none}
+.share-links button:is(:hover,:focus-visible){background:var(--wash)}
+.share-links strong,.share-links output{color:var(--muted)}
+.share-links output:empty{display:none}
+.share-links input{width:100%}

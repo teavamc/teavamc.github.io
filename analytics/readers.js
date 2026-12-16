@@ -121,3 +121,46 @@
   document.addEventListener('visibilitychange',start);
   start();
 })();
+
+// Share the canonical URL with an optional channel tag. No external requests.
+(() => {
+  const info=document.querySelector('.reading-info');
+  const canonical=document.querySelector('link[rel=canonical]');
+  if (!info || !canonical || new URLSearchParams(location.search).has('page')) return;
+  const menu=document.createElement('details');
+  menu.className='share-links';
+  menu.innerHTML='<summary>Share ↗</summary><div><strong>Copy link for</strong><output aria-live="polite"></output></div>';
+  const panel=menu.querySelector('div'), result=menu.querySelector('output');
+  for(const [label,source,medium] of [['Direct link','',''],['X','x','social'],['LinkedIn','linkedin','social'],
+      ['Reddit','reddit','community'],['Hacker News','hackernews','community'],['GitHub','github','profile'],['Juejin','juejin','community']]) {
+    const url=new URL(canonical.href);
+    if(source) {
+      url.searchParams.set('utm_source',source);
+      url.searchParams.set('utm_medium',medium);
+      url.searchParams.set('utm_campaign',url.pathname.split('/').filter(Boolean).pop());
+    }
+    const button=document.createElement('button');
+    button.type='button';
+    button.textContent=label;
+    button.onclick=async()=>{
+      try {
+        await navigator.clipboard.writeText(url.href);
+        result.textContent='Copied · '+label;
+      } catch {
+        const input=document.createElement('input');
+        input.readOnly=true;
+        input.setAttribute('aria-label','Copy share link');
+        input.value=url.href;
+        result.replaceChildren(input);
+        input.select();
+      }
+    };
+    panel.insertBefore(button,result);
+  }
+  menu.addEventListener('toggle',()=>result.replaceChildren());
+  document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.open=false});
+  menu.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){menu.open=false;menu.querySelector('summary').focus()}
+  });
+  info.append(menu);
+})();
