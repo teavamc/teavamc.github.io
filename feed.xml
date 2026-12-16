@@ -7,6 +7,14 @@
     <description>Agent infrastructure research and open source contributions.</description>
     <language>en</language>
     <item>
+      <title>Why two Dubbo registrations held three exporter references</title>
+      <link>https://teavamc.github.io/notes/dubbo-exporter-lifetime/</link>
+      <guid>https://teavamc.github.io/notes/dubbo-exporter-lifetime/</guid>
+      <description>Two Dubbo registrations left a local exporter alive. I replayed three tests on JDK 8 and 17 to separate a lost release from reuse during cleanup.</description>
+      <category>Distributed Systems</category>
+      <pubDate>Wed, 16 Dec 2026 10:16:50 +0800</pubDate>
+    </item>
+    <item>
       <title>Why a second batch could not wake the same DeerFlow goal</title>
       <link>https://teavamc.github.io/notes/deer-flow-second-wake/</link>
       <guid>https://teavamc.github.io/notes/deer-flow-second-wake/</guid>

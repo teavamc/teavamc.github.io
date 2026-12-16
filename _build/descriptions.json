@@ -1,6 +1,8 @@
 {
   "Home": "Open source debugging reports for DeerFlow, Spring AI, OpenSandbox, Apache Dubbo, and Deep Agents. Follow each issue from reproduction to patch and verification.",
-  "Research-Notes": "Source code walkthroughs and architecture notes on AI agent infrastructure, from Spring AI tool calling to OpenSandbox runtimes and persistent workspaces.",
+  "Research-Notes": "Source code walkthroughs and experiments on distributed systems and AI agent infrastructure, from Dubbo exporter lifetimes to DeerFlow goal recovery.",
+  "distributed-systems": "Notes on concurrent access, resource ownership and partial failures in distributed systems.",
+  "dubbo-exporter-lifetime": "Two Dubbo registrations left a local exporter alive. I replayed three tests on JDK 8 and 17 to separate a lost release from reuse during cleanup.",
   "agent-infra": "Explore how agent harnesses discover tools, execute commands, and preserve work across requests in Spring AI, Codex CLI, and OpenSandbox.",
   "opensandbox-snapshot-recovery": "How a transient SQLite lock removed a snapshot from future recovery scans. State transitions and regression evidence for OpenSandbox PRs #3726 and #3730.",
   "agent-infra-opensandbox": "Trace a Java request through OpenSandbox, Kubernetes, and execd. Compare two Spring AI integrations, sandbox lifecycles, and workspace persistence.",

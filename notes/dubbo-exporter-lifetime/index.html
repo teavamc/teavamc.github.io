@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https: data:; connect-src 'self' https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<title>Why two Dubbo registrations held three exporter references · Teavamc</title>
+<link rel="canonical" href="https://teavamc.github.io/notes/dubbo-exporter-lifetime/">
+<link rel="alternate" type="application/rss+xml" title="Engineering Notes" href="/feed.xml">
+<meta name="description" content="Two Dubbo registrations left a local exporter alive. I replayed three tests on JDK 8 and 17 to separate a lost release from reuse during cleanup.">
+<meta name="author" content="Teavamc">
+<meta property="og:title" content="Why two Dubbo registrations held three exporter references · Teavamc">
+<meta property="og:description" content="Two Dubbo registrations left a local exporter alive. I replayed three tests on JDK 8 and 17 to separate a lost release from reuse during cleanup.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Teavamc · Engineering Notes">
+<meta property="og:url" content="https://teavamc.github.io/notes/dubbo-exporter-lifetime/">
+<meta property="og:image" content="https://teavamc.github.io/social/dubbo-exporter-lifetime.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Distributed Systems — Why two Dubbo registrations held three exporter references">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why two Dubbo registrations held three exporter references · Teavamc">
+<meta name="twitter:description" content="Two Dubbo registrations left a local exporter alive. I replayed three tests on JDK 8 and 17 to separate a lost release from reuse during cleanup.">
+<meta name="twitter:image" content="https://teavamc.github.io/social/dubbo-exporter-lifetime.png">
+<meta name="twitter:image:alt" content="Distributed Systems — Why two Dubbo registrations held three exporter references">
+<meta property="article:published_time" content="2026-12-16T10:16:50+08:00">
+<meta property="article:modified_time" content="2026-12-16T10:16:50+08:00">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/notes/dubbo-exporter-lifetime/", "name": "Why two Dubbo registrations held three exporter references", "description": "Two Dubbo registrations left a local exporter alive. I replayed three tests on JDK 8 and 17 to separate a lost release from reuse during cleanup.", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/dubbo-exporter-lifetime.png", "inLanguage": "en", "headline": "Why two Dubbo registrations held three exporter references", "mainEntityOfPage": "https://teavamc.github.io/notes/dubbo-exporter-lifetime/", "datePublished": "2026-12-16T10:16:50+08:00", "dateModified": "2026-12-16T10:16:50+08:00", "articleSection": "Distributed Systems"}</script>
+<link rel="stylesheet" href="/wiki/reader.css?v=9ad0e8c174d3">
+<script src="/wiki/markdown-it.min.js" defer></script>
+<script src="/wiki/reader.js?v=8" defer></script>
+<script src="/wiki/search.js?v=1" defer></script>
+<script src="/wiki/outline.js?v=2" defer></script>
+<link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/type.css">
+</head>
+<body data-wiki-root="Research-Notes" data-wiki-title="Research Notes" data-wiki-index-label="All notes">
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+<a class="wordmark" href="/" aria-label="TEAVAMC home">TEAVAMC</a>
+<nav class="top-nav" aria-label="Site navigation">
+<a href="https://github.com/teavamc">GitHub Profile <span aria-hidden="true">↗</span></a>
+<a href="/">Home</a>
+<a href="/contributions/" aria-label="Open Source Contributions"><span class="nav-full">Open Source Contributions</span><span class="nav-short" aria-hidden="true">Contributions</span></a>
+<a href="/notes/" aria-current="page" aria-label="Research Notes"><span class="nav-full">Research Notes</span><span class="nav-short" aria-hidden="true">Notes</span></a>
+</nav>
+<button id="open-search" type="button" hidden aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k">
+<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+Search <kbd>Ctrl K</kbd></button>
+</header>
+<dialog id="search" aria-label="Search articles">
+<div class="search-bar">
+<input type="search" aria-label="Search articles" placeholder="Title, project, PR or text" maxlength="150" autocomplete="off" autofocus>
+<button type="button" aria-label="Close search">Close</button>
+</div>
+<div class="scopes" role="group" aria-label="Search in">
+<button type="button" data-scope="all">All</button>
+<button type="button" data-scope="notes">Notes</button>
+<button type="button" data-scope="contributions">Contributions</button>
+</div>
+<p role="status" id="search-status"></p>
+<div id="matches"></div>
+</dialog>
+<main class="layout">
+<aside class="aside">
+<details id="menu" open>
+<summary>Index</summary>
+<p class="wiki-updated">Last updated · <time id="wiki-updated" datetime="2026-12-16T10:16:50+08:00" data-revision="9e3133b2d90f339cf1156fb23997fb010b52c9b1">Dec 16, 10:16</time><span class="wiki-time-zone"> UTC+8</span></p>
+<nav aria-label="Wiki index" id="index"><a href="/notes/" data-page="Home" title="All notes">All notes</a><section class="group"><a href="/notes/distributed-systems/" data-page="distributed-systems" title="Distributed Systems">Distributed Systems</a><ul><li><a href="/notes/dubbo-exporter-lifetime/" data-page="dubbo-exporter-lifetime" title="Why two Dubbo registrations held three exporter references" aria-current="page">Why two Dubbo registrations held three exporter references</a></li></ul></section><section class="group"><a href="/notes/agent-infra/" data-page="agent-infra" title="Agent Infra">Agent Infra</a><ul><li><a href="/notes/deer-flow-second-wake/" data-page="deer-flow-second-wake" title="Why a second batch could not wake the same DeerFlow goal">Why a second batch could not wake the same DeerFlow goal</a></li><li><a href="/notes/deer-flow-goal-wakeups/" data-page="deer-flow-goal-wakeups" title="Why DeerFlow ran the same tool twice after one wake-up">Why DeerFlow ran the same tool twice after one wake-up</a></li><li><a href="/notes/opensandbox-snapshot-recovery/" data-page="opensandbox-snapshot-recovery" title="Snapshot Recovery and Retry Eligibility in OpenSandbox">Snapshot Recovery and Retry Eligibility in OpenSandbox</a></li><li><a href="/notes/opensandbox-architecture-and-internals/" data-page="agent-infra-opensandbox" title="OpenSandbox Architecture and Internals">OpenSandbox Architecture and Internals</a></li><li><a href="/notes/localmcp-java-reflection-spring-ai/" data-page="agent-infra-localmcp" title="Building LocalMCP with Java Reflection and Spring AI">Building LocalMCP with Java Reflection and Spring AI</a></li></ul></section></nav>
+</details>
+</aside>
+<section class="pane" aria-label="Wiki content" id="content" tabindex="-1">
+<p class="eyebrow" id="context">Wiki / Distributed Systems</p>
+<article id="article" aria-busy="false" data-id="dubbo-exporter-lifetime" data-snapshot="442f5fb8640e1b49f1bb2d8589b959dcedb84a427b8f7e8804bc67c7d43afbe7"><h1 id="why-two-dubbo-registrations-held-three-exporter-references">Why two Dubbo registrations held three exporter references</h1>
+<p>I could make Dubbo export a service exactly once, register it with two registries, destroy the registry protocol and fail on the last line of this test.</p>
+<pre><code class="language-java">verify(protocol).export(any());
+registry.destroy();
+verify(local).unexport();
+</code></pre>
+<p>Mockito had recorded <strong>zero</strong> calls to the local exporter’s <code>unexport()</code>. The first verification had passed. I had one local resource to clean up, and I knew exactly which object to ask.</p>
+<p>The surprising part was how little I had to change to make the failure disappear. I could leave the Dubbo revision, the test bytecode and both worker threads alone and switch from JDK 8 to JDK 17.</p>
+<p>I came to this through <a href="https://github.com/apache/dubbo/issues/16713">Dubbo #16713</a>, a registration rollback problem. By the time <a href="https://github.com/apache/dubbo/pull/16714#issuecomment-7743107838">Raman asked me to rerun his change on JDK 8</a>, we had two different ways to break the lifetime of the same object. In one, an exporter never got its last release. In the other, it got its last release and Dubbo handed it to the next caller anyway.</p>
+<h2 id="the-first-useful-witness-was-a-listener">The first useful witness was a listener</h2>
+<p>I started with one provider URL and two registry URLs. I called the registries A and B. A registered successfully. I made B throw from <code>register()</code>. Catching that exception established very little about what had happened to A.</p>
+<p>There were three different scopes to keep straight.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>State</th>
+<th>What identifies it</th>
+<th>What should survive B’s failure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shared local exporter</td>
+<td>Provider URL key</td>
+<td>A’s live exporter</td>
+</tr>
+<tr>
+<td>Registration wrapper in <code>bounds</code></td>
+<td>Provider and registry URL keys</td>
+<td>A’s wrapper</td>
+</tr>
+<tr>
+<td>Service listener state</td>
+<td>Service key</td>
+<td>The state A’s callback still uses</td>
+</tr>
+</tbody>
+</table></div>
+<p>Checking whether B had disappeared from the registry map would have let an overly aggressive rollback pass. I needed to use something A had obtained <strong>before</strong> B ever ran.</p>
+<p>I captured the actual <code>NotifyListener</code> passed to A’s <code>subscribe()</code>, sent it an override rule with <code>timeout=3210</code> and counted calls to <code>reExport()</code>. Then I failed B and delivered the same rule to the same listener. The first delivery was my control. Without it, a silent callback after rollback could just mean I had built a bad rule or wired up the fixture incorrectly.</p>
+<p>On <a href="https://github.com/apache/dubbo/blob/8e04375cb4631c4d18e6995943dc7bbef658ff46/dubbo-registry/dubbo-registry-api/src/main/java/org/apache/dubbo/registry/integration/RegistryProtocol.java">the earlier implementation</a>, the second delivery reached <code>doOverrideIfNecessary()</code> and hit a null pointer. B’s rollback had removed service-level state that A still needed. <a href="https://github.com/apache/dubbo/pull/16714#issuecomment-7719829059">I reported the callback failure</a>, and <a href="https://github.com/apache/dubbo/pull/16714#issuecomment-7724836835">Raman revised the listener cleanup</a>. At <code>84bbf632</code> the callback count went from one to two. The local exporter stayed alive until A released it.</p>
+<p>That gave me a useful pair of assertions. While A was live I wanted zero calls to <code>local.unexport()</code>. Once the last owner was gone I wanted exactly one. The first assertion detects taking too much away. The second detects leaving too much behind.</p>
+<h2 id="two-callers-can-lose-different-things">Two callers can lose different things</h2>
+<p>For the next test I kept A and removed the exception entirely. Both workers tried to export to <strong>the same B</strong>. This detail matters. Giving the workers different registry URLs would entitle each to a separate wrapper and a separate reference.</p>
+<p>I replaced the inner map in <code>bounds</code> with a small subclass of <code>ConcurrentHashMap</code>. Its overridden <code>get()</code> saves the result of the real lookup. If that result is null, the worker waits at a two-party barrier before returning the saved value.</p>
+<p>The position of the barrier does most of the work. A barrier before <code>registry.export(b)</code> would let the first thread finish before the second looked up B. A barrier after insertion would come too late. Here both workers have already read an empty slot. Even if one finishes the rest of the operation immediately, the other still returns the miss it saw.</p>
+<p>On JDK 8, <a href="https://github.com/apache/dubbo/blob/84bbf6326909e79ee7b757500612301b48325397/dubbo-common/src/main/java/org/apache/dubbo/common/utils/ConcurrentHashMapUtils.java#L32-L59">Dubbo’s map helper</a> follows a read, construct and <code>putIfAbsent</code> sequence. Each worker can construct a candidate. In <a href="https://github.com/apache/dubbo/blob/84bbf6326909e79ee7b757500612301b48325397/dubbo-registry/dubbo-registry-api/src/main/java/org/apache/dubbo/registry/integration/RegistryProtocol.java">this version of RegistryProtocol</a>, constructing a wrapper already increments the shared exporter’s count.</p>
+<p>The map picks one winner. What happens to the increment made by the loser?</p>
+<p><img src="/figures/dubbo-discarded-reference-760x450.svg" alt="The count starts at one for A and rises to three for two candidates for B. Releasing the losing candidate lets the final two releases reach zero." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-discarded-reference-760x450.svg" loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 1. I inferred these counts from the JDK 8 code path. The test observes the effect at the protocol boundary. The dashed path finishes with no call to the delegate’s unexport method.</em></p>
+<p>Clearing <code>acquired</code> on the losing thread made sense for rollback. It prevented that thread from later tearing down the winning registration. But clearing a pointer could never undo the increment that had already happened. The map retained A and one B. Destroying both paid back two of the three references. No future map traversal could find the discarded candidate to pay back the third.</p>
+<p>There is a subtle trap in turning that explanation into an assertion. A count of three is perfectly legitimate while both candidates are in flight. I would expect the number of references to equal the number of installed wrappers only <strong>after</strong> temporary acquisitions and pending releases have settled. Waiting for both futures and then destroying the registry gave me an observable consequence of that rule without reading a private counter.</p>
+<p><a href="https://github.com/apache/dubbo/pull/16714#issuecomment-7725169903">When I posted both schedules</a>, I had to account for the same problem in my own earlier patch. Preserving A’s listener had given me no evidence about duplicate attempts at B.</p>
+<h2 id="why-nine-green-tests-on-jdk-17-left-a-question-open">Why nine green tests on JDK 17 left a question open</h2>
+<p>On JDK 17 the helper delegates to the map’s native <code>computeIfAbsent()</code>. The overridden <code>get()</code> in my fixture no longer forces two mapping functions to run. A green result there still tells me that the observed registrations eventually release their exporter. It tells me very little about how the code handles a discarded candidate.</p>
+<p>Raman <a href="https://github.com/apache/dubbo/commit/bf3ab0ac7305b685faddf0cee41194957efcf4f0">changed the losing path</a> to release the discarded wrapper before clearing the acquisition. His nine tests passed on JDK 17. He explicitly asked for the JDK 8 run because that was where we could make the losing path execute. <a href="https://github.com/apache/dubbo/pull/16714#issuecomment-7743765026">My rerun confirmed the repair</a>.</p>
+<p>That changed how I read a JDK matrix. Here the runtime version selects an algorithm inside Dubbo. If I had treated 17 as a more recent substitute for 8, I could have supplied the same green result before and after the fix.</p>
+<h2 id="the-last-release-has-two-moments">The last release has two moments</h2>
+<p>I then took the duplicate registration out of the experiment. A was the sole owner. I let its last release reach the underlying protocol’s <code>unexport()</code> and stopped it there with a latch. Only after the delegate signalled that cleanup had begun did I let B register.</p>
+<p>At <a href="https://github.com/apache/dubbo/blob/bf3ab0ac7305b685faddf0cee41194957efcf4f0/dubbo-registry/dubbo-registry-api/src/main/java/org/apache/dubbo/registry/integration/ReferenceCountExporter.java">bf3ab0ac</a>, the count had reached zero, but removal from the factory happened in a <code>finally</code> block after delegate cleanup. From the delegate’s point of view the exporter was shutting down. From the factory’s point of view it was still available.</p>
+<p><img src="/figures/dubbo-retiring-exporter-760x452.svg" alt="With eviction after cleanup B finds the old exporter. With eviction before cleanup B creates a replacement while the old delegate is paused." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-retiring-exporter-760x452.svg" loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 2. The highlighted row is the same request in both runs. The totals include A’s original export. I counted calls to the mocked protocol while the first delegate was still blocked.</em></p>
+<p>I configured the protocol mock to return two distinct exporters in sequence. I expected the second call to <code>protocol.export()</code> before releasing the latch. Mockito saw one call in total. That single observation explains why balancing every increment in the first experiment still left a problem.</p>
+<p>I also wanted to know whether B could <strong>finish</strong> while A was paused. I released B and verified cleanup on the replacement, then opened A’s latch in a <code>finally</code> block and joined the worker. Holding a shared lock across the old delegate’s cleanup would make that ordering impossible. The timeouts keep a broken test from waiting forever. The latch establishes the order.</p>
+<h3 id="moving-eviction-earlier-still-leaves-a-stale-reader">Moving eviction earlier still leaves a stale reader</h3>
+<p>Consider the interval between looking up an exporter and incrementing its count. A reader may already have the old Java object in a local variable when the releasing thread evicts it. Removing the map entry cannot revoke that local variable. Checking that the key exists again is equally dangerous once a replacement occupies it.</p>
+<p>In <a href="https://github.com/apache/dubbo/blob/88fcdab7f7cec2b8ccc6789c9852b0ec544e4a35/dubbo-registry/dubbo-registry-api/src/main/java/org/apache/dubbo/registry/integration/ExporterFactory.java">my proposed acquisition loop</a>, the part I care about most is the identity comparison.</p>
+<pre><code class="language-java">synchronized (exporter) {
+    Holder&lt;ReferenceCountExporter&lt;?&gt;&gt; current = exporters.get(providerKey);
+    if (current != null &amp;&amp; current.get() == exporter) {
+        exporter.increaseCount();
+        return exporter;
+    }
+}
+</code></pre>
+<p>A failed comparison sends the caller around the loop again. <a href="https://github.com/apache/dubbo/blob/88fcdab7f7cec2b8ccc6789c9852b0ec544e4a35/dubbo-registry/dubbo-registry-api/src/main/java/org/apache/dubbo/registry/integration/ReferenceCountExporter.java">The last release</a> uses the same monitor to decrement and conditionally remove that exact instance. It leaves the monitor before invoking the protocol delegate.</p>
+<p>That gives the two operations a defensible order. If the reader increments first, the concurrent release cannot be final. If retirement wins, the reader cannot acquire the old object even when another exporter has already taken its key.</p>
+<p>There is a separate decision in <a href="https://github.com/apache/dubbo/blob/88fcdab7f7cec2b8ccc6789c9852b0ec544e4a35/dubbo-registry/dubbo-registry-api/src/main/java/org/apache/dubbo/registry/integration/RegistryProtocol.java">RegistryProtocol</a>. I reserve a reference before updating the registry map so that a protocol export can run outside the map update. Only a newly installed wrapper keeps that reservation. If an existing wrapper wins, the caller gives its temporary reference back in <code>finally</code>. I can review that decision independently of the factory’s decision about which instance is safe to acquire.</p>
+<h2 id="replaying-the-same-three-tests-six-ways">Replaying the same three tests six ways</h2>
+<p>For this note I went back and compiled <a href="https://github.com/teavamc/engineering-notes/blob/5c81da4176787c4bfa0a7a8172da7c391ecbbed9/experiments/dubbo/RegistryExportRollbackTest.java">one three-test fixture</a> once with Zulu 8u514. I put those classes first on each revision’s test classpath and used JUnit Platform Console 1.14.4 in a separate JVM for each row. The second runtime was Zulu 17.0.21.1. Each cell counts passes across three repetitions, for 54 invocations in all.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Revision</th>
+<th>JDK</th>
+<th>A’s callback</th>
+<th>Two B calls</th>
+<th>Retiring A</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/apache/dubbo/pull/16714">84bbf632</a></td>
+<td>8</td>
+<td>3/3</td>
+<td>0/3</td>
+<td>0/3</td>
+</tr>
+<tr>
+<td>84bbf632</td>
+<td>17</td>
+<td>3/3</td>
+<td>3/3</td>
+<td>0/3</td>
+</tr>
+<tr>
+<td><a href="https://github.com/apache/dubbo/pull/16714#issuecomment-7743107838">bf3ab0ac</a></td>
+<td>8</td>
+<td>3/3</td>
+<td>3/3</td>
+<td>0/3</td>
+</tr>
+<tr>
+<td>bf3ab0ac</td>
+<td>17</td>
+<td>3/3</td>
+<td>3/3</td>
+<td>0/3</td>
+</tr>
+<tr>
+<td><a href="https://github.com/apache/dubbo/pull/16716">88fcdab7</a></td>
+<td>8</td>
+<td>3/3</td>
+<td>3/3</td>
+<td>3/3</td>
+</tr>
+<tr>
+<td>88fcdab7</td>
+<td>17</td>
+<td>3/3</td>
+<td>3/3</td>
+<td>3/3</td>
+</tr>
+</tbody>
+</table></div>
+<p>Read down the JDK 8 rows first. The middle revision changes exactly one outcome. Then read across the two runtimes at that revision. The retirement failure survives both. That is why I agreed with Raman about keeping the retirement change in <a href="https://github.com/apache/dubbo/pull/16716">#16716</a> as a separate follow-up to <a href="https://github.com/apache/dubbo/pull/16714">#16714</a>. These are snapshots of two proposals under review. The last pair of rows tests my branch independently.</p>
+<p>To reproduce the schedules with Maven, use a disposable checkout of each revision. Copy the linked file into <code>dubbo-registry/dubbo-registry-api/src/test/java/org/apache/dubbo/registry/integration/</code>, replacing the longer test class on my branch in that checkout only. Set <code>JAVA_HOME</code> and <code>PATH</code> for each JDK and run from the repository root.</p>
+<pre><code class="language-sh">./mvnw -pl dubbo-registry/dubbo-registry-api -am \
+  -Dtest=RegistryExportRollbackTest \
+  -Dsurefire.failIfNoSpecifiedTests=false -Pskip-spotless test
+</code></pre>
+<p>Maven recompiles the fixture. For the table I reused the same compiled class to hold one more variable constant. If adapting the test to a newer implementation, check the map helper first. The barrier is deliberately coupled to the lookup it intercepts.</p>
+<h2 id="what-i-learned-from-the-remaining-red-check">What I learned from the remaining red check</h2>
+<p><a href="https://github.com/apache/dubbo/blob/88fcdab7f7cec2b8ccc6789c9852b0ec544e4a35/dubbo-registry/dubbo-registry-api/src/test/java/org/apache/dubbo/registry/integration/RegistryExportRollbackTest.java#L139-L357">The longer test class</a> also covers a waiting caller after a producer fails, a lookup racing with eviction and a listener installed during another registration’s rollback. All eleven cases passed on both JDKs locally. The mocked delegates establish which object Dubbo selects and releases. They cannot establish whether a real transport can bind the same port while a previous socket is closing.</p>
+<p>A <a href="https://github.com/apache/dubbo/actions/runs/49603578210/job/152800393438">red JDK 17 CI job</a> raised a different question. The registry cases passed, but <code>XdsDualProtocolTest</code> failed at line 141. After waiting for the directory to become empty, the test expected a null error and saw an <code>IllegalStateException</code>. I wanted to know whether that observation required my patch.</p>
+<p>I ran the same XDS test on the upstream parent and the CI merge with JDK 17 and JaCoCo 0.8.15. In eight invocations sharing a JVM per revision, the assertion failed once on the parent and twice on the merge. With a fresh process each time, it failed zero times in three on the parent and once in three on the merge. I excluded concurrent full-class runs that timed out earlier during initialization.</p>
+<p><a href="https://github.com/apache/dubbo/pull/16716#issuecomment-7756513314">The result I could defend</a> was narrow. The upstream parent could already reach the same assertion failure. Those small samples cannot tell me whether my change affects its frequency or what causes it.</p>
+<p>That distinction is what I want to keep from this review. For XDS I could show that a failure was possible without my change. For the exporter I could stop execution at a particular point, change one ownership decision and predict which call Mockito would see next. The next time I review a shared resource cache, I’ll start with the two questions that made that prediction possible.</p>
+<p><strong>Who gives back the reference acquired by a candidate that never enters the map? And at what exact point does a resource become impossible to acquire again?</strong></p>
+</article>
+<p id="status" class="visually-hidden" role="status"></p>
+</section>
+</main>
+</body>
+</html>
