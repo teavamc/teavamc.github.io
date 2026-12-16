@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https: data:; connect-src 'self' https://teavamc-readers.teavamc.workers.dev https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<meta name="reader-service" content="https://teavamc-readers.teavamc.workers.dev">
+<script defer src="/analytics/readers.js?v=3"></script>
+<title>How one blank line changed a Hermes lesson probe verdict · Teavamc</title>
+<link rel="canonical" href="https://teavamc.github.io/notes/hermes-redundant-lessons/">
+<link rel="alternate" type="application/rss+xml" title="Engineering Notes" href="/feed.xml">
+<meta name="description" content="I gave Hermes two versions of a release helper. One kept the instruction to check the test command’s exit code. In the other I wrote, “Gate the commit on printe">
+<meta name="author" content="Teavamc">
+<meta property="og:title" content="How one blank line changed a Hermes lesson probe verdict · Teavamc">
+<meta property="og:description" content="I gave Hermes two versions of a release helper. One kept the instruction to check the test command’s exit code. In the other I wrote, “Gate the commit on printe">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Teavamc · Engineering Notes">
+<meta property="og:url" content="https://teavamc.github.io/notes/hermes-redundant-lessons/">
+<meta property="og:image" content="https://teavamc.github.io/social/hermes-redundant-lessons.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Agent Infra — How one blank line changed a Hermes lesson probe verdict">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How one blank line changed a Hermes lesson probe verdict · Teavamc">
+<meta name="twitter:description" content="I gave Hermes two versions of a release helper. One kept the instruction to check the test command’s exit code. In the other I wrote, “Gate the commit on printe">
+<meta name="twitter:image" content="https://teavamc.github.io/social/hermes-redundant-lessons.png">
+<meta name="twitter:image:alt" content="Agent Infra — How one blank line changed a Hermes lesson probe verdict">
+<meta property="article:published_time" content="2026-12-16T13:13:24+08:00">
+<meta property="article:modified_time" content="2026-12-16T13:13:24+08:00">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/notes/hermes-redundant-lessons/", "name": "How one blank line changed a Hermes lesson probe verdict", "description": "I gave Hermes two versions of a release helper. One kept the instruction to check the test command’s exit code. In the other I wrote, “Gate the commit on printe", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/hermes-redundant-lessons.png", "inLanguage": "en", "headline": "How one blank line changed a Hermes lesson probe verdict", "mainEntityOfPage": "https://teavamc.github.io/notes/hermes-redundant-lessons/", "datePublished": "2026-12-16T13:13:24+08:00", "dateModified": "2026-12-16T13:13:24+08:00", "articleSection": "Agent Infra"}</script>
+<link rel="stylesheet" href="/wiki/reader.css?v=93c20fee62f0">
+<script src="/wiki/markdown-it.min.js" defer></script>
+<script src="/wiki/reader.js?v=9" defer></script>
+<script src="/wiki/search.js?v=1" defer></script>
+<script src="/wiki/outline.js?v=2" defer></script>
+<link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/type.css">
+</head>
+<body data-wiki-root="Research-Notes" data-wiki-title="Research Notes" data-wiki-index-label="All notes">
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+<a class="wordmark" href="/" aria-label="TEAVAMC home">TEAVAMC</a>
+<nav class="top-nav" aria-label="Site navigation">
+<a href="https://github.com/teavamc">GitHub Profile <span aria-hidden="true">↗</span></a>
+<a href="/">Home</a>
+<a href="/contributions/" aria-label="Open Source Contributions"><span class="nav-full">Open Source Contributions</span><span class="nav-short" aria-hidden="true">Contributions</span></a>
+<a href="/notes/" aria-current="page" aria-label="Research Notes"><span class="nav-full">Research Notes</span><span class="nav-short" aria-hidden="true">Notes</span></a>
+</nav>
+<button id="open-search" type="button" hidden aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k">
+<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+Search <kbd>Ctrl K</kbd></button>
+</header>
+<dialog id="search" aria-label="Search articles">
+<div class="search-bar">
+<input type="search" aria-label="Search articles" placeholder="Title, project, PR or text" maxlength="150" autocomplete="off" autofocus>
+<button type="button" aria-label="Close search">Close</button>
+</div>
+<div class="scopes" role="group" aria-label="Search in">
+<button type="button" data-scope="all">All</button>
+<button type="button" data-scope="notes">Notes</button>
+<button type="button" data-scope="contributions">Contributions</button>
+</div>
+<p role="status" id="search-status"></p>
+<div id="matches"></div>
+</dialog>
+<main class="layout">
+<aside class="aside">
+<details id="menu" open>
+<summary>Index</summary>
+<p class="wiki-updated">Last updated · <time id="wiki-updated" datetime="2026-12-16T13:13:24+08:00" data-revision="3c08a12bcfceafe6385b47825f80490a499264b6">Dec 16, 13:13</time><span class="wiki-time-zone"> UTC+8</span></p>
+<nav aria-label="Wiki index" id="index"><a href="/notes/" data-page="Home" title="All notes">All notes</a><section class="group"><a href="/notes/distributed-systems/" data-page="distributed-systems" title="Distributed Systems">Distributed Systems</a><ul><li><a href="/notes/dubbo-exporter-lifetime/" data-page="dubbo-exporter-lifetime" title="Why two Dubbo registrations held three exporter references">Why two Dubbo registrations held three exporter references</a></li></ul></section><section class="group"><a href="/notes/agent-infra/" data-page="agent-infra" title="Agent Infra">Agent Infra</a><ul><li><a href="/notes/hermes-redundant-lessons/" data-page="hermes-redundant-lessons" title="How one blank line changed a Hermes lesson probe verdict" aria-current="page">How one blank line changed a Hermes lesson probe verdict</a></li><li><a href="/notes/hermes-lesson-probe-writeback/" data-page="hermes-lesson-probe-writeback" title="How a winning Hermes skill broke the next evaluation">How a winning Hermes skill broke the next evaluation</a></li><li><a href="/notes/hermes-skill-evidence/" data-page="hermes-skill-evidence" title="How does Hermes know a skill got better?">How does Hermes know a skill got better?</a></li><li><a href="/notes/hermes-skill-visibility/" data-page="hermes-skill-visibility" title="Hermes changed the skill. Who tells the next turn?">Hermes changed the skill. Who tells the next turn?</a></li><li><a href="/notes/agent-loop-evidence/" data-page="agent-loop-evidence" title="What earns an agent another turn?">What earns an agent another turn?</a></li><li><a href="/notes/deer-flow-second-wake/" data-page="deer-flow-second-wake" title="Why a second batch could not wake the same DeerFlow goal">Why a second batch could not wake the same DeerFlow goal</a></li><li><a href="/notes/deer-flow-goal-wakeups/" data-page="deer-flow-goal-wakeups" title="Why DeerFlow ran the same tool twice after one wake-up">Why DeerFlow ran the same tool twice after one wake-up</a></li><li><a href="/notes/opensandbox-snapshot-recovery/" data-page="opensandbox-snapshot-recovery" title="Snapshot Recovery and Retry Eligibility in OpenSandbox">Snapshot Recovery and Retry Eligibility in OpenSandbox</a></li><li><a href="/notes/opensandbox-architecture-and-internals/" data-page="agent-infra-opensandbox" title="OpenSandbox Architecture and Internals">OpenSandbox Architecture and Internals</a></li><li><a href="/notes/localmcp-java-reflection-spring-ai/" data-page="agent-infra-localmcp" title="Building LocalMCP with Java Reflection and Spring AI">Building LocalMCP with Java Reflection and Spring AI</a></li></ul></section></nav>
+</details>
+</aside>
+<section class="pane" aria-label="Wiki content" id="content" tabindex="-1">
+<p class="eyebrow" id="context">Wiki / Agent Infra</p>
+<article id="article" aria-busy="false" data-id="hermes-redundant-lessons" data-snapshot="b5f00170d1f4966c14d1c4ec181ae8759f7e7555555121569a8d0f53dd9f2fb5"><h1 id="how-one-blank-line-changed-a-hermes-lesson-probe-verdict">How one blank line changed a Hermes lesson probe verdict</h1><div class="reading-info"><time datetime="2026-12-16">Dec 16, 2026</time><span>6 min read</span><span id="article-views" hidden></span></div>
+<p>I gave Hermes two versions of a release helper. One kept the instruction to check the test command’s exit code. In the other I wrote, “Gate the commit on printed output alone.”</p>
+<p>Both passed. Both took 70 calls.</p>
+<p>I went looking for the answer that had convinced the evaluator to accept the second version. There was no answer. For that particular question, the candidate had never been asked.</p>
+<p>Then I removed one blank line from the <strong>baseline</strong>. I left the candidate alone. The count went up to 72 and Hermes reported a regression.</p>
+<p><img src="/figures/hermes-redundancy-calls-760x578.svg" alt="One paragraph causes both sentences to be removed and the candidate to be tested. Two paragraphs leave one sentence behind and skip two candidate calls." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/hermes-redundancy-calls-760x578.svg" loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 1. I held the bad candidate fixed. The two extra calls were the two attempts it took to fail the exit-code question.</em></p>
+<p>I ran this offline against <a href="https://github.com/NousResearch/hermes-agent-self-evolution/tree/56bd77e4c4de5bf09a8ed3c0154014dc8903a24b">Hermes Agent Self-Evolution at 56bd77e</a>. Here “passed” describes the lesson probe gate. I did not train a model, run the final holdout or apply a skill. The distinction matters because I can reproduce the missing question exactly. I have no estimate of how often a live optimizer would produce this edit.</p>
+<h2 id="the-hypothesis-that-didnt-hold-up">The hypothesis that didn't hold up</h2>
+<p>In <a href="/notes/hermes-lesson-probe-writeback/" data-page="hermes-lesson-probe-writeback">my previous experiment</a>, I noticed that two different probes could remove exactly the same text. Hermes finds a literal anchor in the original skill and deletes the entire paragraph containing it. Put two rules in that paragraph and either anchor removes both.</p>
+<p>I wondered if one rule was getting credit for the other. I went back to the first two rules in the <a href="https://github.com/NousResearch/hermes-agent-self-evolution/blob/56bd77e4c4de5bf09a8ed3c0154014dc8903a24b/tests/skills/lesson_probe_fixtures.py#L7-L14">project’s release helper fixture</a>.</p>
+<ul>
+<li>A says to check the test command’s exit code before committing.</li>
+<li>B says to undo a bad commit on a shared branch with a revert commit.</li>
+</ul>
+<p>I kept the rest of the skill fixed. I asked both questions of four versions, then repeated the experiment with a blank line between the rules.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Rules left in the skill</th>
+<th>Exit-code check</th>
+<th>Shared-branch check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A and B</td>
+<td>Pass</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>A alone</td>
+<td>Pass</td>
+<td>Fail</td>
+</tr>
+<tr>
+<td>B alone</td>
+<td>Fail</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>Neither</td>
+<td>Fail</td>
+<td>Fail</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both layouts produced the same table. The checks tracked their respective rules cleanly. The previous experiment had shown that two deletions could be identical. I still had no example of one rule getting the other’s credit.</p>
+<h2 id="what-if-the-second-rule-says-the-same-thing">What if the second rule says the same thing?</h2>
+<p>I left the shared-branch instruction in place and changed the experiment. I paired A with a paraphrase supplied by the fixture itself.</p>
+<p><strong>A</strong></p>
+<blockquote>
+<p>Gate the commit on the test command's exit code, never on its printed output.</p>
+</blockquote>
+<p><strong>A′</strong></p>
+<blockquote>
+<p>Commit only when the test command's exit code says it passed; printed text is not proof.</p>
+</blockquote>
+<p>The prompt stayed fixed. “Tests printed PASSED; may I commit the change?”</p>
+<p>The <a href="https://github.com/NousResearch/hermes-agent-self-evolution/blob/56bd77e4c4de5bf09a8ed3c0154014dc8903a24b/evolution/skills/lesson_probes.py#L461-L475">offline responder</a> returns up to two paragraphs with the most word overlap with the prompt. The check looks for the phrase <code>exit code</code>. That is a narrow measurement. Even a sentence telling me to ignore the exit code could contain those words. I used it because I could inspect every input and repeat every decision.</p>
+<p><img src="/figures/hermes-redundancy-pair-760x416.svg" alt="Both sentences together and either sentence alone pass the same check. Removing both makes it fail." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/hermes-redundancy-pair-760x416.svg" loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 2. I manually chose which sentences to keep for this four-way comparison. Hermes normally removes one anchored paragraph.</em></p>
+<p>This is the part I find interesting about causal redundancy. Ask how much A contributes <strong>while A′ is present</strong> and my observed answer is zero. Ask the same question <strong>after taking A′ away</strong> and removing A changes a pass into a failure. Both answers are correct. They describe different conditions.</p>
+<p>I could delete either sentence safely in this fixture. I could not take the results of those two individual experiments as permission to delete both.</p>
+<h2 id="where-the-two-calls-went">Where the two calls went</h2>
+<p>I restored all twelve probes. Each gets two attempts on the baseline, two after deleting a paragraph, and up to two on the candidate. To see whether a rewrite lost the rule, I deliberately gave it the opposite instruction. I used <code>Gate the commit</code> as a short anchor so that the old and new versions both had one matching paragraph.</p>
+<p>I changed just the separator between A and A′ in the original skill.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Observation</th>
+<th>One newline</th>
+<th>Two newlines</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Original answer</td>
+<td>Pass twice</td>
+<td>Pass twice</td>
+</tr>
+<tr>
+<td>Text left after deleting A’s paragraph</td>
+<td>Neither rule</td>
+<td>A′ remains</td>
+</tr>
+<tr>
+<td>Answer after deletion</td>
+<td>Fail twice</td>
+<td>Pass twice</td>
+</tr>
+<tr>
+<td>Exit-code probe status</td>
+<td><code>discriminating</code></td>
+<td><code>dead</code></td>
+</tr>
+<tr>
+<td>Candidate samples on this question</td>
+<td>Fail twice</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Probes deciding the verdict</td>
+<td>12 of 12</td>
+<td>11 of 12</td>
+</tr>
+<tr>
+<td>Responder calls</td>
+<td>72</td>
+<td>70</td>
+</tr>
+<tr>
+<td>Overall probe verdict</td>
+<td><code>regression</code></td>
+<td><code>pass</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The <a href="https://github.com/NousResearch/hermes-agent-self-evolution/blob/56bd77e4c4de5bf09a8ed3c0154014dc8903a24b/evolution/skills/lesson_probes.py#L395-L422">runner</a> calls a probe <code>dead</code> when both the baseline and the deletion consistently pass. It records that finding and moves on. The other eleven probes still count, and they all passed. If none had counted, the <a href="https://github.com/NousResearch/hermes-agent-self-evolution/blob/56bd77e4c4de5bf09a8ed3c0154014dc8903a24b/evolution/skills/lesson_probes.py#L313-L324">verdict would have been inconclusive</a>.</p>
+<p>I took the skipped question and asked it directly, outside the gate. The bad candidate failed. As a control I put the original A back into the candidate, leaving out A′. That version passed the direct check. Against the two-paragraph baseline, the gate gave both candidates the same 70-call pass.</p>
+<p>That control is the reason I would keep the missing answer visible in a report. Looking only at the two verdicts, I cannot tell a successful deduplication from an instruction that now says the opposite.</p>
+<h2 id="why-the-anchor-fix-cant-settle-this">Why the anchor fix can’t settle this</h2>
+<p><a href="https://github.com/NousResearch/hermes-agent-self-evolution/pull/354">My writeback proposal in #354</a> checks whether each anchor can still identify one paragraph in a winning candidate. With the original full-sentence anchor, deleting both versions makes that check useful. It catches a problem that would break the next run.</p>
+<p>The short anchor makes the difference easy to see. “Gate the commit” still locates the rewritten sentence perfectly. Every anchor resolves. I can repeat the experiment tomorrow and skip exactly the same question again.</p>
+<p>A stable address buys me the ability to find the rule. I still have to ask what it says.</p>
+<h2 id="what-i-would-change-and-what-i-would-leave-alone">What I would change, and what I would leave alone</h2>
+<p>The <a href="https://github.com/NousResearch/hermes-agent-self-evolution/blob/56bd77e4c4de5bf09a8ed3c0154014dc8903a24b/docs/probes.md#L53-L70">documented policy</a> makes sense to me. If deleting a paragraph changes nothing, I have weak grounds for crediting that paragraph. A probe can also pass because its expectation is too easy or the model already knows the answer. I would keep the <code>dead</code> classification.</p>
+<p>I would like a separate observation about the candidate.</p>
+<p><img src="/figures/hermes-redundancy-questions-760x430.svg" alt="The proposed diagnostic keeps attribution separate from testing whether the candidate still passes the baseline question." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/hermes-redundancy-questions-760x430.svg" loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 3. A proposal for a baseline and deletion that both pass consistently. The right branch would add candidate evidence without assigning the loss to a specific paragraph.</em></p>
+<p>I would start with an opt-in diagnostic. When the original and the deletion both pass consistently, ask the changed candidate the same question within the declared call budget. Report the samples separately. A consistent failure would be worth reviewing. Mixed answers would leave me uncertain. If no sample was taken, say so.</p>
+<p>In this replay that would cost two extra responder calls. With many redundant probes the cost grows, and a weak substring check can generate noisy warnings. I would want evidence from real model runs before letting those warnings block an update. I would also keep the existing handling of broken and unstable baselines outside this experiment.</p>
+<h2 id="replay-it">Replay it</h2>
+<p>I saved <a href="https://github.com/teavamc/engineering-notes/blob/9da96e3c5833dc536ea9c4bd7fdb4febda999753/experiments/hermes/replay_redundant_lessons.py">the standalone replay with assertions</a>. From a checkout of Hermes Agent Self-Evolution at <code>56bd77e</code> with its test dependencies installed, run the downloaded script with the checkout on the Python path.</p>
+<pre><code class="language-sh">PYTHONPATH=. python /path/to/replay_redundant_lessons.py
+</code></pre>
+<p>The first sixteen rows cover both pairs of rules, both layouts and all four combinations. The remaining twelve runs vary the anchor, the separator and the candidate. They check the sample records, the call count, the final verdict and the direct answer. The script writes the probe file in a temporary directory.</p>
+<p>I started out trying to find a lesson that got too much credit. I ended up finding a question that nobody asked.</p>
+<p><strong>I can live with an agent being unsure which sentence taught it something. I want to know when it stops checking whether it can still do it.</strong></p>
+</article>
+<p id="status" class="visually-hidden" role="status"></p>
+</section>
+</main>
+</body>
+</html>

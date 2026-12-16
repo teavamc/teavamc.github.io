@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-16 05:00 UTC",
+  "asOf": "2026-12-16 05:13 UTC",
   "periods": {
     "7": {
       "views": 3,
@@ -58,6 +58,7 @@
     "/notes/deer-flow-second-wake/": 0,
     "/notes/dubbo-exporter-lifetime/": 0,
     "/notes/hermes-lesson-probe-writeback/": 0,
+    "/notes/hermes-redundant-lessons/": 0,
     "/notes/hermes-skill-evidence/": 0,
     "/notes/hermes-skill-visibility/": 0,
     "/notes/localmcp-java-reflection-spring-ai/": 0,

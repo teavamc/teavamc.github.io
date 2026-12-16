@@ -7,6 +7,14 @@
     <description>Agent infrastructure research and open source contributions.</description>
     <language>en</language>
     <item>
+      <title>How one blank line changed a Hermes lesson probe verdict</title>
+      <link>https://teavamc.github.io/notes/hermes-redundant-lessons/</link>
+      <guid>https://teavamc.github.io/notes/hermes-redundant-lessons/</guid>
+      <description>I gave Hermes two versions of a release helper. One kept the instruction to check the test command’s exit code. In the other I wrote, “Gate the commit on printe</description>
+      <category>Agent Infra</category>
+      <pubDate>Wed, 16 Dec 2026 13:13:24 +0800</pubDate>
+    </item>
+    <item>
       <title>How a winning Hermes skill broke the next evaluation</title>
       <link>https://teavamc.github.io/notes/hermes-lesson-probe-writeback/</link>
       <guid>https://teavamc.github.io/notes/hermes-lesson-probe-writeback/</guid>
