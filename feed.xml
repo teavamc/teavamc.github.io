@@ -7,6 +7,14 @@
     <description>Agent infrastructure research and open source contributions.</description>
     <language>en</language>
     <item>
+      <title>How does Hermes know a skill got better?</title>
+      <link>https://teavamc.github.io/notes/hermes-skill-evidence/</link>
+      <guid>https://teavamc.github.io/notes/hermes-skill-evidence/</guid>
+      <description>I save a Hermes skill without changing a byte. It escapes archival. What would it take to show that the agent actually learned something?</description>
+      <category>Agent Infra</category>
+      <pubDate>Wed, 16 Dec 2026 12:00:15 +0800</pubDate>
+    </item>
+    <item>
       <title>Hermes changed the skill. Who tells the next turn?</title>
       <link>https://teavamc.github.io/notes/hermes-skill-visibility/</link>
       <guid>https://teavamc.github.io/notes/hermes-skill-visibility/</guid>

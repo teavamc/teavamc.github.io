@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https: data:; connect-src 'self' https://teavamc-readers.teavamc.workers.dev https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<meta name="reader-service" content="https://teavamc-readers.teavamc.workers.dev">
+<script defer src="/analytics/readers.js?v=2"></script>
+<title>How does Hermes know a skill got better? · Teavamc</title>
+<link rel="canonical" href="https://teavamc.github.io/notes/hermes-skill-evidence/">
+<link rel="alternate" type="application/rss+xml" title="Engineering Notes" href="/feed.xml">
+<meta name="description" content="I save a Hermes skill without changing a byte. It escapes archival. What would it take to show that the agent actually learned something?">
+<meta name="author" content="Teavamc">
+<meta property="og:title" content="How does Hermes know a skill got better? · Teavamc">
+<meta property="og:description" content="I save a Hermes skill without changing a byte. It escapes archival. What would it take to show that the agent actually learned something?">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Teavamc · Engineering Notes">
+<meta property="og:url" content="https://teavamc.github.io/notes/hermes-skill-evidence/">
+<meta property="og:image" content="https://teavamc.github.io/social/hermes-skill-evidence.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Agent Infra — How does Hermes know a skill got better?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How does Hermes know a skill got better? · Teavamc">
+<meta name="twitter:description" content="I save a Hermes skill without changing a byte. It escapes archival. What would it take to show that the agent actually learned something?">
+<meta name="twitter:image" content="https://teavamc.github.io/social/hermes-skill-evidence.png">
+<meta name="twitter:image:alt" content="Agent Infra — How does Hermes know a skill got better?">
+<meta property="article:published_time" content="2026-12-16T12:00:15+08:00">
+<meta property="article:modified_time" content="2026-12-16T12:00:15+08:00">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/notes/hermes-skill-evidence/", "name": "How does Hermes know a skill got better?", "description": "I save a Hermes skill without changing a byte. It escapes archival. What would it take to show that the agent actually learned something?", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/hermes-skill-evidence.png", "inLanguage": "en", "headline": "How does Hermes know a skill got better?", "mainEntityOfPage": "https://teavamc.github.io/notes/hermes-skill-evidence/", "datePublished": "2026-12-16T12:00:15+08:00", "dateModified": "2026-12-16T12:00:15+08:00", "articleSection": "Agent Infra"}</script>
+<link rel="stylesheet" href="/wiki/reader.css?v=93c20fee62f0">
+<script src="/wiki/markdown-it.min.js" defer></script>
+<script src="/wiki/reader.js?v=9" defer></script>
+<script src="/wiki/search.js?v=1" defer></script>
+<script src="/wiki/outline.js?v=2" defer></script>
+<link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/type.css">
+</head>
+<body data-wiki-root="Research-Notes" data-wiki-title="Research Notes" data-wiki-index-label="All notes">
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+<a class="wordmark" href="/" aria-label="TEAVAMC home">TEAVAMC</a>
+<nav class="top-nav" aria-label="Site navigation">
+<a href="https://github.com/teavamc">GitHub Profile <span aria-hidden="true">↗</span></a>
+<a href="/">Home</a>
+<a href="/contributions/" aria-label="Open Source Contributions"><span class="nav-full">Open Source Contributions</span><span class="nav-short" aria-hidden="true">Contributions</span></a>
+<a href="/notes/" aria-current="page" aria-label="Research Notes"><span class="nav-full">Research Notes</span><span class="nav-short" aria-hidden="true">Notes</span></a>
+</nav>
+<button id="open-search" type="button" hidden aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k">
+<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+Search <kbd>Ctrl K</kbd></button>
+</header>
+<dialog id="search" aria-label="Search articles">
+<div class="search-bar">
+<input type="search" aria-label="Search articles" placeholder="Title, project, PR or text" maxlength="150" autocomplete="off" autofocus>
+<button type="button" aria-label="Close search">Close</button>
+</div>
+<div class="scopes" role="group" aria-label="Search in">
+<button type="button" data-scope="all">All</button>
+<button type="button" data-scope="notes">Notes</button>
+<button type="button" data-scope="contributions">Contributions</button>
+</div>
+<p role="status" id="search-status"></p>
+<div id="matches"></div>
+</dialog>
+<main class="layout">
+<aside class="aside">
+<details id="menu" open>
+<summary>Index</summary>
+<p class="wiki-updated">Last updated · <time id="wiki-updated" datetime="2026-12-16T12:00:15+08:00" data-revision="6b70768ee51504110d15d629c4ea4e09c78cc4b6">Dec 16, 12:00</time><span class="wiki-time-zone"> UTC+8</span></p>
+<nav aria-label="Wiki index" id="index"><a href="/notes/" data-page="Home" title="All notes">All notes</a><section class="group"><a href="/notes/distributed-systems/" data-page="distributed-systems" title="Distributed Systems">Distributed Systems</a><ul><li><a href="/notes/dubbo-exporter-lifetime/" data-page="dubbo-exporter-lifetime" title="Why two Dubbo registrations held three exporter references">Why two Dubbo registrations held three exporter references</a></li></ul></section><section class="group"><a href="/notes/agent-infra/" data-page="agent-infra" title="Agent Infra">Agent Infra</a><ul><li><a href="/notes/hermes-skill-evidence/" data-page="hermes-skill-evidence" title="How does Hermes know a skill got better?" aria-current="page">How does Hermes know a skill got better?</a></li><li><a href="/notes/hermes-skill-visibility/" data-page="hermes-skill-visibility" title="Hermes changed the skill. Who tells the next turn?">Hermes changed the skill. Who tells the next turn?</a></li><li><a href="/notes/agent-loop-evidence/" data-page="agent-loop-evidence" title="What earns an agent another turn?">What earns an agent another turn?</a></li><li><a href="/notes/deer-flow-second-wake/" data-page="deer-flow-second-wake" title="Why a second batch could not wake the same DeerFlow goal">Why a second batch could not wake the same DeerFlow goal</a></li><li><a href="/notes/deer-flow-goal-wakeups/" data-page="deer-flow-goal-wakeups" title="Why DeerFlow ran the same tool twice after one wake-up">Why DeerFlow ran the same tool twice after one wake-up</a></li><li><a href="/notes/opensandbox-snapshot-recovery/" data-page="opensandbox-snapshot-recovery" title="Snapshot Recovery and Retry Eligibility in OpenSandbox">Snapshot Recovery and Retry Eligibility in OpenSandbox</a></li><li><a href="/notes/opensandbox-architecture-and-internals/" data-page="agent-infra-opensandbox" title="OpenSandbox Architecture and Internals">OpenSandbox Architecture and Internals</a></li><li><a href="/notes/localmcp-java-reflection-spring-ai/" data-page="agent-infra-localmcp" title="Building LocalMCP with Java Reflection and Spring AI">Building LocalMCP with Java Reflection and Spring AI</a></li></ul></section></nav>
+</details>
+</aside>
+<section class="pane" aria-label="Wiki content" id="content" tabindex="-1">
+<p class="eyebrow" id="context">Wiki / Agent Infra</p>
+<article id="article" aria-busy="false" data-id="hermes-skill-evidence" data-snapshot="d68cc082152bddaee303f474e6e4f6962d76fc476b3f982064cc6729ab3e8a8e"><h1 id="how-does-hermes-know-a-skill-got-better">How does Hermes know a skill got better?</h1><div class="reading-info"><time datetime="2026-12-16">Dec 16, 2026</time><span>9 min read</span><span id="article-views" hidden></span></div>
+<p>I have an extremely cheap way to get a “reused after patch” signal out of Hermes Agent.</p>
+<p>Open a skill. Save the exact same text. Open it again under a different task ID.</p>
+<p>That's it. I can even tell you how much better the instructions got. I have the bytes.</p>
+<p><img src="/figures/hermes-evidence-save-760x406.svg" alt="The file stays identical across two loads and a save. The recorded generation goes from zero to one and then counts as reused." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/hermes-evidence-save-760x406.svg" loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 1. I gave the second load a new task ID so the first load's duplicate suppression wouldn't answer for it. No model had to solve a task.</em></p>
+<p>I finished <a href="/notes/hermes-skill-visibility/" data-page="hermes-skill-visibility">my last note</a> wanting to see the first decision a lesson changed. I found one. The agent decided to keep a skill it would otherwise have archived.</p>
+<p>There was no lesson.</p>
+<h2 id="i-wanted-a-boring-control">I wanted a boring control</h2>
+<p>I was trying to understand what recursive self-improvement could mean in a running agent. I can picture the exciting experiment easily enough. Let the agent struggle, let it work out a better procedure, give it another chance. Watch it fly.</p>
+<p>The control bothered me. How much of that machinery could I set in motion by pressing Save?</p>
+<p>I took the <a href="https://github.com/NousResearch/hermes-agent/blob/f62d4c15b75469fa7724beeb0172493f7a120845/tests/tools/test_skill_manager_tool.py#L45-L54">Hermes test fixture</a> whose entire procedure is “Step 1: Do the thing.” Finally, a skill within my area of expertise.</p>
+<p>I loaded it once, sent the original contents through <code>skill_manage(action="edit")</code>, and loaded it again. The persisted patch generation advanced. So did the generation recorded as reused. When I left out the edit, both stayed at zero. When I changed “Do the thing.” to “Do the thing twice.” I got the same pair of ones as the unchanged rewrite.</p>
+<p>I can defend the first counter. A write operation succeeded. If I'm debugging a client that keeps saving a file, I want to know about every single one of those writes. The trouble starts when another part of the system asks how recently this skill received attention worth keeping it around for.</p>
+<p>So I followed the counter to a decision.</p>
+<h2 id="a-year-goes-by-in-a-test-fixture">A year goes by in a test fixture</h2>
+<p>I created a skill with a supporting reference, marked it as agent-created and set its state to stale. I dated the activity records 365 days in the past. Each run started over. I compared the relative paths and bytes of every file in the skill directory, then called the real <a href="https://github.com/NousResearch/hermes-agent/blob/f62d4c15b75469fa7724beeb0172493f7a120845/agent/curator.py#L210-L264">automatic lifecycle check</a>.</p>
+<p>Here's a small bet. If a patch replacing a string with itself leaves the skill eligible for archival, what happens when I send the entire document back unchanged?</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>File contents changed?</th>
+<th>Patch count change</th>
+<th>Next check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Leave it alone</td>
+<td>No</td>
+<td>0</td>
+<td>Archived</td>
+</tr>
+<tr>
+<td>Replace a string with itself</td>
+<td>No</td>
+<td>0</td>
+<td>Archived</td>
+</tr>
+<tr>
+<td>Save the original document</td>
+<td>No</td>
+<td>+1</td>
+<td>Reactivated</td>
+</tr>
+<tr>
+<td>Resave the reference</td>
+<td>No</td>
+<td>+1</td>
+<td>Reactivated</td>
+</tr>
+<tr>
+<td>Resave the reference in a batch</td>
+<td>No</td>
+<td>+1</td>
+<td>Reactivated</td>
+</tr>
+<tr>
+<td>Change the instruction</td>
+<td>Yes</td>
+<td>+1</td>
+<td>Reactivated</td>
+</tr>
+</tbody>
+</table></div>
+<p>The identical string replacement gets rejected explicitly. The full rewrite succeeds. That difference in API behavior is fine with me. I want a client to be able to retry a save without first doing a little dance to find out whether it already worked.</p>
+<p>What I'd like to survive that retry is the age of the last <em>change</em>.</p>
+<p>The <a href="https://github.com/NousResearch/hermes-agent/blob/f62d4c15b75469fa7724beeb0172493f7a120845/tools/skill_manager_tool.py#L797-L815">write handler</a> routes successful edits and reference writes through <a href="https://github.com/NousResearch/hermes-agent/blob/f62d4c15b75469fa7724beeb0172493f7a120845/tools/skill_usage.py#L510-L535"><code>bump_patch</code></a>. That advances a generation and refreshes a timestamp. On a later load, a previously used skill with a fresh generation can produce <code>reuse_after_patch</code>. Meanwhile, Curator can use the timestamp to move a stale skill back to active.</p>
+<p>These are two different consequences of the same save. One changes what I'd see in a report. The other changes what survives in the agent's working library. The second one is why I'd spend a PR on this.</p>
+<h2 id="please-observe-the-skill-without-disturbing-it">Please observe the skill without disturbing it</h2>
+<p>Then I took the write away too.</p>
+<p>Hermes has a Curator preview. The <a href="https://github.com/NousResearch/hermes-agent/blob/f62d4c15b75469fa7724beeb0172493f7a120845/agent/curator.py#L270-L287">dry-run instructions</a> tell the reviewer to leave the library alone and explicitly invite it to read as much as it needs. That's exactly what I'd want before approving a cleanup.</p>
+<p>I gave the preview two stale skills with matching activity histories. Each had been used once and patched once. I replaced the model's decision with one deterministic instruction to the test harness. Open the first skill through the normal tool handler under the background review origin. Leave the second alone.</p>
+<p><img src="/figures/hermes-evidence-preview-760x452.svg" alt="The dry run reads one of two stale skills. Only the inspected skill becomes active at the following automatic check." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/hermes-evidence-preview-760x452.svg" loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 2. Both skills were still stale when the preview ended. The visible difference arrived one lifecycle check later.</em></p>
+<p>The first skill's use count went from one to two. Its view count went from zero to one. It also spent the pending first reuse of the patched generation. A subsequent task could load that generation for real and find that the interesting event had already happened.</p>
+<p>I tried suppressing the use update in the review call. The skill still came back to life.</p>
+<p>I had to read <a href="https://github.com/NousResearch/hermes-agent/blob/f62d4c15b75469fa7724beeb0172493f7a120845/tools/skill_usage.py#L125-L134">this little function</a> twice. The activity clock takes the most recent of three timestamps.</p>
+<pre><code class="language-python">latest = max(last_used_at, last_viewed_at, last_patched_at)
+</code></pre>
+<p>That's the simplified version, assuming all three dates are present. I had carefully stopped one clock and left another running right beside it. When I suppressed both the view and use updates during inspection, both skills were archived. Skipping the inspection entirely produced the same result.</p>
+<p><a href="https://github.com/NousResearch/hermes-agent/issues/144101">Issue #144101</a> already describes the accounting problem. <a href="https://github.com/NousResearch/hermes-agent/pull/78819">PR #78819</a> proposes skipping both updates for background review. My dry-run experiment gives me a concrete way to check that policy. The identical-save case has a separate route through the third clock.</p>
+<p>I want the two cases to stay separate in code review. We can disagree about whether a human opening a skill counts as use and still agree on how many bytes changed when I saved it.</p>
+<h2 id="where-does-hermes-actually-judge-an-improvement">Where does Hermes actually judge an improvement?</h2>
+<p>At this point I owed Hermes a fairer question. Had I just spent an afternoon asking a housekeeping routine to do the job of an evaluator?</p>
+<p>Pretty much.</p>
+<p>The <a href="https://github.com/NousResearch/hermes-agent/blob/f62d4c15b75469fa7724beeb0172493f7a120845/hermes_cli/observability/shared_metrics_contract.py#L1567-L1586">runtime metric</a> describes a load relative to a recorded patch. It makes no claim about task success. Curator has a practical reason to retain recently touched material. The dangerous step was mine to take. I could put “reused after patch” on a dashboard, label the panel “self-improvement” and have a beautifully responsive chart by lunchtime.</p>
+<p>Then I found a second Nous Research repository, <a href="https://github.com/NousResearch/hermes-agent-self-evolution/tree/56bd77e4c4de5bf09a8ed3c0154014dc8903a24b">Hermes Agent Self-Evolution</a>. Here the question really is whether a candidate procedure beats the original.</p>
+<p><img src="/figures/hermes-evidence-paths-760x522.svg" alt="Runtime curation uses activity dates to manage a library. The independent Self-Evolution workflow compares baseline and candidate scores on paired tasks." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/hermes-evidence-paths-760x522.svg" loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 3. Two decisions in two repositories. I found no automatic handoff from an ordinary background edit to this holdout experiment in the path I traced.</em></p>
+<p>I came for GEPA, the optimizer that can use execution traces to propose revisions. I stayed for the bookkeeping around it.</p>
+<p>First, the <a href="https://github.com/NousResearch/hermes-agent-self-evolution/blob/56bd77e4c4de5bf09a8ed3c0154014dc8903a24b/evolution/skills/evolve_skill.py#L563-L589">skill evaluation code</a> checks whether the candidate body equals the stripped original. If it does, the run ends with <code>no_change</code>. I was delighted to see my entire afternoon handled in a few lines.</p>
+<p>Second, <a href="https://github.com/NousResearch/hermes-agent-self-evolution/blob/56bd77e4c4de5bf09a8ed3c0154014dc8903a24b/evolution/skills/evolve_skill.py#L217-L240">the dataset checks</a> reject repeated tasks and conversations that cross dataset splits. For grouped holdout rows the code averages scores within the group. Imagine how much voting power my longest, most confused debugging conversation would get if each turn counted as an independent witness.</p>
+<p>Third, <a href="https://github.com/NousResearch/hermes-agent-self-evolution/blob/56bd77e4c4de5bf09a8ed3c0154014dc8903a24b/evolution/skills/evolve_skill.py#L257-L269">both versions see the same held-out cases</a>. The code randomizes which version goes first per evaluation unit. It <a href="https://github.com/NousResearch/hermes-agent-self-evolution/blob/56bd77e4c4de5bf09a8ed3c0154014dc8903a24b/evolution/skills/evolve_skill.py#L599-L606">checks for a positive mean gain and a one-sided paired permutation p-value below the configured threshold</a>. An increase in the keyword-overlap heuristic earns the much more modest label <a href="https://github.com/NousResearch/hermes-agent-self-evolution/blob/56bd77e4c4de5bf09a8ed3c0154014dc8903a24b/evolution/skills/evolve_skill.py#L632-L664"><code>proxy_gain</code></a>. Applying a result through this command <a href="https://github.com/NousResearch/hermes-agent-self-evolution/blob/56bd77e4c4de5bf09a8ed3c0154014dc8903a24b/evolution/skills/evolve_skill.py#L347-L350">requires the judge metric</a>.</p>
+<p>I read that pipeline at a pinned revision. I haven't run a live optimization or independently validated its judge. Even a perfectly calculated p-value leaves a very human question on the table. Would I accept the work that got the higher score?</p>
+<h2 id="i-caught-myself-doing-it-again-on-github">I caught myself doing it again on GitHub</h2>
+<p>I also had a theory about the Hermes maintainers. The PRs seemed to move in batches. Perhaps there was a regular review window, and if I figured out the rhythm I'd know when to have a good patch ready.</p>
+<p>I counted <a href="https://github.com/NousResearch/hermes-agent/pulls?q=is%3Apr+is%3Amerged+fix+in%3Atitle+merged%3A2026-10-21..2026-12-15">merged PRs matching <code>fix</code> in the title</a> for each UTC date over eight weeks. Saturday won with 492 of 2,623 merges. I nearly stopped there.</p>
+<p><img src="/figures/hermes-evidence-saturdays-760x442.svg" alt="Eight Saturdays had 31, 13, 39, 194, 16, 32, 75 and 92 matching merges, with a large spike on November 14." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/hermes-evidence-saturdays-760x442.svg" loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 4. October 21 through December 15, 2026. One Saturday accounts for almost 40% of the Saturday total.</em></p>
+<p>Take November 14 out of the Saturday count and I'm left with 298 across seven Saturdays, about 43 a day. Monday averaged about 56 across eight. Dropping the busiest day after looking at the data would be a lousy way to pick a new winner. It's a pretty good way to discover how fragile my original bet was.</p>
+<p>More importantly, I had the time a change landed. I wanted the time someone sat down to understand it. A maintainer could spend Wednesday reproducing a bug and merge the fix on Saturday. The chart would give Wednesday precisely zero credit.</p>
+<p>There it was again. I had a convenient event with a timestamp, and a much more interesting question one step away from it.</p>
+<p>I'd rather use the time to give a reviewer a test they can run in seconds. For this particular change I can put two directories with identical contents in front of them and ask whether the choice of save API should decide which one survives.</p>
+<h2 id="the-experiment-id-take-back-to-work">The experiment I'd take back to work</h2>
+<p>When I wrote <a href="/notes/agent-loop-evidence/" data-page="agent-loop-evidence">以战养战</a>, I meant that a round of open source work should leave me with something I can use in the systems I build. This time I'm taking home the most ridiculous arm of the experiment. <strong>Save the old version and pretend it's new.</strong></p>
+<p><img src="/figures/hermes-evidence-trial-760x486.svg" alt="Proposed three-arm experiment. Compare an untouched baseline, a byte-identical resave and a revised procedure using the same held-out work and independent final-state checks." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/hermes-evidence-trial-760x486.svg" loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 5. A design for a future experiment. The three branches have no measured task scores yet.</em></p>
+<p>I'd start each arm from a separate copy of the same workspace and conversation. A shared usage record would let the first run change the conditions of the second. I'd fix the task and budget, vary the order, and keep the final checker blind to which version ran.</p>
+<p>Then I'd run the comparison twice. Once with the skill supplied directly, to ask whether the instructions help. Once with normal discovery, to ask whether the agent can find and use them. A candidate that wins only when handed to the model sends me right back to the skill directory from the previous note.</p>
+<p>If the sham save and the revised skill both beat the untouched baseline, I'd investigate what the save changed around the text. If the candidate wins on average but breaks tasks the original handled, I want the list of those regressions before I vote to keep it. And if the agent can do the same work with fewer calls, I'd like the bill alongside the score.</p>
+<p>That's the part of recursive self-improvement I want to spend more time on. Once the agent can propose a lesson, it gets very easy to generate another one. The harder engineering decision is which lessons get to survive long enough to teach the next agent.</p>
+<p>My first question for that decision is now embarrassingly simple.</p>
+<p><strong>Could I get the same evidence by pressing Save?</strong></p>
+<hr>
+<h3 id="reproduce-the-runtime-checks">Reproduce the runtime checks</h3>
+<p>I archived <a href="https://github.com/teavamc/engineering-notes/tree/6c938f20a252f1ca0b5b6ae95330522503405385/experiments/hermes/skill_evidence">the three test files and run instructions</a>. In a disposable checkout of <a href="https://github.com/NousResearch/hermes-agent/tree/f62d4c15b75469fa7724beeb0172493f7a120845">Hermes f62d4c15</a> with test dependencies installed, copy the files into <code>tests/tools/</code> and run this in Bash.</p>
+<pre><code class="language-sh">python -m pytest -q -s tests/tools/test_{age,preview,reuse}.py
+</code></pre>
+<p>I got eight passes and five failures against my proposed expectations. Three identical saves changed the lifecycle outcome, one preview affected the next check, and one unchanged edit advanced the reused generation. These are local experiments with isolated skill directories. They tell me what the runtime recorded and what Curator did with it. No model quality score enters that count.</p>
+</article>
+<p id="status" class="visually-hidden" role="status"></p>
+</section>
+</main>
+</body>
+</html>
