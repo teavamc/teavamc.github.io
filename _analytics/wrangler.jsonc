@@ -5,5 +5,5 @@
   "workers_dev": true,
   "preview_urls": false,
   "observability": {"enabled": false},
-  "d1_databases": [{"binding":"DB","database_name":"teavamc-readers","database_id":"LOCAL_ONLY"}]
+  "d1_databases": [{"binding":"DB","database_name":"teavamc-readers","database_id":"3225a41b-0375-47c8-b226-fc75ca6ba903"}]
 }
