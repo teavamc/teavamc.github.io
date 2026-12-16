@@ -7,6 +7,14 @@
     <description>Agent infrastructure research and open source contributions.</description>
     <language>en</language>
     <item>
+      <title>How a winning Hermes skill broke the next evaluation</title>
+      <link>https://teavamc.github.io/notes/hermes-lesson-probe-writeback/</link>
+      <guid>https://teavamc.github.io/notes/hermes-lesson-probe-writeback/</guid>
+      <description>I got all twelve lesson probes to pass. I got the optimizer to save the winning skill. Then I ran the cheapest test I could think of.</description>
+      <category>Agent Infra</category>
+      <pubDate>Wed, 16 Dec 2026 13:00:17 +0800</pubDate>
+    </item>
+    <item>
       <title>How does Hermes know a skill got better?</title>
       <link>https://teavamc.github.io/notes/hermes-skill-evidence/</link>
       <guid>https://teavamc.github.io/notes/hermes-skill-evidence/</guid>
