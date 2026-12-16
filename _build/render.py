@@ -223,7 +223,26 @@ def pages(page, section, root, logo):
         target.write_text(html)
 
 
-def feeds():
+def homepage_previews(text, articles):
+    # Match RSS order, including the Wiki index order for simultaneous publications.
+    for section in SECTIONS:
+        prefix = f'{ORIGIN}/{section}/'
+        latest = [entry for entry in articles if entry['url'].startswith(prefix)][:4]
+        if len(latest) != 4:
+            raise ValueError(f'Expected four homepage previews for {section}')
+        rows = []
+        for entry in latest:
+            path = escape(entry['url'].removeprefix(ORIGIN))
+            label = escape(entry['articleSection'].replace(' #', ' · #'))
+            rows.append(f'<li><a href="{path}"><small>{label}</small>{escape(entry["headline"])}</a></li>')
+        pattern = rf'(<ul data-previews="{section}">).*?(</ul>)'
+        text, matches = re.subn(pattern, lambda m: '\n'.join([m[1], *rows, m[2]]), text, flags=re.S)
+        if matches != 1:
+            raise ValueError(f'Expected one preview list for {section}')
+    return text
+
+
+def feeds(articles):
     sitemap = ET.Element('urlset',xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
     ET.register_namespace('atom','http://www.w3.org/2005/Atom')
     rss = ET.Element('rss',version='2.0')
@@ -236,7 +255,7 @@ def feeds():
         ET.SubElement(n,'loc').text=entry['url']
         if 'dateModified' in entry:
             ET.SubElement(n,'lastmod').text=entry['dateModified']
-    for entry in sorted((e for e in records if 'datePublished' in e),key=lambda x:datetime.fromisoformat(x['datePublished']),reverse=True):
+    for entry in articles:
         item=ET.SubElement(channel,'item')
         for k,v in [('title',entry['headline']),('link',entry['url']),('guid',entry['url']),('description',entry['description']),
                     ('category',entry['articleSection']),('pubDate',format_datetime(datetime.fromisoformat(entry['datePublished'])))]:
@@ -262,13 +281,15 @@ with sync_playwright() as pw:
     head = metadata('/','teavamc','Teavamc · Engineering Notes','Agent infrastructure',page.locator('meta[name=description]').get_attribute('content'),logo)
     text = re.sub(r'<title>.*?(?=<style>)',lambda _:head+'\n',text,flags=re.S)
     text = re.sub(r'/(notes|contributions)/\?page=([\w-]+)',lambda m:route(m[1],m[2]),text)
-    home.write_text(text)
     for section, (root, _, _) in SECTIONS.items():
         pages(page, section, root, logo)
     page.close()
     (ROOT/'search.json').write_text(json.dumps(search_entries, ensure_ascii=False, indent=2)+'\n')
     verify_build(browser)
     browser.close()
-feeds()
+articles = sorted((e for e in records if 'datePublished' in e),
+                  key=lambda e: datetime.fromisoformat(e['datePublished']), reverse=True)
+home.write_text(homepage_previews(text, articles))
+feeds(articles)
 refresh_readership()
 print('Rendered', len(records), 'URLs')
