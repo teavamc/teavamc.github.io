@@ -8,6 +8,8 @@
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<meta name="reader-service" content="">
+<script defer src="/analytics/readers.js"></script>
 <title>Snapshot Recovery and Retry Eligibility in OpenSandbox · Teavamc</title>
 <link rel="canonical" href="https://teavamc.github.io/notes/opensandbox-snapshot-recovery/">
 <link rel="alternate" type="application/rss+xml" title="Engineering Notes" href="/feed.xml">
@@ -31,9 +33,9 @@
 <meta property="article:published_time" content="2026-12-15T20:56:22+08:00">
 <meta property="article:modified_time" content="2026-12-15T20:56:22+08:00">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/notes/opensandbox-snapshot-recovery/", "name": "Snapshot Recovery and Retry Eligibility in OpenSandbox", "description": "How a transient SQLite lock removed a snapshot from future recovery scans. State transitions and regression evidence for OpenSandbox PRs #3726 and #3730.", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/opensandbox-snapshot-recovery.png", "inLanguage": "en", "headline": "Snapshot Recovery and Retry Eligibility in OpenSandbox", "mainEntityOfPage": "https://teavamc.github.io/notes/opensandbox-snapshot-recovery/", "datePublished": "2026-12-15T20:56:22+08:00", "dateModified": "2026-12-15T20:56:22+08:00", "articleSection": "Agent Infra"}</script>
-<link rel="stylesheet" href="/wiki/reader.css?v=a0d4351ffa9c">
+<link rel="stylesheet" href="/wiki/reader.css?v=1d2b80961f5e">
 <script src="/wiki/markdown-it.min.js" defer></script>
-<script src="/wiki/reader.js?v=8" defer></script>
+<script src="/wiki/reader.js?v=9" defer></script>
 <script src="/wiki/search.js?v=1" defer></script>
 <script src="/wiki/outline.js?v=2" defer></script>
 <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
@@ -76,7 +78,7 @@ Search <kbd>Ctrl K</kbd></button>
 </aside>
 <section class="pane" aria-label="Wiki content" id="content" tabindex="-1">
 <p class="eyebrow" id="context">Wiki / Agent Infra</p>
-<article id="article" aria-busy="false" data-id="opensandbox-snapshot-recovery" data-snapshot="9b749295d9631025c7e57b3bdde66793decfa9da33f77cde4b009fc39b05ace8"><h1 id="snapshot-recovery-and-retry-eligibility-in-opensandbox">Snapshot Recovery and Retry Eligibility in OpenSandbox</h1>
+<article id="article" aria-busy="false" data-id="opensandbox-snapshot-recovery" data-snapshot="9b749295d9631025c7e57b3bdde66793decfa9da33f77cde4b009fc39b05ace8"><h1 id="snapshot-recovery-and-retry-eligibility-in-opensandbox">Snapshot Recovery and Retry Eligibility in OpenSandbox</h1><div class="reading-info"><time datetime="2026-12-15">Dec 15, 2026</time><span>7 min read</span><span id="article-views" hidden></span></div>
 <p>I released a SQLite writer lock as soon as it blocked the first update. That gave OpenSandbox just enough time to save the wrong answer.</p>
 <p>The runtime had reported a ready image. On the next recovery pass, I counted <strong>zero calls to inspect that image</strong>. The database was writable again, the service was running, and the recovery loop was doing exactly what its query asked it to do.</p>
 <p>I traced this behavior in <a href="https://github.com/opensandbox-group/OpenSandbox/pull/3726">OpenSandbox #3726</a>. While working with the snapshot repository, I also found that a fresh Python interpreter could fail before it opened a database. I fixed that separately in <a href="https://github.com/opensandbox-group/OpenSandbox/pull/3730">#3730</a>. Both changes merged on December 15, 2026. To check what landed, I replayed the regression tests against each merge and its first parent.</p>

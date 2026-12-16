@@ -198,6 +198,12 @@ def pages(page, section, root, logo):
             history = git('log','--format=%cI','--',source_id+'.md').splitlines()
             dates = history[-1],history[0]
         desc = DESC.get(source_id) or (result['intro'] or result['title'])[:160]
+        if dates:
+            published = datetime.fromisoformat(dates[0]).date()
+            minutes = max(1, (len(result['text'].split()) + 219) // 220)
+            byline = (f'<div class="reading-info"><time datetime="{published}">{published:%b %d, %Y}</time>'
+                      f'<span>{minutes} min read</span><span id="article-views" hidden></span></div>')
+            result['content'] = result['content'].replace('</h1>', '</h1>' + byline, 1)
         head = metadata(path,source_id,result['title'],label,desc,logo,dates)
         html = re.sub(r'<title>.*?</title>',lambda _:head,template)
         for tag,id_,value in [('nav','index',result['index']),('p','context',escape(result['context'])),('article','article',result['content'])]:

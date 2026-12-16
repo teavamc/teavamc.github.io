@@ -8,6 +8,8 @@
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<meta name="reader-service" content="">
+<script defer src="/analytics/readers.js"></script>
 <title>Why two Dubbo registrations held three exporter references · Teavamc</title>
 <link rel="canonical" href="https://teavamc.github.io/notes/dubbo-exporter-lifetime/">
 <link rel="alternate" type="application/rss+xml" title="Engineering Notes" href="/feed.xml">
@@ -31,9 +33,9 @@
 <meta property="article:published_time" content="2026-12-16T10:16:50+08:00">
 <meta property="article:modified_time" content="2026-12-16T10:16:50+08:00">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/notes/dubbo-exporter-lifetime/", "name": "Why two Dubbo registrations held three exporter references", "description": "Two Dubbo registrations left a local exporter alive. I replayed three tests on JDK 8 and 17 to separate a lost release from reuse during cleanup.", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/dubbo-exporter-lifetime.png", "inLanguage": "en", "headline": "Why two Dubbo registrations held three exporter references", "mainEntityOfPage": "https://teavamc.github.io/notes/dubbo-exporter-lifetime/", "datePublished": "2026-12-16T10:16:50+08:00", "dateModified": "2026-12-16T10:16:50+08:00", "articleSection": "Distributed Systems"}</script>
-<link rel="stylesheet" href="/wiki/reader.css?v=a0d4351ffa9c">
+<link rel="stylesheet" href="/wiki/reader.css?v=1d2b80961f5e">
 <script src="/wiki/markdown-it.min.js" defer></script>
-<script src="/wiki/reader.js?v=8" defer></script>
+<script src="/wiki/reader.js?v=9" defer></script>
 <script src="/wiki/search.js?v=1" defer></script>
 <script src="/wiki/outline.js?v=2" defer></script>
 <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
@@ -76,7 +78,7 @@ Search <kbd>Ctrl K</kbd></button>
 </aside>
 <section class="pane" aria-label="Wiki content" id="content" tabindex="-1">
 <p class="eyebrow" id="context">Wiki / Distributed Systems</p>
-<article id="article" aria-busy="false" data-id="dubbo-exporter-lifetime" data-snapshot="442f5fb8640e1b49f1bb2d8589b959dcedb84a427b8f7e8804bc67c7d43afbe7"><h1 id="why-two-dubbo-registrations-held-three-exporter-references">Why two Dubbo registrations held three exporter references</h1>
+<article id="article" aria-busy="false" data-id="dubbo-exporter-lifetime" data-snapshot="442f5fb8640e1b49f1bb2d8589b959dcedb84a427b8f7e8804bc67c7d43afbe7"><h1 id="why-two-dubbo-registrations-held-three-exporter-references">Why two Dubbo registrations held three exporter references</h1><div class="reading-info"><time datetime="2026-12-16">Dec 16, 2026</time><span>10 min read</span><span id="article-views" hidden></span></div>
 <p>I could make Dubbo export a service exactly once, register it with two registries, destroy the registry protocol and fail on the last line of this test.</p>
 <pre><code class="language-java">verify(protocol).export(any());
 registry.destroy();

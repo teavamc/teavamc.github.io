@@ -8,6 +8,8 @@
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<meta name="reader-service" content="">
+<script defer src="/analytics/readers.js"></script>
 <title>What earns an agent another turn? · Teavamc</title>
 <link rel="canonical" href="https://teavamc.github.io/notes/agent-loop-evidence/">
 <link rel="alternate" type="application/rss+xml" title="Engineering Notes" href="/feed.xml">
@@ -31,9 +33,9 @@
 <meta property="article:published_time" content="2026-12-16T10:35:57+08:00">
 <meta property="article:modified_time" content="2026-12-16T10:35:57+08:00">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/notes/agent-loop-evidence/", "name": "What earns an agent another turn?", "description": "What earns an agent another turn? I trace retries, waits and progress through DeerFlow, OpenCode, AgentScope and Hermes Agent, then design the next experiment.", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/agent-loop-evidence.png", "inLanguage": "en", "headline": "What earns an agent another turn?", "mainEntityOfPage": "https://teavamc.github.io/notes/agent-loop-evidence/", "datePublished": "2026-12-16T10:35:57+08:00", "dateModified": "2026-12-16T10:35:57+08:00", "articleSection": "Agent Infra"}</script>
-<link rel="stylesheet" href="/wiki/reader.css?v=a0d4351ffa9c">
+<link rel="stylesheet" href="/wiki/reader.css?v=1d2b80961f5e">
 <script src="/wiki/markdown-it.min.js" defer></script>
-<script src="/wiki/reader.js?v=8" defer></script>
+<script src="/wiki/reader.js?v=9" defer></script>
 <script src="/wiki/search.js?v=1" defer></script>
 <script src="/wiki/outline.js?v=2" defer></script>
 <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
@@ -76,7 +78,7 @@ Search <kbd>Ctrl K</kbd></button>
 </aside>
 <section class="pane" aria-label="Wiki content" id="content" tabindex="-1">
 <p class="eyebrow" id="context">Wiki / Agent Infra</p>
-<article id="article" aria-busy="false" data-id="agent-loop-evidence" data-snapshot="995ac573a6ad3fa931379ef302687c569c66e54c6f4788655bee8964b340a1e2"><h1 id="what-earns-an-agent-another-turn">What earns an agent another turn?</h1>
+<article id="article" aria-busy="false" data-id="agent-loop-evidence" data-snapshot="995ac573a6ad3fa931379ef302687c569c66e54c6f4788655bee8964b340a1e2"><h1 id="what-earns-an-agent-another-turn">What earns an agent another turn?</h1><div class="reading-info"><time datetime="2026-12-16">Dec 16, 2026</time><span>12 min read</span><span id="article-views" hidden></span></div>
 <p>I started with a practical question. Which open source agent projects would take a patch from me and give me useful feedback?</p>
 <p>A few minutes later I was trying to explain why I wanted that feedback in the first place. Agent loops are becoming a significant part of the engineering work I want to do. I want to learn how other people build them, carry the useful ideas into the systems I work on, and come back with better questions. I also want a record of what I thought before I knew how those experiments would turn out.</p>
 <p>The phrase I used was <strong>以战养战</strong>. The way I mean it here, each piece of real work should give me something I can use in the next one. A failing test. A distinction I had missed. A reviewer willing to ask what happens one event later.</p>

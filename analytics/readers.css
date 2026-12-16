@@ -1,0 +1,27 @@
+#readers{width:min(100%,60rem);margin:4.25rem auto 0}
+#readers header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--ink);padding-bottom:.9rem;gap:.8rem;flex-wrap:wrap}
+#readers h2{font:620 1.12rem/1.4 "Space Grotesk",sans-serif;letter-spacing:-.02em;margin:0}
+#readers button{appearance:none;background:none;color:var(--secondary);border:0;cursor:pointer;font:500 .78rem ui-monospace,monospace;padding:.4rem .55rem}
+#readers button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-radius:4px}
+#readers button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.atlas{position:relative;aspect-ratio:960/436;margin:1.1rem auto 0}
+.atlas::before{content:"";position:absolute;inset:0;background:#b7b6b0;mask:url(world.svg) center/contain no-repeat}
+#readers .pin{position:absolute;transform:translate(-50%,-50%);padding:0;width:20px;height:20px;display:grid;place-items:center;border-radius:50%}
+.pin::before,.pin.today::after{content:"";position:absolute;inset:0;margin:auto;width:var(--size);height:var(--size);border-radius:50%;background:#906413}
+.pin:is(:focus,:hover){z-index:1;outline:1px solid var(--ink)}
+@media(prefers-color-scheme:dark){.atlas::before{background:#555551}.pin::before,.pin.today::after{background:#edc67d}}
+@media(prefers-reduced-motion:no-preference){.pin.today::after{animation:ripple 3s ease-out infinite}}
+@keyframes ripple{from{opacity:.65}to{opacity:0;transform:scale(3)}}
+#readers output{display:block;text-align:center;min-height:1.5rem;color:var(--secondary);font:500 .8rem/1.5 ui-monospace,monospace}
+#readers dl{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;border-block:1px solid var(--rule);padding-block:1.15rem;margin:1.2rem 0 .9rem}
+#readers dl div+div{border-left:1px solid var(--rule)}
+#readers dl div{display:flex;flex-direction:column-reverse;gap:.3rem}
+#readers dt{font-size:.82rem;color:var(--secondary)}
+#readers dd{font:600 clamp(1.25rem,3vw,2rem) "Space Grotesk",sans-serif;margin:0}
+#readers details{font-size:.8rem;line-height:1.6;color:var(--secondary);text-align:center}
+#readers summary{cursor:pointer}
+#readers details p{max-width:68ch;margin:1em auto}
+@media(max-width:44rem){#readers{max-width:34rem;margin-top:2.6rem}#readers dt{font-size:.73rem}#readers button{padding:.38rem}}
+
+#readers [hidden]{display:none}
+#readers details a{color:inherit}

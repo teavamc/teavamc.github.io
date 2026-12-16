@@ -8,6 +8,8 @@
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<meta name="reader-service" content="">
+<script defer src="/analytics/readers.js"></script>
 <title>OpenSandbox #3752 · A sandbox state the CLI could display but could not filter</title>
 <link rel="canonical" href="https://teavamc.github.io/contributions/opensandbox-pr-3752/">
 <link rel="alternate" type="application/rss+xml" title="Engineering Notes" href="/feed.xml">
@@ -31,9 +33,9 @@
 <meta property="article:published_time" content="2026-12-15T07:51:22Z">
 <meta property="article:modified_time" content="2026-12-15T08:10:18Z">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/contributions/opensandbox-pr-3752/", "name": "A sandbox state the CLI could display but could not filter", "description": "The OpenSandbox CLI displayed Resuming but rejected it as a state filter. Compare local validation, request counts, and returned records.", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/opensandbox-pr-3752.png", "inLanguage": "en", "headline": "A sandbox state the CLI could display but could not filter", "mainEntityOfPage": "https://teavamc.github.io/contributions/opensandbox-pr-3752/", "datePublished": "2026-12-15T07:51:22Z", "dateModified": "2026-12-15T08:10:18Z", "articleSection": "OpenSandbox #3752"}</script>
-<link rel="stylesheet" href="/wiki/reader.css?v=a0d4351ffa9c">
+<link rel="stylesheet" href="/wiki/reader.css?v=1d2b80961f5e">
 <script src="/wiki/markdown-it.min.js" defer></script>
-<script src="/wiki/reader.js?v=8" defer></script>
+<script src="/wiki/reader.js?v=9" defer></script>
 <script src="/wiki/search.js?v=1" defer></script>
 <script src="/wiki/outline.js?v=2" defer></script>
 <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
@@ -77,7 +79,7 @@ Search <kbd>Ctrl K</kbd></button>
 <section class="pane" aria-label="Wiki content" id="content" tabindex="-1">
 <p class="eyebrow" id="context">Wiki / OpenSandbox / PR 3752</p>
 <article id="article" aria-busy="false" data-id="opensandbox-PR-3752" data-snapshot="3446c7cbbc49729ef897d7c68704bb62e4c261941272c7bb5f46283c8a8bc6bd"><p><a href="/contributions/" data-page="Home">All reports</a> · <a href="/contributions/opensandbox/" data-page="opensandbox">OpenSandbox</a></p>
-<h1 id="a-sandbox-state-the-cli-could-display-but-could-not-filter">A sandbox state the CLI could display but could not filter</h1>
+<h1 id="a-sandbox-state-the-cli-could-display-but-could-not-filter">A sandbox state the CLI could display but could not filter</h1><div class="reading-info"><time datetime="2026-12-15">Dec 15, 2026</time><span>3 min read</span><span id="article-views" hidden></span></div>
 <p>By <a href="https://github.com/teavamc/engineering-notes">teavamc</a></p>
 <p>OpenSandbox · 2026-12-15 · <a href="https://github.com/opensandbox-group/OpenSandbox/pull/3752">PR #3752</a></p>
 <p>I copied <code>Resuming</code> from the output of <code>osb sandbox list</code> into the same command's <code>--state</code> option. The CLI rejected it. The most useful clue was the request count. The server received nothing.</p>

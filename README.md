@@ -31,3 +31,7 @@ The renderer regenerates `search.json` from article pages. Publish it alongside 
 The local build also checks search scope, result links and keyboard navigation. Run `python _build/check_search.py https://teavamc.github.io` to check the published site.
 
 The homepage lists merged contributions to the upstream projects configured in `_build/contributors.py`. The site build refreshes counts from GitHub's public search API. Run `python _build/contributors.py` to refresh just this row. A failed or incomplete response preserves the previous snapshot. Visitors load both project marks from the site.
+
+## Readership
+
+See [analytics setup and reporting](_analytics/README.md) for the optional Cloudflare Worker, D1, UTM attribution, and local verification. Article dates and reading estimates work without a statistics service.

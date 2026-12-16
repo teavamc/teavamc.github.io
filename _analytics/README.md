@@ -1,0 +1,19 @@
+# Readership
+
+GitHub Pages serves the articles, publication dates, reading estimates (220 words per minute) and a local dot map. An empty reader-service meta value disables collection. No API credentials belong in the frontend. The public Worker returns only article totals and country aggregates. D1 contains daily counts, never raw request logs. Cloudflare and GitHub process network requests under their own policies.
+
+With an authenticated Wrangler 4 session on a free Cloudflare account, run the following in _analytics. Create the database once and replace LOCAL_ONLY in your working copy of wrangler.jsonc with its database ID. Keep the local test database separate.
+
+```sh
+wrangler d1 create teavamc-readers
+wrangler d1 execute teavamc-readers --remote --file=schema.sql
+wrangler deploy
+```
+
+Pass the resulting HTTPS workers.dev URL to activate.py. It sets the endpoint in the shared template and all existing pages, and permits that specific origin in the reader CSP. Publish Pages after the live API returns an empty summary. Browser traffic is restricted to the site origin. Client-side analytics can miss blocked requests or count automated traffic. Origin checks do not authenticate visitors. Watch request and row budgets in Cloudflare and keep paid products off.
+
+Use `node test.mjs` with Node 24 to check the Worker on in-memory SQLite. For a local runtime use `wrangler d1 execute teavamc-readers --local --file=schema.sql` then `wrangler dev --local`. With Wrangler on PATH, run `python report.py --days 30` for a private HTML report using the authenticated D1 API, or add `--local` for test data. Keep the resulting temporary file private.
+
+Use lowercase UTM source, medium and campaign slugs of 1–64 letters, digits, underscores or hyphens. Never put personal data in campaign tags. A view counts a visible page load. An entry counts the first view in a tab, a gap of 30 minutes between pages, an external referral or a new tagged source. Tab storage keeps attribution for internal navigation. Engaged reads require 30 focused seconds and at least 50% article depth. GitHub clicks count once per article load. No unique people or exact locations are inferred. UTC periods include today. Map data can lag by five minutes.
+
+The map uses Natural Earth 1:110m land geometry from world-atlas 2.0.2, projected with d3-geo. See [license](../analytics/world-atlas-LICENSE.txt). [Country reference coordinates](https://github.com/mledoze/countries) were projected to SVG positions in centers.json, provided under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Pins represent countries and regions, not individual visitors.

@@ -7,6 +7,8 @@
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<meta name="reader-service" content="">
+<script defer src="/analytics/readers.js"></script>
 <title>Teavamc · Engineering Notes</title>
 <link rel="canonical" href="https://teavamc.github.io/">
 <link rel="alternate" type="application/rss+xml" title="Engineering Notes" href="/feed.xml">
@@ -123,6 +125,7 @@ main{display:grid;justify-items:center;align-content:start;padding:clamp(1.9rem,
 </style>
 <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/type.css">
+<link rel="stylesheet" href="/analytics/readers.css">
 </head>
 <body>
 <header class="top">
@@ -483,6 +486,28 @@ main{display:grid;justify-items:center;align-content:start;padding:clamp(1.9rem,
 </ul>
 </section>
 </div>
+<section id="readers" aria-labelledby="readers-title">
+<header>
+<h2 id="readers-title">Where my notes travel</h2>
+<div role="group" aria-label="Reporting period" hidden>
+<button data-days="7" aria-pressed="false">7 days</button>
+<button data-days="30" aria-pressed="true">30 days</button>
+<button data-days="all" aria-pressed="false">All time</button>
+</div>
+</header>
+<div class="atlas" role="group" aria-label="Page views by country or region"></div>
+<output aria-live="polite">Reader statistics are not yet enabled.</output>
+<dl hidden>
+<div><dt>Regions</dt><dd>—</dd></div>
+<div><dt>Visits</dt><dd>—</dd></div>
+<div><dt>Page views</dt><dd>—</dd></div>
+</dl>
+<details><summary>About these numbers</summary>
+<p>Gold dots mark approximate countries and regions, not individual locations. A pulse marks activity today (UTC). Totals may take five minutes to update. Visits are estimated per tab after 30 minutes of inactivity.</p>
+<p>When enabled, Cloudflare processes requests to derive a country code. We count page views, referral channels, campaign tags, engaged reads and GitHub clicks in aggregate. We store no raw IP addresses or visitor IDs in our analytics database. The tab remembers the source and time of the last page load. We respect Global Privacy Control and Do Not Track.</p>
+<p>Map data from Natural Earth and <a href="https://github.com/mledoze/countries">Countries</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>).</p>
+</details>
+</section>
 </main>
 <script>
 for (const link of document.querySelectorAll('.upstreams a')) {

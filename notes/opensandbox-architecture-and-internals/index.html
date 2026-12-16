@@ -8,6 +8,8 @@
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<meta name="reader-service" content="">
+<script defer src="/analytics/readers.js"></script>
 <title>OpenSandbox Architecture and Internals · Teavamc</title>
 <link rel="canonical" href="https://teavamc.github.io/notes/opensandbox-architecture-and-internals/">
 <link rel="alternate" type="application/rss+xml" title="Engineering Notes" href="/feed.xml">
@@ -31,9 +33,9 @@
 <meta property="article:published_time" content="2026-12-15T19:48:14+08:00">
 <meta property="article:modified_time" content="2026-12-15T19:48:14+08:00">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/notes/opensandbox-architecture-and-internals/", "name": "OpenSandbox Architecture and Internals", "description": "Trace a Java request through OpenSandbox, Kubernetes, and execd. Compare two Spring AI integrations, sandbox lifecycles, and workspace persistence.", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/agent-infra-opensandbox.png", "inLanguage": "en", "headline": "OpenSandbox Architecture and Internals", "mainEntityOfPage": "https://teavamc.github.io/notes/opensandbox-architecture-and-internals/", "datePublished": "2026-12-15T19:48:14+08:00", "dateModified": "2026-12-15T19:48:14+08:00", "articleSection": "Agent Infra"}</script>
-<link rel="stylesheet" href="/wiki/reader.css?v=a0d4351ffa9c">
+<link rel="stylesheet" href="/wiki/reader.css?v=1d2b80961f5e">
 <script src="/wiki/markdown-it.min.js" defer></script>
-<script src="/wiki/reader.js?v=8" defer></script>
+<script src="/wiki/reader.js?v=9" defer></script>
 <script src="/wiki/search.js?v=1" defer></script>
 <script src="/wiki/outline.js?v=2" defer></script>
 <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
@@ -76,7 +78,7 @@ Search <kbd>Ctrl K</kbd></button>
 </aside>
 <section class="pane" aria-label="Wiki content" id="content" tabindex="-1">
 <p class="eyebrow" id="context">Wiki / Agent Infra</p>
-<article id="article" aria-busy="false" data-id="agent-infra-opensandbox" data-snapshot="83b45bde6ea3042a79529aa4e24d4e3bf9a88c420d89208b051dde9a934d2710"><h1 id="opensandbox-architecture-and-internals">OpenSandbox Architecture and Internals</h1>
+<article id="article" aria-busy="false" data-id="agent-infra-opensandbox" data-snapshot="83b45bde6ea3042a79529aa4e24d4e3bf9a88c420d89208b051dde9a934d2710"><h1 id="opensandbox-architecture-and-internals">OpenSandbox Architecture and Internals</h1><div class="reading-info"><time datetime="2026-12-15">Dec 15, 2026</time><span>18 min read</span><span id="article-views" hidden></span></div>
 <p>I wanted to give an agent a working directory and a shell. We already had a way to start containers, mount storage, run commands, and set resource limits. What would I be buying, in engineering terms, by putting OpenSandbox between my application and Kubernetes?</p>
 <p>The question became more interesting when I started using Codex CLI alongside a Java agent. In one path, the Java application needs the result of a single command so the model can decide what to do next. In the other, that command starts a second harness that can spend an entire run deciding what to do next. Both paths can begin with the same call to <code>sandbox.commands().run(...)</code>.</p>
 <p>I followed that call back to the Java builder, through the Python lifecycle server and Kubernetes controller, and down to the Go execution daemon. The distinction I kept coming back to was <strong>who owns the next decision, and which state has to survive it</strong>.</p>

@@ -207,6 +207,8 @@
       }
       const fragment = parsed(source);
       decorate(fragment,id);
+      const info = article.querySelector('.reading-info');
+      if (info && article.dataset.id === id) fragment.querySelector('h1')?.after(info);
       article.dataset.id = id;
       article.replaceChildren(fragment);
       article.setAttribute('aria-busy','false');

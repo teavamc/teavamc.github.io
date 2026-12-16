@@ -8,6 +8,8 @@
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<meta name="reader-service" content="">
+<script defer src="/analytics/readers.js"></script>
 <title>DeerFlow #9348 · Why a completed batch ran the status tool twice</title>
 <link rel="canonical" href="https://teavamc.github.io/contributions/deer-flow-pr-9348/">
 <link rel="alternate" type="application/rss+xml" title="Engineering Notes" href="/feed.xml">
@@ -31,9 +33,9 @@
 <meta property="article:published_time" content="2026-12-15T22:59:49+08:00">
 <meta property="article:modified_time" content="2026-12-15T23:41:36+08:00">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/contributions/deer-flow-pr-9348/", "name": "Why a completed batch ran the status tool twice", "description": "A completed batch woke a waiting goal and the same tool ran twice. Follow the regression test and the change that marks a new turn.", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/deer-flow-pr-9348.png", "inLanguage": "en", "headline": "Why a completed batch ran the status tool twice", "mainEntityOfPage": "https://teavamc.github.io/contributions/deer-flow-pr-9348/", "datePublished": "2026-12-15T22:59:49+08:00", "dateModified": "2026-12-15T23:41:36+08:00", "articleSection": "DeerFlow #9348"}</script>
-<link rel="stylesheet" href="/wiki/reader.css?v=a0d4351ffa9c">
+<link rel="stylesheet" href="/wiki/reader.css?v=1d2b80961f5e">
 <script src="/wiki/markdown-it.min.js" defer></script>
-<script src="/wiki/reader.js?v=8" defer></script>
+<script src="/wiki/reader.js?v=9" defer></script>
 <script src="/wiki/search.js?v=1" defer></script>
 <script src="/wiki/outline.js?v=2" defer></script>
 <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
@@ -77,7 +79,7 @@ Search <kbd>Ctrl K</kbd></button>
 <section class="pane" aria-label="Wiki content" id="content" tabindex="-1">
 <p class="eyebrow" id="context">Wiki / DeerFlow / PR 9348</p>
 <article id="article" aria-busy="false" data-id="deer-flow-PR-9348" data-snapshot="ec12a2ad991a637d3dce20d939022c371b81decb40613bd44c44cd16d9c954cf"><p><a href="/contributions/" data-page="Home">All reports</a> · <a href="/contributions/deer-flow/" data-page="deer-flow">DeerFlow</a></p>
-<h1 id="why-a-completed-batch-ran-the-status-tool-twice">Why a completed batch ran the status tool twice</h1>
+<h1 id="why-a-completed-batch-ran-the-status-tool-twice">Why a completed batch ran the status tool twice</h1><div class="reading-info"><time datetime="2026-12-15">Dec 15, 2026</time><span>2 min read</span><span id="article-views" hidden></span></div>
 <p>By <a href="https://github.com/teavamc/engineering-notes">teavamc</a></p>
 <p>DeerFlow · 2026-12-15 · <a href="https://github.com/bytedance/deer-flow/pull/9348">PR #9348</a></p>
 <p>I expected one status check when the batch finished. The tool ran twice. When I inspected the evaluator input, the only nonempty assistant reply was <code>finished:source</code>. It came from before the wait.</p>

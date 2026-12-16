@@ -142,3 +142,7 @@ article[data-id="dubbo-exporter-lifetime"] table:has(th:nth-child(5)) :is(td,th)
 }
 
 article[data-id="agent-loop-evidence"] td:first-child{width:30%;overflow-wrap:normal}
+
+article h1:has(+ .reading-info){margin-bottom:.75rem}
+.reading-info{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:0 0 1.8rem;color:var(--muted);font:500 .78rem/1.6 ui-monospace,monospace}
+.reading-info span::before{content:"·";margin-right:.4rem}

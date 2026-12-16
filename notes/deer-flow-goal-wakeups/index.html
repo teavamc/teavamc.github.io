@@ -8,6 +8,8 @@
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<meta name="reader-service" content="">
+<script defer src="/analytics/readers.js"></script>
 <title>Why DeerFlow ran the same tool twice after one wake-up · Teavamc</title>
 <link rel="canonical" href="https://teavamc.github.io/notes/deer-flow-goal-wakeups/">
 <link rel="alternate" type="application/rss+xml" title="Engineering Notes" href="/feed.xml">
@@ -31,9 +33,9 @@
 <meta property="article:published_time" content="2026-12-15T23:00:58+08:00">
 <meta property="article:modified_time" content="2026-12-15T23:41:36+08:00">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/notes/deer-flow-goal-wakeups/", "name": "Why DeerFlow ran the same tool twice after one wake-up", "description": "Trace a DeerFlow goal from external wait to a second tool call. Compare worker checkpoints, evaluation counts and batch retry order across three revisions.", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/deer-flow-goal-wakeups.png", "inLanguage": "en", "headline": "Why DeerFlow ran the same tool twice after one wake-up", "mainEntityOfPage": "https://teavamc.github.io/notes/deer-flow-goal-wakeups/", "datePublished": "2026-12-15T23:00:58+08:00", "dateModified": "2026-12-15T23:41:36+08:00", "articleSection": "Agent Infra"}</script>
-<link rel="stylesheet" href="/wiki/reader.css?v=a0d4351ffa9c">
+<link rel="stylesheet" href="/wiki/reader.css?v=1d2b80961f5e">
 <script src="/wiki/markdown-it.min.js" defer></script>
-<script src="/wiki/reader.js?v=8" defer></script>
+<script src="/wiki/reader.js?v=9" defer></script>
 <script src="/wiki/search.js?v=1" defer></script>
 <script src="/wiki/outline.js?v=2" defer></script>
 <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
@@ -76,7 +78,7 @@ Search <kbd>Ctrl K</kbd></button>
 </aside>
 <section class="pane" aria-label="Wiki content" id="content" tabindex="-1">
 <p class="eyebrow" id="context">Wiki / Agent Infra</p>
-<article id="article" aria-busy="false" data-id="deer-flow-goal-wakeups" data-snapshot="ee9deaf82ba39ba973cb7f9214c0698b35995b86b0b1462e069c1dfa92bffd5d"><h1 id="why-deerflow-ran-the-same-tool-twice-after-one-wake-up">Why DeerFlow ran the same tool twice after one wake-up</h1>
+<article id="article" aria-busy="false" data-id="deer-flow-goal-wakeups" data-snapshot="ee9deaf82ba39ba973cb7f9214c0698b35995b86b0b1462e069c1dfa92bffd5d"><h1 id="why-deerflow-ran-the-same-tool-twice-after-one-wake-up">Why DeerFlow ran the same tool twice after one wake-up</h1><div class="reading-info"><time datetime="2026-12-15">Dec 15, 2026</time><span>6 min read</span><span id="article-views" hidden></span></div>
 <p>I gave a waiting goal two more turns. A background batch finished, the agent checked its status, and the tool returned directly. Then the agent checked the status again. Both turns were gone.</p>
 <p>The clue was a two-word string in the evaluator input, <code>finished:source</code>. I had put it in the test graph as the assistant’s reply <strong>before</strong> the batch finished. It was still the only nonempty assistant reply <strong>after</strong> the tool ran.</p>
 <p>I had been counting how often the worker woke up. I needed to check which turn the worker was reading.</p>

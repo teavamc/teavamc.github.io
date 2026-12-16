@@ -8,6 +8,8 @@
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<meta name="reader-service" content="">
+<script defer src="/analytics/readers.js"></script>
 <title>OpenSandbox #3726 · When a database lock turns a ready snapshot into a failed one</title>
 <link rel="canonical" href="https://teavamc.github.io/contributions/opensandbox-pr-3726/">
 <link rel="alternate" type="application/rss+xml" title="Engineering Notes" href="/feed.xml">
@@ -31,9 +33,9 @@
 <meta property="article:published_time" content="2026-12-15T09:32:31+08:00">
 <meta property="article:modified_time" content="2026-12-14T20:03:49-08:00">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/contributions/opensandbox-pr-3726/", "name": "When a database lock turns a ready snapshot into a failed one", "description": "A SQLite write lock turned a ready OpenSandbox snapshot into a failed record. See how the recovery path distinguishes storage errors from worker failures.", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/opensandbox-pr-3726.png", "inLanguage": "en", "headline": "When a database lock turns a ready snapshot into a failed one", "mainEntityOfPage": "https://teavamc.github.io/contributions/opensandbox-pr-3726/", "datePublished": "2026-12-15T09:32:31+08:00", "dateModified": "2026-12-14T20:03:49-08:00", "articleSection": "OpenSandbox #3726"}</script>
-<link rel="stylesheet" href="/wiki/reader.css?v=a0d4351ffa9c">
+<link rel="stylesheet" href="/wiki/reader.css?v=1d2b80961f5e">
 <script src="/wiki/markdown-it.min.js" defer></script>
-<script src="/wiki/reader.js?v=8" defer></script>
+<script src="/wiki/reader.js?v=9" defer></script>
 <script src="/wiki/search.js?v=1" defer></script>
 <script src="/wiki/outline.js?v=2" defer></script>
 <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
@@ -77,7 +79,7 @@ Search <kbd>Ctrl K</kbd></button>
 <section class="pane" aria-label="Wiki content" id="content" tabindex="-1">
 <p class="eyebrow" id="context">Wiki / OpenSandbox / PR 3726</p>
 <article id="article" aria-busy="false" data-id="opensandbox-PR-3726" data-snapshot="47c198c7db5c44ecab6205735569aa99217631d06464f5be8da67fee1ee7c650"><p><a href="/contributions/" data-page="Home">All reports</a> · <a href="/contributions/opensandbox/" data-page="opensandbox">OpenSandbox</a></p>
-<h1 id="when-a-database-lock-turns-a-ready-snapshot-into-a-failed-one">When a database lock turns a ready snapshot into a failed one</h1>
+<h1 id="when-a-database-lock-turns-a-ready-snapshot-into-a-failed-one">When a database lock turns a ready snapshot into a failed one</h1><div class="reading-info"><time datetime="2026-12-15">Dec 15, 2026</time><span>4 min read</span><span id="article-views" hidden></span></div>
 <p>By <a href="https://github.com/teavamc/engineering-notes">teavamc</a></p>
 <p>OpenSandbox · 2026-12-15 · <a href="https://github.com/opensandbox-group/OpenSandbox/pull/3726">PR #3726</a></p>
 <p>I found a way for OpenSandbox to lose track of a usable snapshot. The runtime reported that the image was ready. SQLite briefly refused a write. When the lock cleared, the service saved the wrong result, and even a restart left the snapshot marked as failed.</p>
