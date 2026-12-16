@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-16 05:13 UTC",
+  "asOf": "2026-12-16 06:42 UTC",
   "periods": {
     "7": {
       "views": 3,
@@ -56,6 +56,7 @@
     "/notes/agent-loop-evidence/": 0,
     "/notes/deer-flow-goal-wakeups/": 0,
     "/notes/deer-flow-second-wake/": 0,
+    "/notes/dubbo-agent-tools/": 0,
     "/notes/dubbo-exporter-lifetime/": 0,
     "/notes/hermes-lesson-probe-writeback/": 0,
     "/notes/hermes-redundant-lessons/": 0,

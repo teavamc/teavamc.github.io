@@ -7,6 +7,14 @@
     <description>Agent infrastructure research and open source contributions.</description>
     <language>en</language>
     <item>
+      <title>From LocalMCP to Dubbo: Can a local tool call a remote service?</title>
+      <link>https://teavamc.github.io/notes/dubbo-agent-tools/</link>
+      <guid>https://teavamc.github.io/notes/dubbo-agent-tools/</guid>
+      <description>I went looking for signs of AI agents in an old RPC framework. Halfway through reading Dubbo’s MCP plugin, I recognized something I had already built.</description>
+      <category>Agent Infra</category>
+      <pubDate>Wed, 16 Dec 2026 14:42:11 +0800</pubDate>
+    </item>
+    <item>
       <title>How one blank line changed a Hermes lesson probe verdict</title>
       <link>https://teavamc.github.io/notes/hermes-redundant-lessons/</link>
       <guid>https://teavamc.github.io/notes/hermes-redundant-lessons/</guid>

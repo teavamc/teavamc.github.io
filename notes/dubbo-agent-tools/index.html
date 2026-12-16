@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https: data:; connect-src 'self' https://teavamc-readers.teavamc.workers.dev https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<meta name="reader-service" content="https://teavamc-readers.teavamc.workers.dev">
+<script defer src="/analytics/readers.js?v=3"></script>
+<title>From LocalMCP to Dubbo: Can a local tool call a remote service? · Teavamc</title>
+<link rel="canonical" href="https://teavamc.github.io/notes/dubbo-agent-tools/">
+<link rel="alternate" type="application/rss+xml" title="Engineering Notes" href="/feed.xml">
+<meta name="description" content="I went looking for signs of AI agents in an old RPC framework. Halfway through reading Dubbo’s MCP plugin, I recognized something I had already built.">
+<meta name="author" content="Teavamc">
+<meta property="og:title" content="From LocalMCP to Dubbo: Can a local tool call a remote service? · Teavamc">
+<meta property="og:description" content="I went looking for signs of AI agents in an old RPC framework. Halfway through reading Dubbo’s MCP plugin, I recognized something I had already built.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Teavamc · Engineering Notes">
+<meta property="og:url" content="https://teavamc.github.io/notes/dubbo-agent-tools/">
+<meta property="og:image" content="https://teavamc.github.io/social/dubbo-agent-tools.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Agent Infra — From LocalMCP to Dubbo: Can a local tool call a remote service?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="From LocalMCP to Dubbo: Can a local tool call a remote service? · Teavamc">
+<meta name="twitter:description" content="I went looking for signs of AI agents in an old RPC framework. Halfway through reading Dubbo’s MCP plugin, I recognized something I had already built.">
+<meta name="twitter:image" content="https://teavamc.github.io/social/dubbo-agent-tools.png">
+<meta name="twitter:image:alt" content="Agent Infra — From LocalMCP to Dubbo: Can a local tool call a remote service?">
+<meta property="article:published_time" content="2026-12-16T14:42:11+08:00">
+<meta property="article:modified_time" content="2026-12-16T14:42:11+08:00">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/notes/dubbo-agent-tools/", "name": "From LocalMCP to Dubbo: Can a local tool call a remote service?", "description": "I went looking for signs of AI agents in an old RPC framework. Halfway through reading Dubbo’s MCP plugin, I recognized something I had already built.", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/dubbo-agent-tools.png", "inLanguage": "en", "headline": "From LocalMCP to Dubbo: Can a local tool call a remote service?", "mainEntityOfPage": "https://teavamc.github.io/notes/dubbo-agent-tools/", "datePublished": "2026-12-16T14:42:11+08:00", "dateModified": "2026-12-16T14:42:11+08:00", "articleSection": "Agent Infra"}</script>
+<link rel="stylesheet" href="/wiki/reader.css?v=93c20fee62f0">
+<script src="/wiki/markdown-it.min.js" defer></script>
+<script src="/wiki/reader.js?v=9" defer></script>
+<script src="/wiki/search.js?v=1" defer></script>
+<script src="/wiki/outline.js?v=2" defer></script>
+<link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/type.css">
+</head>
+<body data-wiki-root="Research-Notes" data-wiki-title="Research Notes" data-wiki-index-label="All notes">
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+<a class="wordmark" href="/" aria-label="TEAVAMC home">TEAVAMC</a>
+<nav class="top-nav" aria-label="Site navigation">
+<a href="https://github.com/teavamc">GitHub Profile <span aria-hidden="true">↗</span></a>
+<a href="/">Home</a>
+<a href="/contributions/" aria-label="Open Source Contributions"><span class="nav-full">Open Source Contributions</span><span class="nav-short" aria-hidden="true">Contributions</span></a>
+<a href="/notes/" aria-current="page" aria-label="Research Notes"><span class="nav-full">Research Notes</span><span class="nav-short" aria-hidden="true">Notes</span></a>
+</nav>
+<button id="open-search" type="button" hidden aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k">
+<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+Search <kbd>Ctrl K</kbd></button>
+</header>
+<dialog id="search" aria-label="Search articles">
+<div class="search-bar">
+<input type="search" aria-label="Search articles" placeholder="Title, project, PR or text" maxlength="150" autocomplete="off" autofocus>
+<button type="button" aria-label="Close search">Close</button>
+</div>
+<div class="scopes" role="group" aria-label="Search in">
+<button type="button" data-scope="all">All</button>
+<button type="button" data-scope="notes">Notes</button>
+<button type="button" data-scope="contributions">Contributions</button>
+</div>
+<p role="status" id="search-status"></p>
+<div id="matches"></div>
+</dialog>
+<main class="layout">
+<aside class="aside">
+<details id="menu" open>
+<summary>Index</summary>
+<p class="wiki-updated">Last updated · <time id="wiki-updated" datetime="2026-12-16T14:42:11+08:00" data-revision="299e7b648a92a832011d555ca15a183c7d765307">Dec 16, 14:42</time><span class="wiki-time-zone"> UTC+8</span></p>
+<nav aria-label="Wiki index" id="index"><a href="/notes/" data-page="Home" title="All notes">All notes</a><section class="group"><a href="/notes/distributed-systems/" data-page="distributed-systems" title="Distributed Systems">Distributed Systems</a><ul><li><a href="/notes/dubbo-exporter-lifetime/" data-page="dubbo-exporter-lifetime" title="Why two Dubbo registrations held three exporter references">Why two Dubbo registrations held three exporter references</a></li></ul></section><section class="group"><a href="/notes/agent-infra/" data-page="agent-infra" title="Agent Infra">Agent Infra</a><ul><li><a href="/notes/dubbo-agent-tools/" data-page="dubbo-agent-tools" title="From LocalMCP to Dubbo: Can a local tool call a remote service?" aria-current="page">From LocalMCP to Dubbo: Can a local tool call a remote service?</a></li><li><a href="/notes/hermes-redundant-lessons/" data-page="hermes-redundant-lessons" title="How one blank line changed a Hermes lesson probe verdict">How one blank line changed a Hermes lesson probe verdict</a></li><li><a href="/notes/hermes-lesson-probe-writeback/" data-page="hermes-lesson-probe-writeback" title="How a winning Hermes skill broke the next evaluation">How a winning Hermes skill broke the next evaluation</a></li><li><a href="/notes/hermes-skill-evidence/" data-page="hermes-skill-evidence" title="How does Hermes know a skill got better?">How does Hermes know a skill got better?</a></li><li><a href="/notes/hermes-skill-visibility/" data-page="hermes-skill-visibility" title="Hermes changed the skill. Who tells the next turn?">Hermes changed the skill. Who tells the next turn?</a></li><li><a href="/notes/agent-loop-evidence/" data-page="agent-loop-evidence" title="What earns an agent another turn?">What earns an agent another turn?</a></li><li><a href="/notes/deer-flow-second-wake/" data-page="deer-flow-second-wake" title="Why a second batch could not wake the same DeerFlow goal">Why a second batch could not wake the same DeerFlow goal</a></li><li><a href="/notes/deer-flow-goal-wakeups/" data-page="deer-flow-goal-wakeups" title="Why DeerFlow ran the same tool twice after one wake-up">Why DeerFlow ran the same tool twice after one wake-up</a></li><li><a href="/notes/opensandbox-snapshot-recovery/" data-page="opensandbox-snapshot-recovery" title="Snapshot Recovery and Retry Eligibility in OpenSandbox">Snapshot Recovery and Retry Eligibility in OpenSandbox</a></li><li><a href="/notes/opensandbox-architecture-and-internals/" data-page="agent-infra-opensandbox" title="OpenSandbox Architecture and Internals">OpenSandbox Architecture and Internals</a></li><li><a href="/notes/localmcp-java-reflection-spring-ai/" data-page="agent-infra-localmcp" title="Building LocalMCP with Java Reflection and Spring AI">Building LocalMCP with Java Reflection and Spring AI</a></li></ul></section></nav>
+</details>
+</aside>
+<section class="pane" aria-label="Wiki content" id="content" tabindex="-1">
+<p class="eyebrow" id="context">Wiki / Agent Infra</p>
+<article id="article" aria-busy="false" data-id="dubbo-agent-tools" data-snapshot="ee459fa2c4f6f046ba600cfd00835e8781b34110b52d27115446d81695b5a6ad"><h1 id="from-localmcp-to-dubbo-can-a-local-tool-call-a-remote-service">From LocalMCP to Dubbo: Can a local tool call a remote service?</h1><div class="reading-info"><time datetime="2026-12-16">Dec 16, 2026</time><span>14 min read</span><span id="article-views" hidden></span></div>
+<p>I went looking for signs of AI agents in an old RPC framework. Halfway through reading Dubbo’s MCP plugin, I recognized something I had already built.</p>
+<p>In <a href="/notes/localmcp-java-reflection-spring-ai/" data-page="agent-infra-localmcp">LocalMCP</a>, I took a function call from a model and invoked a method on a Spring bean. Dubbo takes a tool call and invokes an RPC method. My first instinct was to add a Dubbo executor next to my local one.</p>
+<p>Then I wondered what would happen if the Spring bean <strong>was already a Dubbo consumer proxy</strong>.</p>
+<p>I tried it. My Java process was 690711. The answer came back from 690676.</p>
+<p><img src="/figures/dubbo-agent-receiver-760x476.svg" alt="A reflective call on a Spring-injected proxy reaches another JVM. The concrete provider method rejects the same receiver." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-agent-receiver-760x476.svg" loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 1. The provider put its process ID in the reply. The consumer could tell where the method body ran.</em></p>
+<p>That little suffix changed the question I wanted to ask about enterprise AI.</p>
+<blockquote>
+<p>How do we make existing enterprise software agent-ready with minimal changes?</p>
+</blockquote>
+<p>For me, “minimal” has a very practical meaning. When an inventory service changes, how many teams have to describe the same method again? How many copies of the parameter mapping can drift? Which parts of the integration can I delete and still know who called the service and what happened?</p>
+<h2 id="the-experiment-i-wanted-before-drawing-another-box">The experiment I wanted before drawing another box</h2>
+<p>I started with the narrowest part of my old design. My direct executor has a Java <code>Method</code>, an object supplied by Spring and arguments decoded from the model’s request. Could that last step stay exactly the same across a process boundary?</p>
+<p>I started a Dubbo provider in one JVM. I gave its inventory method a deliberately uninteresting job. Echo the SKU with the provider’s process ID. In a second JVM I created a typed Dubbo reference using a direct URL, registered its proxy as a Spring bean and let Spring inject it into a constructor.</p>
+<pre><code class="language-java">Method method = InventoryService.class.getMethod("queryStock", String.class);
+String reply = (String) method.invoke(inventory, "sku");
+</code></pre>
+<p>The call went through. I kept the receiver and argument fixed and changed only where I obtained the method.</p>
+<pre><code class="language-java">Provider.class.getMethod("queryStock", String.class).invoke(inventory, "sku");
+</code></pre>
+<p>Java rejected the receiver with <code>IllegalArgumentException</code>. The proxy implements the service interface. It is not an instance of my concrete provider class. The matching method name and parameter list were insufficient.</p>
+<p>Then I tried a smaller experiment that matters more to my scanner. I put a runtime-visible marker on the interface method and looked for it in two places.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Observation in this run</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Read the marker on the service interface method</td>
+<td>Present</td>
+</tr>
+<tr>
+<td>Read it directly on the generated proxy method</td>
+<td>Absent</td>
+</tr>
+<tr>
+<td>Invoke the interface method on the injected proxy</td>
+<td>Returned <code>sku@690676</code></td>
+</tr>
+<tr>
+<td>Invoke the implementation method on that proxy</td>
+<td>Receiver rejected</td>
+</tr>
+</tbody>
+</table></div>
+<p>I used JDK 8, Spring Context 5.3.31 and Dubbo 3.3.6. <a href="https://github.com/teavamc/engineering-notes/tree/c695c7c13a89395722dc035e7fff5a8b12ff8552/experiments/dubbo-localmcp">The two-process probe and replay instructions</a> include the marker and the negative control. The proxy path worked on a release that predates the Dubbo MCP integration discussed below.</p>
+<p>I used a stand-in annotation and a direct Java call. I did not run the internal LocalMCP scanner, Spring AI, a model or an MCP server. A different proxy generator could expose different metadata. The result gives me one working execution path and a specific discovery test to bring back to LocalMCP.</p>
+<h2 id="the-two-halves-of-a-tool">The two halves of a tool</h2>
+<p>The shorthand I wrote down while reading Dubbo was wonderfully short.</p>
+<pre><code class="language-text">LocalMCP    Function calling → local method
+Dubbo MCP   Function calling → RPC method
+</code></pre>
+<p>It hid the interesting part. A method can be local to the dispatcher and remote in its effects. I now draw the tool definition and its execution binding separately.</p>
+<p><img src="/figures/dubbo-agent-dispatch-760x462.svg" alt="A selected tool can dispatch through Method.invoke on a bean or through GenericService.$invoke on a Dubbo reference." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-agent-dispatch-760x462.svg" loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 2. The model supplies a requested operation and arguments. The application owns the target binding.</em></p>
+<p>On my local path, the central line looks like this.</p>
+<pre><code class="language-java">Object result = method.invoke(bean, args);
+</code></pre>
+<p>The <a href="https://github.com/apache/dubbo/blob/28953c476b905f175ccd25b633a00b0a0091207c/dubbo-plugin/dubbo-mcp/src/main/java/org/apache/dubbo/mcp/tool/DubboMcpGenericCaller.java#L119">generic caller in Dubbo MCP</a> ends up here.</p>
+<pre><code class="language-java">return genericService.$invoke(methodName, invokeParameterTypes, invokeArgs);
+</code></pre>
+<p>That second call is useful when the adapter resolves the method dynamically. The first call already worked with a typed Dubbo reference. Those are two ways to reach an RPC provider. I would choose between them based on what the application knows when it binds a tool.</p>
+<h3 id="three-moments-in-localmcp">Three moments in LocalMCP</h3>
+<p>I originally built LocalMCP for SOFAAI, an internal framework on Spring AI. An agent could live for a request while the Spring application kept running. I borrowed the words “server” and “tool” from MCP. On the direct path I used an in-process registry. There was no MCP handshake on each call.</p>
+<p>Returning to <a href="/notes/localmcp-java-reflection-spring-ai/" data-page="agent-infra-localmcp">the original design</a>, I would check the proxy at three different times.</p>
+<p><strong>At startup</strong>, <code>LocalMcpScanner</code> looks for <code>@LocalMcp</code> and <code>@LocalMcpTool</code>. The registry uses a fully qualified class name as <code>serverCode</code>. I would look for the intended declaration on a stable service interface or an explicitly registered adapter. A generated proxy class name would make a poor durable identity. My marker experiment shows exactly what a scan of only the runtime method could miss.</p>
+<p><strong>For each request</strong>, <code>AgentCapabilityCatalog.loadLocal</code> chooses the available tools. <code>LocalMcpCallbackLoader</code> binds a Spring AI <a href="https://docs.spring.io/spring-ai/reference/api/tools.html">ToolCallback</a>. Its <code>getToolDefinition()</code> can describe a stable operation even when the receiver changes. I would verify that the same caller still sees the intended tool after moving its implementation out of process.</p>
+<p><strong>For each invocation</strong>, <code>call(input, toolContext)</code> resolves the caller and execution policy. A local thread context stops at the JVM boundary. I would check which identity the provider actually receives and whether the trace connects the decision to the RPC. I would keep the injected object in the call path so its interceptors still run.</p>
+<p>This is the first place I would look before adding an executor. Can I discover the right declaration, bind it to the proxy and keep the existing callback?</p>
+<h2 id="what-i-mean-by-less-work">What I mean by less work</h2>
+<p>Imagine maintaining an inventory query twice. A service team adds a field to a DTO. Someone else has to find the tool wrapper, update its schema, change its mapping and release the adapter. The first implementation may be cheap. The second edit tells me what I signed up to maintain.</p>
+<p><img src="/figures/dubbo-agent-cost-760x500.svg" alt="A handwritten wrapper repeats a method definition and mapping. An adapter can derive both from a selected declaration." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-agent-cost-760x500.svg" loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 3. Two possible designs for one service. I would measure the number of independently maintained definitions after an interface change.</em></p>
+<p>This is my starting inventory for a Java application. The last column is where I would spend the engineering time I saved.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Existing asset</th>
+<th>What the agent runtime can reuse</th>
+<th>What I would still verify</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Java interface and method</td>
+<td>Candidate tool definition</td>
+<td>Stable public name and purpose</td>
+</tr>
+<tr>
+<td>Parameters and DTOs</td>
+<td>Input and output schemas</td>
+<td>Required fields, units, enum meanings</td>
+</tr>
+<tr>
+<td>Annotations and documentation</td>
+<td>Descriptions and examples</td>
+<td>Whether metadata survives the build and proxy</td>
+</tr>
+<tr>
+<td>Spring IoC</td>
+<td>Receiver and lifecycle</td>
+<td>The method is invocable with advice intact</td>
+</tr>
+<tr>
+<td>Dubbo registry</td>
+<td>Provider discovery</td>
+<td>Correct service group and version</td>
+</tr>
+<tr>
+<td>Typed consumer or generic reference</td>
+<td>RPC execution</td>
+<td>Deadline, retry owner and side effects</td>
+</tr>
+<tr>
+<td>Micrometer or OpenTelemetry</td>
+<td>Trace and timing signals</td>
+<td>A decision can be tied to its attempts</td>
+</tr>
+<tr>
+<td>Service governance</td>
+<td>Routing, quotas and limits</td>
+<td>Effective caller and allowed operation</td>
+</tr>
+</tbody>
+</table></div>
+<p>There is a trap in the documentation row. Python docstrings are available at runtime. Ordinary Java reflection cannot recover JavaDoc from a compiled interface. If I want those descriptions in a schema, I need annotations, generated metadata or a separate source of descriptions.</p>
+<h2 id="three-routes-i-would-actually-consider">Three routes I would actually consider</h2>
+<p>Function calling describes how a model requests an operation. MCP gives a client and a server a shared protocol to discover and call tools. RPC carries an invocation to a service. I can use all three in one request, or leave out a layer the deployment does not need.</p>
+<p><img src="/figures/dubbo-agent-routes-760x513.svg" alt="The same agent runtime can bind a local method, a typed RPC consumer or an MCP client connected to a Dubbo-backed server." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-agent-routes-760x513.svg" loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 4. The first two columns can share exactly the same reflective dispatcher. The difference is the object it receives.</em></p>
+<p><strong>Local method.</strong> If the logic already lives in the application, I can bind a few Spring methods to this request. The agent can disappear when the request ends. The beans stay alive.</p>
+<p><strong>Direct RPC.</strong> If the application already consumes Dubbo services, I would try the injected reference first. In my experiment that required no standalone MCP deployment. A direct reference also means the runtime takes responsibility for selecting the right interface and carrying the call context.</p>
+<p><strong>MCP backed by RPC.</strong> Once another harness needs discovery across a process boundary, the protocol earns its place. I had already run into this when moving some pages to Codex CLI. My gateway exposed <code>list</code>, <code>discover</code>, <code>describe</code> and <code>invoke</code>. An external client could reach a local capability. A trace that only says <code>invoke</code> still leaves me asking which business method ran.</p>
+<h3 id="what-dubbo-ships">What Dubbo ships</h3>
+<p>The <a href="https://github.com/apache/dubbo/releases/tag/3.3.7">3.3.7 release</a> lists the <a href="https://github.com/apache/dubbo/pull/15406">MCP integration</a> and an <a href="https://github.com/apache/dubbo/pull/15763">SSE endpoint fix</a>. The <a href="https://github.com/apache/dubbo/issues/15332">original proposal</a> describes exposing services as tools. The <a href="https://github.com/apache/dubbo/blob/28953c476b905f175ccd25b633a00b0a0091207c/dubbo-demo/dubbo-demo-mcp-server/src/main/java/org/apache/dubbo/mcp/server/demo/demo/HelloService.java">Java demo</a> marks selected methods with <code>@McpTool</code>.</p>
+<p><img src="/figures/dubbo-agent-plugin-760x506.svg" alt="Service export and protocol requests meet at the Dubbo tool registry. Unexport removes tool names and invocation reaches a generic RPC caller." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-agent-plugin-760x506.svg" loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 5. I traced the Java plugin at 28953c4. The registration path and the call path answer different questions.</em></p>
+<p>I found the <a href="https://github.com/apache/dubbo/blob/28953c476b905f175ccd25b633a00b0a0091207c/dubbo-plugin/dubbo-mcp/src/main/java/org/apache/dubbo/mcp/core/McpServiceExportListener.java">export listener</a> particularly interesting after <a href="/notes/dubbo-exporter-lifetime/" data-page="dubbo-exporter-lifetime">working on exporter lifetimes</a>. The <a href="https://github.com/apache/dubbo/blob/28953c476b905f175ccd25b633a00b0a0091207c/dubbo-plugin/dubbo-mcp/src/main/java/org/apache/dubbo/mcp/tool/DubboServiceToolRegistry.java#L139-L168">tool registry</a> removes tool names when a service is unexported. A client may have planned a call before that removal. What happens when it submits the old arguments after a new version appears? That is a lifecycle experiment I still want to run.</p>
+<h3 id="the-python-route-makes-the-idea-especially-clear">The Python route makes the idea especially clear</h3>
+<p>Dubbo’s <a href="https://github.com/apache/dubbo-website/blob/master/content/en/overview/mannual/python-sdk/integrations/ai-agents.md">Python SDK guide for AI agents</a> uses an inventory example. The service method supplies a name, a typed warehouse argument and a docstring explaining what counts as low stock. A Python agent can bind the consumer method directly.</p>
+<p><img src="/figures/dubbo-agent-consumer-760x504.svg" alt="A Python agent chooses low_stock, calls the consumer, reaches a provider and interprets either a reply or RpcError." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-agent-consumer-760x504.svg" loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 6. The service can be written in another language. The callable presented to the Python framework is still a Python method.</em></p>
+<p>The guide covers Pydantic AI, OpenAI Agents SDK and LangChain. I especially like that it goes on to discuss <code>RpcError</code> and human confirmation. Returning an expected failure to the model, stopping a run and asking a person to approve a write are agent-side decisions. The RPC client cannot infer them from the return type.</p>
+<p>There are two adjacent projects I would keep distinct. <a href="https://github.com/apache/dubbo-website/blob/master/content/en/overview/reference/pixiu/ai/mcp.md">Pixiu’s MCP gateway</a> exposes HTTP APIs as tools. <a href="https://github.com/apache/dubbo-ai/blob/main/java/README.md">Dubbo AI’s Java example</a> uses <code>@DubboAiService</code> and snapshot dependencies for AI services. My question here concerns making an existing business service callable by an agent. I can investigate that today using the consumer and plugin paths above.</p>
+<h2 id="would-i-still-build-a-dubbo-executor">Would I still build a Dubbo executor?</h2>
+<p>Sometimes. If the consumer already has a typed proxy, my first choice is to try the existing binding. If the runtime only knows a service, group, version and parameter types at runtime, a generic executor may be worth maintaining. If a different application owns discovery, I would look at an MCP client.</p>
+<p>The design I sketched before the experiment still has a use. I would make the route a property of the approved binding. I would keep the model’s arguments separate from that choice.</p>
+<pre><code class="language-java">interface ToolExecutor {
+    ToolResult execute(
+        ToolDefinition definition,
+        ToolArguments arguments,
+        ExecutionContext context
+    );
+}
+</code></pre>
+<p><img src="/figures/dubbo-agent-executors-760x498.svg" alt="A dispatcher routes an approved binding to a local bean, Dubbo generic call, MCP client or HTTP API and returns evidence." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-agent-executors-760x498.svg" loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 7. A design sketch. The first box on the left already covers the typed Dubbo proxy I tested.</em></p>
+<p>I would introduce <code>LocalMethodExecutor</code>, <code>DubboRpcExecutor</code>, <code>McpToolExecutor</code> or <code>HttpToolExecutor</code> only as I acquired a distinct binding requirement. A local lookup failure should stay visible. Silently trying a remote target could change who executes an operation and which data it affects.</p>
+<p>The migration test I care about is simple to state. Move the inventory method out of the JVM. Can I leave the prompt, skill and task plan alone? I would compare the tool definition seen by the same caller, the arguments received by the provider and the meaning of the result. Then I would disconnect the provider. That last check is where the abstraction gets expensive.</p>
+<h2 id="one-order-two-very-different-observations">One order, two very different observations</h2>
+<p>Consider a hypothetical <code>createOrder(CreateOrderRequest request)</code>. The provider commits the order. Its response disappears on the way back. The consumer times out.</p>
+<p><img src="/figures/dubbo-agent-timeout-760x530.svg" alt="The provider commits an order before the reply is lost. The agent receives a timeout and must check the outcome before retrying." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-agent-timeout-760x530.svg" loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 8. A thought experiment about a lost reply. I did not submit an order in the proxy test.</em></p>
+<p>“The consumer timed out” is a perfectly accurate observation. “The order was never created” is a much stronger claim. If my adapter turns the first into the second, a diligent agent can do exactly the wrong thing. It can try harder.</p>
+<p>I also want to know who has already retried. Suppose Dubbo has a retry policy and the agent has its own loop. One model decision can already represent several attempts at the provider. If the agent issues another call with a fresh business identifier, a trace of the original request may be the only place I notice the duplication.</p>
+<p>I would start with these outcomes for the <strong>business operation</strong>. This is a proposal for my adapter, independent of Dubbo’s wire format.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Outcome</th>
+<th>Evidence I would require</th>
+<th>Next action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SUCCESS</code></td>
+<td>A receipt or confirmed final state</td>
+<td>Continue with the recorded result</td>
+</tr>
+<tr>
+<td><code>FAILED</code></td>
+<td>A definitive rejection or verified failure</td>
+<td>Use the reason to choose a recovery</td>
+</tr>
+<tr>
+<td><code>UNKNOWN</code></td>
+<td>An attempt with no conclusive outcome</td>
+<td>Look up the operation by its stable identifier</td>
+</tr>
+<tr>
+<td><code>PENDING</code></td>
+<td>An acknowledged operation still in progress</td>
+<td>Wait or poll the existing operation</td>
+</tr>
+<tr>
+<td><code>CANCELLED</code></td>
+<td>Confirmation of cancellation and its effects</td>
+<td>Reconcile any work already completed</td>
+</tr>
+</tbody>
+</table></div>
+<p>A timeout can be final for a transport attempt while the business outcome remains unknown. Cancelling a wait also says very little about a provider that has already committed. For a write I would want one stable operation ID, a defined place to check it and a provider that specifies what repeating it means. Where those guarantees are unavailable, I would stop and ask for review.</p>
+<h3 id="one-boolean-can-change-the-next-turn">One boolean can change the next turn</h3>
+<p>There is a concrete reason I care about the last few lines of an adapter. In <a href="https://github.com/apache/dubbo/blob/28953c476b905f175ccd25b633a00b0a0091207c/dubbo-plugin/dubbo-mcp/src/main/java/org/apache/dubbo/mcp/tool/DubboServiceToolRegistry.java#L287-L311">Dubbo’s generic tool handler at 28953c4</a>, the normal return constructs <code>CallToolResult(resultJson, true)</code>. The exception branch passes <code>false</code>. The second argument is <code>isError</code>.</p>
+<p><img src="/figures/dubbo-agent-flag-760x446.svg" alt="A normal RPC return carries isError true and an exception carries false in the inspected revision. A client might retry or continue incorrectly." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-agent-flag-760x446.svg" loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 9. The first two rows come from source. The last row depends on the client’s policy.</em></p>
+<p><a href="https://github.com/apache/dubbo/issues/16722">Issue #16722</a> and <a href="https://github.com/apache/dubbo/pull/16723">PR #16723</a> already cover the inverted flag. I read the code and the proposed correction. I have not reproduced a duplicate order or an end-to-end agent retry. The narrower lesson is enough for me. A tool result is an input to the next decision, and a test that only checks the returned text can miss a contradictory signal.</p>
+<p>Even a perfectly accurate <code>isError</code> cannot tell me whether the order exists after a lost response. That requires evidence from the business system.</p>
+<h2 id="which-methods-deserve-to-become-tools">Which methods deserve to become tools?</h2>
+<p>If I can turn a thousand methods into a thousand tools, I still have to decide which ones the agent should see. Consider the example that kept bothering me.</p>
+<pre><code class="language-java">void updateStatus(Long id, Integer status);
+</code></pre>
+<p>Reflection can give me two types. Even with perfect parameter names, I still need to know what the ID identifies, what each status means, which transitions are legal and what else happens when a transition succeeds. I want to know who may request it, whether a person must confirm it and what a repeated request does.</p>
+<p><img src="/figures/dubbo-agent-selection-760x540.svg" alt="Five review questions cover task fit, meaning, constraints, execution binding and proof of completion." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-agent-selection-760x540.svg" loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 10. The method is a candidate. I would expose it only after I could explain a valid use and verify the outcome.</em></p>
+<p>This is where I would gladly write a small business adapter. I want to avoid maintaining a second copy of every DTO. I am happy to spend time making a consequential operation unambiguous. Both choices serve the same goal.</p>
+<p><strong>Reuse the mechanics of a call. Be explicit about what the call means.</strong></p>
+<h2 id="the-line-back-to-the-agent-loop">The line back to the agent loop</h2>
+<p>I used to think of the path from a Java method to a microservice in terms of reuse. Spring manages the object. Dubbo lets another process call it. The moment the caller becomes a model, I have to explain when to choose it. The moment the caller can keep going on its own, I have to explain when to stop.</p>
+<p><img src="/figures/dubbo-agent-layers-760x506.svg" alt="A Java method gains object management, remote invocation, service governance, a tool description and eventually a role in an agent workflow." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-agent-layers-760x506.svg" loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 11. My way of separating responsibilities. An application can adopt only the layers it needs.</em></p>
+<p>The connection to my work on <a href="/notes/agent-loop-evidence/" data-page="agent-loop-evidence">agent loops</a> and <a href="/notes/hermes-skill-evidence/" data-page="hermes-skill-evidence">skill evaluation</a> is surprisingly direct. Suppose an agent retries after a timeout and sees a valid order on the next turn. What should it learn? The retry might have created the order. The original call might have created it. A lookup might have been sufficient.</p>
+<p>If I record only the last successful response, I can teach the agent that retrying works while losing the evidence that would have told me whether it was necessary.</p>
+<p><img src="/figures/dubbo-agent-evidence-760x541.svg" alt="A proposed agent loop takes a goal through tool execution and a Dubbo provider, then checks business evidence before evaluating and retaining a lesson." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-agent-evidence-760x541.svg" loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 12. A proposed architecture inspired by Hermes, DeerFlow and Dubbo. I have tested the proxy boundary in this note. The full loop remains a design to evaluate.</em></p>
+<p>I would take six questions back to the code.</p>
+<ol>
+<li><strong>Tool lifetime.</strong> If I unexport and re-export a service while a client holds an old tool list, which provider and schema receive the next invocation?</li>
+<li><strong>Result semantics.</strong> Can the client distinguish a rejected request from a completed action whose receipt never arrived?</li>
+<li><strong>Retries.</strong> Can I count every provider attempt caused by one agent decision, including retries below the tool layer?</li>
+<li><strong>Multiple applications.</strong> When two applications share a framework, can shutting down one disrupt the other’s tools? <a href="https://github.com/apache/dubbo/pull/16654">PR #16654</a> is a useful starting point.</li>
+<li><strong>Tracing.</strong> Can I follow one tool selection through the consumer and provider to a business outcome? This is why I care about <a href="https://github.com/apache/dubbo/pull/16721">observation filters</a>.</li>
+<li><strong>Schema evolution.</strong> If an enum changes while a conversation is running, when does the agent learn which values the provider accepts? <a href="https://github.com/apache/dubbo/pull/16660">PR #16660</a> connects the advertised enum names to the accepted arguments.</li>
+</ol>
+<p>I came into this wondering how much code I would have to write to give an agent access to a remote method. For the typed proxy I tested, the most satisfying line of code was the one I could leave alone.</p>
+<pre><code class="language-java">method.invoke(bean, args);
+</code></pre>
+<p>The work I want to do next starts after that line returns, or fails to return.</p>
+<p><strong>The agent loop chooses what to try next. The business system holds the evidence of what actually happened. I want the two to stay connected.</strong></p>
+</article>
+<p id="status" class="visually-hidden" role="status"></p>
+</section>
+</main>
+</body>
+</html>
