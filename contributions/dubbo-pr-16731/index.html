@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https: data:; connect-src 'self' https://teavamc-readers.teavamc.workers.dev https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<meta name="reader-service" content="https://teavamc-readers.teavamc.workers.dev">
+<script defer src="/analytics/readers.js?v=3"></script>
+<title>Apache Dubbo #16731 · Why an empty xDS directory was too early to read the error</title>
+<link rel="canonical" href="https://teavamc.github.io/contributions/dubbo-pr-16731/">
+<link rel="alternate" type="application/rss+xml" title="Engineering Notes" href="/feed.xml">
+<meta name="description" content="I hold the metadata worker at the point of failure and verify a test-only fix for the intermittent xDS assertion on JDK 8 and 17.">
+<meta name="author" content="Teavamc">
+<meta property="og:title" content="Apache Dubbo #16731 · Why an empty xDS directory was too early to read the error">
+<meta property="og:description" content="I hold the metadata worker at the point of failure and verify a test-only fix for the intermittent xDS assertion on JDK 8 and 17.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Teavamc · Engineering Notes">
+<meta property="og:url" content="https://teavamc.github.io/contributions/dubbo-pr-16731/">
+<meta property="og:image" content="https://teavamc.github.io/social/dubbo-pr-16731.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Apache Dubbo #16731 — Why an empty xDS directory was too early to read the error">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Apache Dubbo #16731 · Why an empty xDS directory was too early to read the error">
+<meta name="twitter:description" content="I hold the metadata worker at the point of failure and verify a test-only fix for the intermittent xDS assertion on JDK 8 and 17.">
+<meta name="twitter:image" content="https://teavamc.github.io/social/dubbo-pr-16731.png">
+<meta name="twitter:image:alt" content="Apache Dubbo #16731 — Why an empty xDS directory was too early to read the error">
+<meta property="article:published_time" content="2026-12-16T17:01:07+08:00">
+<meta property="article:modified_time" content="2026-12-16T17:01:07+08:00">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/contributions/dubbo-pr-16731/", "name": "Why an empty xDS directory was too early to read the error", "description": "I hold the metadata worker at the point of failure and verify a test-only fix for the intermittent xDS assertion on JDK 8 and 17.", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/dubbo-pr-16731.png", "inLanguage": "en", "headline": "Why an empty xDS directory was too early to read the error", "mainEntityOfPage": "https://teavamc.github.io/contributions/dubbo-pr-16731/", "datePublished": "2026-12-16T17:01:07+08:00", "dateModified": "2026-12-16T17:01:07+08:00", "articleSection": "Apache Dubbo #16731"}</script>
+<link rel="stylesheet" href="/wiki/reader.css?v=93c20fee62f0">
+<script src="/wiki/markdown-it.min.js" defer></script>
+<script src="/wiki/reader.js?v=9" defer></script>
+<script src="/wiki/search.js?v=1" defer></script>
+<script src="/wiki/outline.js?v=2" defer></script>
+<link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/type.css">
+</head>
+<body data-wiki-root="Home" data-wiki-title="Open Source Contributions" data-wiki-index-label="All contributions">
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+<a class="wordmark" href="/" aria-label="TEAVAMC home">TEAVAMC</a>
+<nav class="top-nav" aria-label="Site navigation">
+<a href="https://github.com/teavamc">GitHub Profile <span aria-hidden="true">↗</span></a>
+<a href="/">Home</a>
+<a href="/contributions/" aria-current="page" aria-label="Open Source Contributions"><span class="nav-full">Open Source Contributions</span><span class="nav-short" aria-hidden="true">Contributions</span></a>
+<a href="/notes/" aria-label="Research Notes"><span class="nav-full">Research Notes</span><span class="nav-short" aria-hidden="true">Notes</span></a>
+</nav>
+<button id="open-search" type="button" hidden aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k">
+<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+Search <kbd>Ctrl K</kbd></button>
+</header>
+<dialog id="search" aria-label="Search articles">
+<div class="search-bar">
+<input type="search" aria-label="Search articles" placeholder="Title, project, PR or text" maxlength="150" autocomplete="off" autofocus>
+<button type="button" aria-label="Close search">Close</button>
+</div>
+<div class="scopes" role="group" aria-label="Search in">
+<button type="button" data-scope="all">All</button>
+<button type="button" data-scope="notes">Notes</button>
+<button type="button" data-scope="contributions">Contributions</button>
+</div>
+<p role="status" id="search-status"></p>
+<div id="matches"></div>
+</dialog>
+<main class="layout">
+<aside class="aside">
+<details id="menu" open>
+<summary>Index</summary>
+<p class="wiki-updated">Last updated · <time id="wiki-updated" datetime="2026-12-16T17:01:08+08:00" data-revision="dc6a728a476bd253f4304fa2e16538ab388aff35">Dec 16, 17:01</time><span class="wiki-time-zone"> UTC+8</span></p>
+<nav aria-label="Wiki index" id="index"><a href="/contributions/" data-page="Home" title="All contributions">All contributions</a><section class="group"><a href="/contributions/dubbo/" data-page="dubbo" title="Apache Dubbo">Apache Dubbo</a><ul><li><a href="/contributions/dubbo-pr-16731/" data-page="dubbo-PR-16731" title="Why an empty xDS directory was too early to read the error" data-numbered="" aria-current="page"><span class="pr-number" aria-hidden="true">16731</span><span>Why an empty xDS directory was too early to read the error</span></a></li><li><a href="/contributions/dubbo-pr-16730/" data-page="dubbo-PR-16730" title="Where a Dubbo MCP array lost its element type" data-numbered=""><span class="pr-number" aria-hidden="true">16730</span><span>Where a Dubbo MCP array lost its element type</span></a></li><li><a href="/contributions/dubbo-pr-16729/" data-page="dubbo-PR-16729" title="A tool name outlived its Dubbo service" data-numbered=""><span class="pr-number" aria-hidden="true">16729</span><span>A tool name outlived its Dubbo service</span></a></li><li><a href="/contributions/dubbo-pr-16721/" data-page="dubbo-PR-16721" title="When a successful Triple request lost its trace" data-numbered=""><span class="pr-number" aria-hidden="true">16721</span><span>When a successful Triple request lost its trace</span></a></li><li><a href="/contributions/dubbo-pr-16716/" data-page="dubbo-PR-16716" title="When one failed registry export breaks another registry's listener" data-numbered=""><span class="pr-number" aria-hidden="true">16716</span><span>When one failed registry export breaks another registry's listener</span></a></li></ul></section><section class="group"><a href="/contributions/deepagents/" data-page="deepagents" title="Deep Agents">Deep Agents</a><ul><li><a href="/contributions/deepagents-history-read-failure/" data-page="deepagents-history-read-failure" title="How a failed read erased earlier conversation history">How a failed read erased earlier conversation history</a></li><li><a href="/contributions/deepagents-state-nul-upload/" data-page="deepagents-state-nul-upload" title="A one-digit edit breaks a UTF-16LE upload">A one-digit edit breaks a UTF-16LE upload</a></li></ul></section><section class="group"><a href="/contributions/deer-flow/" data-page="deer-flow" title="DeerFlow">DeerFlow</a><ul><li><a href="/contributions/deer-flow-pr-9353/" data-page="deer-flow-PR-9353" title="Why a paused batch could wait forever after a partial result" data-numbered=""><span class="pr-number" aria-hidden="true">9353</span><span>Why a paused batch could wait forever after a partial result</span></a></li><li><a href="/contributions/deer-flow-pr-9348/" data-page="deer-flow-PR-9348" title="Why a completed batch ran the status tool twice" data-numbered=""><span class="pr-number" aria-hidden="true">9348</span><span>Why a completed batch ran the status tool twice</span></a></li><li><a href="/contributions/deer-flow-pr-9342/" data-page="deer-flow-PR-9342" title="A worker poll decided which subagents a manual retry restarted" data-numbered=""><span class="pr-number" aria-hidden="true">9346</span><span>A worker poll decided which subagents a manual retry restarted</span></a></li><li><a href="/contributions/deer-flow-pr-9341/" data-page="deer-flow-PR-9341" title="An old assistant reply kept a goal loop running" data-numbered=""><span class="pr-number" aria-hidden="true">9345</span><span>An old assistant reply kept a goal loop running</span></a></li></ul></section><section class="group"><a href="/contributions/hermes-agent/" data-page="hermes-agent" title="Hermes Agent">Hermes Agent</a><ul><li><a href="/contributions/hermes-agent-pr-170916/" data-page="hermes-agent-PR-170916" title="A rolled-back skill edit still counted as activity" data-numbered=""><span class="pr-number" aria-hidden="true">170916</span><span>A rolled-back skill edit still counted as activity</span></a></li><li><a href="/contributions/hermes-agent-pr-170877/" data-page="hermes-agent-PR-170877" title="When user text became a skill removal notice" data-numbered=""><span class="pr-number" aria-hidden="true">170877</span><span>When user text became a skill removal notice</span></a></li><li><a href="/contributions/hermes-agent-pr-170864/" data-page="hermes-agent-PR-170864" title="An identical save reset the Curator activity clock" data-numbered=""><span class="pr-number" aria-hidden="true">170864</span><span>An identical save reset the Curator activity clock</span></a></li><li><a href="/contributions/hermes-agent-pr-170848/" data-page="hermes-agent-PR-170848" title="A skill description changed without reaching the next turn" data-numbered=""><span class="pr-number" aria-hidden="true">170848</span><span>A skill description changed without reaching the next turn</span></a></li><li><a href="/contributions/hermes-agent-pr-170836/" data-page="hermes-agent-PR-170836" title="How a due loop consumed a parked goal’s wakeup" data-numbered=""><span class="pr-number" aria-hidden="true">170836</span><span>How a due loop consumed a parked goal’s wakeup</span></a></li></ul></section><section class="group"><a href="/contributions/hermes-agent-self-evolution/" data-page="hermes-agent-self-evolution" title="Hermes Agent Self-Evolution">Hermes Agent Self-Evolution</a><ul><li><a href="/contributions/hermes-agent-self-evolution-pr-354/" data-page="hermes-agent-self-evolution-PR-354" title="A winning skill left the next probe without an anchor" data-numbered=""><span class="pr-number" aria-hidden="true">354</span><span>A winning skill left the next probe without an anchor</span></a></li></ul></section><section class="group"><a href="/contributions/opensandbox/" data-page="opensandbox" title="OpenSandbox">OpenSandbox</a><ul><li><a href="/contributions/opensandbox-pr-3758/" data-page="opensandbox-PR-3758" title="Graceful shutdown could leave a sandbox running after shrink" data-numbered=""><span class="pr-number" aria-hidden="true">3758</span><span>Graceful shutdown could leave a sandbox running after shrink</span></a></li><li><a href="/contributions/opensandbox-pr-3753/" data-page="opensandbox-PR-3753" title="A cancelled cleanup left an empty pool and a live record" data-numbered=""><span class="pr-number" aria-hidden="true">3753</span><span>A cancelled cleanup left an empty pool and a live record</span></a></li><li><a href="/contributions/opensandbox-pr-3752/" data-page="opensandbox-PR-3752" title="A sandbox state the CLI could display but could not filter" data-numbered=""><span class="pr-number" aria-hidden="true">3752</span><span>A sandbox state the CLI could display but could not filter</span></a></li><li><a href="/contributions/opensandbox-pr-3751/" data-page="opensandbox-PR-3751" title="A metrics warning broke JSON lines and quietly changed a YAML sample" data-numbered=""><span class="pr-number" aria-hidden="true">3751</span><span>A metrics warning broke JSON lines and quietly changed a YAML sample</span></a></li><li><a href="/contributions/opensandbox-pr-3730/" data-page="opensandbox-PR-3730" title="Why the snapshot repository only imported in a warm interpreter · Merged" data-numbered=""><span class="pr-number" aria-hidden="true">3730</span><span>Why the snapshot repository only imported in a warm interpreter · Merged</span></a></li><li><a href="/contributions/opensandbox-pr-3729/" data-page="opensandbox-PR-3729" title="A third request after the wake deadline · Merged" data-numbered=""><span class="pr-number" aria-hidden="true">3729</span><span>A third request after the wake deadline · Merged</span></a></li><li><a href="/contributions/opensandbox-pr-3728/" data-page="opensandbox-PR-3728" title="A committed snapshot that stayed in Creating · Merged" data-numbered=""><span class="pr-number" aria-hidden="true">3728</span><span>A committed snapshot that stayed in Creating · Merged</span></a></li><li><a href="/contributions/opensandbox-pr-3726/" data-page="opensandbox-PR-3726" title="When a database lock turns a ready snapshot into a failed one · Merged" data-numbered=""><span class="pr-number" aria-hidden="true">3726</span><span>When a database lock turns a ready snapshot into a failed one · Merged</span></a></li></ul></section><section class="group"><a href="/contributions/spring-ai/" data-page="spring-ai" title="Spring AI">Spring AI</a><ul><li><a href="/contributions/spring-ai-pr-7628/" data-page="spring-ai-PR-7628" title="Two subscribers saw the right chunks and the wrong final answers" data-numbered=""><span class="pr-number" aria-hidden="true">7628</span><span>Two subscribers saw the right chunks and the wrong final answers</span></a></li><li><a href="/contributions/spring-ai-pr-7627/" data-page="spring-ai-PR-7627" title="A denied booking used up the weather lookup budget" data-numbered=""><span class="pr-number" aria-hidden="true">7627</span><span>A denied booking used up the weather lookup budget</span></a></li><li><a href="/contributions/spring-ai-pr-7626/" data-page="spring-ai-PR-7626" title="A paused tool call lost its payload on the way to memory" data-numbered=""><span class="pr-number" aria-hidden="true">7626</span><span>A paused tool call lost its payload on the way to memory</span></a></li><li><a href="/contributions/spring-ai-pr-7625/" data-page="spring-ai-PR-7625" title="Why the model never saw a tool call limit error" data-numbered=""><span class="pr-number" aria-hidden="true">7625</span><span>Why the model never saw a tool call limit error</span></a></li><li><a href="/contributions/spring-ai-pr-7624/" data-page="spring-ai-PR-7624" title="How adding a request tag erased a tool error flag and its image" data-numbered=""><span class="pr-number" aria-hidden="true">7624</span><span>How adding a request tag erased a tool error flag and its image</span></a></li></ul></section></nav>
+</details>
+</aside>
+<section class="pane" aria-label="Wiki content" id="content" tabindex="-1">
+<p class="eyebrow" id="context">Wiki / Apache Dubbo / PR 16731</p>
+<article id="article" aria-busy="false" data-id="dubbo-PR-16731" data-snapshot="cab1a06f334e23e3656f56fbe08048d9995d8823892269258a254079b4cb8401"><p><a href="/contributions/" data-page="Home">All reports</a> · <a href="/contributions/dubbo/" data-page="dubbo">Apache Dubbo</a></p>
+<h1 id="why-an-empty-xds-directory-was-too-early-to-read-the-error">Why an empty xDS directory was too early to read the error</h1><div class="reading-info"><a href="https://github.com/apache/dubbo/pull/16731">PR #16731</a> · <time datetime="2026-12-16">Dec 16, 2026</time><span>2 min read</span><span id="article-views" hidden></span></div>
+
+<p>My registry rollback PR and my tracing PR both failed at line 141 of <code>XdsDualProtocolTest</code>. On JDK 17 and JDK 8 the binary directory was empty, yet <code>getLastError()</code> returned null. I could reproduce the same assertion on an unchanged upstream checkout.</p>
+<h2 id="before-the-fix">Before the fix</h2>
+<p><img src="/figures/dubbo-16731-760x340.svg" alt="Withdrawal makes the directory empty. The extra wait observes a new metadata failure on the binary target before checking its type." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-16731-760x340.svg" loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 1. Withdrawal makes the directory empty. The extra wait observes a new metadata failure on the binary target before checking its type.</em></p>
+<h2 id="how-i-reproduced-it">How I reproduced it</h2>
+<p>I compared <a href="https://github.com/apache/dubbo/actions/runs/49603578210/job/152800393438">the JDK 17 job</a> with <a href="https://github.com/apache/dubbo/actions/runs/49492266019/job/152366298601">the JDK 8 job</a>. I reproduced the failure on upstream <code>28953c4</code> with JDK 8 and JaCoCo. Then I held the metadata worker immediately after it caught the exception and let the discovery thread answer an inspection.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Observation</th>
+<th style="text-align:right">Available instances</th>
+<th style="text-align:right">New metadata failures</th>
+<th>Last error</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Worker held</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td>null</td>
+</tr>
+<tr>
+<td>Worker released and failure recorded</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">At least 1</td>
+<td>IllegalStateException</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="root-cause">Root cause</h2>
+<p><code>XdsServiceDiscovery.update()</code> publishes the withdrawal before requesting asynchronous metadata work. Calling <code>inspectTargets().join()</code> waits for a snapshot. The discovery thread can complete that snapshot before it processes the worker result. Both operations can be serialized and the test can still observe the earlier state.</p>
+<h2 id="after-the-fix">After the fix</h2>
+<p>I capture the binary target’s metadata failure count before sending the CDS update. I keep the wait for an empty directory, wait for the count to rise and then assert the exact exception type. A stale error from an earlier attempt cannot by itself satisfy the new wait. The patch touches one test file and adds no fixed delay.</p>
+<h2 id="verification-and-limits">Verification and limits</h2>
+<p>The controlled delay passed with the extra wait. All four tests in the class passed on JDK 8 and the affected method passed five consecutive runs on JDK 17. Spotless passed. The counter works in this fixture because the test controls which failure it introduces. Concurrent failures on the same target would need stronger attribution.</p>
+<p><a href="https://github.com/apache/dubbo/pull/16731/files">Review the patch</a> · <a href="https://github.com/apache/dubbo/pull/16731/commits/1418c60d72ea0b76b8c758781ae2100dfdb33fde">Revision 1418c60d</a></p>
+<p><a href="https://teavamc.github.io/notes/dubbo-xds-line-141/">Related research · Why two unrelated Dubbo PRs failed at line 141</a></p>
+</article>
+<p id="status" class="visually-hidden" role="status"></p>
+</section>
+</main>
+</body>
+</html>

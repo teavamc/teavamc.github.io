@@ -1,5 +1,5 @@
 {
-  "Home": "Open source debugging reports for DeerFlow, Spring AI, OpenSandbox, Apache Dubbo, and Deep Agents. Follow each issue from reproduction to patch and verification.",
+  "Home": "My open source contributions to Apache Dubbo, Hermes, Spring AI, OpenSandbox and DeerFlow, with patches, reproductions and regression tests.",
   "Research-Notes": "Source code walkthroughs and experiments on distributed systems and AI agent infrastructure, from Dubbo exporter lifetimes to DeerFlow goal recovery.",
   "distributed-systems": "Notes on concurrent access, resource ownership and partial failures in distributed systems.",
   "dubbo-exporter-lifetime": "Two Dubbo registrations left a local exporter alive. I replayed three tests on JDK 8 and 17 to separate a lost release from reuse during cleanup.",
@@ -11,7 +11,7 @@
   "agent-infra-opensandbox": "Trace a Java request through OpenSandbox, Kubernetes, and execd. Compare two Spring AI integrations, sandbox lifecycles, and workspace persistence.",
   "agent-infra-localmcp": "How I exposed Spring beans through Java reflection and Spring AI ToolCallback, and what changed when an agent needed those tools outside the JVM.",
   "opensandbox": "OpenSandbox architecture, project history, and engineering reports on snapshot recovery, idle cleanup, wake deadlines, and CLI behavior.",
-  "dubbo": "Apache Dubbo contributions on registry listener rollback and distributed tracing, with reproductions, proposed fixes, and verification results.",
+  "dubbo": "Apache Dubbo contributions on xDS timing, MCP tool registration and schemas, registry rollback and tracing.",
   "spring-ai": "Spring AI contributions on tool calling, error propagation, multimodal results, and the differences between blocking and streaming responses.",
   "deepagents": "Local investigations into how Deep Agents handles conversation archives, text encodings, and file edits across storage backends.",
   "deepagents-history-read-failure": "A UTF-16 conversation archive lost earlier messages after a failed read. Follow the local reproduction and the checks for preserving history.",
@@ -36,5 +36,18 @@
   "deer-flow-PR-9342": "I retried only the failed prerequisite. If I did it before the next worker poll, two downstream agents could run too. Waiting for a poll kept both stopped.",
   "deer-flow-second-wake": "A passing test hid a stranded goal. I varied seven checkpoint states on SQLite and PostgreSQL to see which field lets the next DeerFlow batch run.",
   "deer-flow-goal-wakeups": "Trace a DeerFlow goal from external wait to a second tool call. Compare worker checkpoints, evaluation counts and batch retry order across three revisions.",
-  "deer-flow-PR-9348": "A completed batch woke a waiting goal and the same tool ran twice. Follow the regression test and the change that marks a new turn."
+  "deer-flow-PR-9348": "A completed batch woke a waiting goal and the same tool ran twice. Follow the regression test and the change that marks a new turn.",
+  "dubbo-xds-line-141": "Two unrelated Dubbo PRs failed at the same xDS assertion. I paused the metadata worker to find the missing wait and verified a three-line test fix.",
+  "dubbo-PR-16729": "I unexport a service discovered at startup, inspect its MCP tools and test whether the registry can reuse the same tool name.",
+  "dubbo-PR-16730": "I trace missing integer types and enum values through Dubbo MCP’s recursive schema builder for generic Java arrays.",
+  "dubbo-PR-16731": "I hold the metadata worker at the point of failure and verify a test-only fix for the intermittent xDS assertion on JDK 8 and 17.",
+  "deer-flow-PR-9353": "I follow a paused batch through a capped prerequisite on SQLite and PostgreSQL, including the different rules for a provider outage.",
+  "hermes-agent": "Hermes Agent reports on goal scheduling, skill visibility, transcript replay and the activity records Curator uses.",
+  "hermes-agent-self-evolution": "My investigations into Hermes skill evaluation, lesson probes and safe writeback of winning candidates.",
+  "hermes-agent-PR-170836": "A due loop cleared a parked goal’s wait before the CLI could resume it. I check the first idle poll, the second poll and stale continuations.",
+  "hermes-agent-PR-170848": "I trace why a skill description could change on disk without reaching an active conversation and how the next turn announces it once.",
+  "hermes-agent-PR-170864": "Saving identical bytes reset a dormant skill’s activity. I compare four write paths and check the next real patch.",
+  "hermes-agent-PR-170877": "A line in a user message could hide a real skill removal. I replay three turns across in-memory and persisted histories.",
+  "hermes-agent-PR-170916": "I compare a skill batch that commits with batches that return an error or raise an exception, checking both files and Curator activity.",
+  "hermes-agent-self-evolution-PR-354": "An optimizer passed all twelve probes but broke the next dry run. I check missing and ambiguous anchors before automatic installation."
 }

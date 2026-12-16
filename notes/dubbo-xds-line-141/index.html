@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https: data:; connect-src 'self' https://teavamc-readers.teavamc.workers.dev https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<meta name="reader-service" content="https://teavamc-readers.teavamc.workers.dev">
+<script defer src="/analytics/readers.js?v=3"></script>
+<title>Why two unrelated Dubbo PRs failed at line 141 · Teavamc</title>
+<link rel="canonical" href="https://teavamc.github.io/notes/dubbo-xds-line-141/">
+<link rel="alternate" type="application/rss+xml" title="Engineering Notes" href="/feed.xml">
+<meta name="description" content="Two unrelated Dubbo PRs failed at the same xDS assertion. I paused the metadata worker to find the missing wait and verified a three-line test fix.">
+<meta name="author" content="Teavamc">
+<meta property="og:title" content="Why two unrelated Dubbo PRs failed at line 141 · Teavamc">
+<meta property="og:description" content="Two unrelated Dubbo PRs failed at the same xDS assertion. I paused the metadata worker to find the missing wait and verified a three-line test fix.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Teavamc · Engineering Notes">
+<meta property="og:url" content="https://teavamc.github.io/notes/dubbo-xds-line-141/">
+<meta property="og:image" content="https://teavamc.github.io/social/dubbo-xds-line-141.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Distributed Systems — Why two unrelated Dubbo PRs failed at line 141">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why two unrelated Dubbo PRs failed at line 141 · Teavamc">
+<meta name="twitter:description" content="Two unrelated Dubbo PRs failed at the same xDS assertion. I paused the metadata worker to find the missing wait and verified a three-line test fix.">
+<meta name="twitter:image" content="https://teavamc.github.io/social/dubbo-xds-line-141.png">
+<meta name="twitter:image:alt" content="Distributed Systems — Why two unrelated Dubbo PRs failed at line 141">
+<meta property="article:published_time" content="2026-12-16T17:01:08+08:00">
+<meta property="article:modified_time" content="2026-12-16T17:01:08+08:00">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/notes/dubbo-xds-line-141/", "name": "Why two unrelated Dubbo PRs failed at line 141", "description": "Two unrelated Dubbo PRs failed at the same xDS assertion. I paused the metadata worker to find the missing wait and verified a three-line test fix.", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/dubbo-xds-line-141.png", "inLanguage": "en", "headline": "Why two unrelated Dubbo PRs failed at line 141", "mainEntityOfPage": "https://teavamc.github.io/notes/dubbo-xds-line-141/", "datePublished": "2026-12-16T17:01:08+08:00", "dateModified": "2026-12-16T17:01:08+08:00", "articleSection": "Distributed Systems"}</script>
+<link rel="stylesheet" href="/wiki/reader.css?v=93c20fee62f0">
+<script src="/wiki/markdown-it.min.js" defer></script>
+<script src="/wiki/reader.js?v=9" defer></script>
+<script src="/wiki/search.js?v=1" defer></script>
+<script src="/wiki/outline.js?v=2" defer></script>
+<link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/type.css">
+</head>
+<body data-wiki-root="Research-Notes" data-wiki-title="Research Notes" data-wiki-index-label="All notes">
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+<a class="wordmark" href="/" aria-label="TEAVAMC home">TEAVAMC</a>
+<nav class="top-nav" aria-label="Site navigation">
+<a href="https://github.com/teavamc">GitHub Profile <span aria-hidden="true">↗</span></a>
+<a href="/">Home</a>
+<a href="/contributions/" aria-label="Open Source Contributions"><span class="nav-full">Open Source Contributions</span><span class="nav-short" aria-hidden="true">Contributions</span></a>
+<a href="/notes/" aria-current="page" aria-label="Research Notes"><span class="nav-full">Research Notes</span><span class="nav-short" aria-hidden="true">Notes</span></a>
+</nav>
+<button id="open-search" type="button" hidden aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k">
+<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+Search <kbd>Ctrl K</kbd></button>
+</header>
+<dialog id="search" aria-label="Search articles">
+<div class="search-bar">
+<input type="search" aria-label="Search articles" placeholder="Title, project, PR or text" maxlength="150" autocomplete="off" autofocus>
+<button type="button" aria-label="Close search">Close</button>
+</div>
+<div class="scopes" role="group" aria-label="Search in">
+<button type="button" data-scope="all">All</button>
+<button type="button" data-scope="notes">Notes</button>
+<button type="button" data-scope="contributions">Contributions</button>
+</div>
+<p role="status" id="search-status"></p>
+<div id="matches"></div>
+</dialog>
+<main class="layout">
+<aside class="aside">
+<details id="menu" open>
+<summary>Index</summary>
+<p class="wiki-updated">Last updated · <time id="wiki-updated" datetime="2026-12-16T17:01:08+08:00" data-revision="dc6a728a476bd253f4304fa2e16538ab388aff35">Dec 16, 17:01</time><span class="wiki-time-zone"> UTC+8</span></p>
+<nav aria-label="Wiki index" id="index"><a href="/notes/" data-page="Home" title="All notes">All notes</a><section class="group"><a href="/notes/distributed-systems/" data-page="distributed-systems" title="Distributed Systems">Distributed Systems</a><ul><li><a href="/notes/dubbo-xds-line-141/" data-page="dubbo-xds-line-141" title="Why two unrelated Dubbo PRs failed at line 141" aria-current="page">Why two unrelated Dubbo PRs failed at line 141</a></li><li><a href="/notes/dubbo-exporter-lifetime/" data-page="dubbo-exporter-lifetime" title="Why two Dubbo registrations held three exporter references">Why two Dubbo registrations held three exporter references</a></li></ul></section><section class="group"><a href="/notes/agent-infra/" data-page="agent-infra" title="Agent Infra">Agent Infra</a><ul><li><a href="/notes/dubbo-agent-tools/" data-page="dubbo-agent-tools" title="From LocalMCP to Dubbo: Can a local tool call a remote service?">From LocalMCP to Dubbo: Can a local tool call a remote service?</a></li><li><a href="/notes/hermes-redundant-lessons/" data-page="hermes-redundant-lessons" title="How one blank line changed a Hermes lesson probe verdict">How one blank line changed a Hermes lesson probe verdict</a></li><li><a href="/notes/hermes-lesson-probe-writeback/" data-page="hermes-lesson-probe-writeback" title="How a winning Hermes skill broke the next evaluation">How a winning Hermes skill broke the next evaluation</a></li><li><a href="/notes/hermes-skill-evidence/" data-page="hermes-skill-evidence" title="How does Hermes know a skill got better?">How does Hermes know a skill got better?</a></li><li><a href="/notes/hermes-skill-visibility/" data-page="hermes-skill-visibility" title="Hermes changed the skill. Who tells the next turn?">Hermes changed the skill. Who tells the next turn?</a></li><li><a href="/notes/agent-loop-evidence/" data-page="agent-loop-evidence" title="What earns an agent another turn?">What earns an agent another turn?</a></li><li><a href="/notes/deer-flow-second-wake/" data-page="deer-flow-second-wake" title="Why a second batch could not wake the same DeerFlow goal">Why a second batch could not wake the same DeerFlow goal</a></li><li><a href="/notes/deer-flow-goal-wakeups/" data-page="deer-flow-goal-wakeups" title="Why DeerFlow ran the same tool twice after one wake-up">Why DeerFlow ran the same tool twice after one wake-up</a></li><li><a href="/notes/opensandbox-snapshot-recovery/" data-page="opensandbox-snapshot-recovery" title="Snapshot Recovery and Retry Eligibility in OpenSandbox">Snapshot Recovery and Retry Eligibility in OpenSandbox</a></li><li><a href="/notes/opensandbox-architecture-and-internals/" data-page="agent-infra-opensandbox" title="OpenSandbox Architecture and Internals">OpenSandbox Architecture and Internals</a></li><li><a href="/notes/localmcp-java-reflection-spring-ai/" data-page="agent-infra-localmcp" title="Building LocalMCP with Java Reflection and Spring AI">Building LocalMCP with Java Reflection and Spring AI</a></li></ul></section></nav>
+</details>
+</aside>
+<section class="pane" aria-label="Wiki content" id="content" tabindex="-1">
+<p class="eyebrow" id="context">Wiki / Distributed Systems</p>
+<article id="article" aria-busy="false" data-id="dubbo-xds-line-141" data-snapshot="e574e20e788fd7866a818bc1cbb6926a771e591c97b5bb155ba64ed2b855aa70"><h1 id="why-two-unrelated-dubbo-prs-failed-at-line-141">Why two unrelated Dubbo PRs failed at line 141</h1><div class="reading-info"><time datetime="2026-12-16">Dec 16, 2026</time><span>6 min read</span><span id="article-views" hidden></span></div>
+<p><a href="https://github.com/apache/dubbo/pull/16731">Dubbo PR #16731</a> · <a href="https://teavamc.github.io/contributions/dubbo-pr-16731/">Contribution report</a></p>
+<p>The first time I saw this failure, I went back to my diff. The second time, I went back to the line number.</p>
+<p>I was working on <a href="https://github.com/apache/dubbo/pull/16716">registry rollback in #16716</a> and <a href="https://github.com/apache/dubbo/pull/16721">Micrometer tracing in #16721</a>. One failed on JDK 17, the other on JDK 8. Both landed here.</p>
+<pre><code class="language-text">XdsDualProtocolTest.java:141
+expected: &lt;IllegalStateException&gt; but was: &lt;null&gt;
+</code></pre>
+<p>The <a href="https://github.com/apache/dubbo/actions/runs/49492266019/job/152366298601">Java 8 job</a> had passed both of my new tracing tests. I had an approval on the PR. I was still asking someone with the right permissions to run CI again.</p>
+<p>That last part got to me. Every time this happened, I had to put down one problem, work out whether I had introduced a second one, explain the evidence in public, and wait for another build. A green rerun would get me through the day. It would leave the next contributor staring at exactly the same line.</p>
+<p>So I went looking for the missing exception. <strong>I found it sitting in a worker that had already caught it.</strong></p>
+<p><img src="/figures/dubbo-xds-line-141-760x378.svg" alt="The registry and tracing PRs and the upstream checkout all produced null at the same assertion." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-xds-line-141-760x378.svg" loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 1. I could take both of my changes out of the picture and still get the same failure.</em></p>
+<h2 id="how-i-nearly-blamed-the-tracing-patch">How I nearly blamed the tracing patch</h2>
+<p>My first local comparison looked bad for my PR. On Zulu 8 with JaCoCo, the parent passed all four xDS tests. My branch passed three. Then I ran the failing method alone.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Run</th>
+<th>Parent</th>
+<th>Tracing PR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Whole class</td>
+<td>4 passed</td>
+<td>3 passed, line 141 failed</td>
+</tr>
+<tr>
+<td>First isolated run</td>
+<td>Line 141 failed</td>
+<td>Passed</td>
+</tr>
+<tr>
+<td>Second isolated run</td>
+<td>Passed</td>
+<td>Passed</td>
+</tr>
+</tbody>
+</table></div>
+<p>If I had stopped after the first row, I would have spent more time reading Micrometer code. The second row was the useful one. I could reproduce the assertion without my change. I <a href="https://github.com/apache/dubbo/pull/16721#issuecomment-7738681997">posted the comparison</a> and repeated the investigation on <a href="https://github.com/apache/dubbo/tree/28953c476b905f175ccd25b633a00b0a0091207c">Dubbo 3.3 at 28953c4</a>.</p>
+<p>Those runs told me where to look. Three observations per revision tell me very little about how often this happens.</p>
+<h2 id="there-are-two-waits-in-three-lines-of-java">There are two waits in three lines of Java</h2>
+<p>The <a href="https://github.com/apache/dubbo/blob/28953c476b905f175ccd25b633a00b0a0091207c/dubbo-xds/src/test/java/org/apache/dubbo/xds/registry/XdsDualProtocolTest.java#L133-L150">test</a> runs two protocols side by side. It changes the cluster configuration for the binary Dubbo service, checks that its addresses disappear, makes a call through Triple to verify that it still works, then restores the binary service. The assertion in the middle asks why the binary target lost its addresses.</p>
+<pre><code class="language-java">await(() -&gt; f.binaryDirectory.getAllInvokers().isEmpty());
+assertEquals(
+        "IllegalStateException",
+        discovery.inspectTargets().join().get(BINARY_KEY).getLastError());
+</code></pre>
+<p>I almost read straight past the <code>join()</code>. Surely I had waited for the result?</p>
+<p>I had. <strong>Which result?</strong></p>
+<p>The first wait observes the directory. The second waits for <a href="https://github.com/apache/dubbo/blob/28953c476b905f175ccd25b633a00b0a0091207c/dubbo-xds/src/main/java/org/apache/dubbo/xds/registry/XdsServiceDiscovery.java#L865-L892">a diagnostic snapshot scheduled on the discovery state thread</a>. That thread can answer a perfectly good question about the present while a worker is still preparing the answer I want.</p>
+<p><img src="/figures/dubbo-xds-schedule-760x508.svg" alt="The discovery thread publishes withdrawal, answers an inspection, and only later records the worker result." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-xds-schedule-760x508.svg" loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 2. One possible ordering, read from top to bottom. The spacing shows order only. A completed inspection can precede the worker’s submission.</em></p>
+<p>In <a href="https://github.com/apache/dubbo/blob/28953c476b905f175ccd25b633a00b0a0091207c/dubbo-xds/src/main/java/org/apache/dubbo/xds/registry/XdsServiceDiscovery.java#L405-L443">update()</a>, the two calls that matter are adjacent.</p>
+<pre><code class="language-java">publish(binding);
+requestDispatch();
+</code></pre>
+<p>The directory can lose its old addresses at the first call. The second requests more work. A <a href="https://github.com/apache/dubbo/blob/28953c476b905f175ccd25b633a00b0a0091207c/dubbo-xds/src/main/java/org/apache/dubbo/xds/registry/XdsServiceDiscovery.java#L1083-L1109">metadata worker</a> catches the exception and stores it in its task result. When the worker exits, it schedules <code>finished()</code> on the state thread. For a current task, <a href="https://github.com/apache/dubbo/blob/28953c476b905f175ccd25b633a00b0a0091207c/dubbo-xds/src/main/java/org/apache/dubbo/xds/registry/XdsServiceDiscovery.java#L531-L587">complete()</a> increments the failure counter and updates <code>lastError</code>.</p>
+<p>Now I had two possible orders on <strong>one serialized thread</strong>. Process the worker result first and the assertion passes. Answer the inspection first and it can fail. Even perfect visibility of every write leaves that second order intact.</p>
+<h2 id="i-held-the-exception-still">I held the exception still</h2>
+<p>In a temporary copy I put a latch immediately after the worker stored the caught exception. The discovery thread remained free to answer inspections. I let the test read the target, released the worker in a <code>finally</code> block, waited for the failure count to advance, and inspected the same target again.</p>
+<pre><code class="language-text">PROBE worker failed IllegalStateException
+PROBE empty available=0 error=null failuresDelta=0
+PROBE after release error=IllegalStateException
+</code></pre>
+<p><img src="/figures/dubbo-xds-hold-760x382.svg" alt="While the worker is paused, the target has zero available instances, zero new failures and a null error. Releasing the worker exposes IllegalStateException." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-xds-hold-760x382.svg" loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 3. The exception already existed at the first inspection. I changed when the worker could hand it back.</em></p>
+<p>That was the moment I stopped wanting a rerun. I could hold the test in the exact state that had been so hard to catch in CI. I could also let it out.</p>
+<p>With the latch removed, I caught an even earlier observation. The directory went empty and the test read <code>null</code> <strong>before</strong> the worker logged the exception. Both schedules fit the same explanation. The test had no reason to expect a recorded failure yet.</p>
+<h2 id="three-added-lines-including-the-comment">Three added lines, including the comment</h2>
+<p>I wanted the test to tell me if Dubbo reported the wrong exception. Waiting until the string happened to equal <code>"IllegalStateException"</code> would turn a useful mismatch into a timeout. Waiting for any nonempty string would accept an old diagnostic as evidence of progress.</p>
+<p>I used the binary target’s failure count as a baseline before sending the update. Here is the <a href="https://github.com/apache/dubbo/pull/16731/files">patch I submitted in #16731</a>, with the unchanged setup abbreviated.</p>
+<pre><code class="language-diff">+long failures = discovery.inspectTargets().join().get(BINARY_KEY).getMetadataFailures();
+ // Existing cluster override and CDS update
+ await(() -&gt; f.binaryDirectory.getAllInvokers().isEmpty());
++// Withdrawal is published before the asynchronous metadata failure is recorded.
++await(() -&gt; discovery.inspectTargets().join().get(BINARY_KEY).getMetadataFailures() &gt; failures);
+ assertEquals(
+         "IllegalStateException",
+         discovery.inspectTargets().join().get(BINARY_KEY).getLastError());
+</code></pre>
+<p><img src="/figures/dubbo-xds-verdict-760x412.svg" alt="The patch adds a wait for a new failure on the binary target before reading lastError. Both paths retain the same exception assertion." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-xds-verdict-760x412.svg" loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 4. The wait answers “Has a new failure been recorded?” The assertion answers “Was it the expected failure?”</em></p>
+<p>There is a subtle detail here. The counter increments a few lines <strong>before</strong> the assignment to <code>lastError</code>. Why haven’t I just moved the race?</p>
+<p>Both writes happen inside the same <code>complete()</code> call on the single state thread. The inspection that observes the increment runs on that thread too. It cannot cut into the middle of that call. The worker handoff was the gap, and I now wait on the far side of it.</p>
+<p>A counter still has limits. It establishes progress for this target in this controlled fixture. If several unrelated operations could fail concurrently on the same target, I would want an operation ID or generation before attributing a particular failure to a particular update.</p>
+<h2 id="what-i-checked">What I checked</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Local check</th>
+<th>Observation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unchanged upstream, JDK 8 with JaCoCo</td>
+<td>Line 141 failed</td>
+</tr>
+<tr>
+<td>Worker held after catching the exception</td>
+<td>Original assertion read null</td>
+</tr>
+<tr>
+<td>Candidate with controlled completion, JDK 8</td>
+<td>Passed</td>
+</tr>
+<tr>
+<td>Candidate, full XdsDualProtocolTest on JDK 8</td>
+<td>4 of 4 passed</td>
+</tr>
+<tr>
+<td>Candidate, affected method on JDK 17</td>
+<td>5 consecutive passes</td>
+</tr>
+<tr>
+<td>Spotless for dubbo-xds</td>
+<td>Passed</td>
+</tr>
+</tbody>
+</table></div>
+<p>One exploratory run with a different wait timed out during fixture initialization, before the assertion. I kept that separate. These are targeted local results. I did not run the entire Dubbo matrix, and I have no evidence that every red xDS job shares this cause. The <a href="https://github.com/teavamc/incubator-dubbo/commit/1418c60d72ea0b76b8c758781ae2100dfdb33fde">submitted commit</a> changes one test file. All probes stayed local.</p>
+<h2 id="the-question-im-taking-back-to-my-agent-loops">The question I’m taking back to my agent loops</h2>
+<p>In <a href="https://teavamc.github.io/notes/deer-flow-goal-wakeups/">the DeerFlow wake-up case</a>, I had a perfectly readable assistant reply. It belonged to the previous turn. In Dubbo, I had a perfectly readable snapshot. The result I needed belonged to a later step.</p>
+<p>One observation was too old. The other was too early. Both looked convincing because the read itself had succeeded.</p>
+<p>I now like to put a finger on the assertion and ask <strong>which piece of code produces the evidence this line consumes, and what made it finish before I got here?</strong></p>
+<p>At line 141, I could point to the producer. I couldn’t draw the arrow back to the test. That missing arrow cost me two trips through CI and took three lines to put on the page.</p>
+</article>
+<p id="status" class="visually-hidden" role="status"></p>
+</section>
+</main>
+</body>
+</html>

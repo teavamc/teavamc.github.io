@@ -179,8 +179,14 @@ def pages(page, section, root, logo):
           for (const a of document.querySelectorAll('a[data-page]')) {
             a.href = urls[a.dataset.page] + a.hash;
           }
+          // The reader already supplies the publication date and project context.
+          const meta = article.querySelector('h1 + p');
+          const first = meta?.querySelector('a:first-child');
+          const pr = first && /^PR #\\d+$/.test(first.textContent) &&
+            first.href.startsWith('https://github.com/') ? first.outerHTML : '';
+          if (pr) meta.remove();
           const paragraphs = [...article.querySelectorAll('p')].map(p=>p.textContent.trim());
-          return {figures:[...article.querySelectorAll('img')].map(img=>img.getAttribute('src')),
+          return {pr, figures:[...article.querySelectorAll('img')].map(img=>img.getAttribute('src')),
             index:document.querySelector('#index').innerHTML, content:article.innerHTML,
             context:document.querySelector('#context').textContent, title:article.querySelector('h1').textContent,
             label:group?.querySelector('a').textContent, number:current.querySelector('.pr-number')?.textContent,
@@ -202,7 +208,8 @@ def pages(page, section, root, logo):
         if dates:
             published = datetime.fromisoformat(dates[0]).date()
             minutes = max(1, (len(result['text'].split()) + 219) // 220)
-            byline = (f'<div class="reading-info"><time datetime="{published}">{published:%b %d, %Y}</time>'
+            pr_link = (result['pr'] + ' · ') if result['pr'] else ''
+            byline = (f'<div class="reading-info">{pr_link}<time datetime="{published}">{published:%b %d, %Y}</time>'
                       f'<span>{minutes} min read</span><span id="article-views" hidden></span></div>')
             result['content'] = result['content'].replace('</h1>', '</h1>' + byline, 1)
         head = metadata(path,source_id,result['title'],label,desc,logo,dates)

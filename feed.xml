@@ -7,6 +7,94 @@
     <description>Agent infrastructure research and open source contributions.</description>
     <language>en</language>
     <item>
+      <title>Why two unrelated Dubbo PRs failed at line 141</title>
+      <link>https://teavamc.github.io/notes/dubbo-xds-line-141/</link>
+      <guid>https://teavamc.github.io/notes/dubbo-xds-line-141/</guid>
+      <description>Two unrelated Dubbo PRs failed at the same xDS assertion. I paused the metadata worker to find the missing wait and verified a three-line test fix.</description>
+      <category>Distributed Systems</category>
+      <pubDate>Wed, 16 Dec 2026 17:01:08 +0800</pubDate>
+    </item>
+    <item>
+      <title>Why an empty xDS directory was too early to read the error</title>
+      <link>https://teavamc.github.io/contributions/dubbo-pr-16731/</link>
+      <guid>https://teavamc.github.io/contributions/dubbo-pr-16731/</guid>
+      <description>I hold the metadata worker at the point of failure and verify a test-only fix for the intermittent xDS assertion on JDK 8 and 17.</description>
+      <category>Apache Dubbo #16731</category>
+      <pubDate>Wed, 16 Dec 2026 17:01:07 +0800</pubDate>
+    </item>
+    <item>
+      <title>Where a Dubbo MCP array lost its element type</title>
+      <link>https://teavamc.github.io/contributions/dubbo-pr-16730/</link>
+      <guid>https://teavamc.github.io/contributions/dubbo-pr-16730/</guid>
+      <description>I trace missing integer types and enum values through Dubbo MCP’s recursive schema builder for generic Java arrays.</description>
+      <category>Apache Dubbo #16730</category>
+      <pubDate>Wed, 16 Dec 2026 17:01:07 +0800</pubDate>
+    </item>
+    <item>
+      <title>A tool name outlived its Dubbo service</title>
+      <link>https://teavamc.github.io/contributions/dubbo-pr-16729/</link>
+      <guid>https://teavamc.github.io/contributions/dubbo-pr-16729/</guid>
+      <description>I unexport a service discovered at startup, inspect its MCP tools and test whether the registry can reuse the same tool name.</description>
+      <category>Apache Dubbo #16729</category>
+      <pubDate>Wed, 16 Dec 2026 17:01:07 +0800</pubDate>
+    </item>
+    <item>
+      <title>Why a paused batch could wait forever after a partial result</title>
+      <link>https://teavamc.github.io/contributions/deer-flow-pr-9353/</link>
+      <guid>https://teavamc.github.io/contributions/deer-flow-pr-9353/</guid>
+      <description>I follow a paused batch through a capped prerequisite on SQLite and PostgreSQL, including the different rules for a provider outage.</description>
+      <category>DeerFlow #9353</category>
+      <pubDate>Wed, 16 Dec 2026 17:01:07 +0800</pubDate>
+    </item>
+    <item>
+      <title>A rolled-back skill edit still counted as activity</title>
+      <link>https://teavamc.github.io/contributions/hermes-agent-pr-170916/</link>
+      <guid>https://teavamc.github.io/contributions/hermes-agent-pr-170916/</guid>
+      <description>I compare a skill batch that commits with batches that return an error or raise an exception, checking both files and Curator activity.</description>
+      <category>Hermes Agent #170916</category>
+      <pubDate>Wed, 16 Dec 2026 17:01:07 +0800</pubDate>
+    </item>
+    <item>
+      <title>When user text became a skill removal notice</title>
+      <link>https://teavamc.github.io/contributions/hermes-agent-pr-170877/</link>
+      <guid>https://teavamc.github.io/contributions/hermes-agent-pr-170877/</guid>
+      <description>A line in a user message could hide a real skill removal. I replay three turns across in-memory and persisted histories.</description>
+      <category>Hermes Agent #170877</category>
+      <pubDate>Wed, 16 Dec 2026 17:01:07 +0800</pubDate>
+    </item>
+    <item>
+      <title>An identical save reset the Curator activity clock</title>
+      <link>https://teavamc.github.io/contributions/hermes-agent-pr-170864/</link>
+      <guid>https://teavamc.github.io/contributions/hermes-agent-pr-170864/</guid>
+      <description>Saving identical bytes reset a dormant skill’s activity. I compare four write paths and check the next real patch.</description>
+      <category>Hermes Agent #170864</category>
+      <pubDate>Wed, 16 Dec 2026 17:01:07 +0800</pubDate>
+    </item>
+    <item>
+      <title>A skill description changed without reaching the next turn</title>
+      <link>https://teavamc.github.io/contributions/hermes-agent-pr-170848/</link>
+      <guid>https://teavamc.github.io/contributions/hermes-agent-pr-170848/</guid>
+      <description>I trace why a skill description could change on disk without reaching an active conversation and how the next turn announces it once.</description>
+      <category>Hermes Agent #170848</category>
+      <pubDate>Wed, 16 Dec 2026 17:01:07 +0800</pubDate>
+    </item>
+    <item>
+      <title>How a due loop consumed a parked goal’s wakeup</title>
+      <link>https://teavamc.github.io/contributions/hermes-agent-pr-170836/</link>
+      <guid>https://teavamc.github.io/contributions/hermes-agent-pr-170836/</guid>
+      <description>A due loop cleared a parked goal’s wait before the CLI could resume it. I check the first idle poll, the second poll and stale continuations.</description>
+      <category>Hermes Agent #170836</category>
+      <pubDate>Wed, 16 Dec 2026 17:01:07 +0800</pubDate>
+    </item>
+    <item>
+      <title>A winning skill left the next probe without an anchor</title>
+      <link>https://teavamc.github.io/contributions/hermes-agent-self-evolution-pr-354/</link>
+      <guid>https://teavamc.github.io/contributions/hermes-agent-self-evolution-pr-354/</guid>
+      <description>An optimizer passed all twelve probes but broke the next dry run. I check missing and ambiguous anchors before automatic installation.</description>
+      <category>Hermes Agent Self-Evolution #354</category>
+      <pubDate>Wed, 16 Dec 2026 17:01:07 +0800</pubDate>
+    </item>
+    <item>
       <title>From LocalMCP to Dubbo: Can a local tool call a remote service?</title>
       <link>https://teavamc.github.io/notes/dubbo-agent-tools/</link>
       <guid>https://teavamc.github.io/notes/dubbo-agent-tools/</guid>
