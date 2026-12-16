@@ -140,3 +140,5 @@ article[data-id="dubbo-exporter-lifetime"] table:has(th:nth-child(5)) :is(td,th)
 @media(max-width:40rem){
   article[data-id="dubbo-exporter-lifetime"] table{min-width:30rem}
 }
+
+article[data-id="agent-loop-evidence"] td:first-child{width:30%;overflow-wrap:normal}

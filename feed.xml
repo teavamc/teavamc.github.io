@@ -7,6 +7,14 @@
     <description>Agent infrastructure research and open source contributions.</description>
     <language>en</language>
     <item>
+      <title>What earns an agent another turn?</title>
+      <link>https://teavamc.github.io/notes/agent-loop-evidence/</link>
+      <guid>https://teavamc.github.io/notes/agent-loop-evidence/</guid>
+      <description>What earns an agent another turn? I trace retries, waits and progress through DeerFlow, OpenCode, AgentScope and Hermes Agent, then design the next experiment.</description>
+      <category>Agent Infra</category>
+      <pubDate>Wed, 16 Dec 2026 10:35:57 +0800</pubDate>
+    </item>
+    <item>
       <title>Why two Dubbo registrations held three exporter references</title>
       <link>https://teavamc.github.io/notes/dubbo-exporter-lifetime/</link>
       <guid>https://teavamc.github.io/notes/dubbo-exporter-lifetime/</guid>

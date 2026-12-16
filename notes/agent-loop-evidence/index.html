@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https: data:; connect-src 'self' https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<title>What earns an agent another turn? · Teavamc</title>
+<link rel="canonical" href="https://teavamc.github.io/notes/agent-loop-evidence/">
+<link rel="alternate" type="application/rss+xml" title="Engineering Notes" href="/feed.xml">
+<meta name="description" content="What earns an agent another turn? I trace retries, waits and progress through DeerFlow, OpenCode, AgentScope and Hermes Agent, then design the next experiment.">
+<meta name="author" content="Teavamc">
+<meta property="og:title" content="What earns an agent another turn? · Teavamc">
+<meta property="og:description" content="What earns an agent another turn? I trace retries, waits and progress through DeerFlow, OpenCode, AgentScope and Hermes Agent, then design the next experiment.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Teavamc · Engineering Notes">
+<meta property="og:url" content="https://teavamc.github.io/notes/agent-loop-evidence/">
+<meta property="og:image" content="https://teavamc.github.io/social/agent-loop-evidence.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Agent Infra — What earns an agent another turn?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What earns an agent another turn? · Teavamc">
+<meta name="twitter:description" content="What earns an agent another turn? I trace retries, waits and progress through DeerFlow, OpenCode, AgentScope and Hermes Agent, then design the next experiment.">
+<meta name="twitter:image" content="https://teavamc.github.io/social/agent-loop-evidence.png">
+<meta name="twitter:image:alt" content="Agent Infra — What earns an agent another turn?">
+<meta property="article:published_time" content="2026-12-16T10:35:57+08:00">
+<meta property="article:modified_time" content="2026-12-16T10:35:57+08:00">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/notes/agent-loop-evidence/", "name": "What earns an agent another turn?", "description": "What earns an agent another turn? I trace retries, waits and progress through DeerFlow, OpenCode, AgentScope and Hermes Agent, then design the next experiment.", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/agent-loop-evidence.png", "inLanguage": "en", "headline": "What earns an agent another turn?", "mainEntityOfPage": "https://teavamc.github.io/notes/agent-loop-evidence/", "datePublished": "2026-12-16T10:35:57+08:00", "dateModified": "2026-12-16T10:35:57+08:00", "articleSection": "Agent Infra"}</script>
+<link rel="stylesheet" href="/wiki/reader.css?v=a0d4351ffa9c">
+<script src="/wiki/markdown-it.min.js" defer></script>
+<script src="/wiki/reader.js?v=8" defer></script>
+<script src="/wiki/search.js?v=1" defer></script>
+<script src="/wiki/outline.js?v=2" defer></script>
+<link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/type.css">
+</head>
+<body data-wiki-root="Research-Notes" data-wiki-title="Research Notes" data-wiki-index-label="All notes">
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+<a class="wordmark" href="/" aria-label="TEAVAMC home">TEAVAMC</a>
+<nav class="top-nav" aria-label="Site navigation">
+<a href="https://github.com/teavamc">GitHub Profile <span aria-hidden="true">↗</span></a>
+<a href="/">Home</a>
+<a href="/contributions/" aria-label="Open Source Contributions"><span class="nav-full">Open Source Contributions</span><span class="nav-short" aria-hidden="true">Contributions</span></a>
+<a href="/notes/" aria-current="page" aria-label="Research Notes"><span class="nav-full">Research Notes</span><span class="nav-short" aria-hidden="true">Notes</span></a>
+</nav>
+<button id="open-search" type="button" hidden aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k">
+<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+Search <kbd>Ctrl K</kbd></button>
+</header>
+<dialog id="search" aria-label="Search articles">
+<div class="search-bar">
+<input type="search" aria-label="Search articles" placeholder="Title, project, PR or text" maxlength="150" autocomplete="off" autofocus>
+<button type="button" aria-label="Close search">Close</button>
+</div>
+<div class="scopes" role="group" aria-label="Search in">
+<button type="button" data-scope="all">All</button>
+<button type="button" data-scope="notes">Notes</button>
+<button type="button" data-scope="contributions">Contributions</button>
+</div>
+<p role="status" id="search-status"></p>
+<div id="matches"></div>
+</dialog>
+<main class="layout">
+<aside class="aside">
+<details id="menu" open>
+<summary>Index</summary>
+<p class="wiki-updated">Last updated · <time id="wiki-updated" datetime="2026-12-16T10:35:57+08:00" data-revision="5a4195db2747fda910d02b6ae886521c8a5f09fb">Dec 16, 10:35</time><span class="wiki-time-zone"> UTC+8</span></p>
+<nav aria-label="Wiki index" id="index"><a href="/notes/" data-page="Home" title="All notes">All notes</a><section class="group"><a href="/notes/distributed-systems/" data-page="distributed-systems" title="Distributed Systems">Distributed Systems</a><ul><li><a href="/notes/dubbo-exporter-lifetime/" data-page="dubbo-exporter-lifetime" title="Why two Dubbo registrations held three exporter references">Why two Dubbo registrations held three exporter references</a></li></ul></section><section class="group"><a href="/notes/agent-infra/" data-page="agent-infra" title="Agent Infra">Agent Infra</a><ul><li><a href="/notes/agent-loop-evidence/" data-page="agent-loop-evidence" title="What earns an agent another turn?" aria-current="page">What earns an agent another turn?</a></li><li><a href="/notes/deer-flow-second-wake/" data-page="deer-flow-second-wake" title="Why a second batch could not wake the same DeerFlow goal">Why a second batch could not wake the same DeerFlow goal</a></li><li><a href="/notes/deer-flow-goal-wakeups/" data-page="deer-flow-goal-wakeups" title="Why DeerFlow ran the same tool twice after one wake-up">Why DeerFlow ran the same tool twice after one wake-up</a></li><li><a href="/notes/opensandbox-snapshot-recovery/" data-page="opensandbox-snapshot-recovery" title="Snapshot Recovery and Retry Eligibility in OpenSandbox">Snapshot Recovery and Retry Eligibility in OpenSandbox</a></li><li><a href="/notes/opensandbox-architecture-and-internals/" data-page="agent-infra-opensandbox" title="OpenSandbox Architecture and Internals">OpenSandbox Architecture and Internals</a></li><li><a href="/notes/localmcp-java-reflection-spring-ai/" data-page="agent-infra-localmcp" title="Building LocalMCP with Java Reflection and Spring AI">Building LocalMCP with Java Reflection and Spring AI</a></li></ul></section></nav>
+</details>
+</aside>
+<section class="pane" aria-label="Wiki content" id="content" tabindex="-1">
+<p class="eyebrow" id="context">Wiki / Agent Infra</p>
+<article id="article" aria-busy="false" data-id="agent-loop-evidence" data-snapshot="995ac573a6ad3fa931379ef302687c569c66e54c6f4788655bee8964b340a1e2"><h1 id="what-earns-an-agent-another-turn">What earns an agent another turn?</h1>
+<p>I started with a practical question. Which open source agent projects would take a patch from me and give me useful feedback?</p>
+<p>A few minutes later I was trying to explain why I wanted that feedback in the first place. Agent loops are becoming a significant part of the engineering work I want to do. I want to learn how other people build them, carry the useful ideas into the systems I work on, and come back with better questions. I also want a record of what I thought before I knew how those experiments would turn out.</p>
+<p>The phrase I used was <strong>以战养战</strong>. The way I mean it here, each piece of real work should give me something I can use in the next one. A failing test. A distinction I had missed. A reviewer willing to ask what happens one event later.</p>
+<p>I have a particular reviewer in mind.</p>
+<h2 id="the-difference-between-again-and-next">The difference between “again” and “next”</h2>
+<p>In DeerFlow I had a passing test for a goal that could wake up when a background batch finished. Deliver the completion again and the system returned the original run. Good. I could cross duplicate delivery off my list.</p>
+<p>Then <a href="https://github.com/bytedance/deer-flow/pull/9348#discussion_r4932152568">Willem asked what would happen if the awakened agent submitted another batch</a>.</p>
+<p>I had sent the same event twice. I had never sent two different events.</p>
+<p>That small change exposed a goal with one automatic turn left and no way to spend it on the next completion. A tool had returned directly, leaving no fresh assistant answer to evaluate. My earlier change correctly kept an old answer away from the evaluator. It also left a recorded failure where the next dispatch needed to find a wait.</p>
+<p><img src="/figures/agent-loops-evidence-760x532.svg" alt="A DeerFlow review cycle moves from an active goal, through an unused turn and a lost-wait hypothesis, to a test with a different batch." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/agent-loops-evidence-760x532.svg" loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 1. The experiment changed when I changed the identity of the second event. Repeating the original test more often would have taught me very little.</em></p>
+<p>In the <a href="https://github.com/bytedance/deer-flow/blob/0b8bf90c090990f2b8333a2cbbbaad02628cf309/backend/tests/test_batch_followup_host.py#L523-L611">revised test</a>, I replayed each completion, including the last one after the goal had been achieved. Each replay returned its original run ID. The two distinct batches got different IDs. The graph saw continuation counts of exactly <code>[1, 2]</code>. The evaluator ran once, on the fresh answer.</p>
+<p>Even a replay after the budget was exhausted could return <code>dispatched</code>. The <a href="https://github.com/bytedance/deer-flow/blob/0b8bf90c090990f2b8333a2cbbbaad02628cf309/backend/app/subagent_batches/continuation.py#L54-L62">lookup for an existing run</a> happened before the decision to admit new work. The status I might have put on a dashboard could describe either a lookup or a new execution.</p>
+<p>I wrote up <a href="/notes/deer-flow-second-wake/" data-page="deer-flow-second-wake">the experiment and its limits</a> separately. The part I want to remember here is how quickly my idea of a good test changed in review. I had evidence for a safety property. Replaying a completion spent no extra turn. Willem’s question added a liveness property. A different eligible completion still had to be able to move the goal forward.</p>
+<h2 id="why-i-keep-thinking-about-what-comes-after-the-harness">Why I keep thinking about what comes after the harness</h2>
+<p>When I built <a href="/notes/localmcp-java-reflection-spring-ai/" data-page="agent-infra-localmcp">LocalMCP with Spring AI</a>, I was comfortable throwing away an agent instance after a request. The Spring application stayed alive. I could select methods from existing beans, expose those methods to the model and resolve identity when a tool ran.</p>
+<p>Now I want to ask what happens when the work outlives that instance. If a fresh instance inherits a conversation, what else must it inherit to make a defensible next decision?</p>
+<p>In conversation I called the agent loop “the next generation of the harness.” I want to keep that phrasing here as a prediction about where my engineering attention is moving. Plenty of harnesses already contain a loop. What changes for me is the unit I need to reason about, from a single invocation to a goal that survives many invocations.</p>
+<p>I find four questions useful even when one library implements all four pieces.</p>
+<ul>
+<li><strong>Model.</strong> Given the evidence in this request, which action can it propose?</li>
+<li><strong>Harness.</strong> Which tools, context and permissions can this invocation use?</li>
+<li><strong>Loop.</strong> What did the last action establish, and does it justify continuing, waiting, changing course or finishing?</li>
+<li><strong>Runtime.</strong> Which facts will the next worker recover if this one disappears?</li>
+</ul>
+<p><img src="/figures/agent-loops-action-760x494.svg" alt="A proposed agent loop reads durable state, chooses an action and records the outcome. A wait resumes on a matching event. Verification permits completion." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/agent-loops-action-760x494.svg" loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 2. A policy I want to test. The path through a wait returns to a fresh read of the run. The event may have spent its turn already.</em></p>
+<p>The easiest detail to overlook in that drawing is the gap between acting and recording. An external operation can succeed before the worker saves its result. On recovery, an empty result field tells me what the worker managed to record. It says very little about what the remote system did.</p>
+<p>My first question for a business integration is whether I can recover an operation ID or look up an outcome independently. If neither is possible and repeating the action has consequences, I want the loop to be able to say <em>outcome unknown</em> and ask for help. A retry budget tells me how many more attempts I can afford. It cannot tell me whether attempt two is legitimate.</p>
+<p>That is the engineering content I want behind a claim that an agent can work independently. Give me a trace where the first plan failed, show me what the agent learned, and let me explain why it was allowed to act again.</p>
+<h2 id="three-places-where-the-next-decision-gets-difficult">Three places where the next decision gets difficult</h2>
+<p>I picked the following cases because each changes what I would put in a test. The DeerFlow results above are from my own work. For the projects below I read the upstream patches, reports and tests. I have not replayed these cases locally.</p>
+<h3 id="opencode-saves-the-decision-made-before-a-tool-ran">OpenCode saves the decision made before a tool ran</h3>
+<p>I used to think about retrying an idempotent tool in terms of its external effect. <a href="https://github.com/anomalyco/opencode/pull/68173/files">OpenCode #68173</a> adds a useful complication. A plugin can rewrite the input before the tool sees it. In the reported Code Mode path, resuming a suspended script could run the before hook twice and give the retried call the program’s original input.</p>
+<p>Which input belongs to that logical call? I would have been tempted to reconstruct it from the program. That throws away a decision the plugin already made.</p>
+<p>The patch keeps the nested call ID and the tool and input produced by the hook for eligible calls. Suspension keeps the record. Settlement removes it. There are real limits here. The path is for idempotent calls without redirection, and a value that changes on a JSON round trip cannot safely be restored this way. The hook can run again in that case.</p>
+<p>The test I would borrow has a before hook that visibly changes an argument. Run once without suspension, then suspend and resume the same program. Compare the input the tool actually received and the call IDs seen by both hooks. Counting successful tool returns would miss the bug. I would also include a value that fails the serialization check so the test documents the boundary of the guarantee.</p>
+<h3 id="agentscope-separates-the-lifetime-of-a-stream-from-the-lifetime-of-work">AgentScope separates the lifetime of a stream from the lifetime of work</h3>
+<p>In <a href="https://github.com/agentscope-ai/agentscope/pull/4568/files">AgentScope #4568</a>, a client could close its reply stream after receiving a progress message. The remote executor kept working. The adapter had discarded the task ID from submitted and working updates, so the next attempt had no ID to look up. The contributor reported two executor starts on a local A2A server before the change and one afterward.</p>
+<p>Keeping the ID makes a better decision possible. A running task can block a duplicate request. A task waiting for input can continue. A completed task can give way to a new one. The same local observation, a closed stream, is compatible with all three.</p>
+<p><a href="https://github.com/agentscope-ai/agentscope/pull/4307/files">Another AgentScope patch</a> follows the consequences of interruption in the other direction. A polite interruption message could be saved to long-term memory as the answer to the original question. The Mem0 middleware now checks the finish reason on that path. The patch deliberately preserves the previous treatment of replies that reached the iteration limit.</p>
+<p>Reading those changes together gave me a question I want to take into a design review. <strong>When I say “finished,” whose work do I mean?</strong> The client may be done listening. The remote executor may still be running. The memory writer may have no answer worth keeping.</p>
+<h3 id="hermes-agent-makes-me-define-progress-twice">Hermes Agent makes me define progress twice</h3>
+<p><a href="https://github.com/NousResearch/hermes-agent/issues/170555">Hermes Agent #170555</a> describes a long conversation with repeated tool calls after the last user message. In the quoted logs the transcript grows from 291 to 309 messages. The window exposed for summarization stays at <code>(5..7)</code>. The compressor estimates that its summary would be larger than the window and leaves the transcript alone.</p>
+<p>I like that local decision. Paying for a summary that grows the prompt would be a poor trade. What interests me is the next decision. When a new tool result arrives, has anything changed that makes the same compression attempt worth reconsidering?</p>
+<p><img src="/figures/agent-loops-counts-760x466.svg" alt="Of 1,376 reported starts, 832 skipped and 101 completed with less than a fifth fewer messages. Eight starts are unaccounted for by the two reported outcome totals." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/agent-loops-counts-760x466.svg" loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 3. My arithmetic on the reporter’s aggregate counts. The eight starts are the difference between 1,376 and the reported 832 skips plus 536 completions. I do not know their outcomes.</em></p>
+<p>The headline number is tempting. Of the 1,376 starts, 933 either skipped or reduced the message count by less than 20%. That gives 67.8%. A single large tool result could dominate a prompt, though. Removing it could save most of the tokens while barely changing the message count. The quoted skip path also explicitly says it made no summarizer call. Multiplying 832 by a model-call price would produce an imaginary bill.</p>
+<p>I need two measures of progress. Did the <strong>compressor</strong> recover enough room for the next request? Did the <strong>agent</strong> get closer to its goal? An agent can finish useful work while a compression policy wastes effort. A compressor can shrink a transcript beautifully and remove the one fact the agent needed.</p>
+<p>There are reasons to be cautious about the proposed cause. The reporter used a checkout with local changes and also reported a database error in a separate tool-result pruning path. The aggregate counts do not tie every skip to the same window. Even a perfect reproduction of one log sequence would leave its prevalence open.</p>
+<h2 id="the-experiment-i-want-to-run-next">The experiment I want to run next</h2>
+<p>I would start with <a href="https://github.com/NousResearch/hermes-agent/blob/main/agent/context_compressor.py">the Hermes compressor</a> and <a href="https://github.com/NousResearch/hermes-agent/blob/main/agent/conversation_compression.py">the conversation code that decides when to call it</a>. I would pin the upstream revision, give the test a deterministic token estimator and record the eligible message IDs, estimated token cost, skip reason and actual summarizer invocations. I want to see where the caller and the compressor disagree about the value of another attempt.</p>
+<p>I would run four variations on the same transcript.</p>
+<ol>
+<li>Append tool results that stay inside the protected tail. Check whether the candidate content and estimated benefit actually stay fixed.</li>
+<li>Move the last user boundary. Check whether newly eligible content can make compression worthwhile immediately.</li>
+<li>Keep the number of messages fixed and change the size of one eligible tool result. This is the control for a policy that accidentally treats message count as cost.</li>
+<li>Run with pruning available and then with pruning unavailable. Record which path changed the transcript before attributing the outcome to compression.</li>
+</ol>
+<p>The most useful result might be a reason to abandon my first idea. A cooldown keyed only by the last user message could suppress useful work in the third case. A test that rewards fewer attempts in the first case would make that regression look like a win.</p>
+<p>Before proposing a patch I want evidence for both halves of the behavior. Repeated checks with unchanged inputs should have a bounded cost. A meaningful change must still get through. That is the same pair of questions I learned to ask in DeerFlow.</p>
+<h2 id="choosing-a-community-that-can-change-my-mind">Choosing a community that can change my mind</h2>
+<p>I originally went looking for projects that accepted outside contributions. I still care about that. Preparing a clean reproduction and maintaining a patch through review takes time. I also care about what comes back across the table.</p>
+<p><a href="https://github.com/bytedance/deer-flow/pull/8437#issuecomment-7042242744">Totoro’s DeerFlow review</a> describes a local check of the Ollama fallback and what happened when both attempts hit the output limit. In <a href="https://github.com/NousResearch/hermes-agent/pull/165324#issuecomment-7493640147">Hermes #165324</a>, a collaborator explained how the original contributor’s commit was retained in another PR and listed additional readers affected by the same assumption. I could learn something from either exchange even if I never touched the implementation.</p>
+<p>I looked at a small selection of outside PRs involving retries, resumes, interrupts and compaction. DeerFlow gave me the clearest examples of detailed review in that selection. <a href="https://github.com/agentscope-ai/agentscope/pull/4568">AgentScope</a> showed that an external contributor could change a core recovery path. OpenCode’s fast-moving Code Mode work was useful to read, though several of the quick merges I checked came from branches in the repository itself. They tell me little about the wait for an outside contributor. Its <a href="https://github.com/anomalyco/opencode/blob/dev/CONTRIBUTING.md">contribution guide</a> asks for an existing issue on bug fixes.</p>
+<p>I would choose Hermes for the next experiment because the report gives me a concrete way to be wrong. For OpenCode I would start by reading and reviewing an existing change. Two proposed fixes already accompanied <a href="https://github.com/anomalyco/opencode/issues/70764">the report of a failed draft leaking into piped output</a> when I looked. A third implementation would need a genuinely different finding.</p>
+<h2 id="what-i-want-to-bring-back-to-work">What I want to bring back to work</h2>
+<p><img src="/figures/agent-loops-practice-760x532.svg" alt="Open source failures lead to isolated reproductions, review and writing, then tests of local assumptions that inform the next question." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/agent-loops-practice-760x532.svg" loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 4. How I want to practice 以战养战. The trip back from business engineering to open source carries a question that can be reproduced independently.</em></p>
+<p>If I take one thing from these projects into my next business design review, it will be a request for two traces. Give me one successful run and one run interrupted at the most inconvenient point. Let me find the first decision where their histories should diverge. Then show me which persisted fact makes that decision possible.</p>
+<p>Here is the list I want to reopen in six months.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Question I want to answer from a trace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Loop convergence</td>
+<td>What changed between the last two attempts that justified another one?</td>
+</tr>
+<tr>
+<td>Context engineering</td>
+<td>Which fact must survive compression for the next decision to remain correct?</td>
+</tr>
+<tr>
+<td>Execution semantics</td>
+<td>What identifies a logical operation across retries and input rewrites?</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>How can a fresh worker distinguish a missing result from work that never started?</td>
+</tr>
+<tr>
+<td>Multi-agent coordination</td>
+<td>Which participant is still working after the caller stops listening?</td>
+</tr>
+<tr>
+<td>Evaluation</td>
+<td>Which evidence belongs to this turn, and who can declare the goal complete?</td>
+</tr>
+</tbody>
+</table></div>
+<p>For each investigation I want to keep four short entries in my notes. <strong>Observation</strong> records the symptom in the reporter’s terms. <strong>Evidence</strong> attaches a revision, a trace and a control. <strong>Hypothesis</strong> names the explanation and the result that would make me give it up. <strong>Transfer</strong> names one assumption I can test in my own system and where the analogy breaks.</p>
+<p>The last entry is the easiest one to skip. OpenCode can replay a saved input under specific conditions. A business tool may need a new authorization decision on every attempt. Copying the entire replay policy could preserve the right argument and carry forward a decision that has expired. I want to be precise about which decision I am borrowing.</p>
+<p>A useful investigation can end with a regression test, a change to a local design, or a reason to leave upstream code alone. I want to keep those outcomes alongside the merged PRs. Otherwise, when I look back, I will see a history in which every idea worth writing down conveniently turned into a patch.</p>
+<p>The question I want to leave myself is the one I wish I had asked before that first DeerFlow review.</p>
+<p><em>I know what happens when the same thing arrives again. What happens when the next thing arrives?</em></p>
+</article>
+<p id="status" class="visually-hidden" role="status"></p>
+</section>
+</main>
+</body>
+</html>
