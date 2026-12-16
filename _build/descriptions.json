@@ -49,5 +49,9 @@
   "hermes-agent-PR-170864": "Saving identical bytes reset a dormant skill’s activity. I compare four write paths and check the next real patch.",
   "hermes-agent-PR-170877": "A line in a user message could hide a real skill removal. I replay three turns across in-memory and persisted histories.",
   "hermes-agent-PR-170916": "I compare a skill batch that commits with batches that return an error or raise an exception, checking both files and Curator activity.",
-  "hermes-agent-self-evolution-PR-354": "An optimizer passed all twelve probes but broke the next dry run. I check missing and ambiguous anchors before automatic installation."
+  "hermes-agent-self-evolution-PR-354": "An optimizer passed all twelve probes but broke the next dry run. I check missing and ambiguous anchors before automatic installation.",
+  "dubbo-earthchen-diary": "I followed up on five Dubbo reviews from EarthChen, tested two missing Micrometer releases and preserved a readiness failure through cleanup.",
+  "dubbo-xds-fixture": "I kept two cold Java 11 processes alive after a five-second xDS timeout to separate slow discovery from TCP errors during teardown.",
+  "dubbo-PR-16733": "Three writes, one completed executor task and a premature assertion. I compared delayed and permanently missing metadata on Java 8 and 21.",
+  "dubbo-PR-16735": "I separated xDS fixture startup from later retries, checked a broken endpoint and preserved diagnostics when cleanup failed."
 }

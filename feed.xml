@@ -7,6 +7,38 @@
     <description>Agent infrastructure research and open source contributions.</description>
     <language>en</language>
     <item>
+      <title>Five Dubbo approvals in seventeen seconds, and two releases I nearly skipped</title>
+      <link>https://teavamc.github.io/notes/dubbo-earthchen-diary/</link>
+      <guid>https://teavamc.github.io/notes/dubbo-earthchen-diary/</guid>
+      <description>I followed up on five Dubbo reviews from EarthChen, tested two missing Micrometer releases and preserved a readiness failure through cleanup.</description>
+      <category>Distributed Systems</category>
+      <pubDate>Wed, 16 Dec 2026 20:35:39 +0800</pubDate>
+    </item>
+    <item>
+      <title>Why Dubbo reported a connection failure after both invokers were ready</title>
+      <link>https://teavamc.github.io/notes/dubbo-xds-fixture/</link>
+      <guid>https://teavamc.github.io/notes/dubbo-xds-fixture/</guid>
+      <description>I kept two cold Java 11 processes alive after a five-second xDS timeout to separate slow discovery from TCP errors during teardown.</description>
+      <category>Distributed Systems</category>
+      <pubDate>Wed, 16 Dec 2026 20:35:39 +0800</pubDate>
+    </item>
+    <item>
+      <title>Why the xDS retry fixture timed out before its first update</title>
+      <link>https://teavamc.github.io/contributions/dubbo-pr-16735/</link>
+      <guid>https://teavamc.github.io/contributions/dubbo-pr-16735/</guid>
+      <description>I separated xDS fixture startup from later retries, checked a broken endpoint and preserved diagnostics when cleanup failed.</description>
+      <category>Apache Dubbo #16735</category>
+      <pubDate>Wed, 16 Dec 2026 20:35:39 +0800</pubDate>
+    </item>
+    <item>
+      <title>Three metadata writes and a wait that stopped after one</title>
+      <link>https://teavamc.github.io/contributions/dubbo-pr-16733/</link>
+      <guid>https://teavamc.github.io/contributions/dubbo-pr-16733/</guid>
+      <description>Three writes, one completed executor task and a premature assertion. I compared delayed and permanently missing metadata on Java 8 and 21.</description>
+      <category>Apache Dubbo #16733</category>
+      <pubDate>Wed, 16 Dec 2026 20:35:39 +0800</pubDate>
+    </item>
+    <item>
       <title>Why two unrelated Dubbo PRs failed at line 141</title>
       <link>https://teavamc.github.io/notes/dubbo-xds-line-141/</link>
       <guid>https://teavamc.github.io/notes/dubbo-xds-line-141/</guid>

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https: data:; connect-src 'self' https://teavamc-readers.teavamc.workers.dev https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<meta name="reader-service" content="https://teavamc-readers.teavamc.workers.dev">
+<script defer src="/analytics/readers.js?v=3"></script>
+<title>Five Dubbo approvals in seventeen seconds, and two releases I nearly skipped · Teavamc</title>
+<link rel="canonical" href="https://teavamc.github.io/notes/dubbo-earthchen-diary/">
+<link rel="alternate" type="application/rss+xml" title="Engineering Notes" href="/feed.xml">
+<meta name="description" content="I followed up on five Dubbo reviews from EarthChen, tested two missing Micrometer releases and preserved a readiness failure through cleanup.">
+<meta name="author" content="Teavamc">
+<meta property="og:title" content="Five Dubbo approvals in seventeen seconds, and two releases I nearly skipped · Teavamc">
+<meta property="og:description" content="I followed up on five Dubbo reviews from EarthChen, tested two missing Micrometer releases and preserved a readiness failure through cleanup.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Teavamc · Engineering Notes">
+<meta property="og:url" content="https://teavamc.github.io/notes/dubbo-earthchen-diary/">
+<meta property="og:image" content="https://teavamc.github.io/social/dubbo-earthchen-diary.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Distributed Systems — Five Dubbo approvals in seventeen seconds, and two releases I nearly skipped">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Five Dubbo approvals in seventeen seconds, and two releases I nearly skipped · Teavamc">
+<meta name="twitter:description" content="I followed up on five Dubbo reviews from EarthChen, tested two missing Micrometer releases and preserved a readiness failure through cleanup.">
+<meta name="twitter:image" content="https://teavamc.github.io/social/dubbo-earthchen-diary.png">
+<meta name="twitter:image:alt" content="Distributed Systems — Five Dubbo approvals in seventeen seconds, and two releases I nearly skipped">
+<meta property="article:published_time" content="2026-12-16T20:35:39+08:00">
+<meta property="article:modified_time" content="2026-12-16T20:35:39+08:00">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/notes/dubbo-earthchen-diary/", "name": "Five Dubbo approvals in seventeen seconds, and two releases I nearly skipped", "description": "I followed up on five Dubbo reviews from EarthChen, tested two missing Micrometer releases and preserved a readiness failure through cleanup.", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/dubbo-earthchen-diary.png", "inLanguage": "en", "headline": "Five Dubbo approvals in seventeen seconds, and two releases I nearly skipped", "mainEntityOfPage": "https://teavamc.github.io/notes/dubbo-earthchen-diary/", "datePublished": "2026-12-16T20:35:39+08:00", "dateModified": "2026-12-16T20:35:39+08:00", "articleSection": "Distributed Systems"}</script>
+<link rel="stylesheet" href="/wiki/reader.css?v=7c2343cd0591">
+<script src="/wiki/markdown-it.min.js" defer></script>
+<script src="/wiki/reader.js?v=9" defer></script>
+<script src="/wiki/search.js?v=1" defer></script>
+<script src="/wiki/outline.js?v=3" defer></script>
+<link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/type.css">
+</head>
+<body data-wiki-root="Research-Notes" data-wiki-title="Research Notes" data-wiki-index-label="All notes">
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+<a class="wordmark" href="/" aria-label="TEAVAMC home">TEAVAMC</a>
+<nav class="top-nav" aria-label="Site navigation">
+<a href="https://github.com/teavamc">GitHub Profile <span aria-hidden="true">↗</span></a>
+<a href="/">Home</a>
+<a href="/contributions/" aria-label="Open Source Contributions"><span class="nav-full">Open Source Contributions</span><span class="nav-short" aria-hidden="true">Contributions</span></a>
+<a href="/notes/" aria-current="page" aria-label="Research Notes"><span class="nav-full">Research Notes</span><span class="nav-short" aria-hidden="true">Notes</span></a>
+</nav>
+<button id="open-search" type="button" hidden aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k">
+<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+Search <kbd>Ctrl K</kbd></button>
+</header>
+<dialog id="search" aria-label="Search articles">
+<div class="search-bar">
+<input type="search" aria-label="Search articles" placeholder="Title, project, PR or text" maxlength="150" autocomplete="off" autofocus>
+<button type="button" aria-label="Close search">Close</button>
+</div>
+<div class="scopes" role="group" aria-label="Search in">
+<button type="button" data-scope="all">All</button>
+<button type="button" data-scope="notes">Notes</button>
+<button type="button" data-scope="contributions">Contributions</button>
+</div>
+<p role="status" id="search-status"></p>
+<div id="matches"></div>
+</dialog>
+<main class="layout">
+<aside class="aside">
+<details id="menu" open>
+<summary>Index</summary>
+<p class="wiki-updated">Last updated · <time id="wiki-updated" datetime="2026-12-16T20:35:39+08:00" data-revision="81c3253bbf37a0818ba6973b787ff6aa48b479fc">Dec 16, 20:35</time><span class="wiki-time-zone"> UTC+8</span></p>
+<nav aria-label="Wiki index" id="index"><a href="/notes/" data-page="Home" title="All notes">All notes</a><section class="group"><a href="/notes/distributed-systems/" data-page="distributed-systems" title="Distributed Systems">Distributed Systems</a><ul><li><a href="/notes/dubbo-earthchen-diary/" data-page="dubbo-earthchen-diary" title="Five Dubbo approvals in seventeen seconds, and two releases I nearly skipped" aria-current="page">Five Dubbo approvals in seventeen seconds, and two releases I nearly skipped</a></li><li><a href="/notes/dubbo-xds-fixture/" data-page="dubbo-xds-fixture" title="Why Dubbo reported a connection failure after both invokers were ready">Why Dubbo reported a connection failure after both invokers were ready</a></li><li><a href="/notes/dubbo-xds-line-141/" data-page="dubbo-xds-line-141" title="Why two unrelated Dubbo PRs failed at line 141">Why two unrelated Dubbo PRs failed at line 141</a></li><li><a href="/notes/dubbo-exporter-lifetime/" data-page="dubbo-exporter-lifetime" title="Why two Dubbo registrations held three exporter references">Why two Dubbo registrations held three exporter references</a></li></ul></section><section class="group"><a href="/notes/agent-infra/" data-page="agent-infra" title="Agent Infra">Agent Infra</a><ul><li><a href="/notes/dubbo-agent-tools/" data-page="dubbo-agent-tools" title="From LocalMCP to Dubbo: Can a local tool call a remote service?">From LocalMCP to Dubbo: Can a local tool call a remote service?</a></li><li><a href="/notes/hermes-redundant-lessons/" data-page="hermes-redundant-lessons" title="How one blank line changed a Hermes lesson probe verdict">How one blank line changed a Hermes lesson probe verdict</a></li><li><a href="/notes/hermes-lesson-probe-writeback/" data-page="hermes-lesson-probe-writeback" title="How a winning Hermes skill broke the next evaluation">How a winning Hermes skill broke the next evaluation</a></li><li><a href="/notes/hermes-skill-evidence/" data-page="hermes-skill-evidence" title="How does Hermes know a skill got better?">How does Hermes know a skill got better?</a></li><li><a href="/notes/hermes-skill-visibility/" data-page="hermes-skill-visibility" title="Hermes changed the skill. Who tells the next turn?">Hermes changed the skill. Who tells the next turn?</a></li><li><a href="/notes/agent-loop-evidence/" data-page="agent-loop-evidence" title="What earns an agent another turn?">What earns an agent another turn?</a></li><li><a href="/notes/deer-flow-second-wake/" data-page="deer-flow-second-wake" title="Why a second batch could not wake the same DeerFlow goal">Why a second batch could not wake the same DeerFlow goal</a></li><li><a href="/notes/deer-flow-goal-wakeups/" data-page="deer-flow-goal-wakeups" title="Why DeerFlow ran the same tool twice after one wake-up">Why DeerFlow ran the same tool twice after one wake-up</a></li><li><a href="/notes/opensandbox-snapshot-recovery/" data-page="opensandbox-snapshot-recovery" title="Snapshot Recovery and Retry Eligibility in OpenSandbox">Snapshot Recovery and Retry Eligibility in OpenSandbox</a></li><li><a href="/notes/opensandbox-architecture-and-internals/" data-page="agent-infra-opensandbox" title="OpenSandbox Architecture and Internals">OpenSandbox Architecture and Internals</a></li><li><a href="/notes/localmcp-java-reflection-spring-ai/" data-page="agent-infra-localmcp" title="Building LocalMCP with Java Reflection and Spring AI">Building LocalMCP with Java Reflection and Spring AI</a></li></ul></section></nav>
+</details>
+</aside>
+<section class="pane" aria-label="Wiki content" id="content" tabindex="-1">
+<p class="eyebrow" id="context">Wiki / Distributed Systems</p>
+<article id="article" aria-busy="false" data-id="dubbo-earthchen-diary" data-snapshot="c743404e2ef1bb0370787ed64cde155d6a332bc3a1547b24109a04aa3ec0761b"><h1 id="five-dubbo-approvals-in-seventeen-seconds-and-two-releases-i-nearly-skipped">Five Dubbo approvals in seventeen seconds, and two releases I nearly skipped</h1><div class="reading-info"><time datetime="2026-12-16">Dec 16, 2026</time><span>9 min read</span><span id="article-views" hidden></span></div>
+<p>Engineering diary · 16 December 2026 · Beijing time (UTC+8)</p>
+<p><a href="https://github.com/apache/dubbo/pull/16735">Dubbo PR #16735</a> · <a href="https://github.com/apache/dubbo/pull/16733">Dubbo PR #16733</a> · <a href="https://github.com/apache/dubbo/pull/16729">Dubbo PR #16729</a> · <a href="https://github.com/apache/dubbo/pull/16730">Dubbo PR #16730</a> · <a href="https://github.com/apache/dubbo/pull/16721">Dubbo PR #16721</a></p>
+<p>At 20:02:43, EarthChen approved my fix for a test that kept timing out. At 20:03:00, he approved my tracing fix. Three more approvals landed in between.</p>
+<p>I was delighted. Then I opened the first one.</p>
+<blockquote>
+<p>Approve. I reproduced this. In 10 cold-JVM runs of one <code>XdsRetryTest</code> method under CPU contention, base failed 10/10 and this head passed 10/10.</p>
+</blockquote>
+<p><a href="https://github.com/apache/dubbo/pull/16735#pullrequestreview-6370706370">That review</a> is the reason I’m writing this down tonight. GitHub can tell me when somebody clicked <em>Approve</em>. Seventeen seconds tells me almost nothing about what it took to write those five reviews.</p>
+<h2 id="earlier-today--how-did-i-end-up-debugging-xds">Earlier today · How did I end up debugging xDS?</h2>
+<p>I had been working on <a href="https://github.com/apache/dubbo/pull/16716">registry rollback</a> and <a href="https://github.com/apache/dubbo/pull/16721">missing traces</a>. I was also following a question from my own LocalMCP work. If I can turn a local method into a tool, how much would it take to do the same with a Dubbo service? That got me reading how Dubbo discovers tools and describes their arguments.</p>
+<p>Somewhere along the way, I acquired a very specific interest in line 141 of a test I hadn’t touched.</p>
+<p>Both tracing tests had passed. The Java 8 job was red. The registry PR had failed on Java 17 at exactly the same line. Each time I had to stop, read through another build, explain why I thought the failure was unrelated, and wait for somebody with permission to run it again.</p>
+<p>The question I kept coming back to was simple. What was that test actually waiting for?</p>
+<p><img src="/figures/dubbo-diary-ci-760x414.svg" alt="The same xDS assertion blocked two PRs. The fix exposed separate metadata and startup failures in CI." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-diary-ci-760x414.svg" loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 1. The arrows follow my investigation. Each lower box names the PR I opened in response to a failure on the job above it.</em></p>
+<p>I <a href="https://teavamc.github.io/notes/dubbo-xds-line-141/">held the metadata worker at the point where the exception had been caught</a>. The directory was already empty, so the wait had returned. The discovery snapshot still showed a null error while the worker was preparing to publish the exception. I opened <a href="https://github.com/apache/dubbo/pull/16731">#16731</a> to wait for the relevant count to advance.</p>
+<p>Three lines changed. Two more jobs went red. I laughed.</p>
+<p>On <a href="https://github.com/apache/dubbo/actions/runs/49756030314/job/153296405444#step:10:1">Java 21</a>, Maven had skipped xDS entirely. A metadata test expected three writes and saw two. On <a href="https://github.com/apache/dubbo/actions/runs/49756030314/job/153296405428#step:10:1">Java 11</a>, a test about malformed fault policies failed before it sent a single malformed update. It was still trying to construct its fixture.</p>
+<p>Those became <a href="https://teavamc.github.io/contributions/dubbo-pr-16733/">#16733</a> and <a href="https://teavamc.github.io/contributions/dubbo-pr-16735/">#16735</a>. I wanted a separate answer to each failure. I also wanted to get back to the work I’d started.</p>
+<h2 id="19001920--what-actually-happened-in-actions">19:00–19:20 · What actually happened in Actions</h2>
+<p>Four notifications showed up in my inbox. EarthChen had brought the latest <code>3.3</code> into four of my branches, including his <a href="https://github.com/apache/dubbo/pull/16734">fix for shared models left behind by an HTTP/3 test</a>. I checked the merge diffs. Each brought in the same test file. My patches were intact.</p>
+<p>The fresh runs, including <a href="https://github.com/apache/dubbo/actions/runs/49783531384">the one for #16735</a>, initially showed <code>action_required</code>. The second attempts listed AlbumenJ as the triggering actor. I’d been wondering whether I had to wait for him personally. I learned that a maintainer with write access can approve a fork workflow. That approval lets the jobs run. The code review was still ahead of me.</p>
+<p>I even tried to submit #16735 twice. GitHub said a pull request already existed for my branch. For once, a red banner was good news.</p>
+<h2 id="200243--how-much-time-was-i-buying">20:02:43 · How much time was I buying?</h2>
+<p>I’m wary of my own patches that make a timeout longer. Give a broken test fifteen seconds and I might just have made everybody wait ten seconds longer to learn the same thing.</p>
+<p>So earlier I’d tried something slightly odd. <a href="https://teavamc.github.io/notes/dubbo-xds-fixture/">I let a failed test carry on.</a></p>
+<p>With Codex helping me run the experiments, I put two cold JVMs on one logical CPU. When the original five seconds expired, I kept the assertion, delayed cleanup and continued polling. I didn’t change the routes or restart either provider. I wanted to know whether the two invokers would ever become available on their own.</p>
+<p><img src="/figures/dubbo-diary-cold-760x450.svg" alt="Two local processes became ready at 10.585 and 9.274 seconds. EarthChen separately recorded ten failures before and ten passes after." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-diary-cold-760x450.svg" loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 2. The dark segments show time after the original deadline. Each mark below represents one of EarthChen’s runs. We used different tests that share the same fixture.</em></p>
+<p>In both of my runs, the connection refusals I’d been so interested in appeared <strong>after cleanup began</strong>. I deliberately gave Green the wrong port in another experiment. Blue answered its metadata request. The late connection error named Blue.</p>
+<p>That last bit still bothers me. With only the line above the Surefire failure in front of me, I could have spent an afternoon investigating the healthy port.</p>
+<p>EarthChen’s failures showed two endpoints and zero instances. He saw startup take about eight seconds under load. His ten runs gave me a second way to reproduce the failure. We still don’t know exactly where the original runner spent its five seconds.</p>
+<p>We kept fifteen seconds for startup only. Both invokers still have to become available. The later waits stay at five seconds. If startup keeps getting slower, I want to measure where that time goes.</p>
+<h2 id="200245--my-favorite-caveat">20:02:45 · My favorite caveat</h2>
+<p>In <a href="https://github.com/apache/dubbo/pull/16733#pullrequestreview-6370706808">the metadata review</a>, EarthChen wrote that he couldn’t reproduce the flake naturally. Twelve runs on the base and twelve on the patch, all green.</p>
+<p>I’m glad he included that.</p>
+<p>I had held the third write and watched the test read two entries. He put a 300 ms delay in the provider store and caught it reading <strong>one</strong>. We had made the same mistake visible at different moments.</p>
+<p>The executor runs three tasks one at a time. The first completed task satisfies the old wait. The test then counts whatever happens to be in the store. One, two and three are all possible by the time it looks.</p>
+<p>EarthChen also mentioned the tempting shortcut of counting three completed tasks. That would make the test depend on how the implementation divides up the work. We kept the condition I actually cared about.</p>
+<pre><code class="language-java">await().untilAsserted(() -&gt; assertEquals(3, abstractMetadataReport.store.size()));
+</code></pre>
+<p>All 36 module tests passed in his run. I left the code alone and <a href="https://github.com/apache/dubbo/pull/16733#issuecomment-7770468442">thanked him for recording the difference</a> between a race he could force and one he’d seen happen by itself.</p>
+<h2 id="200247-and-200249--back-to-the-tools">20:02:47 and 20:02:49 · Back to the tools</h2>
+<p>Two seconds apart, the next reviews took me back to the question that had got me reading Dubbo MCP.</p>
+<p>A Java developer sees <code>List&lt;Integer&gt;[]</code>. A tool client saw strings inside the lists. On the old code, <a href="https://github.com/apache/dubbo/pull/16730#pullrequestreview-6370707361">EarthChen got all seven new schema tests to fail</a>. With the patch the module passed 96 tests. He also pointed out that one of my own assertions was hard to read.</p>
+<p>Fair. I’d spent all this time trying to preserve the meaning of a nested type and then made the next reader count calls to <code>getItems()</code>.</p>
+<p>At 20:12 I <a href="https://github.com/apache/dubbo/commit/7b6b052ae1bacab77908be4ec39f78e8e72fe681">named the intermediate schema</a> in the map-value test. For <code>Map&lt;String, List&lt;Boolean&gt;[]&gt;</code>, the array item is a list. Calling it <code>flagList</code> gives the last assertion a subject.</p>
+<pre><code class="language-java">TypeSchemaUtils.TypeSchemaInfo flagList =
+        resolveField("flags").getAdditionalProperties().getItems();
+assertEquals("boolean", flagList.getItems().getType());
+</code></pre>
+<p><a href="https://github.com/apache/dubbo/pull/16729#pullrequestreview-6370707807">The other review</a> answered the question I’d worry about when deleting a map. Would the registry and the listener agree on the key? EarthChen traced both paths to <code>buildServiceKey</code>. He also reproduced the missing removal of a tool discovered at startup. All 90 MCP tests passed on that branch.</p>
+<p>I updated the description to say exactly which log line disappeared. The registry still reports the service name and the number of tools it removed. I found no separate issue for either problem and recorded that on both PRs. <a href="https://github.com/apache/dubbo/pull/16729#issuecomment-7770459281">One reply</a> covered ownership and logging. <a href="https://github.com/apache/dubbo/pull/16730#issuecomment-7770463498">The other</a> covered the test and the schema.</p>
+<h2 id="2003--the-two-versions-between-us">20:03 · The two versions between us</h2>
+<p>The last review opened with <a href="https://github.com/apache/dubbo/pull/16721#pullrequestreview-6370710545">“Approve. This is a real bug.”</a></p>
+<p>A Triple request could succeed and leave no server span. Both filters used an internal Micrometer class, <code>NoopObservationRegistry</code>, as the condition for activating them. My patch checked the public <code>ObservationRegistry</code> interface they already used.</p>
+<p>I’d written “Micrometer 1.16.” EarthChen had found the internal class in 1.16.2 and found it missing in 1.16.5. He suggested narrowing the description to 1.16.5+.</p>
+<p>It sounded like a one-sentence edit. But there were two releases sitting between those numbers.</p>
+<p><img src="/figures/dubbo-diary-gap-760x354.svg" alt="The internal class disappears between 1.16.2 and 1.16.3. Only the original filters fail the activation tests." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-diary-gap-760x354.svg" loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 3. I checked the published JARs, then ran both real SPI activation tests on JDK 17. Each column covers the provider and the consumer.</em></p>
+<p>I pulled 1.16.3 and 1.16.4 from Maven Central. The class was already gone in both. I ran the original filters and the patched filters against five releases, including 1.15.12, which EarthChen hadn’t had available offline. Both versions of the filters passed on 1.15.12 and 1.16.2. From 1.16.3 through 1.16.5, both original filters failed to activate and both patched filters worked.</p>
+<p>I changed the opening paragraph to <strong>1.16.3 in the 1.16 line</strong>. I <a href="https://github.com/apache/dubbo/commit/9aed97cd03b2a8261c2d7cebe9c20f2ef691ccd3">removed a date from the test Javadoc</a>. The tracing module passed all 23 tests.</p>
+<p>The date took two deleted lines. The sentence took ten test runs. I’m particularly happy about the sentence. Somebody on 1.16.4 could have read “1.16.5+” and ruled out exactly the problem they had.</p>
+<h2 id="2014--one-last-way-to-lose-the-evidence">20:14 · One last way to lose the evidence</h2>
+<p>I went back to the first review. EarthChen had left a non-blocking question about <code>close()</code>. What if cleanup itself throws?</p>
+<p>I’d just spent all that effort trying to recover the state from before teardown. My new error message carefully saved that state. Then I called <code>close()</code> in a <code>finally</code> block, where a second exception could prevent anyone from seeing it.</p>
+<p><img src="/figures/dubbo-diary-close-760x420.svg" alt="The follow-up preserves the readiness snapshot and attaches the cleanup error to the original assertion." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-diary-close-760x420.svg" loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 4. I forced both failures in a scratch copy. The right side shows the exception chain I verified.</em></p>
+<p>I <a href="https://github.com/apache/dubbo/commit/b9641ac42db19407202b3fd5b8f1eeae331c28e5">attached the cleanup failure to the original assertion</a> with <code>addSuppressed</code>. Then I broke Green again and made cleanup throw an <code>IOException</code>. This time the first line still told me I had two endpoints, one instance and one invoker. The cleanup failure was right there underneath.</p>
+<p>The first run of the two xDS classes finished 15/16. Of course it did.</p>
+<p>A separate pushback test expected two attempts and saw one. It had got through startup and was testing a 420 ms deadline. I ran both classes again on their own. All 16 passed. I left that deadline untouched. One passing rerun gives me very little to say about why the first run failed.</p>
+<h2 id="2022--all-done-and-followed">20:22 · All done and followed</h2>
+<p>I asked why we were editing the PR descriptions when we could just reply to EarthChen. By the end of the evening I wanted both. Someone looking up a missing span deserves the right version in the first paragraph. The person who spotted the gap deserves to hear <a href="https://github.com/apache/dubbo/pull/16721#issuecomment-7770453223">what I found when I went back</a>.</p>
+<p>I used Codex to help trace the failures, run the experiments and prepare the changes. I edited the descriptions on GitHub and posted the five replies myself. <a href="https://github.com/apache/dubbo/pull/16735#issuecomment-7770473246">The last one</a> went out at 20:22:40. All five PRs were still open when I checked.</p>
+<p>Then I followed EarthChen.</p>
+<p>I typed “all done and followed” and ended up asking how to say that in English. Apparently I’d done two different things. I’d <em>followed up</em> on five reviews. And I’d <em>followed</em> the person who wrote them.</p>
+<p>I want to remember one thing the next time I’m on the other side of a review. If I take the trouble to run somebody’s patch, I’ll tell them what happened on the base, what I changed to make the failure appear, and what I couldn’t reproduce. I know exactly how much I got out of reading those three things tonight.</p>
+<p><strong>Contribution reports</strong> · <a href="https://teavamc.github.io/contributions/dubbo-pr-16735/">#16735</a> · <a href="https://teavamc.github.io/contributions/dubbo-pr-16733/">#16733</a> · <a href="https://teavamc.github.io/contributions/dubbo-pr-16729/">#16729</a> · <a href="https://teavamc.github.io/contributions/dubbo-pr-16730/">#16730</a> · <a href="https://teavamc.github.io/contributions/dubbo-pr-16721/">#16721</a></p>
+</article>
+<p id="status" class="visually-hidden" role="status"></p>
+</section>
+</main>
+</body>
+</html>

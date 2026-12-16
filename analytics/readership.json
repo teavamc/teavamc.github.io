@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-16 09:31 UTC",
+  "asOf": "2026-12-16 12:36 UTC",
   "periods": {
     "7": {
       "views": 4,
@@ -44,6 +44,8 @@
     "/contributions/dubbo-pr-16729/": 0,
     "/contributions/dubbo-pr-16730/": 0,
     "/contributions/dubbo-pr-16731/": 0,
+    "/contributions/dubbo-pr-16733/": 0,
+    "/contributions/dubbo-pr-16735/": 0,
     "/contributions/hermes-agent-pr-170836/": 0,
     "/contributions/hermes-agent-pr-170848/": 0,
     "/contributions/hermes-agent-pr-170864/": 0,
@@ -67,7 +69,9 @@
     "/notes/deer-flow-goal-wakeups/": 0,
     "/notes/deer-flow-second-wake/": 0,
     "/notes/dubbo-agent-tools/": 0,
+    "/notes/dubbo-earthchen-diary/": 0,
     "/notes/dubbo-exporter-lifetime/": 0,
+    "/notes/dubbo-xds-fixture/": 0,
     "/notes/dubbo-xds-line-141/": 0,
     "/notes/hermes-lesson-probe-writeback/": 0,
     "/notes/hermes-redundant-lessons/": 0,
