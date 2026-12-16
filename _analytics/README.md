@@ -2,13 +2,13 @@
 
 GitHub Pages serves the articles, publication dates, reading estimates (220 words per minute) and a local dot map. An empty reader-service meta value disables collection. No API credentials belong in the frontend. The public Worker returns only article totals and country aggregates. D1 contains daily counts, never raw request logs. Cloudflare and GitHub process network requests under their own policies.
 
-With an authenticated Wrangler 4 session on a free Cloudflare account, run the following in _analytics. Create the database once and replace LOCAL_ONLY in your working copy of wrangler.jsonc with its database ID. Keep the local test database separate.
+Production is already bound to D1 in wrangler.jsonc. From _analytics, use an authenticated Wrangler 4 session on the site owner's account. For a Worker update, run `node test.mjs` and then `wrangler deploy`. Keep local test data separate. Verify the production API with a read-only request.
 
 ```sh
-wrangler d1 create teavamc-readers
-wrangler d1 execute teavamc-readers --remote --file=schema.sql
-wrangler deploy
+curl -fsS 'https://teavamc-readers.teavamc.workers.dev/summary?days=7'
 ```
+
+Only for a fresh deployment, run `wrangler d1 create teavamc-readers`, replace the database ID in wrangler.jsonc with the new ID, run `wrangler d1 execute teavamc-readers --remote --file=schema.sql` and deploy the Worker.
 
 Pass the resulting HTTPS workers.dev URL to activate.py. It sets the endpoint in the shared template and all existing pages, and permits that specific origin in the reader CSP. Publish Pages after the live API returns an empty summary. Browser traffic is restricted to the site origin. Client-side analytics can miss blocked requests or count automated traffic. Origin checks do not authenticate visitors. Watch request and row budgets in Cloudflare and keep paid products off.
 
