@@ -3,17 +3,43 @@
   const outline = document.createElement('details');
   outline.id = 'outline';
   outline.innerHTML = '<summary>On this page</summary><nav aria-label="On this page"></nav>';
-  document.querySelector('.aside').append(outline);
+  const layout = document.querySelector('.layout');
+  const pane = article.closest('.pane');
+  const aside = layout.querySelector('.aside');
   const nav = outline.querySelector('nav');
-  const compact = matchMedia('(max-width: 44rem)');
+  const mobile = matchMedia('(max-width: 44rem)');
+  const wide = matchMedia('(min-width: 72rem)');
+  function placeOutline() {
+    if (wide.matches) layout.append(outline);
+    else if (mobile.matches) aside.append(outline);
+    else pane.prepend(outline);
+    outline.open = wide.matches;
+    // On phones only one navigation panel should cover the article at a time.
+    for (const panel of [aside.querySelector('#menu'), outline]) {
+      if (mobile.matches) panel.setAttribute('name', 'reader-navigation');
+      else panel.removeAttribute('name');
+    }
+  }
+  placeOutline();
   let sections = [];
   let current;
   function track() {
-    const next = sections.filter(h => h.getBoundingClientRect().top <= 118).length - 1;
+    if (!sections.length) return;
+    const end = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    const threshold = parseFloat(getComputedStyle(sections[0]).scrollMarginTop) + 4;
+    const next = end ? sections.length - 1 :
+      sections.filter(h => h.getBoundingClientRect().top <= threshold).length - 1;
     if (current === next) return;
     current = next;
     [...nav.children].forEach((link, i) => {
-      if (i === next) link.setAttribute('aria-current', 'location');
+      if (i === next) {
+        link.setAttribute('aria-current', 'location');
+        if (wide.matches && outline.open) {
+          const top = link.offsetTop - outline.scrollTop;
+          if (top < 0 || top + link.offsetHeight > outline.clientHeight)
+            outline.scrollTop = link.offsetTop - outline.clientHeight / 2;
+        }
+      }
       else link.removeAttribute('aria-current');
     });
   }
@@ -45,7 +71,6 @@
     article.classList.toggle('long', long);
     outline.hidden = !long;
     if (!long) sections = [];
-    outline.open = !compact.matches;
     nav.replaceChildren(...sections.map(h => {
       const link = document.createElement('a');
       link.href = '#' + encodeURIComponent(h.id);
@@ -78,8 +103,9 @@
     current = null;
     track();
   }
-  nav.addEventListener('click', () => { if (compact.matches) outline.open = false; });
-  compact.addEventListener('change', () => outline.open = !compact.matches);
+  nav.addEventListener('click', () => { if (!wide.matches) outline.open = false; });
+  wide.addEventListener('change', placeOutline);
+  mobile.addEventListener('change', placeOutline);
   window.addEventListener('scroll', track, {passive:true});
   new MutationObserver(prepare).observe(article, {childList:true});
   prepare();

@@ -32,12 +32,21 @@ summary::-webkit-details-marker{display:none}summary::after{content:"+"}details[
 .group li a::before{content:"";position:absolute;top:1rem;right:100%;width:.6rem;border-top:1px solid var(--rule)}
 .group li a[aria-current]::before{border-color:var(--ink)}
 .group li .pr-number{color:var(--muted);font:500 .73rem/1.55 ui-monospace,monospace}
-#outline{margin-top:1.8rem;padding-top:1.35rem;border-top:1px solid var(--rule)}
+#outline{min-width:0;overflow-wrap:anywhere}
+@media(min-width:72rem){
+  .layout:has(> #outline:not([hidden])){grid-template-columns:18rem minmax(0,1fr) clamp(14rem,19vw,18rem)}
+  .layout > #outline{position:sticky;top:3.75rem;align-self:start;max-height:calc(100svh - 3.75rem);overflow:auto;scrollbar-width:thin;overscroll-behavior:contain;padding:var(--block-gap) var(--nav-gap)}
+}
+.pane > #outline{position:sticky;top:3.75rem;z-index:2;background:var(--paper);border-bottom:1px solid var(--rule);margin:calc(-1 * var(--block-gap)) 0 1.25rem}
+.pane > #outline summary{padding:.9rem 0}
+.pane > #outline nav{max-height:50svh;overflow:auto;padding-bottom:.6rem}
+.pane:has(> #outline:not([hidden])) article [id]{scroll-margin-top:7.5rem}
 #outline nav{counter-reset:section}
 #outline a{display:grid;grid-template-columns:1.7rem 1fr;align-items:baseline;font-size:.86rem;line-height:1.6;padding:.42rem .45rem;text-decoration:none;color:var(--muted)}
 #outline a::before{counter-increment:section;content:counter(section,decimal-leading-zero);font: .74rem ui-monospace,monospace}
 #outline a:is(:hover,[aria-current]),article a,.eyebrow{color:var(--ink)}
-#outline a[aria-current]{font-weight:650}
+#outline a[aria-current]{font-weight:650;background:var(--wash);border-radius:.25rem}
+#outline a:hover{background:var(--wash);border-radius:.25rem}
 article{overflow-wrap:anywhere;font-size:1.0625rem;line-height:1.76;color:var(--body);line-break:auto}
 article :is(h1,h2,h3,strong){color:var(--ink)}
 /* The Wiki breadcrumb repeats the reader's index and context above the title. */
@@ -76,7 +85,11 @@ article > :last-child{margin-block-end:0}
   .aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:1fr 1fr;padding:.5rem calc(var(--page-gap) - .5rem);gap:.25rem}
   .aside details{min-width:0}
   .aside details[open]{grid-column:1/-1}
-  #outline{border:0;padding:0;margin:0}
+  .aside:has(#outline:not([hidden])){position:sticky;top:0;z-index:2;background:var(--paper);scrollbar-gutter:auto}
+  .aside:has(#outline:not([hidden])) + .pane article [id]{scroll-margin-top:4.5rem}
+  .aside details[open] nav{max-height:50svh;overflow:auto}
+  .aside #menu[open]:has(+ #outline:not([hidden])){grid-row:2}
+  .aside #outline:not([open]){grid-column:2}
   summary{padding:.55rem .5rem}
   article{font-size:1rem;line-height:1.72}
   article h1{font-size:clamp(1.48rem,6.6vw,1.8rem);margin-bottom:1.25rem}
