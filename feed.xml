@@ -7,6 +7,14 @@
     <description>Agent infrastructure research and open source contributions.</description>
     <language>en</language>
     <item>
+      <title>Hermes changed the skill. Who tells the next turn?</title>
+      <link>https://teavamc.github.io/notes/hermes-skill-visibility/</link>
+      <guid>https://teavamc.github.io/notes/hermes-skill-visibility/</guid>
+      <description>I follow a Hermes skill edit from background review to the next turn. Six diagrams and twelve checks show how a saved lesson can disappear from view.</description>
+      <category>Agent Infra</category>
+      <pubDate>Wed, 16 Dec 2026 11:37:27 +0800</pubDate>
+    </item>
+    <item>
       <title>What earns an agent another turn?</title>
       <link>https://teavamc.github.io/notes/agent-loop-evidence/</link>
       <guid>https://teavamc.github.io/notes/agent-loop-evidence/</guid>
