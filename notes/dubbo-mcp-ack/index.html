@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https: data:; connect-src 'self' https://teavamc-readers.teavamc.workers.dev https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<meta name="reader-service" content="https://teavamc-readers.teavamc.workers.dev">
+<script defer src="/analytics/readers.js?v=3"></script>
+<title>How a 43-byte Dubbo reply broke initialize() in the MCP Java SDK · Teavamc</title>
+<link rel="canonical" href="https://teavamc.github.io/notes/dubbo-mcp-ack/">
+<link rel="alternate" type="application/rss+xml" title="Engineering Notes" href="/feed.xml">
+<meta name="description" content="I got the Java client working with an empty 200, then watched it time out with a 202. Four local runs trace the second POST inside initialize().">
+<meta name="author" content="Teavamc">
+<meta property="og:title" content="How a 43-byte Dubbo reply broke initialize() in the MCP Java SDK · Teavamc">
+<meta property="og:description" content="I got the Java client working with an empty 200, then watched it time out with a 202. Four local runs trace the second POST inside initialize().">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Teavamc · Engineering Notes">
+<meta property="og:url" content="https://teavamc.github.io/notes/dubbo-mcp-ack/">
+<meta property="og:image" content="https://teavamc.github.io/social/dubbo-mcp-ack.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Agent Infra — How a 43-byte Dubbo reply broke initialize() in the MCP Java SDK">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How a 43-byte Dubbo reply broke initialize() in the MCP Java SDK · Teavamc">
+<meta name="twitter:description" content="I got the Java client working with an empty 200, then watched it time out with a 202. Four local runs trace the second POST inside initialize().">
+<meta name="twitter:image" content="https://teavamc.github.io/social/dubbo-mcp-ack.png">
+<meta name="twitter:image:alt" content="Agent Infra — How a 43-byte Dubbo reply broke initialize() in the MCP Java SDK">
+<meta property="article:published_time" content="2026-12-17T14:52:52+08:00">
+<meta property="article:modified_time" content="2026-12-17T14:53:59+08:00">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/notes/dubbo-mcp-ack/", "name": "How a 43-byte Dubbo reply broke initialize() in the MCP Java SDK", "description": "I got the Java client working with an empty 200, then watched it time out with a 202. Four local runs trace the second POST inside initialize().", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/dubbo-mcp-ack.png", "inLanguage": "en", "headline": "How a 43-byte Dubbo reply broke initialize() in the MCP Java SDK", "mainEntityOfPage": "https://teavamc.github.io/notes/dubbo-mcp-ack/", "datePublished": "2026-12-17T14:52:52+08:00", "dateModified": "2026-12-17T14:53:59+08:00", "articleSection": "Agent Infra"}</script>
+<link rel="stylesheet" href="/wiki/reader.css?v=7c2343cd0591">
+<script src="/wiki/markdown-it.min.js" defer></script>
+<script src="/wiki/reader.js?v=9" defer></script>
+<script src="/wiki/search.js?v=1" defer></script>
+<script src="/wiki/outline.js?v=3" defer></script>
+<link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/type.css">
+</head>
+<body data-wiki-root="Research-Notes" data-wiki-title="Research Notes" data-wiki-index-label="All notes">
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+<a class="wordmark" href="/" aria-label="TEAVAMC home">TEAVAMC</a>
+<nav class="top-nav" aria-label="Site navigation">
+<a href="https://github.com/teavamc">GitHub Profile <span aria-hidden="true">↗</span></a>
+<a href="/">Home</a>
+<a href="/contributions/" aria-label="Open Source Contributions"><span class="nav-full">Open Source Contributions</span><span class="nav-short" aria-hidden="true">Contributions</span></a>
+<a href="/notes/" aria-current="page" aria-label="Research Notes"><span class="nav-full">Research Notes</span><span class="nav-short" aria-hidden="true">Notes</span></a>
+</nav>
+<button id="open-search" type="button" hidden aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k">
+<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+Search <kbd>Ctrl K</kbd></button>
+</header>
+<dialog id="search" aria-label="Search articles">
+<div class="search-bar">
+<input type="search" aria-label="Search articles" placeholder="Title, project, PR or text" maxlength="150" autocomplete="off" autofocus>
+<button type="button" aria-label="Close search">Close</button>
+</div>
+<div class="scopes" role="group" aria-label="Search in">
+<button type="button" data-scope="all">All</button>
+<button type="button" data-scope="notes">Notes</button>
+<button type="button" data-scope="contributions">Contributions</button>
+</div>
+<p role="status" id="search-status"></p>
+<div id="matches"></div>
+</dialog>
+<main class="layout">
+<aside class="aside">
+<details id="menu" open>
+<summary>Index</summary>
+<p class="wiki-updated">Last updated · <time id="wiki-updated" datetime="2026-12-17T14:53:59+08:00" data-revision="8e7d435dc5c4b8ee21ce5fa5e1b9b4348dd1311c">Dec 17, 14:53</time><span class="wiki-time-zone"> UTC+8</span></p>
+<nav aria-label="Wiki index" id="index"><a href="/notes/" data-page="Home" title="All notes">All notes</a><section class="group"><a href="/notes/distributed-systems/" data-page="distributed-systems" title="Distributed Systems">Distributed Systems</a><ul><li><a href="/notes/dubbo-earthchen-diary/" data-page="dubbo-earthchen-diary" title="Five Dubbo approvals in seventeen seconds, and two releases I nearly skipped">Five Dubbo approvals in seventeen seconds, and two releases I nearly skipped</a></li><li><a href="/notes/dubbo-xds-fixture/" data-page="dubbo-xds-fixture" title="Why Dubbo reported a connection failure after both invokers were ready">Why Dubbo reported a connection failure after both invokers were ready</a></li><li><a href="/notes/dubbo-xds-line-141/" data-page="dubbo-xds-line-141" title="Why two unrelated Dubbo PRs failed at line 141">Why two unrelated Dubbo PRs failed at line 141</a></li><li><a href="/notes/dubbo-exporter-lifetime/" data-page="dubbo-exporter-lifetime" title="Why two Dubbo registrations held three exporter references">Why two Dubbo registrations held three exporter references</a></li></ul></section><section class="group"><a href="/notes/agent-infra/" data-page="agent-infra" title="Agent Infra">Agent Infra</a><ul><li><a href="/notes/dubbo-mcp-ack/" data-page="dubbo-mcp-ack" title="How a 43-byte Dubbo reply broke initialize() in the MCP Java SDK" aria-current="page">How a 43-byte Dubbo reply broke initialize() in the MCP Java SDK</a></li><li><a href="/notes/dubbo-mcp-http2/" data-page="dubbo-mcp-http2" title="Dubbo finished 20 tool calls. My HTTP/2 client got zero results.">Dubbo finished 20 tool calls. My HTTP/2 client got zero results.</a></li><li><a href="/notes/opensandbox-redis-cancellation/" data-page="opensandbox-redis-cancellation" title="Redis had already removed the sandbox ID. My Python code was still waiting.">Redis had already removed the sandbox ID. My Python code was still waiting.</a></li><li><a href="/notes/dubbo-agent-tools/" data-page="dubbo-agent-tools" title="From LocalMCP to Dubbo: Can a local tool call a remote service?">From LocalMCP to Dubbo: Can a local tool call a remote service?</a></li><li><a href="/notes/hermes-redundant-lessons/" data-page="hermes-redundant-lessons" title="How one blank line changed a Hermes lesson probe verdict">How one blank line changed a Hermes lesson probe verdict</a></li><li><a href="/notes/hermes-lesson-probe-writeback/" data-page="hermes-lesson-probe-writeback" title="How a winning Hermes skill broke the next evaluation">How a winning Hermes skill broke the next evaluation</a></li><li><a href="/notes/hermes-skill-evidence/" data-page="hermes-skill-evidence" title="How does Hermes know a skill got better?">How does Hermes know a skill got better?</a></li><li><a href="/notes/hermes-skill-visibility/" data-page="hermes-skill-visibility" title="Hermes changed the skill. Who tells the next turn?">Hermes changed the skill. Who tells the next turn?</a></li><li><a href="/notes/agent-loop-evidence/" data-page="agent-loop-evidence" title="What earns an agent another turn?">What earns an agent another turn?</a></li><li><a href="/notes/deer-flow-second-wake/" data-page="deer-flow-second-wake" title="Why a second batch could not wake the same DeerFlow goal">Why a second batch could not wake the same DeerFlow goal</a></li><li><a href="/notes/deer-flow-goal-wakeups/" data-page="deer-flow-goal-wakeups" title="Why DeerFlow ran the same tool twice after one wake-up">Why DeerFlow ran the same tool twice after one wake-up</a></li><li><a href="/notes/opensandbox-snapshot-recovery/" data-page="opensandbox-snapshot-recovery" title="Snapshot Recovery and Retry Eligibility in OpenSandbox">Snapshot Recovery and Retry Eligibility in OpenSandbox</a></li><li><a href="/notes/opensandbox-architecture-and-internals/" data-page="agent-infra-opensandbox" title="OpenSandbox Architecture and Internals">OpenSandbox Architecture and Internals</a></li><li><a href="/notes/localmcp-java-reflection-spring-ai/" data-page="agent-infra-localmcp" title="Building LocalMCP with Java Reflection and Spring AI">Building LocalMCP with Java Reflection and Spring AI</a></li></ul></section></nav>
+</details>
+</aside>
+<section class="pane" aria-label="Wiki content" id="content" tabindex="-1">
+<p class="eyebrow" id="context">Wiki / Agent Infra</p>
+<article id="article" aria-busy="false" data-id="dubbo-mcp-ack" data-snapshot="9b0f84a9f7051826db35fd13fe3775f1734a87c4ad2a5c54f06b7f384303e8bb"><h1 id="how-a-43-byte-dubbo-reply-broke-initialize-in-the-mcp-java-sdk">How a 43-byte Dubbo reply broke initialize() in the MCP Java SDK</h1><div class="reading-info"><time datetime="2026-12-17">Dec 17, 2026</time><span>5 min read</span><span id="article-views" hidden></span></div>
+<p>Engineering diary · 17 December 2026 · <a href="https://github.com/apache/dubbo/pull/16748">Dubbo #16748</a> · <a href="https://github.com/apache/dubbo/issues/16749">Issue #16749</a></p>
+<p>I got the Java client working with the wrong HTTP status. When I fixed the status, the client hung for twenty seconds.</p>
+<p>I want to remember the version in the middle. The final diff has a small helper called <code>acknowledgePost</code>. The name gives very little away.</p>
+<h2 id="i-wanted-to-see-two-tool-names">I wanted to see two tool names</h2>
+<p>In <a href="/notes/dubbo-agent-tools/" data-page="dubbo-agent-tools">my first Dubbo experiment</a>, I called a Spring bean and checked which JVM had actually done the work. This time I wanted to see the other end of that arrangement. If I exported a perfectly ordinary Dubbo service, what would a Java MCP client discover?</p>
+<p>My local Triple service had two tools, <code>get_order</code> and <code>count_orders</code>. One took an order ID and one took no arguments. Calling the provider through Dubbo’s generic caller returned <code>found-42</code>. I picked the MCP Java SDK version Dubbo itself used, 0.11.2. That seemed like a particularly boring choice. Good.</p>
+<p>I didn’t get as far as the list. Here’s the exception, wrapped for a small screen.</p>
+<pre><code class="language-text">IllegalArgumentException
+Cannot deserialize
+JSONRPCMessage:
+{"status":"accepted"}
+</code></pre>
+<p>The word that bothered me was <code>accepted</code>. I could see the server accepting something. I couldn’t tell from the exception which message it had accepted.</p>
+<h2 id="one-java-call-two-http-requests">One Java call, two HTTP requests</h2>
+<p>I split the exchange up and sent the POSTs myself. The first one, <code>initialize</code>, came back with a session ID and the negotiated capabilities. I could take that session ID, ask for the tool list and get both names back. Yet the SDK threw inside <code>initialize()</code>.</p>
+<p>There was a second POST inside that method. Once the client had the server’s capabilities, it sent <code>notifications/initialized</code> to say it was ready. That notification has no JSON-RPC request ID. The server still owes the HTTP client a response. The SDK has no outstanding JSON-RPC question for that response to answer.</p>
+<p><img src="/figures/dubbo-mcp-two-posts-760x468.svg" alt="Within a single initialize call the first POST creates the session. The second POST returns a 43-byte event that prevents the SDK from listing tools." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-mcp-two-posts-760x468.svg" loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 1. I could use the session with a raw client. The Java SDK stopped at the second reply, before my code ever called listTools().</em></p>
+<p>Here’s the entire body of that second reply, including the blank line at the end. Each line ends in a single LF.</p>
+<pre><code class="language-text">event:response
+data:{"status":"accepted"}
+
+</code></pre>
+<p>Forty-three bytes. Perfectly readable. The HTTP response was <code>200 OK</code> with <code>Content-Type: text/event-stream</code>. The SDK handed the event data to its JSON-RPC decoder, which had good reason to object. There’s no JSON-RPC message in there.</p>
+<p>The <a href="https://modelcontextprotocol.io/specification/2025-03-26/basic/transports#sending-messages-to-the-server">Streamable HTTP transport specification</a> gives a very precise answer for an accepted notification or an accepted JSON-RPC response. Return HTTP 202 with an empty body.</p>
+<p>Then I opened <a href="https://github.com/apache/dubbo/blob/c65865be42caae21e5e69d696c28853afa7e6486/dubbo-plugin/dubbo-mcp/src/main/java/org/apache/dubbo/mcp/transport/DubboMcpStreamableTransportProvider.java#L397-L432">the provider on the 3.3 branch</a>. It already set 202.</p>
+<h2 id="the-fix-i-would-have-shipped-with-one-less-check">The fix I would have shipped with one less check</h2>
+<p>After setting the status, the provider called <code>onNext</code> with a server-sent event. Triple sent the streaming response as HTTP 200. A test watching only the call to <code>setStatus</code> could have congratulated me on the original code.</p>
+<p>I took out the event and completed the observer. I got my two names. I even called <code>get_order</code> and got <code>found-42</code> back. Had I stopped at the Java output, this would have been a very short afternoon.</p>
+<p>The raw response was an empty <strong>200</strong>. I’d made one client happy and still missed the status required by the spec.</p>
+<p>I tried carrying 202 through Triple’s HTTP result path and completing the observer. The response now had the right status and zero bytes. The SDK waited 20,000 milliseconds. I had spent all that effort sending the client nothing. Now it was waiting for something.</p>
+<p><img src="/figures/dubbo-mcp-ack-trials-760x490.svg" alt="Four versions of the same acknowledgement. Empty 200 let the SDK proceed, empty 202 with an event stream timed out, and empty 202 without that header worked." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-mcp-ack-trials-760x490.svg" loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 2. These are four selected local runs of the notification POST. Each row keeps the provider method and Java client the same. The middle two rows are experiments.</em></p>
+<p>The remaining header was <code>text/event-stream</code>. I’d left the client expecting an event. I cleared the encoder’s content type for this acknowledgement, kept the 202 and the empty body, and ran the same Java client again. Both names came back.</p>
+<h2 id="why-a-successful-acknowledgement-calls-onerror">Why a successful acknowledgement calls onError</h2>
+<p>That line would make me stop in code review too. In <a href="https://github.com/apache/dubbo/pull/16748/files">the patch</a>, the session has already accepted the message by the time it enters the helper. The transport uses the observer’s <code>onError</code> path to pass an <code>HttpResult</code> payload to Triple. The payload carries HTTP 202 and clears the content type. The helper then completes the observer. Sending an ordinary event here would put us right back on the streaming path.</p>
+<p>I wanted the tests to make the limit of that decision obvious. An accepted client response takes the same path as an accepted notification. A rejected response must never get the 202. A request such as <code>tools/list</code> still needs its event stream. Clearing the header globally would have broken the very call I’d spent the afternoon trying to reach.</p>
+<p>On both JDK 17 and 21, the two acknowledgement tests failed against <a href="https://github.com/apache/dubbo/commit/c65865be42caae21e5e69d696c28853afa7e6486">c65865be</a>. The other 91 passed. With <a href="https://github.com/teavamc/incubator-dubbo/commit/c38038b1e02c0cd7fb55ff3763cc461938dcbd2e">c38038b</a>, all 93 passed on each JDK.</p>
+<p>I also ran the SDK in fresh JVMs with the default settings and with <code>openConnectionOnStartup(false)</code> on each JDK. Before the change, all four stopped at the decoder. Afterward all four listed both tools and returned the text <code>found-42</code>. I’m being picky about “the text” here. The result also contained <code>isError=true</code>, which <a href="https://github.com/apache/dubbo/pull/16723">#16723</a> handles separately.</p>
+<h2 id="a-qualification-i-nearly-lost-in-the-test-summary">A qualification I nearly lost in the test summary</h2>
+<p>I measured an empty 202 over HTTP/1.1 and HTTP/2. That sentence is accurate for the notification POST. I had to use HTTP/1.1 to get the session ID in the first place. When I asked curl to do the whole thing over HTTP/2, it objected to an uppercase letter in a header on the very first response.</p>
+<p>I kept the session ID. If I could use it to get past initialization, I could send a tool call over HTTP/2 and check the provider log independently. That’s how I ended up with <a href="/notes/dubbo-mcp-http2/" data-page="dubbo-mcp-http2">an order ID on the server and no result on the client</a>.</p>
+<p>I’ve kept the empty 200 in my notes. It’s the version I’m most likely to write again.</p>
+</article>
+<p id="status" class="visually-hidden" role="status"></p>
+</section>
+</main>
+</body>
+</html>

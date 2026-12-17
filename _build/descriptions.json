@@ -1,4 +1,6 @@
 {
+  "dubbo-mcp-ack": "I got the Java client working with an empty 200, then watched it time out with a 202. Four local runs trace the second POST inside initialize().",
+  "dubbo-mcp-http2": "I followed order h2-731 from a completed lookup to curl error 92. Two JDKs and a second patch separate a missing reply from a misleading isError flag.",
   "opensandbox-redis-cancellation": "I paused a Redis reply in three OpenSandbox cleanup paths. The idle count looked right every time, even when Python never attempted a delete.",
   "Home": "My open source contributions to Apache Dubbo, Hermes, Spring AI, OpenSandbox and DeerFlow, with patches, reproductions and regression tests.",
   "Research-Notes": "Source code walkthroughs and experiments on distributed systems and AI agent infrastructure, from Dubbo exporter lifetimes to DeerFlow goal recovery.",

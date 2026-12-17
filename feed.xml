@@ -7,6 +7,22 @@
     <description>Agent infrastructure research and open source contributions.</description>
     <language>en</language>
     <item>
+      <title>How a 43-byte Dubbo reply broke initialize() in the MCP Java SDK</title>
+      <link>https://teavamc.github.io/notes/dubbo-mcp-ack/</link>
+      <guid>https://teavamc.github.io/notes/dubbo-mcp-ack/</guid>
+      <description>I got the Java client working with an empty 200, then watched it time out with a 202. Four local runs trace the second POST inside initialize().</description>
+      <category>Agent Infra</category>
+      <pubDate>Thu, 17 Dec 2026 14:52:52 +0800</pubDate>
+    </item>
+    <item>
+      <title>Dubbo finished 20 tool calls. My HTTP/2 client got zero results.</title>
+      <link>https://teavamc.github.io/notes/dubbo-mcp-http2/</link>
+      <guid>https://teavamc.github.io/notes/dubbo-mcp-http2/</guid>
+      <description>I followed order h2-731 from a completed lookup to curl error 92. Two JDKs and a second patch separate a missing reply from a misleading isError flag.</description>
+      <category>Agent Infra</category>
+      <pubDate>Thu, 17 Dec 2026 14:52:52 +0800</pubDate>
+    </item>
+    <item>
       <title>Redis had already removed the sandbox ID. My Python code was still waiting.</title>
       <link>https://teavamc.github.io/notes/opensandbox-redis-cancellation/</link>
       <guid>https://teavamc.github.io/notes/opensandbox-redis-cancellation/</guid>

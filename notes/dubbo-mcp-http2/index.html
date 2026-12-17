@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https: data:; connect-src 'self' https://teavamc-readers.teavamc.workers.dev https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<meta name="reader-service" content="https://teavamc-readers.teavamc.workers.dev">
+<script defer src="/analytics/readers.js?v=3"></script>
+<title>Dubbo finished 20 tool calls. My HTTP/2 client got zero results. · Teavamc</title>
+<link rel="canonical" href="https://teavamc.github.io/notes/dubbo-mcp-http2/">
+<link rel="alternate" type="application/rss+xml" title="Engineering Notes" href="/feed.xml">
+<meta name="description" content="I followed order h2-731 from a completed lookup to curl error 92. Two JDKs and a second patch separate a missing reply from a misleading isError flag.">
+<meta name="author" content="Teavamc">
+<meta property="og:title" content="Dubbo finished 20 tool calls. My HTTP/2 client got zero results. · Teavamc">
+<meta property="og:description" content="I followed order h2-731 from a completed lookup to curl error 92. Two JDKs and a second patch separate a missing reply from a misleading isError flag.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Teavamc · Engineering Notes">
+<meta property="og:url" content="https://teavamc.github.io/notes/dubbo-mcp-http2/">
+<meta property="og:image" content="https://teavamc.github.io/social/dubbo-mcp-http2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Agent Infra — Dubbo finished 20 tool calls. My HTTP/2 client got zero results.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dubbo finished 20 tool calls. My HTTP/2 client got zero results. · Teavamc">
+<meta name="twitter:description" content="I followed order h2-731 from a completed lookup to curl error 92. Two JDKs and a second patch separate a missing reply from a misleading isError flag.">
+<meta name="twitter:image" content="https://teavamc.github.io/social/dubbo-mcp-http2.png">
+<meta name="twitter:image:alt" content="Agent Infra — Dubbo finished 20 tool calls. My HTTP/2 client got zero results.">
+<meta property="article:published_time" content="2026-12-17T14:52:52+08:00">
+<meta property="article:modified_time" content="2026-12-17T14:53:59+08:00">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/notes/dubbo-mcp-http2/", "name": "Dubbo finished 20 tool calls. My HTTP/2 client got zero results.", "description": "I followed order h2-731 from a completed lookup to curl error 92. Two JDKs and a second patch separate a missing reply from a misleading isError flag.", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/dubbo-mcp-http2.png", "inLanguage": "en", "headline": "Dubbo finished 20 tool calls. My HTTP/2 client got zero results.", "mainEntityOfPage": "https://teavamc.github.io/notes/dubbo-mcp-http2/", "datePublished": "2026-12-17T14:52:52+08:00", "dateModified": "2026-12-17T14:53:59+08:00", "articleSection": "Agent Infra"}</script>
+<link rel="stylesheet" href="/wiki/reader.css?v=7c2343cd0591">
+<script src="/wiki/markdown-it.min.js" defer></script>
+<script src="/wiki/reader.js?v=9" defer></script>
+<script src="/wiki/search.js?v=1" defer></script>
+<script src="/wiki/outline.js?v=3" defer></script>
+<link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/type.css">
+</head>
+<body data-wiki-root="Research-Notes" data-wiki-title="Research Notes" data-wiki-index-label="All notes">
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+<a class="wordmark" href="/" aria-label="TEAVAMC home">TEAVAMC</a>
+<nav class="top-nav" aria-label="Site navigation">
+<a href="https://github.com/teavamc">GitHub Profile <span aria-hidden="true">↗</span></a>
+<a href="/">Home</a>
+<a href="/contributions/" aria-label="Open Source Contributions"><span class="nav-full">Open Source Contributions</span><span class="nav-short" aria-hidden="true">Contributions</span></a>
+<a href="/notes/" aria-current="page" aria-label="Research Notes"><span class="nav-full">Research Notes</span><span class="nav-short" aria-hidden="true">Notes</span></a>
+</nav>
+<button id="open-search" type="button" hidden aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k">
+<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+Search <kbd>Ctrl K</kbd></button>
+</header>
+<dialog id="search" aria-label="Search articles">
+<div class="search-bar">
+<input type="search" aria-label="Search articles" placeholder="Title, project, PR or text" maxlength="150" autocomplete="off" autofocus>
+<button type="button" aria-label="Close search">Close</button>
+</div>
+<div class="scopes" role="group" aria-label="Search in">
+<button type="button" data-scope="all">All</button>
+<button type="button" data-scope="notes">Notes</button>
+<button type="button" data-scope="contributions">Contributions</button>
+</div>
+<p role="status" id="search-status"></p>
+<div id="matches"></div>
+</dialog>
+<main class="layout">
+<aside class="aside">
+<details id="menu" open>
+<summary>Index</summary>
+<p class="wiki-updated">Last updated · <time id="wiki-updated" datetime="2026-12-17T14:53:59+08:00" data-revision="8e7d435dc5c4b8ee21ce5fa5e1b9b4348dd1311c">Dec 17, 14:53</time><span class="wiki-time-zone"> UTC+8</span></p>
+<nav aria-label="Wiki index" id="index"><a href="/notes/" data-page="Home" title="All notes">All notes</a><section class="group"><a href="/notes/distributed-systems/" data-page="distributed-systems" title="Distributed Systems">Distributed Systems</a><ul><li><a href="/notes/dubbo-earthchen-diary/" data-page="dubbo-earthchen-diary" title="Five Dubbo approvals in seventeen seconds, and two releases I nearly skipped">Five Dubbo approvals in seventeen seconds, and two releases I nearly skipped</a></li><li><a href="/notes/dubbo-xds-fixture/" data-page="dubbo-xds-fixture" title="Why Dubbo reported a connection failure after both invokers were ready">Why Dubbo reported a connection failure after both invokers were ready</a></li><li><a href="/notes/dubbo-xds-line-141/" data-page="dubbo-xds-line-141" title="Why two unrelated Dubbo PRs failed at line 141">Why two unrelated Dubbo PRs failed at line 141</a></li><li><a href="/notes/dubbo-exporter-lifetime/" data-page="dubbo-exporter-lifetime" title="Why two Dubbo registrations held three exporter references">Why two Dubbo registrations held three exporter references</a></li></ul></section><section class="group"><a href="/notes/agent-infra/" data-page="agent-infra" title="Agent Infra">Agent Infra</a><ul><li><a href="/notes/dubbo-mcp-ack/" data-page="dubbo-mcp-ack" title="How a 43-byte Dubbo reply broke initialize() in the MCP Java SDK">How a 43-byte Dubbo reply broke initialize() in the MCP Java SDK</a></li><li><a href="/notes/dubbo-mcp-http2/" data-page="dubbo-mcp-http2" title="Dubbo finished 20 tool calls. My HTTP/2 client got zero results." aria-current="page">Dubbo finished 20 tool calls. My HTTP/2 client got zero results.</a></li><li><a href="/notes/opensandbox-redis-cancellation/" data-page="opensandbox-redis-cancellation" title="Redis had already removed the sandbox ID. My Python code was still waiting.">Redis had already removed the sandbox ID. My Python code was still waiting.</a></li><li><a href="/notes/dubbo-agent-tools/" data-page="dubbo-agent-tools" title="From LocalMCP to Dubbo: Can a local tool call a remote service?">From LocalMCP to Dubbo: Can a local tool call a remote service?</a></li><li><a href="/notes/hermes-redundant-lessons/" data-page="hermes-redundant-lessons" title="How one blank line changed a Hermes lesson probe verdict">How one blank line changed a Hermes lesson probe verdict</a></li><li><a href="/notes/hermes-lesson-probe-writeback/" data-page="hermes-lesson-probe-writeback" title="How a winning Hermes skill broke the next evaluation">How a winning Hermes skill broke the next evaluation</a></li><li><a href="/notes/hermes-skill-evidence/" data-page="hermes-skill-evidence" title="How does Hermes know a skill got better?">How does Hermes know a skill got better?</a></li><li><a href="/notes/hermes-skill-visibility/" data-page="hermes-skill-visibility" title="Hermes changed the skill. Who tells the next turn?">Hermes changed the skill. Who tells the next turn?</a></li><li><a href="/notes/agent-loop-evidence/" data-page="agent-loop-evidence" title="What earns an agent another turn?">What earns an agent another turn?</a></li><li><a href="/notes/deer-flow-second-wake/" data-page="deer-flow-second-wake" title="Why a second batch could not wake the same DeerFlow goal">Why a second batch could not wake the same DeerFlow goal</a></li><li><a href="/notes/deer-flow-goal-wakeups/" data-page="deer-flow-goal-wakeups" title="Why DeerFlow ran the same tool twice after one wake-up">Why DeerFlow ran the same tool twice after one wake-up</a></li><li><a href="/notes/opensandbox-snapshot-recovery/" data-page="opensandbox-snapshot-recovery" title="Snapshot Recovery and Retry Eligibility in OpenSandbox">Snapshot Recovery and Retry Eligibility in OpenSandbox</a></li><li><a href="/notes/opensandbox-architecture-and-internals/" data-page="agent-infra-opensandbox" title="OpenSandbox Architecture and Internals">OpenSandbox Architecture and Internals</a></li><li><a href="/notes/localmcp-java-reflection-spring-ai/" data-page="agent-infra-localmcp" title="Building LocalMCP with Java Reflection and Spring AI">Building LocalMCP with Java Reflection and Spring AI</a></li></ul></section></nav>
+</details>
+</aside>
+<section class="pane" aria-label="Wiki content" id="content" tabindex="-1">
+<p class="eyebrow" id="context">Wiki / Agent Infra</p>
+<article id="article" aria-busy="false" data-id="dubbo-mcp-http2" data-snapshot="f96442446e4bdceaec4fbf8b23bd6a9929742b084e3d1a46b05d4957ed77dcf9"><h1 id="dubbo-finished-20-tool-calls-my-http2-client-got-zero-results">Dubbo finished 20 tool calls. My HTTP/2 client got zero results.</h1><div class="reading-info"><time datetime="2026-12-17">Dec 17, 2026</time><span>6 min read</span><span id="article-views" hidden></span></div>
+<p>Engineering diary · 17 December 2026 · <a href="https://github.com/apache/dubbo/pull/16750">Dubbo #16750</a> · <a href="https://github.com/apache/dubbo/issues/16751">Issue #16751</a></p>
+<pre><code class="language-text">COMPLETED h2-731 found-h2-731
+</code></pre>
+<p>I added that line to a little wrapper around my provider. It prints <strong>after</strong> the lookup returns. I wanted to be very sure of the tense of that verb.</p>
+<p>Here’s what curl had to say about the same order. I’ve wrapped the output here.</p>
+<pre><code class="language-text">curl: (92) Invalid HTTP
+header field was received:
+frame type: 1, stream: 1,
+name: [Content-Type],
+value: [text/event-stream]
+</code></pre>
+<p>It’s a lookup. I could run it again all afternoon. What bothered me was how reasonable “try again” would look to an agent with access to just the second log.</p>
+<h2 id="id-already-seen-this-error-once">I’d already seen this error once</h2>
+<p>While <a href="/notes/dubbo-mcp-ack/" data-page="dubbo-mcp-ack">working on the Java SDK handshake</a>, I tried to initialize an MCP session over cleartext HTTP/2. curl rejected <code>Content-Type</code> on the first reply. Node’s HTTP/2 client reported <code>NGHTTP2_PROTOCOL_ERROR</code>.</p>
+<p>That failure is inconvenient for an experiment about tool execution. No usable session ID, no tool call, nothing to count. I could fix the first header and move on, but then I’d be measuring code I’d already changed.</p>
+<p>I went back to the unmodified <a href="https://github.com/apache/dubbo/commit/c65865be42caae21e5e69d696c28853afa7e6486">3.3 checkout</a>. I sent <code>initialize</code> and <code>notifications/initialized</code> over HTTP/1.1, took the session ID and switched to HTTP/2 for <code>tools/call</code>. Same local Triple server, same endpoint, one POST. No retries. That let me reach the tool on the original code.</p>
+<p><img src="/figures/dubbo-mcp-order-760x492.svg" alt="HTTP/1.1 establishes the session. With that session, one HTTP/2 request reaches the provider. The lookup returns and curl rejects the response headers." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-mcp-order-760x492.svg" loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 1. The protocol switch is part of my test setup. A client starting on HTTP/2 alone failed earlier, at initialization.</em></p>
+<p>I saved curl’s partial output for <code>h2-731</code>. This is all of it.</p>
+<pre><code class="language-text">HTTP/2 200
+te: trailers
+cache-control: no-cache
+</code></pre>
+<p>I love that little 200. A log counting HTTP statuses could put this call in the success column. A log counting provider returns would agree. I still couldn’t tell you the value of the order from anything the client received.</p>
+<h2 id="the-second-error-was-better-than-the-first">The second error was better than the first</h2>
+<p><a href="https://github.com/apache/dubbo/blob/c65865be42caae21e5e69d696c28853afa7e6486/dubbo-plugin/dubbo-mcp/src/main/java/org/apache/dubbo/mcp/transport/DubboMcpStreamableTransportProvider.java#L422-L433">The transport provider</a> sets a handful of headers before streaming a JSON-RPC result. I lowercased the names. Node initialized. Then I asked it for the tool list.</p>
+<p>Another protocol error. curl was more talkative.</p>
+<pre><code class="language-text">name: [connection],
+value: [keep-alive]
+</code></pre>
+<p>That was a good failure. It told me precisely what my first edit had bought me. The initial reply used <code>Content-Type</code>. The streaming branch added <code>Connection</code> as well. I’d spelled a forbidden header correctly.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc9113.html#section-8.2.1">RFC 9113 §8.2.1</a> requires lowercase field names. <a href="https://www.rfc-editor.org/rfc/rfc9113.html#section-8.2.2">Section 8.2.2</a> forbids connection-specific fields including <code>Connection</code>. Dubbo’s HTTP/1.1 codec already handles keep-alive. I removed that line in the MCP provider, used Dubbo’s lowercase constants for content type and cache control, and lowercased the CORS field. I left the tool alone.</p>
+<p><img src="/figures/dubbo-mcp-delivery-760x452.svg" alt="The baseline and lowercase-only versions deliver none of the twenty completed lookups. With Connection removed as well, all twenty matching results arrive." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-mcp-delivery-760x452.svg" loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 2. Each row is a separate set of twenty calls. In each run I used the same ten order IDs on JDK 17 and again on JDK 21. The dots count results I could match to their requests.</em></p>
+<h2 id="what-i-counted-as-a-result">What I counted as a result</h2>
+<p>I sent <code>h2-731</code> through <code>h2-740</code> once each per JVM. For every order ID I checked the provider entry and the value returned by the lookup. On the client I read the SSE data, matched the JSON-RPC ID and checked the returned text against that order. For the first call, those are three different values.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>What I looked up</th>
+<th>What I recorded</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Business argument</td>
+<td><code>order_id = h2-731</code></td>
+</tr>
+<tr>
+<td>JSON-RPC request and response ID</td>
+<td><code>2</code></td>
+</tr>
+<tr>
+<td>Text expected from the provider</td>
+<td><code>found-h2-731</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>With <a href="https://github.com/apache/dubbo/pull/16750/files">the header patch</a>, curl exited cleanly. I could account for every order on both JDKs. Node also made it through initialization, discovery and a call on HTTP/2. Over HTTP/1.1 the stream still carried <code>keep-alive</code>, <code>no-cache</code> and the CORS header.</p>
+<p>Then I read the rest of the first result.</p>
+<pre><code class="language-json">{
+  "content": [{
+    "type": "text",
+    "text": "found-h2-731"
+  }],
+  "isError": true
+}
+</code></pre>
+<p>There are days when a boolean feels quite personal.</p>
+<h2 id="i-borrowed-another-contributors-fix-for-one-experiment">I borrowed another contributor’s fix for one experiment</h2>
+<p><a href="https://github.com/apache/dubbo/pull/16723">#16723</a> corrects an inverted flag in the generic tool adapter. I wanted to know exactly how much of my result it explained. I ran ten more lookups per configuration on JDK 17 with that change applied locally.</p>
+<p>With the flag corrected and the original headers, the provider completed ten calls. curl received zero results. With both changes, ten arrived and all ten carried <code>isError=false</code>. I kept the flag change out of my PR.</p>
+<p><img src="/figures/dubbo-mcp-flag-760x430.svg" alt="The HTTP/2 transport determines whether a result arrives. Once it arrives, the generic adapter determines whether the result says the tool failed." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-mcp-flag-760x430.svg" loading="lazy" referrerpolicy="no-referrer"></p>
+<p><em>Figure 3. These are the JDK 17 runs only. The rows using the original adapter reuse the JDK 17 measurements from Figure 2. A missing payload gives me no flag to inspect.</em></p>
+<p>That distinction matters to the title of this note. “Twenty delivered” is a statement about the bytes and their contents. A client that respects <code>isError</code> still has a reason to report a failure with my patch alone.</p>
+<h2 id="what-went-into-the-pr">What went into the PR</h2>
+<p>Three new tests exercise the MCP SDK against Dubbo’s transport. They cover the session headers, the tool list and a counting tool that returns <code>call-1</code>. For that last case I check the call count and the generated result before checking the headers. If the headers regress, I want to know the tool already ran. curl and Node were separate local checks against a running Triple server.</p>
+<p>On each of JDK 17 and 21, the original code passed 89 of 92 tests. The lowercase experiment on JDK 17 passed 90. Initialization had recovered. The two streaming tests still failed. <a href="https://github.com/teavamc/incubator-dubbo/commit/c3df2012ce3c4225a7dc30491460b37f8ea7c60d">c3df201</a> passed all 92 on each JDK.</p>
+<p>I also tried this with my <a href="https://github.com/apache/dubbo/pull/16748">earlier acknowledgement patch</a>. The client got its empty 202 and the tool result, but one of my own tests insisted on the literal spelling <code>Content-Type</code>. Making that check case-insensitive locally brought the combined suite from 95 to 96 passes out of 96. I still want the HTTP/2 tests to insist on lowercase. The earlier test only needs to know that a normal request keeps streaming.</p>
+<h2 id="what-id-let-the-agent-do-next">What I’d let the agent do next</h2>
+<p>In <a href="/notes/localmcp-java-reflection-spring-ai/" data-page="agent-infra-localmcp">LocalMCP</a> I liked how little code it took to turn a method into a tool. I still do. What I can’t get from a method signature is permission to repeat the business operation.</p>
+<p>For this lookup I’d let the loop retry. For a write I’d first want a way to ask the service what happened to the original operation. If the service supports an idempotency key, I’d keep that key across attempts. If it offers neither a status lookup nor a safe replay contract, I’d leave the outcome unknown and ask for a decision. Reusing the JSON-RPC ID <code>2</code> on its own buys me no such guarantee.</p>
+<p>I didn’t issue a write or see a duplicate in this experiment. I had the luxury of reading both logs. If I gave the agent only curl’s output and asked how many times my provider ran, I’d want it to say “I don’t know.” That answer would have been more useful to me than a confident zero.</p>
+</article>
+<p id="status" class="visually-hidden" role="status"></p>
+</section>
+</main>
+</body>
+</html>
