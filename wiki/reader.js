@@ -127,7 +127,12 @@
       out.append(group);
     }
     if (root === 'Home' && routes.size < 2) throw new Error('Wiki index not found');
+    // The site can publish notes ahead of the Wiki. Keep its rendered
+    // navigation and index pages together until the Wiki lists them all.
+    if (snapshot && !selected && root === 'Research-Notes' &&
+        [...staticLinks.keys()].some(key => !routes.has(key))) return false;
     index.replaceChildren(out);
+    return true;
   }
   function decorate(fragment, id) {
     const ids = new Map();
@@ -232,7 +237,7 @@
     try {
       if (!engine) throw new Error('Markdown renderer unavailable');
       homeMarkdown = await markdown('Home');
-      buildIndex(parsed(homeMarkdown));
+      if (!buildIndex(parsed(homeMarkdown))) return;
       await show(selected || article.dataset.id || 'Home');
     } catch {
       if (!snapshot || selected) showFallback(selected || 'Home');
