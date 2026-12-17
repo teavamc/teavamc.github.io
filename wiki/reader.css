@@ -179,8 +179,8 @@ article h1:has(+ .reading-info){margin-bottom:.75rem}
 }
 article :is(h1,h2,h3,h4,h5,h6) code {
   font-family: "Geist Mono", ui-monospace, monospace;
-  font-weight: 500;
-  font-size: .9em;
+  font-weight: 650;
+  font-size: .95em;
   letter-spacing: normal;
   background: none;
   padding: 0;
