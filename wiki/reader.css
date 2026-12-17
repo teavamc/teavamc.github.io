@@ -170,3 +170,19 @@ article h1:has(+ .reading-info){margin-bottom:.75rem}
 .share-links strong,.share-links output{color:var(--muted)}
 .share-links output:empty{display:none}
 .share-links input{width:100%}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/fonts/geist-mono.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+article :is(h1,h2,h3,h4,h5,h6) code {
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-weight: 500;
+  font-size: .9em;
+  letter-spacing: normal;
+  background: none;
+  padding: 0;
+  overflow-wrap: anywhere;
+}

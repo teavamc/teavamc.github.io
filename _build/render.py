@@ -157,7 +157,7 @@ def serve(req):
         elif name in ('wiki/outline.js', 'wiki/search.js'):
             # Apply interactive enhancements only in the visitor's browser.
             req.fulfill(body='', content_type='application/javascript')
-        elif name in ('wiki/reader.js','wiki/markdown-it.min.js','index.html','wiki/reader.css','fonts/type.css','fonts/space-grotesk.woff2','fonts/dm-sans.woff2'):
+        elif name in ('wiki/reader.js','wiki/markdown-it.min.js','index.html','wiki/reader.css','fonts/type.css','fonts/space-grotesk.woff2','fonts/dm-sans.woff2','fonts/geist-mono.woff2'):
             req.fulfill(path=ROOT/name)
         else:
             req.abort()

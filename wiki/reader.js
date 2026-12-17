@@ -134,6 +134,26 @@
     index.replaceChildren(out);
     return true;
   }
+  // Wiki titles often contain bare method names. Keep the text and anchor intact.
+  function formatCalls(heading) {
+    const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      if (!node.parentElement.closest('code') && node.data.includes('()')) nodes.push(node);
+    }
+    for (const node of nodes) {
+      const parts = node.data.split(/(\b[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*\(\))/g);
+      if (parts.length === 1) continue;
+      node.replaceWith(...parts.map((part, index) => {
+        if (index % 2 === 0) return part;
+        const code = document.createElement('code');
+        code.textContent = part;
+        return code;
+      }));
+    }
+  }
+
   function decorate(fragment, id) {
     const ids = new Map();
     for (const heading of fragment.querySelectorAll('h1,h2,h3,h4,h5,h6')) {
@@ -141,6 +161,7 @@
       const n = ids.get(base) || 0;
       heading.id = n ? base + '-' + n : base;
       ids.set(base, n + 1);
+      formatCalls(heading);
     }
     for (const link of fragment.querySelectorAll('a[href]')) {
       const href = link.getAttribute('href');
