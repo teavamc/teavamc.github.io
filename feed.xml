@@ -12,7 +12,7 @@
       <guid>https://teavamc.github.io/notes/multica-six-buffers/</guid>
       <description>I got an MCP lookup down to six buffer accesses and the request still took 100 ms. A diary of four Multica patches and one very persistent dropdown.</description>
       <category>Agent Infra</category>
-      <pubDate>Thu, 17 Dec 2026 17:35:41 +0800</pubDate>
+      <pubDate>Thu, 17 Dec 2026 17:40:26 +0800</pubDate>
     </item>
     <item>
       <title>One MCP comment lookup touched 11,368 buffers</title>
@@ -20,7 +20,7 @@
       <guid>https://teavamc.github.io/contributions/multica-pr-13000/</guid>
       <description>I followed a comment back to its MCP call. PostgreSQL had to look through the workspace history to find a single matching row.</description>
       <category>Multica #13000</category>
-      <pubDate>Thu, 17 Dec 2026 17:35:41 +0800</pubDate>
+      <pubDate>Thu, 17 Dec 2026 17:40:26 +0800</pubDate>
     </item>
     <item>
       <title>Loading 50 older MCP calls rebuilt the client dropdown</title>
@@ -28,7 +28,7 @@
       <guid>https://teavamc.github.io/contributions/multica-pr-12998/</guid>
       <description>The second page was getting slower even though the dropdown still had the same five choices.</description>
       <category>Multica #12998</category>
-      <pubDate>Thu, 17 Dec 2026 17:35:41 +0800</pubDate>
+      <pubDate>Thu, 17 Dec 2026 17:40:26 +0800</pubDate>
     </item>
     <item>
       <title>A null webhook field cost 49 MiB per run-list request</title>
@@ -36,7 +36,7 @@
       <guid>https://teavamc.github.io/contributions/multica-pr-12997/</guid>
       <description>The run list returned trigger_payload: null. I could still make it slower by sending a larger webhook body.</description>
       <category>Multica #12997</category>
-      <pubDate>Thu, 17 Dec 2026 17:35:41 +0800</pubDate>
+      <pubDate>Thu, 17 Dec 2026 17:40:26 +0800</pubDate>
     </item>
     <item>
       <title>Fifty latest statuses took 250,000 run reads</title>
@@ -44,7 +44,7 @@
       <guid>https://teavamc.github.io/contributions/multica-pr-12994/</guid>
       <description>I left the Autopilot list at 50 entries and grew only their run histories. The list got slower even though every entry still needed just one status.</description>
       <category>Multica #12994</category>
-      <pubDate>Thu, 17 Dec 2026 17:35:41 +0800</pubDate>
+      <pubDate>Thu, 17 Dec 2026 17:40:26 +0800</pubDate>
     </item>
     <item>
       <title>An idle scheduler made 5,003 SQL calls in one tick</title>
@@ -52,7 +52,7 @@
       <guid>https://teavamc.github.io/contributions/multica-pr-12988/</guid>
       <description>I scheduled every trigger in the future. The scheduler still made a database call for each one.</description>
       <category>Multica #12988</category>
-      <pubDate>Thu, 17 Dec 2026 17:35:41 +0800</pubDate>
+      <pubDate>Thu, 17 Dec 2026 17:40:26 +0800</pubDate>
     </item>
     <item>
       <title>A five-minute lease expired before the worker claimed the job</title>
@@ -60,7 +60,7 @@
       <guid>https://teavamc.github.io/contributions/multica-pr-12987/</guid>
       <description>I got two handlers to start the same scheduled run. With one attempt allowed, I also saw a successful handler leave a failed execution record.</description>
       <category>Multica #12987</category>
-      <pubDate>Thu, 17 Dec 2026 17:35:41 +0800</pubDate>
+      <pubDate>Thu, 17 Dec 2026 17:40:26 +0800</pubDate>
     </item>
     <item>
       <title>Two order IDs reached Dubbo but disappeared from the MCP reply</title>
