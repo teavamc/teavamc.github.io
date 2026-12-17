@@ -1,4 +1,7 @@
 {
+  "multica-timeline": "I traced a 55,602-byte response through PostgreSQL and Go, caught a field my first patch missed and measured the extra cost when run output was empty.",
+  "multica-cursor-and-unread": "I counted the rows PostgreSQL discarded across 200 pages of chat history, then checked why 100 manual unread markers triggered 100 comment scans.",
+  "multica": "I trace the work behind Multica issue timelines, agent claims, comment threads, search sync and chat history on PostgreSQL.",
   "dubbo-mcp-ack": "I got the Java client working with an empty 200, then watched it time out with a 202. Four local runs trace the second POST inside initialize().",
   "dubbo-mcp-http2": "I followed order h2-731 from a completed lookup to curl error 92. Two JDKs and a second patch separate a missing reply from a misleading isError flag.",
   "opensandbox-redis-cancellation": "I paused a Redis reply in three OpenSandbox cleanup paths. The idle count looked right every time, even when Python never attempted a delete.",

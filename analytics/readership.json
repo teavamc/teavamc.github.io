@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-17 01:07 UTC",
+  "asOf": "2026-12-17 07:12 UTC",
   "periods": {
     "7": {
       "views": 4,
@@ -71,6 +71,8 @@
     "/notes/dubbo-agent-tools/": 0,
     "/notes/dubbo-earthchen-diary/": 0,
     "/notes/dubbo-exporter-lifetime/": 0,
+    "/notes/dubbo-mcp-ack/": 0,
+    "/notes/dubbo-mcp-http2/": 0,
     "/notes/dubbo-xds-fixture/": 0,
     "/notes/dubbo-xds-line-141/": 0,
     "/notes/hermes-lesson-probe-writeback/": 0,
@@ -78,6 +80,8 @@
     "/notes/hermes-skill-evidence/": 0,
     "/notes/hermes-skill-visibility/": 0,
     "/notes/localmcp-java-reflection-spring-ai/": 0,
+    "/notes/multica-cursor-and-unread/": 0,
+    "/notes/multica-timeline/": 0,
     "/notes/opensandbox-architecture-and-internals/": 0,
     "/notes/opensandbox-redis-cancellation/": 0,
     "/notes/opensandbox-snapshot-recovery/": 0

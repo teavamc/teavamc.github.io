@@ -41,6 +41,14 @@ STYLE_VERSION = hashlib.sha256((ROOT / 'wiki/reader.css').read_bytes()).hexdiges
 READER = Template((ROOT / '_build/reader.html').read_text())
 
 
+# These diaries appeared on Pages before their Markdown reached Wiki master.
+FIRST_PUBLISHED = {
+    'dubbo-mcp-ack': '2026-12-17T14:52:52+08:00',
+    'dubbo-mcp-http2': '2026-12-17T14:52:52+08:00',
+    'opensandbox-redis-cancellation': '2026-12-17T09:05:35+08:00',
+}
+
+
 def git(*args):
     return subprocess.check_output(['git', '-C', WIKI, *args], text=True).strip()
 
@@ -203,7 +211,7 @@ def pages(page, section, root, logo):
             search_entries.append(dict(section=section, url=path, title=result['title'], project=label,
                                        text=' '.join(result['text'].split())))
             history = git('log','--format=%cI','--',source_id+'.md').splitlines()
-            dates = history[-1],history[0]
+            dates = FIRST_PUBLISHED.get(source_id, history[-1]), history[0]
         desc = DESC.get(source_id) or (result['intro'] or result['title'])[:160]
         if dates:
             published = datetime.fromisoformat(dates[0]).date()

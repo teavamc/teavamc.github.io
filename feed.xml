@@ -7,6 +7,22 @@
     <description>Agent infrastructure research and open source contributions.</description>
     <language>en</language>
     <item>
+      <title>Why PostgreSQL filtered 995,000 rows to read 10,000 Multica messages</title>
+      <link>https://teavamc.github.io/notes/multica-cursor-and-unread/</link>
+      <guid>https://teavamc.github.io/notes/multica-cursor-and-unread/</guid>
+      <description>I counted the rows PostgreSQL discarded across 200 pages of chat history, then checked why 100 manual unread markers triggered 100 comment scans.</description>
+      <category>Agent Infra</category>
+      <pubDate>Thu, 17 Dec 2026 14:54:49 +0800</pubDate>
+    </item>
+    <item>
+      <title>Why a 55,602-byte Multica timeline allocated 15 MB</title>
+      <link>https://teavamc.github.io/notes/multica-timeline/</link>
+      <guid>https://teavamc.github.io/notes/multica-timeline/</guid>
+      <description>I traced a 55,602-byte response through PostgreSQL and Go, caught a field my first patch missed and measured the extra cost when run output was empty.</description>
+      <category>Agent Infra</category>
+      <pubDate>Thu, 17 Dec 2026 14:54:49 +0800</pubDate>
+    </item>
+    <item>
       <title>How a 43-byte Dubbo reply broke initialize() in the MCP Java SDK</title>
       <link>https://teavamc.github.io/notes/dubbo-mcp-ack/</link>
       <guid>https://teavamc.github.io/notes/dubbo-mcp-ack/</guid>
