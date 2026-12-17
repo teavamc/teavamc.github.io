@@ -1,4 +1,5 @@
 {
+  "opensandbox-redis-cancellation": "I paused a Redis reply in three OpenSandbox cleanup paths. The idle count looked right every time, even when Python never attempted a delete.",
   "Home": "My open source contributions to Apache Dubbo, Hermes, Spring AI, OpenSandbox and DeerFlow, with patches, reproductions and regression tests.",
   "Research-Notes": "Source code walkthroughs and experiments on distributed systems and AI agent infrastructure, from Dubbo exporter lifetimes to DeerFlow goal recovery.",
   "distributed-systems": "Notes on concurrent access, resource ownership and partial failures in distributed systems.",

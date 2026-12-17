@@ -7,6 +7,14 @@
     <description>Agent infrastructure research and open source contributions.</description>
     <language>en</language>
     <item>
+      <title>Redis had already removed the sandbox ID. My Python code was still waiting.</title>
+      <link>https://teavamc.github.io/notes/opensandbox-redis-cancellation/</link>
+      <guid>https://teavamc.github.io/notes/opensandbox-redis-cancellation/</guid>
+      <description>I paused a Redis reply in three OpenSandbox cleanup paths. The idle count looked right every time, even when Python never attempted a delete.</description>
+      <category>Agent Infra</category>
+      <pubDate>Thu, 17 Dec 2026 09:05:35 +0800</pubDate>
+    </item>
+    <item>
       <title>Five Dubbo approvals in seventeen seconds, and two releases I nearly skipped</title>
       <link>https://teavamc.github.io/notes/dubbo-earthchen-diary/</link>
       <guid>https://teavamc.github.io/notes/dubbo-earthchen-diary/</guid>
