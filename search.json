@@ -141,6 +141,27 @@
   },
   {
     "section": "contributions",
+    "url": "/contributions/dubbo-pr-16750/",
+    "title": "Twenty completed tool calls lost their HTTP/2 replies",
+    "project": "Apache Dubbo #16750",
+    "text": "Twenty completed tool calls lost their HTTP/2 replies My provider completed every lookup. The client received none of the results. A retry could have repeated a write. Before the fix Figure 1. The provider completed each ID once even though curl rejected the response. How I reproduced it I opened the session over HTTP/1.1 and sent one h2c POST per unique ID with retries off. On JDK 17 and 21 I compared provider completions with curl 8.14.1 payloads, ten calls per JDK. Root cause curl exited with error 92 on an uppercase response field. Lowercasing the names exposed a second rejection. HTTP/2 also forbids the connection-specific connection field. After the fix I lowercased the initialization and SSE response headers and left keep-alive handling to the HTTP/1.1 codec. The intermediate lowercase-only patch still delivered zero results. Figure 2. Removing both header violations restored delivery at the same call count. Verification and limits The MCP suite went from 89 to 92 passing tests per JDK. Node received initialization, listing and call responses. HTTP/1.1 retained keep-alive. I counted payloads independently of the inverted error flag. Review the patch · Revision c3df201 · Read the investigation"
+  },
+  {
+    "section": "contributions",
+    "url": "/contributions/dubbo-pr-16748/",
+    "title": "A 43-byte acknowledgement blocked Java MCP initialization",
+    "project": "Apache Dubbo #16748",
+    "text": "A 43-byte acknowledgement blocked Java MCP initialization I could call the provider over RPC, but the Java SDK stopped inside initialize() before it could list a tool. Before the fix Figure 1. An accepted notification sent an event the client could not parse. How I reproduced it I ran SDK 0.11.2 with the default client and with openConnectionOnStartup(false) on JDK 17 and 21. I captured the second POST, which carries notifications/initialized. Root cause The provider selected 202 and then wrote an event. Triple returned HTTP 200 with a 43-byte SSE body. The SDK tried to parse the acceptance message as JSON-RPC. After the fix I returned an empty 202 through Triple’s HttpResult and cleared the event-stream content type. Leaving that header on an empty response caused the client to wait until timeout. Figure 2. All four clients listed both tools and received found-42. Verification and limits Both JDKs went from 91 to 93 passing MCP tests. I checked notification responses over HTTP/1.1 and HTTP/2, establishing the session over HTTP/1.1 to isolate the header issue. Review the patch · Revision c38038b · Read the investigation"
+  },
+  {
+    "section": "contributions",
+    "url": "/contributions/dubbo-pr-16747/",
+    "title": "Adding a second Dubbo tool hid an inherited lookup",
+    "project": "Apache Dubbo #16747",
+    "text": "Adding a second Dubbo tool hid an inherited lookup I could still look up order 42 through Dubbo RPC. An MCP client lost the same lookup as soon as I added a counting method. Before the fix Figure 1. The provider remained reachable through RPC after discovery lost the lookup. How I reproduced it I exported a child interface with an inherited lookup annotated as get_order. I compared the tool list and provider call count before and after declaring count_orders on the child. Root cause OpenAPI had exposed the lookup under its method name. Registering the declared tool disabled that fallback. The registry only inspected methods declared on the child, so both lookup names disappeared. After the fix I kept declared tools first and passed explicitly annotated inherited methods through the existing filter. When no declared tool registers, OpenAPI can still supply its aliases. Figure 2. The inherited MCP tool reached the provider once for the same ID. Verification and limits A blanket switch to getMethods() exposed an unannotated helper and passed only 92 of 94 tests on JDK 17. The selective patch took both JDK 17 and 21 from 91 to 94 passing tests. My 16 HTTP scenarios ran before and after in 32 fresh JVMs. I checked payloads separately from the error flag. Review the patch · Revision d9d617b"
+  },
+  {
+    "section": "contributions",
     "url": "/contributions/dubbo-pr-16735/",
     "title": "Why the xDS retry fixture timed out before its first update",
     "project": "Apache Dubbo #16735",
@@ -271,6 +292,62 @@
     "title": "A winning skill left the next probe without an anchor",
     "project": "Hermes Agent Self-Evolution #354",
     "text": "A winning skill left the next probe without an anchor The optimizer passed all twelve lesson probes and installed the winning skill. The next run failed before its first model call. I could trigger the failure even with --dry-run. Before the fix Figure 1. The score belongs to the current evaluation. Checking each anchor against the candidate protects the next evaluation. How I reproduced it I used the release helper fixture. I reworded the exit-code lesson while preserving the phrase the response check expected. The answer still passed, but the original anchor no longer identified a paragraph in the saved file. Copying the lesson into a second paragraph produced the opposite problem, two matches. Root cause The evaluation uses probes loaded before the edit. The next run has to locate the paragraph to remove in the newly installed text. A passing answer says nothing about whether that paragraph can still be selected unambiguously. After the fix Before automatic writeback I check each loaded anchor against the winning candidate. Zero matches and multiple matches both block installation. The command exits 3 with apply_blocked and records the affected lesson IDs under invalid_probe_anchors in metrics.json. The candidate, diff and holdout scores remain available. Verification and limits The offline regression scripts a holdout win and exercises the real probe gate, installation and a second dry run with the extractive responder. Both invalid edits failed on main. A compatible edit can still install. Evaluation without --apply still reports the gain. All 377 tests in tests/skills and tests/core passed locally. I left anchor migration to a reviewer because changing the paragraph changes the experiment. Review the patch · Revision 2d8dbf04 Related research · How a winning Hermes skill broke the next evaluation"
+  },
+  {
+    "section": "contributions",
+    "url": "/contributions/multica-pr-12977/",
+    "title": "Manual unread markers scanned 50,000 comments for empty links",
+    "project": "Multica #12977",
+    "text": "Manual unread markers scanned 50,000 comments for empty links The sidebar returned 100 unread issues with empty comment links. I found 100 comment scans behind those empty links. Before the fix Figure 1. The lookup filtered 50,000 comments and returned no links. How I reproduced it I marked 100 issues unread manually, each with 500 comments. On PostgreSQL 17 I ran EXPLAIN ANALYZE for ListIssueUnread seven times against the baseline and the patch. Root cause A manual marker has no task ID. No comment could match, yet the lateral lookup searched the comments for each issue. After the fix I put u.task_id IS NOT NULL inside the lateral lookup. The outer left join keeps each manual marker even when the lookup skips its scan. Figure 2. Every unread row remained visible with the same empty link. Verification and limits The rows matched and 83 focused tests passed. Failed runs without comments and runs with recent or older matches still executed the lookup. The regression counts actual scan loops, so a correct empty link alone cannot satisfy it. Review the patch · Revision 029c6ff · Read the investigation"
+  },
+  {
+    "section": "contributions",
+    "url": "/contributions/multica-pr-12976/",
+    "title": "Reading 10,000 messages discarded 995,000 rows",
+    "project": "Multica #12976",
+    "text": "Reading 10,000 messages discarded 995,000 rows By the last page of chat I was paying to skip 9,950 messages I had already read. Before the fix Figure 1. The generic plan repeatedly discarded the leading pages. How I reproduced it I seeded timestamp ties in one 10,000-message session alongside 100,000 other messages. On PostgreSQL 17 I warmed each prepared query six times in auto mode and verified the generic plan. I summed SQL execution times over each of three traversals. Root cause The optional cursor check survived planning. Each page started at the newest row, removing 0, 50, 100 and eventually 9,950 rows. Across 200 pages that arithmetic series sums to 995,000. After the fix I used a timestamp bound of infinity for the first page so the existing index could use the timestamp and ID comparison throughout the traversal. Figure 2. Seeking to the boundary removed most of the repeated filtering. Verification and limits Every ID matched the reference order. Across 100 channel pages the filtered count also fell from 494,872 to 169. The 73 focused chat tests passed. The reported medians measure SQL execution under the verified generic plans. Review the patch · Revision 7f68d7a · Read the investigation"
+  },
+  {
+    "section": "contributions",
+    "url": "/contributions/multica-pr-12975/",
+    "title": "A 55,602-byte timeline allocated 15.47 MB in Go",
+    "project": "Multica #12975",
+    "text": "A 55,602-byte timeline allocated 15.47 MB in Go I could double the output of every run without changing a byte of the timeline. Go still paid to decode it. Before the fix Figure 1. Full output crossed the database boundary before the handler discarded it. How I reproduced it I held the inline reply constant across 100 completed runs on PostgreSQL 17. I compared seven paired handler calls against 40a2a40, varying output from empty to 128 KiB per run. Root cause The handler loaded full results and handoff notes before stripping them for display. A response-only assertion could pass with the full output still reaching Go. After the fix I selected string comments in PostgreSQL for timeline reads and omitted handoff notes. Comparing against full history caught fields my first mapping dropped, including runtime ID and retry counts. Figure 2. The timeline stayed byte-identical while full history retained the output. Verification and limits I checked raw database rows and the final entries. All 145 focused tests passed. With empty output the median rose from 2.75 to 3.99 ms. The timings came from a local harness and do not predict production latency. Review the patch · Revision ba05dfa · Read the investigation"
+  },
+  {
+    "section": "contributions",
+    "url": "/contributions/multica-pr-12968/",
+    "title": "A batch preview walked the same parent path 100 times",
+    "project": "Multica #12968",
+    "text": "A batch preview walked the same parent path 100 times Closed without merge. I measured a faster preview, but the maintainers chose to keep ancestor validation shared with #11117. Before the fix Figure 1. Each child paid for the same path during preview. How I reproduced it I previewed moving 100 issues under one parent ten levels deep on PostgreSQL 17 against 2f2a8fe. I counted parent queries separately from child reads and timed seven handler runs. Root cause Every child reloaded the parent and walked the same ten rows. The depth cap also let a cycle at depth twelve escape the check. After the fix My proposal read ancestor IDs with a recursive union that stops on repeated links. It shared that path only for preview. Ten live moves at depth five still read ten fresh paths, down from 60 parent queries. Figure 2. The preview shared one read. Live moves kept independent checks. Verification and limits I checked deep cycles, existing loops, hidden and foreign parents, duplicates, self-parenting and clearing the parent. The competing change also addressed concurrent moves with locking. The baseline preview already finished in under 100 ms, and the maintainers declined the extra preview-only path. These measurements describe my branch. Review the patch · Revision 6f6377f"
+  },
+  {
+    "section": "contributions",
+    "url": "/contributions/multica-pr-12967/",
+    "title": "Preparing 100 replies for an agent took 300 queries",
+    "project": "Multica #12967",
+    "text": "Preparing 100 replies for an agent took 300 queries I counted 300 queries before the agent could start on one thread. Even replies that missed the delivery budget incurred preparation work. Before the fix Figure 1. All 100 small replies fit the delivery budget. How I reproduced it I loaded 100 replies by one member on PostgreSQL 17 against 2f2a8fe. I timed loading and selection over seven runs, then increased each reply from 128 bytes to 32 KiB. Root cause Each reply separately loaded the comment, resolved its thread and reloaded the author. The same member and root appeared throughout the batch. After the fix I fetched the planned comments, thread IDs and author names in one workspace-scoped query. PostgreSQL still resolves the roots. A failed read writes no receipt. Figure 2. The same 100 replies reached the agent after a single read. Verification and limits Both versions delivered 100 small replies and 15 large ones including the trigger. The review exposed a batch retry problem. Requeueing cleared first_dispatched_at, restarting the ten-minute window. The team kept failed claims dispatched for stale reclaim. The revised test checks that expired work cannot redeliver without running a global sweep against a shared database. Review the patch · Revision aee3c48"
+  },
+  {
+    "section": "contributions",
+    "url": "/contributions/multica-pr-12964/",
+    "title": "A 51-thread page kept fetching 2,000 summaries",
+    "project": "Multica #12964",
+    "text": "A 51-thread page kept fetching 2,000 summaries I needed 27 pages to read 2,030 threads. The internal comments API sent 52,030 summaries along the way. Before the fix Figure 1. Each replay rebuilt the position of the previous byte cut. How I reproduced it I counted internal responses in TestPublicMCPGetIssuePagesLongDiscussion on PostgreSQL 17. I compared three paired runs against 2f2a8fe and repeated the route with four roots per millisecond. Root cause Only 51 roots fit the first result. The next 25 pages fetched the same 2,000 roots to rediscover the boundary. The displayed timestamp also lost the precision needed to seek directly. After the fix I requested up to 128 roots and resumed from the oldest summary that actually fit. Its exact timestamp and ID carry the boundary through a byte cut. Figure 2. A seek key bounded rereads while preserving the page count. Verification and limits Both versions returned all threads in order within the 60,000-byte result budget. Tests cover ties, old cursors, 150 pins and 70 replies. The bytes counted here traveled inside the service. Reply and Markdown limits stayed in place. Review the patch · Revision d5d5793"
+  },
+  {
+    "section": "contributions",
+    "url": "/contributions/multica-pr-12962/",
+    "title": "One private project triggered 500 search sync lookups",
+    "project": "Multica #12962",
+    "text": "One private project triggered 500 search sync lookups An unrelated private project could slow a sync page even when I could read every comment on it. The request held one of 16 catch-up slots while it waited. Before the fix Figure 1. The caller with access to every project made zero reads. How I reproduced it I replayed 500 visible comments through POST /api/search-index/changes on PostgreSQL 17.12. I varied the number of distinct issues from one to 500 and counted project reads. Root cause When the caller lacked access to any project, the server resolved the project separately for each issue before checking visibility. After the fix I batched the distinct IDs with ListIssueProjectIDs and kept the visibility check. An empty comment set or full project access still skips the read. Figure 2. The full-access control still made zero reads. Verification and limits The regression went from three reads to one and checked live and deleted IDs, a projectless issue, an empty page and a failed lookup. All 94 selected tests passed. Seven-run medians include decoding. For one issue the time increased from 6.69 to 7.12 ms. Review the patch · Revision 4f63101"
+  },
+  {
+    "section": "contributions",
+    "url": "/contributions/multica-pr-12961/",
+    "title": "Older replies slowed down the newest page of a thread",
+    "project": "Multica #12961",
+    "text": "Older replies slowed down the newest page of a thread I made the latest 20 replies slower to read by enlarging only the 978 older replies outside the SQL result. Before the fix Figure 1. The newest page paid for hashing bodies that would never reach it. How I reproduced it On PostgreSQL 17.12 I held the root, 20 replies and one lookahead row fixed in a 1,000-comment thread alongside 80,000 unrelated comments. I alternated query order over 11 warm runs per version. Root cause The recursive UNION hashed complete rows to remove duplicates before pagination. Each reply has one parent and the walk starts at one root, so a descendant has only one path into this result. After the fix I changed the recursive expansion to UNION ALL. The query still visits each descendant. It saves the cost of hashing the body at each step. Figure 2. The result stayed identical while duplicate elimination disappeared. Verification and limits All 22 rows matched field for field. With 64-byte older replies the medians were 2.26 and 1.97 ms. I also checked tied timestamps across branches, 67 handler tests, 32 public MCP tests and the long-discussion route. These timings cover SQL only. Review the patch · Revision 971680c"
   },
   {
     "section": "contributions",

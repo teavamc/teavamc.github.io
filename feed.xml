@@ -7,6 +7,94 @@
     <description>Agent infrastructure research and open source contributions.</description>
     <language>en</language>
     <item>
+      <title>Twenty completed tool calls lost their HTTP/2 replies</title>
+      <link>https://teavamc.github.io/contributions/dubbo-pr-16750/</link>
+      <guid>https://teavamc.github.io/contributions/dubbo-pr-16750/</guid>
+      <description>My provider completed every lookup. The client received none of the results. A retry could have repeated a write.</description>
+      <category>Apache Dubbo #16750</category>
+      <pubDate>Thu, 17 Dec 2026 15:14:43 +0800</pubDate>
+    </item>
+    <item>
+      <title>A 43-byte acknowledgement blocked Java MCP initialization</title>
+      <link>https://teavamc.github.io/contributions/dubbo-pr-16748/</link>
+      <guid>https://teavamc.github.io/contributions/dubbo-pr-16748/</guid>
+      <description>I could call the provider over RPC, but the Java SDK stopped inside initialize() before it could list a tool.</description>
+      <category>Apache Dubbo #16748</category>
+      <pubDate>Thu, 17 Dec 2026 15:14:43 +0800</pubDate>
+    </item>
+    <item>
+      <title>Adding a second Dubbo tool hid an inherited lookup</title>
+      <link>https://teavamc.github.io/contributions/dubbo-pr-16747/</link>
+      <guid>https://teavamc.github.io/contributions/dubbo-pr-16747/</guid>
+      <description>I could still look up order 42 through Dubbo RPC. An MCP client lost the same lookup as soon as I added a counting method.</description>
+      <category>Apache Dubbo #16747</category>
+      <pubDate>Thu, 17 Dec 2026 15:14:43 +0800</pubDate>
+    </item>
+    <item>
+      <title>Manual unread markers scanned 50,000 comments for empty links</title>
+      <link>https://teavamc.github.io/contributions/multica-pr-12977/</link>
+      <guid>https://teavamc.github.io/contributions/multica-pr-12977/</guid>
+      <description>The sidebar returned 100 unread issues with empty comment links. I found 100 comment scans behind those empty links.</description>
+      <category>Multica #12977</category>
+      <pubDate>Thu, 17 Dec 2026 15:14:43 +0800</pubDate>
+    </item>
+    <item>
+      <title>Reading 10,000 messages discarded 995,000 rows</title>
+      <link>https://teavamc.github.io/contributions/multica-pr-12976/</link>
+      <guid>https://teavamc.github.io/contributions/multica-pr-12976/</guid>
+      <description>By the last page of chat I was paying to skip 9,950 messages I had already read.</description>
+      <category>Multica #12976</category>
+      <pubDate>Thu, 17 Dec 2026 15:14:43 +0800</pubDate>
+    </item>
+    <item>
+      <title>A 55,602-byte timeline allocated 15.47 MB in Go</title>
+      <link>https://teavamc.github.io/contributions/multica-pr-12975/</link>
+      <guid>https://teavamc.github.io/contributions/multica-pr-12975/</guid>
+      <description>I could double the output of every run without changing a byte of the timeline. Go still paid to decode it.</description>
+      <category>Multica #12975</category>
+      <pubDate>Thu, 17 Dec 2026 15:14:43 +0800</pubDate>
+    </item>
+    <item>
+      <title>A batch preview walked the same parent path 100 times</title>
+      <link>https://teavamc.github.io/contributions/multica-pr-12968/</link>
+      <guid>https://teavamc.github.io/contributions/multica-pr-12968/</guid>
+      <description>Closed without merge. I measured a faster preview, but the maintainers chose to keep ancestor validation shared with #11117.</description>
+      <category>Multica #12968</category>
+      <pubDate>Thu, 17 Dec 2026 15:14:43 +0800</pubDate>
+    </item>
+    <item>
+      <title>Preparing 100 replies for an agent took 300 queries</title>
+      <link>https://teavamc.github.io/contributions/multica-pr-12967/</link>
+      <guid>https://teavamc.github.io/contributions/multica-pr-12967/</guid>
+      <description>I counted 300 queries before the agent could start on one thread. Even replies that missed the delivery budget incurred preparation work.</description>
+      <category>Multica #12967</category>
+      <pubDate>Thu, 17 Dec 2026 15:14:43 +0800</pubDate>
+    </item>
+    <item>
+      <title>A 51-thread page kept fetching 2,000 summaries</title>
+      <link>https://teavamc.github.io/contributions/multica-pr-12964/</link>
+      <guid>https://teavamc.github.io/contributions/multica-pr-12964/</guid>
+      <description>I needed 27 pages to read 2,030 threads. The internal comments API sent 52,030 summaries along the way.</description>
+      <category>Multica #12964</category>
+      <pubDate>Thu, 17 Dec 2026 15:14:43 +0800</pubDate>
+    </item>
+    <item>
+      <title>One private project triggered 500 search sync lookups</title>
+      <link>https://teavamc.github.io/contributions/multica-pr-12962/</link>
+      <guid>https://teavamc.github.io/contributions/multica-pr-12962/</guid>
+      <description>An unrelated private project could slow a sync page even when I could read every comment on it. The request held one of 16 catch-up slots while it waited.</description>
+      <category>Multica #12962</category>
+      <pubDate>Thu, 17 Dec 2026 15:14:43 +0800</pubDate>
+    </item>
+    <item>
+      <title>Older replies slowed down the newest page of a thread</title>
+      <link>https://teavamc.github.io/contributions/multica-pr-12961/</link>
+      <guid>https://teavamc.github.io/contributions/multica-pr-12961/</guid>
+      <description>I made the latest 20 replies slower to read by enlarging only the 978 older replies outside the SQL result.</description>
+      <category>Multica #12961</category>
+      <pubDate>Thu, 17 Dec 2026 15:14:43 +0800</pubDate>
+    </item>
+    <item>
       <title>Why PostgreSQL filtered 995,000 rows to read 10,000 Multica messages</title>
       <link>https://teavamc.github.io/notes/multica-cursor-and-unread/</link>
       <guid>https://teavamc.github.io/notes/multica-cursor-and-unread/</guid>
