@@ -15,6 +15,7 @@ PROJECTS = [
 
 def refresh(html):
     links = []
+    total = 0
     for repo, title, company, logo in PROJECTS:
         query = 'is:pr is:merged author:teavamc'
         params = urlencode({'q': f'repo:{repo} {query}', 'per_page': 1})
@@ -29,6 +30,7 @@ def refresh(html):
             return html
         if not count:
             continue
+        total += count
         label = f"{count} merged PR{'s' if count != 1 else ''}"
         href = f'https://github.com/{repo}/pulls?' + urlencode({'q': query})
         links.append(f'''<a href="{href}" aria-label="{title} by {company}, {label} on GitHub">
@@ -39,6 +41,9 @@ def refresh(html):
 </a>''')
     if not links:
         return html
+    summary = f"{total} MERGED PR{'s' if total != 1 else ''}"
+    html = re.sub(r'<span class="merged-total">[^<]*</span>',
+                  f'<span class="merged-total">{summary}</span>', html, count=1)
     return re.sub(r'(<div class="upstreams">).*?(</div>)',
                   lambda m: m[1]+'\n'+'\n'.join(links)+'\n'+m[2], html, count=1, flags=re.S)
 

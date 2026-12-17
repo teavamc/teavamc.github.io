@@ -102,7 +102,10 @@ main{display:grid;justify-items:center;align-content:start;padding:clamp(1.9rem,
 @media(forced-colors:active){
   .credits :is(span,sup){background:none;color:inherit}
 }
-.credits>span{font:600 .69rem/var(--project-row) ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase}
+.credit-heading{display:flex;align-items:center;justify-content:center;font:600 .69rem/var(--project-row) ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase}
+.merged-total{display:flex;align-items:center;text-transform:none}
+.merged-total::after{content:"";height:1em;border-right:1px solid var(--gold-mid);opacity:.55;margin-inline:.85rem}
+@media(max-width:24rem){.credit-heading{font-size:.61rem;letter-spacing:.09em}}
 .upstreams{flex-wrap:wrap;gap:1.65rem}
 .upstreams a{display:grid;grid-template-columns:26px max-content 1rem;grid-template-rows:var(--project-row) 1.2rem;align-items:center;column-gap:.34rem;font:650 1.09rem/1 "Space Grotesk",sans-serif;letter-spacing:-.035em;text-decoration:none;color:inherit}
 .upstreams img{justify-self:center;filter:grayscale(1);transition:transform .32s}
@@ -475,7 +478,7 @@ main{display:grid;justify-items:center;align-content:start;padding:clamp(1.9rem,
 </g></svg></button></div>
 <p class="tagline">Read the source. Share the findings.</p>
 <nav class="credits" aria-label="Merged open source contributions">
-<span>Contributor to</span>
+<div class="credit-heading"><span class="merged-total">14 MERGED PRs</span><span>Contributor to</span></div>
 <div class="upstreams">
 <a href="https://github.com/opensandbox-group/OpenSandbox/pulls?q=is%3Apr+is%3Amerged+author%3Ateavamc" aria-label="OpenSandbox by Alibaba, 4 merged PRs on GitHub">
   <img src="/brands/opensandbox.svg" alt="" width="26" height="26">
