@@ -9,6 +9,7 @@ from urllib.request import urlopen
 PROJECTS = [
     ('opensandbox-group/OpenSandbox', 'OpenSandbox', 'Alibaba', 'opensandbox'),
     ('bytedance/deer-flow', 'DeerFlow', 'ByteDance', 'deer-flow'),
+    ('multica-ai/multica', 'Multica', 'Index Labs', 'multica'),
 ]
 
 

@@ -7,6 +7,14 @@
     <description>Agent infrastructure research and open source contributions.</description>
     <language>en</language>
     <item>
+      <title>Two order IDs reached Dubbo but disappeared from the MCP reply</title>
+      <link>https://teavamc.github.io/contributions/dubbo-pr-16752/</link>
+      <guid>https://teavamc.github.io/contributions/dubbo-pr-16752/</guid>
+      <description>My order lookup returned two matches. The MCP client received [Ljava.lang.String;@1d1eb22b. From that text I could not tell whether the array was empty.</description>
+      <category>Apache Dubbo #16752</category>
+      <pubDate>Thu, 17 Dec 2026 16:00:43 +0800</pubDate>
+    </item>
+    <item>
       <title>Twenty completed tool calls lost their HTTP/2 replies</title>
       <link>https://teavamc.github.io/contributions/dubbo-pr-16750/</link>
       <guid>https://teavamc.github.io/contributions/dubbo-pr-16750/</guid>

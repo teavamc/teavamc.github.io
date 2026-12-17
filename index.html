@@ -116,7 +116,12 @@ main{display:grid;justify-items:center;align-content:start;padding:clamp(1.9rem,
 .upstreams a:is(:hover,:focus-visible) img{transform:translate(var(--mx,0px),var(--my,0px)) scale(1.13) rotate(-7deg)}
 .upstreams a:is(:hover,:focus-visible) sup{opacity:0;transform:translate(-.2rem,-.9rem)}
 .upstreams a:is(:hover,:focus-visible) .merge-count{opacity:1;transition-delay:.12s}
-@media(max-width:36rem){
+.upstreams img[src*="multica"]{width:21px;height:21px;filter:none}
+@media(hover:hover) and (min-width:31.01rem){
+  .upstreams a{position:relative;min-width:8rem}
+  .upstreams .merge-count{position:absolute;left:0;top:0;line-height:1.2rem}
+}
+@media(max-width:44rem){
   .credits{flex-direction:column;align-items:center;gap:.25rem;margin-top:1.4rem}
   .upstreams{gap:1rem}
   .upstreams a{font-size:1rem;column-gap:.24rem}
@@ -126,6 +131,15 @@ main{display:grid;justify-items:center;align-content:start;padding:clamp(1.9rem,
   .upstreams a small,.upstreams a:is(:hover,:focus-visible) small{grid-column:2;opacity:1}
   .merge-count{grid-area:3/2;opacity:1}
   .upstreams sup{display:none}
+}
+@media(max-width:31rem){
+  .upstreams{display:grid;grid-template-columns:repeat(3,1fr);width:100%;gap:.25rem}
+  .upstreams a{display:flex;flex-direction:column;align-items:center;gap:.2rem;font-size:clamp(.75rem,3.55vw,1rem);padding-top:.4rem}
+  .upstreams img{margin:0 0 .2rem;object-fit:contain}
+  .upstreams a img{height:24px}
+  .upstreams a small,.upstreams a:is(:hover,:focus-visible) small{opacity:1;font-size:.72rem}
+  .upstreams sup{display:none}
+  .upstreams .merge-count{opacity:1;font-size:clamp(.58rem,2.65vw,.72rem)}
 }
 @media(prefers-reduced-motion:reduce){
   .upstreams a,.upstreams img,.upstreams sup,.upstreams small,.merge-count{transition:none!important;transform:none!important}
@@ -475,6 +489,12 @@ main{display:grid;justify-items:center;align-content:start;padding:clamp(1.9rem,
   <small>ByteDance</small>
   <span class="merge-count" aria-hidden="true">2 merged PRs ↗</span>
 </a>
+<a href="https://github.com/multica-ai/multica/pulls?q=is%3Apr+is%3Amerged+author%3Ateavamc" aria-label="Multica by Index Labs, 3 merged PRs on GitHub">
+  <img src="/brands/multica.svg" alt="" width="26" height="26">
+  <span>Multica</span><sup aria-hidden="true">3</sup>
+  <small>Index Labs</small>
+  <span class="merge-count" aria-hidden="true">3 merged PRs ↗</span>
+</a>
 </div>
 </nav>
 <div class="work">
@@ -490,10 +510,10 @@ main{display:grid;justify-items:center;align-content:start;padding:clamp(1.9rem,
 <section>
 <h2><a href="/contributions/">Open Source Contributions <span aria-hidden="true">→</span></a></h2>
 <ul data-previews="contributions">
+<li><a href="/contributions/dubbo-pr-16752/"><small>Apache Dubbo · #16752</small>Two order IDs reached Dubbo but disappeared from the MCP reply</a></li>
 <li><a href="/contributions/dubbo-pr-16750/"><small>Apache Dubbo · #16750</small>Twenty completed tool calls lost their HTTP/2 replies</a></li>
 <li><a href="/contributions/dubbo-pr-16748/"><small>Apache Dubbo · #16748</small>A 43-byte acknowledgement blocked Java MCP initialization</a></li>
 <li><a href="/contributions/dubbo-pr-16747/"><small>Apache Dubbo · #16747</small>Adding a second Dubbo tool hid an inherited lookup</a></li>
-<li><a href="/contributions/multica-pr-12977/"><small>Multica · #12977</small>Manual unread markers scanned 50,000 comments for empty links</a></li>
 </ul>
 </section>
 </div>
