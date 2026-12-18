@@ -10,7 +10,7 @@ PROJECTS = [
     ('opensandbox-group/OpenSandbox', 'OpenSandbox', 'Alibaba', 'opensandbox'),
     ('bytedance/deer-flow', 'DeerFlow', 'ByteDance', 'deer-flow'),
     ('multica-ai/multica', 'Multica', 'Index Labs', 'multica'),
-    ('agentscope-ai/AgentTeams', 'AgentTeams', 'AgentScope', 'agentteams'),
+    ('agentscope-ai/AgentTeams', 'AgentTeams', 'Alibaba', 'agentteams'),
 ]
 
 # Maintainer PR and the original submissions explicitly credited in its merge.
