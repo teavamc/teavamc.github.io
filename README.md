@@ -30,7 +30,7 @@ Use Search or Ctrl/⌘ K on any reader page. The dialog starts in the current se
 The renderer regenerates `search.json` from article pages. Publish it alongside the HTML on every rebuild. Search loads this file on first use and runs locally in the browser. Wiki edits appear in search after the next site build.
 The local build also checks search scope, result links and keyboard navigation. Run `python _build/check_search.py https://teavamc.github.io` to check the published site.
 
-The homepage lists merged contributions to the upstream projects configured in `_build/contributors.py`. The site build refreshes counts from GitHub's public search API. Run `python _build/contributors.py` to refresh just this row. A failed or incomplete response preserves the previous snapshot. Visitors load both project marks from the site.
+The homepage counts accepted upstream contributions per original PR. The build refreshes merged PRs from GitHub and adds only the source PRs in `INTEGRATIONS` that are not already merged. [AgentTeams #1935](https://github.com/agentscope-ai/AgentTeams/pull/1935) credits five submissions. Keep the maintainer PR as evidence, never as an extra contribution. Run `python _build/contributors.py` to refresh the row. Incomplete searches preserve the previous snapshot. Project marks are served locally, including the [AgentTeams logo](https://github.com/agentscope-ai/AgentTeams/blob/main/docs/assets/agentteams-logo.svg) adapted to monochrome.
 
 ## Readership
 

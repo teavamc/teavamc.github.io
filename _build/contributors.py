@@ -10,30 +10,52 @@ PROJECTS = [
     ('opensandbox-group/OpenSandbox', 'OpenSandbox', 'Alibaba', 'opensandbox'),
     ('bytedance/deer-flow', 'DeerFlow', 'ByteDance', 'deer-flow'),
     ('multica-ai/multica', 'Multica', 'Index Labs', 'multica'),
+    ('agentscope-ai/AgentTeams', 'AgentTeams', 'AgentScope', 'agentteams'),
 ]
+
+# Maintainer PR and the original submissions explicitly credited in its merge.
+INTEGRATIONS = {'agentscope-ai/AgentTeams': (1935, {1936, 1937, 1938, 1939, 1940})}
 
 
 def refresh(html):
     links = []
-    total = 0
+    total = direct = 0
     for repo, title, company, logo in PROJECTS:
         query = 'is:pr is:merged author:teavamc'
-        params = urlencode({'q': f'repo:{repo} {query}', 'per_page': 1})
+        source, credited = INTEGRATIONS.get(repo, (None, set()))
+        params = urlencode({'q': f'repo:{repo} {query}', 'per_page': 100 if credited else 1})
         try:
             with urlopen('https://api.github.com/search/issues?' + params, timeout=7) as res:
                 data = json.load(res)
             count = data['total_count']
             if data['incomplete_results'] or not isinstance(count, int) or count < 0:
                 raise ValueError('Incomplete GitHub search')
-        except (OSError, ValueError, KeyError) as exc:
+            remaining = credited
+            if credited:
+                merged = {item['number'] for item in data['items']}
+                if len(merged) != count:
+                    raise ValueError('Cannot verify overlap with credited fixes')
+                remaining = credited - merged
+        except (OSError, ValueError, KeyError, TypeError) as exc:
             print(f'Keeping previous contribution counts ({exc})', file=sys.stderr)
             return html
+        direct += count
+        merged_count = count
+        count += len(remaining)
         if not count:
             continue
         total += count
         label = f"{count} merged PR{'s' if count != 1 else ''}"
         href = f'https://github.com/{repo}/pulls?' + urlencode({'q': query})
-        links.append(f'''<a href="{href}" aria-label="{title} by {company}, {label} on GitHub">
+        detail = label
+        if remaining:
+            href = f'https://github.com/{repo}/pull/{source}'
+            label = f'{len(remaining)} via #{source}'
+            detail = f'{len(remaining)} fixes integrated via #{source}, co-authored'
+            if merged_count:
+                label = f'{merged_count} + {label}'
+                detail = f'{merged_count} merged PRs and {detail}'
+        links.append(f'''<a href="{href}" aria-label="{title} by {company}, {detail} on GitHub" title="{detail}">
   <img src="/brands/{logo}.svg" alt="" width="26" height="26">
   <span>{title}</span><sup aria-hidden="true">{count}</sup>
   <small>{company}</small>
@@ -41,7 +63,10 @@ def refresh(html):
 </a>''')
     if not links:
         return html
-    summary = f"{total} MERGED PR{'s' if total != 1 else ''}"
+    summary = f'{total} ACCEPTED CONTRIBUTIONS'
+    breakdown = f'{direct} merged PRs · {total - direct} fixes integrated by maintainers'
+    html = re.sub(r'<div class="credit-detail">[^<]*</div>',
+                  f'<div class="credit-detail">{breakdown}</div>', html, count=1)
     html = re.sub(r'<span class="merged-total">[^<]*</span>',
                   f'<span class="merged-total">{summary}</span>', html, count=1)
     return re.sub(r'(<div class="upstreams">).*?(</div>)',

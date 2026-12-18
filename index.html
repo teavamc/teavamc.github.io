@@ -102,7 +102,8 @@ main{display:grid;justify-items:center;align-content:start;padding:clamp(1.9rem,
 @media(forced-colors:active){
   .credits :is(span,sup){background:none;color:inherit}
 }
-.credit-heading{display:flex;align-items:center;justify-content:center;font:600 .69rem/var(--project-row) ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase}
+.credit-detail{color:var(--secondary);font:500 .77rem/1.5 "DM Sans",sans-serif;text-align:center;margin:-.22rem 0 .36rem}
+.credit-heading{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;font:600 .69rem/var(--project-row) ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase}
 .credit-heading a{color:inherit;text-underline-offset:.2em}
 .merged-total{display:flex;align-items:center;text-transform:none}
 .merged-total::after{content:"";height:1em;border-right:1px solid var(--gold-mid);opacity:.55;margin-inline:.85rem}
@@ -127,7 +128,8 @@ main{display:grid;justify-items:center;align-content:start;padding:clamp(1.9rem,
 }
 @media(max-width:44rem){
   .credits{gap:.25rem;margin-top:1.4rem}
-  .upstreams{gap:1rem}
+  .upstreams{display:grid;grid-template-columns:repeat(2,max-content);gap:1rem 2rem}
+  .credit-detail{margin:.1rem 0 .45rem}
   .upstreams a{font-size:1rem;column-gap:.24rem}
 }
 @media(hover:none){
@@ -137,13 +139,13 @@ main{display:grid;justify-items:center;align-content:start;padding:clamp(1.9rem,
   .upstreams sup{display:none}
 }
 @media(max-width:31rem){
-  .upstreams{display:grid;grid-template-columns:repeat(3,1fr);width:100%;gap:.25rem}
+  .upstreams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:23rem;gap:.85rem .25rem}
   .upstreams a{display:flex;flex-direction:column;align-items:center;gap:.2rem;font-size:clamp(.75rem,3.55vw,1rem);padding-top:.4rem}
   .upstreams img{margin:0 0 .2rem;object-fit:contain}
   .upstreams a img{height:24px}
   .upstreams a small,.upstreams a:is(:hover,:focus-visible) small{opacity:1;font-size:.72rem}
   .upstreams sup{display:none}
-  .upstreams .merge-count{opacity:1;font-size:clamp(.58rem,2.65vw,.72rem)}
+  .upstreams .merge-count{opacity:1;font-size:.7rem}
 }
 @media(prefers-reduced-motion:reduce){
   .upstreams a,.upstreams img,.upstreams sup,.upstreams small,.merge-count{transition:none!important;transform:none!important}
@@ -478,26 +480,33 @@ main{display:grid;justify-items:center;align-content:start;padding:clamp(1.9rem,
 </g>
 </g></svg></button></div>
 <p class="tagline">Read the source. Share the findings.</p>
-<nav class="credits" aria-label="Merged open source contributions">
-<div class="credit-heading"><span class="merged-total">22 MERGED PRs</span><a href="https://github.com/search?q=author%3Ateavamc+is%3Apr+is%3Aopen+is%3Apublic+-user%3Ateavamc&amp;type=pullrequests">Open PRs ↗</a></div>
+<nav class="credits" aria-label="Accepted open source contributions">
+<div class="credit-heading"><span class="merged-total">28 ACCEPTED CONTRIBUTIONS</span><a href="https://github.com/search?q=author%3Ateavamc+is%3Apr+is%3Aopen+is%3Apublic+-user%3Ateavamc&amp;type=pullrequests">Open PRs ↗</a></div>
+<div class="credit-detail">23 merged PRs · 5 fixes integrated by maintainers</div>
 <div class="upstreams">
-<a href="https://github.com/opensandbox-group/OpenSandbox/pulls?q=is%3Apr+is%3Amerged+author%3Ateavamc" aria-label="OpenSandbox by Alibaba, 4 merged PRs on GitHub">
+<a href="https://github.com/opensandbox-group/OpenSandbox/pulls?q=is%3Apr+is%3Amerged+author%3Ateavamc" aria-label="OpenSandbox by Alibaba, 4 merged PRs on GitHub" title="4 merged PRs">
   <img src="/brands/opensandbox.svg" alt="" width="26" height="26">
   <span>OpenSandbox</span><sup aria-hidden="true">4</sup>
   <small>Alibaba</small>
   <span class="merge-count" aria-hidden="true">4 merged PRs ↗</span>
 </a>
-<a href="https://github.com/bytedance/deer-flow/pulls?q=is%3Apr+is%3Amerged+author%3Ateavamc" aria-label="DeerFlow by ByteDance, 2 merged PRs on GitHub">
+<a href="https://github.com/bytedance/deer-flow/pulls?q=is%3Apr+is%3Amerged+author%3Ateavamc" aria-label="DeerFlow by ByteDance, 2 merged PRs on GitHub" title="2 merged PRs">
   <img src="/brands/deer-flow.svg" alt="" width="26" height="26">
   <span>DeerFlow</span><sup aria-hidden="true">2</sup>
   <small>ByteDance</small>
   <span class="merge-count" aria-hidden="true">2 merged PRs ↗</span>
 </a>
-<a href="https://github.com/multica-ai/multica/pulls?q=is%3Apr+is%3Amerged+author%3Ateavamc" aria-label="Multica by Index Labs, 16 merged PRs on GitHub">
+<a href="https://github.com/multica-ai/multica/pulls?q=is%3Apr+is%3Amerged+author%3Ateavamc" aria-label="Multica by Index Labs, 17 merged PRs on GitHub" title="17 merged PRs">
   <img src="/brands/multica.svg" alt="" width="26" height="26">
-  <span>Multica</span><sup aria-hidden="true">16</sup>
+  <span>Multica</span><sup aria-hidden="true">17</sup>
   <small>Index Labs</small>
-  <span class="merge-count" aria-hidden="true">16 merged PRs ↗</span>
+  <span class="merge-count" aria-hidden="true">17 merged PRs ↗</span>
+</a>
+<a href="https://github.com/agentscope-ai/AgentTeams/pull/1935" aria-label="AgentTeams by AgentScope, 5 fixes integrated via #1935, co-authored on GitHub" title="5 fixes integrated via #1935, co-authored">
+  <img src="/brands/agentteams.svg" alt="" width="26" height="26">
+  <span>AgentTeams</span><sup aria-hidden="true">5</sup>
+  <small>AgentScope</small>
+  <span class="merge-count" aria-hidden="true">5 via #1935 ↗</span>
 </a>
 </div>
 </nav>
