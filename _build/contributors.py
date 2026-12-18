@@ -17,19 +17,27 @@ PROJECTS = [
 INTEGRATIONS = {'agentscope-ai/AgentTeams': (1935, {1936, 1937, 1938, 1939, 1940})}
 
 
+def search_prs(repo, query, per_page=1):
+    params = urlencode({'q': f'repo:{repo} {query}', 'per_page': per_page})
+    with urlopen('https://api.github.com/search/issues?' + params, timeout=7) as res:
+        data = json.load(res)
+    count = data['total_count']
+    if data['incomplete_results'] or not isinstance(count, int) or count < 0:
+        raise ValueError('Incomplete GitHub search')
+    return data
+
+
 def refresh(html):
     links = []
     total = direct = 0
     for repo, title, company, logo in PROJECTS:
         query = 'is:pr is:merged author:teavamc'
+        submitted_query = 'is:pr is:public author:teavamc -user:teavamc'
         source, credited = INTEGRATIONS.get(repo, (None, set()))
-        params = urlencode({'q': f'repo:{repo} {query}', 'per_page': 100 if credited else 1})
         try:
-            with urlopen('https://api.github.com/search/issues?' + params, timeout=7) as res:
-                data = json.load(res)
+            data = search_prs(repo, query, 100 if credited else 1)
             count = data['total_count']
-            if data['incomplete_results'] or not isinstance(count, int) or count < 0:
-                raise ValueError('Incomplete GitHub search')
+            submitted = search_prs(repo, submitted_query)['total_count']
             remaining = credited
             if credited:
                 merged = {item['number'] for item in data['items']}
@@ -55,14 +63,15 @@ def refresh(html):
             if merged_count:
                 label = f'{merged_count} + {label}'
                 detail = f'{merged_count} merged PRs and {detail}'
-        links.append(f'''<a href="{href}" aria-label="{title} by {company}, {detail} on GitHub" title="{detail}">
+        links.append((submitted, repo.lower(), f'''<a href="{href}" aria-label="{title} by {company}, {detail} on GitHub" title="{detail}">
   <img src="/brands/{logo}.svg" alt="" width="26" height="26">
   <span>{title}</span><sup aria-hidden="true">{count}</sup>
   <small>{company}</small>
   <span class="merge-count" aria-hidden="true">{label} ↗</span>
-</a>''')
+</a>'''))
     if not links:
         return html
+    links = [link for _, _, link in sorted(links, key=lambda item: (-item[0], item[1]))]
     summary = f'{total} ACCEPTED CONTRIBUTIONS'
     breakdown = f'{direct} merged PRs · {total - direct} fixes integrated by maintainers'
     html = re.sub(r'<div class="credit-detail">[^<]*</div>',
