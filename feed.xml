@@ -7,6 +7,350 @@
     <description>Agent infrastructure research and open source contributions.</description>
     <language>en</language>
     <item>
+      <title>A 20-session page waited for every indexed Redis record</title>
+      <link>https://teavamc.github.io/contributions/agentscope-pr-4895/</link>
+      <guid>https://teavamc.github.io/contributions/agentscope-pr-4895/</guid>
+      <description>I asked for twenty sessions and saw the handler wait for a separate GET for every indexed session before sorting.</description>
+      <category>AgentScope #4895</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>Four ranges decoded the same file four times</title>
+      <link>https://teavamc.github.io/contributions/agentscope-pr-4894/</link>
+      <guid>https://teavamc.github.io/contributions/agentscope-pr-4894/</guid>
+      <description>I requested different ten-line ranges in parallel and saw each call decode an entire 4 MiB file.</description>
+      <category>AgentScope #4894</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>A late tool result was attached to a different reply</title>
+      <link>https://teavamc.github.io/contributions/agentscope-pr-4893/</link>
+      <guid>https://teavamc.github.io/contributions/agentscope-pr-4893/</guid>
+      <description>I interrupted reply A and let B reuse tool call ID c0. A’s late result reached the model under B and B’s own result was rejected.</description>
+      <category>AgentScope #4893</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>A second Matrix room outlasted the history round</title>
+      <link>https://teavamc.github.io/contributions/agent-teams-pr-1940/</link>
+      <guid>https://teavamc.github.io/contributions/agent-teams-pr-1940/</guid>
+      <description>I saw a ten-second history round spend roughly fourteen seconds fetching two rooms before live dispatch could continue.</description>
+      <category>AgentTeams #1940</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>Deleted tasks occupied every recovery cache slot</title>
+      <link>https://teavamc.github.io/contributions/agent-teams-pr-1939/</link>
+      <guid>https://teavamc.github.io/contributions/agent-teams-pr-1939/</guid>
+      <description>I deleted 4,096 settled tasks. The controller kept downloading their replacements on every recovery scan even though their ETags stayed constant.</description>
+      <category>AgentTeams #1939</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>Two successful progress reports left one note in history</title>
+      <link>https://teavamc.github.io/contributions/agent-teams-pr-1938/</link>
+      <guid>https://teavamc.github.io/contributions/agent-teams-pr-1938/</guid>
+      <description>I could get two successful progress responses for one assignment and still lose the second writer’s note from project events.</description>
+      <category>AgentTeams #1938</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>A reassignment retry notified Bob but left Alice in the plan</title>
+      <link>https://teavamc.github.io/contributions/agent-teams-pr-1937/</link>
+      <guid>https://teavamc.github.io/contributions/agent-teams-pr-1937/</guid>
+      <description>I reassigned Alice’s task to Bob. Bob received the message while the project plan kept Alice, even after a retry.</description>
+      <category>AgentTeams #1937</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>A cancelled assignment still emitted task completion</title>
+      <link>https://teavamc.github.io/contributions/agent-teams-pr-1936/</link>
+      <guid>https://teavamc.github.io/contributions/agent-teams-pr-1936/</guid>
+      <description>I saw a worker report success after the controller had already cancelled the project task.</description>
+      <category>AgentTeams #1936</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>A forking read spun before the RPC timeout could start</title>
+      <link>https://teavamc.github.io/contributions/dubbo-pr-16757/</link>
+      <guid>https://teavamc.github.io/contributions/dubbo-pr-16757/</guid>
+      <description>My first read was still pending after six timeout intervals. A second read through the same proxy succeeded.</description>
+      <category>Apache Dubbo #16757</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>Closing settings cancelled a complete conversation starter</title>
+      <link>https://teavamc.github.io/contributions/multica-pr-13040/</link>
+      <guid>https://teavamc.github.io/contributions/multica-pr-13040/</guid>
+      <description>I filled in both starter fields and closed the inspector quickly. Reopening could show neither value.</description>
+      <category>Multica #13040</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>Escape kept the issue title but lost the latest description</title>
+      <link>https://teavamc.github.io/contributions/multica-pr-13039/</link>
+      <guid>https://teavamc.github.io/contributions/multica-pr-13039/</guid>
+      <description>I reopened a New Issue draft and found the correct title beside an older description.</description>
+      <category>Multica #13039</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>Project creation cleared edits typed after submission</title>
+      <link>https://teavamc.github.io/contributions/multica-pr-13038/</link>
+      <guid>https://teavamc.github.io/contributions/multica-pr-13038/</guid>
+      <description>I could keep typing into a project form during creation. A successful response erased the newer title from the next draft.</description>
+      <category>Multica #13038</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>A save response closed the editor over newer instructions</title>
+      <link>https://teavamc.github.io/contributions/multica-pr-13037/</link>
+      <guid>https://teavamc.github.io/contributions/multica-pr-13037/</guid>
+      <description>I kept typing after saving agent instructions. The response closed the editor before I could save the second revision.</description>
+      <category>Multica #13037</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>Undoing an instruction edit saved the discarded text</title>
+      <link>https://teavamc.github.io/contributions/multica-pr-13036/</link>
+      <guid>https://teavamc.github.io/contributions/multica-pr-13036/</guid>
+      <description>I reopened an Agent Builder draft and found the wording I had just undone.</description>
+      <category>Multica #13036</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>Sending one reply erased the next draft</title>
+      <link>https://teavamc.github.io/contributions/multica-pr-13034/</link>
+      <guid>https://teavamc.github.io/contributions/multica-pr-13034/</guid>
+      <description>I started typing a follow-up while a document reply was in flight. My new text vanished when the first request finished.</description>
+      <category>Multica #13034</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>A quick paste saved blank squad instructions</title>
+      <link>https://teavamc.github.io/contributions/multica-pr-13033/</link>
+      <guid>https://teavamc.github.io/contributions/multica-pr-13033/</guid>
+      <description>I saw a successful save notification and reopened the squad to find an empty instruction field.</description>
+      <category>Multica #13033</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>Saving a pasted runbook stored an empty value</title>
+      <link>https://teavamc.github.io/contributions/multica-pr-13032/</link>
+      <guid>https://teavamc.github.io/contributions/multica-pr-13032/</guid>
+      <description>I cleared an existing runbook, pasted its replacement and immediately clicked Save. The request succeeded, but the next run had no instructions.</description>
+      <category>Multica #13032</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>An error message extended the cleanup retry to fifteen minutes</title>
+      <link>https://teavamc.github.io/contributions/multica-pr-13031/</link>
+      <guid>https://teavamc.github.io/contributions/multica-pr-13031/</guid>
+      <description>I saw an account cleanup keep its original lease when it should have retried after two minutes.</description>
+      <category>Multica #13031</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>The Gantt marker stayed on yesterday after midnight</title>
+      <link>https://teavamc.github.io/contributions/multica-pr-13030/</link>
+      <guid>https://teavamc.github.io/contributions/multica-pr-13030/</guid>
+      <description>I set an issue to Today shortly after midnight in Shanghai. The date picker and the marker pointed to different days.</description>
+      <category>Multica #13030</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>A split UTF-8 character left a failed execution running</title>
+      <link>https://teavamc.github.io/contributions/multica-pr-13029/</link>
+      <guid>https://teavamc.github.io/contributions/multica-pr-13029/</guid>
+      <description>I returned an error from a scheduler handler and found the execution still marked RUNNING.</description>
+      <category>Multica #13029</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>Restoring a project silently reactivated an autopilot</title>
+      <link>https://teavamc.github.io/contributions/multica-pr-13021/</link>
+      <guid>https://teavamc.github.io/contributions/multica-pr-13021/</guid>
+      <description>I archived a project while resuming its autopilot. Both operations succeeded and restoring the project later allowed an issue to be created without a new resume</description>
+      <category>Multica #13021</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>A postponed trigger still created an issue at the old time</title>
+      <link>https://teavamc.github.io/contributions/multica-pr-13020/</link>
+      <guid>https://teavamc.github.io/contributions/multica-pr-13020/</guid>
+      <description>I moved a due schedule forward by 90 minutes after planning. The old occurrence still dispatched.</description>
+      <category>Multica #13020</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>Editing a daily trigger created a run in the past</title>
+      <link>https://teavamc.github.io/contributions/multica-pr-13019/</link>
+      <guid>https://teavamc.github.io/contributions/multica-pr-13019/</guid>
+      <description>At 20:54 I changed a daily trigger to 20:52. The next run showed tomorrow, yet the scheduler immediately created an issue for today.</description>
+      <category>Multica #13019</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>Crossing out an agent still queued work for it</title>
+      <link>https://teavamc.github.io/contributions/multica-pr-13014/</link>
+      <guid>https://teavamc.github.io/contributions/multica-pr-13014/</guid>
+      <description>I crossed out a request to one agent and replaced it with another. The preview and queue included both.</description>
+      <category>Multica #13014</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>A default-only temperature broke quick action suggestions</title>
+      <link>https://teavamc.github.io/contributions/multica-pr-13013/</link>
+      <guid>https://teavamc.github.io/contributions/multica-pr-13013/</guid>
+      <description>I lost chat suggestions when a compatible gateway rejected the requested temperature of 0.3.</description>
+      <category>Multica #13013</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>A reasoning block displaced the chat title</title>
+      <link>https://teavamc.github.io/contributions/multica-pr-13012/</link>
+      <guid>https://teavamc.github.io/contributions/multica-pr-13012/</guid>
+      <description>I saw a generated title start with &lt;think&gt;. A long reasoning block could consume all 200 characters before the answer appeared.</description>
+      <category>Multica #13012</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>A successful rename rolled back a schedule change</title>
+      <link>https://teavamc.github.io/contributions/multica-pr-13008/</link>
+      <guid>https://teavamc.github.io/contributions/multica-pr-13008/</guid>
+      <description>I moved a trigger to minute 15 and changed its label in another request. Both returned 200. The trigger ended up back on the hour.</description>
+      <category>Multica #13008</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>A full update queue gave callers no retry delay</title>
+      <link>https://teavamc.github.io/contributions/opensandbox-pr-3886/</link>
+      <guid>https://teavamc.github.io/contributions/opensandbox-pr-3886/</guid>
+      <description>I needed to distinguish fleet updates rejected before dispatch from writes that might already have succeeded.</description>
+      <category>OpenSandbox #3886</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>An invalid readiness timeout still sent a resume request</title>
+      <link>https://teavamc.github.io/contributions/opensandbox-pr-3885/</link>
+      <guid>https://teavamc.github.io/contributions/opensandbox-pr-3885/</guid>
+      <description>I saw the CLI ask for a fresh 60-second lifetime and then fail before the first endpoint lookup.</description>
+      <category>OpenSandbox #3885</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>An empty chunked acknowledgement stopped JavaScript resume</title>
+      <link>https://teavamc.github.io/contributions/opensandbox-pr-3884/</link>
+      <guid>https://teavamc.github.io/contributions/opensandbox-pr-3884/</guid>
+      <description>I received HTTP 202 and a SyntaxError before the first endpoint lookup. Retrying at that point could request a second resume.</description>
+      <category>OpenSandbox #3884</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>A sub-millisecond endpoint lookup waited behind unrelated work</title>
+      <link>https://teavamc.github.io/contributions/opensandbox-pr-3883/</link>
+      <guid>https://teavamc.github.io/contributions/opensandbox-pr-3883/</guid>
+      <description>I could receive a resume acknowledgement and still wait hundreds of milliseconds to discover the endpoint for my first command.</description>
+      <category>OpenSandbox #3883</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>Interrupting a Kotlin drain removed two IDs without a DELETE</title>
+      <link>https://teavamc.github.io/contributions/opensandbox-pr-3882/</link>
+      <guid>https://teavamc.github.io/contributions/opensandbox-pr-3882/</guid>
+      <description>I interrupted the caller as the first idle take returned. The store lost both IDs and the HTTP server saw no DELETE.</description>
+      <category>OpenSandbox #3882</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>Graceful shutdown dropped a reaped sandbox before deletion</title>
+      <link>https://teavamc.github.io/contributions/opensandbox-pr-3881/</link>
+      <guid>https://teavamc.github.io/contributions/opensandbox-pr-3881/</guid>
+      <description>I found a live sandbox missing from the idle store after shutdown had reported completion. The manager never received a delete.</description>
+      <category>OpenSandbox #3881</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>A Kotlin retry outlived its wake deadline</title>
+      <link>https://teavamc.github.io/contributions/opensandbox-pr-3880/</link>
+      <guid>https://teavamc.github.io/contributions/opensandbox-pr-3880/</guid>
+      <description>I gave a wake cycle 1.5 seconds and still saw a third GET arrive after two seconds.</description>
+      <category>OpenSandbox #3880</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>A valid Resuming filter failed to compile in Kotlin and Java</title>
+      <link>https://teavamc.github.io/contributions/opensandbox-pr-3879/</link>
+      <guid>https://teavamc.github.io/contributions/opensandbox-pr-3879/</guid>
+      <description>I could filter on the literal Resuming but could not name the same state through the SDK after a resume acknowledgement.</description>
+      <category>OpenSandbox #3879</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>Skipping an offered run repeatedly rescanned the queue</title>
+      <link>https://teavamc.github.io/contributions/paperclip-pr-25839/</link>
+      <guid>https://teavamc.github.io/contributions/paperclip-pr-25839/</guid>
+      <description>I skipped 512 offers and counted 658,684 readiness reads with both share counters at three.</description>
+      <category>Paperclip #25839</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>Checking 100 blockers repeated the same graph traversal</title>
+      <link>https://teavamc.github.io/contributions/paperclip-pr-25838/</link>
+      <guid>https://teavamc.github.io/contributions/paperclip-pr-25838/</guid>
+      <description>I counted 100,100 adjacency reads while checking blockers that were all outside a chain of 1,001 tasks.</description>
+      <category>Paperclip #25838</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>An annual cron search formatted half a million minutes</title>
+      <link>https://teavamc.github.io/contributions/paperclip-pr-25837/</link>
+      <guid>https://teavamc.github.io/contributions/paperclip-pr-25837/</guid>
+      <description>I counted 521,580 formatter calls to find the next New Year’s Day noon in New York.</description>
+      <category>Paperclip #25837</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>An activity chart skipped a UTC day across a clock change</title>
+      <link>https://teavamc.github.io/contributions/paperclip-pr-25823/</link>
+      <guid>https://teavamc.github.io/contributions/paperclip-pr-25823/</guid>
+      <description>I could put a task on November 1 and get a chart that said No tasks. The fourteen bars skipped its date.</description>
+      <category>Paperclip #25823</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>A ready successor sent the workflow sorter back through its queue</title>
+      <link>https://teavamc.github.io/contributions/paperclip-pr-25822/</link>
+      <guid>https://teavamc.github.io/contributions/paperclip-pr-25822/</guid>
+      <description>I watched the sorter append a child to the ready queue and immediately search for that same child. Four thousand independent pairs cost 8,002,000 comparisons.</description>
+      <category>Paperclip #25822</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>Keeping provider fields distinct during the OpenAI Java SDK 5 migration</title>
+      <link>https://teavamc.github.io/contributions/spring-ai-pr-7655/</link>
+      <guid>https://teavamc.github.io/contributions/spring-ai-pr-7655/</guid>
+      <description>I needed a replayed tool call to carry the provider’s thought signature without duplicating the standard fields Spring AI already represents.</description>
+      <category>Spring AI #7655</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>Closing a Google Gen AI stream waited for its blocked reader</title>
+      <link>https://teavamc.github.io/contributions/spring-ai-pr-7654/</link>
+      <guid>https://teavamc.github.io/contributions/spring-ai-pr-7654/</guid>
+      <description>I closed a response stream from a second thread while the first waited for the next chunk. The reader needed a manual release.</description>
+      <category>Spring AI #7654</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>One extra character exceeded the Anthropic SDK JSON limit</title>
+      <link>https://teavamc.github.io/contributions/spring-ai-pr-7653/</link>
+      <guid>https://teavamc.github.io/contributions/spring-ai-pr-7653/</guid>
+      <description>I could deserialize a twenty-million-character text block with SDK 3.18.0. One more character raised JsonMappingException.</description>
+      <category>Spring AI #7653</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
       <title>The joy of getting one Multica comment down to six buffers</title>
       <link>https://teavamc.github.io/notes/multica-six-buffers/</link>
       <guid>https://teavamc.github.io/notes/multica-six-buffers/</guid>
