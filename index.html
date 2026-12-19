@@ -150,6 +150,8 @@ main{display:grid;justify-items:center;align-content:start;padding:clamp(1.9rem,
 @media(prefers-reduced-motion:reduce){
   .upstreams a,.upstreams img,.upstreams sup,.upstreams small,.merge-count{transition:none!important;transform:none!important}
 }
+@media(max-width:38rem){.top-nav{flex-wrap:wrap;justify-content:center;row-gap:0}.top-nav a{min-height:2.65rem}.nav-full{display:none}.nav-short{display:inline}}
+@media(max-width:26rem){.top-nav{font-size:.76rem;column-gap:.55rem}.top-nav svg{display:none}}
 </style>
 <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/type.css">
@@ -158,10 +160,11 @@ main{display:grid;justify-items:center;align-content:start;padding:clamp(1.9rem,
 <body>
 <header class="top">
 <nav class="top-nav" aria-label="Site navigation">
-<a href="https://github.com/teavamc">GitHub Profile <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 10L10 2M3 2H10V9" fill="none" stroke="currentColor" stroke-width="1.25"/></svg></a>
+<a href="https://github.com/teavamc" aria-label="GitHub Profile">GitHub<span class="nav-full">Profile</span> <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 10L10 2M3 2H10V9" fill="none" stroke="currentColor" stroke-width="1.25"/></svg></a>
 <a href="/" aria-current="page">Home</a>
 <a href="/contributions/" aria-label="Open Source Contributions"><span class="nav-full">Open Source Contributions</span><span class="nav-short" aria-hidden="true">Contributions</span></a>
 <a href="/notes/" aria-label="Research Notes"><span class="nav-full">Research Notes</span><span class="nav-short" aria-hidden="true">Notes</span></a>
+<a href="/rattle/">Rattle Wiki</a>
 </nav>
 </header>
 <main>

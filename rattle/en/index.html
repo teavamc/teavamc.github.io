@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rattle Wiki · Teavamc</title>
+<meta name="description" content="A developer’s guide to Rattle, from familiar tests and AI-assisted development to AnTT proofs and asynchronous cancellation.">
+<link rel="canonical" href="https://teavamc.github.io/rattle/en/">
+<link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/rattle/">
+<link rel="alternate" hreflang="en" href="https://teavamc.github.io/rattle/en/">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/fonts/type.css">
+<link rel="stylesheet" href="/rattle/wiki.css">
+</head>
+<body>
+<header class="top">
+<nav class="top-nav" aria-label="Site navigation">
+<a href="https://github.com/teavamc" aria-label="GitHub Profile">GitHub<span class="nav-full">Profile</span> <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 10L10 2M3 2H10V9" fill="none" stroke="currentColor" stroke-width="1.25"/></svg></a>
+<a href="/">Home</a>
+<a href="/contributions/" aria-label="Open Source Contributions"><span class="nav-full">Open Source Contributions</span><span class="nav-short" aria-hidden="true">Contributions</span></a>
+<a href="/notes/" aria-label="Research Notes"><span class="nav-full">Research Notes</span><span class="nav-short" aria-hidden="true">Notes</span></a>
+<a href="/rattle/en/" aria-current="page">Rattle Wiki</a>
+</nav>
+</header>
+<main>
+<aside>
+<nav class="languages" aria-label="Language"><a lang="zh-CN" href="/rattle/">中文</a><a lang="en" href="/rattle/en/">English</a></nav>
+<nav class="chapters" aria-label="Chapters">
+<a href="#intro">01　The language</a>
+<a href="#compare">02　Other languages</a>
+<a href="#benefits">03　Trade-offs</a>
+<a href="#ai">04　AI workflow</a>
+<a href="#modules">05　Project layout</a>
+<a href="#contract">06　Contracts</a>
+<a href="#proof">07　Proofs</a>
+<a href="#cancel">08　Cancellation</a>
+<a href="#lab">09　Late events</a>
+<a href="#build">10　Build lab</a>
+<a href="#boundary">11　Readiness</a>
+</nav></aside>
+<article>
+<div class="label">TEAVAMC　/　DEVELOPER GUIDE</div>
+<h1>Rattle Wiki</h1>
+<p><a href="https://github.com/anthropics/rattle">Repository</a>　<a href="https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md">Guide</a>　<a href="https://github.com/anthropics/rattle/tree/main/skills">Agent Skills</a></p>
+
+<p>The code compiles and the tests pass. Will it still work on inputs nobody thought to test? Start with a two-line function.</p>
+<section id="intro">
+<h2>01　What is Rattle?</h2>
+<p>Rattle is an open-source, general-purpose systems language from Anthropic, currently in research preview. Rust developers will recognize ownership, borrowing, pattern matching and async. You can start with plain Python.</p>
+<pre><code>def larger(x, y):
+    return y
+
+assert larger(2, 5) == 5</code></pre>
+<p>The test passes. Swap the arguments and you get 2 instead of 5. A test gives an example. A <strong>contract</strong> states a rule for every allowed input. Rattle lets you put that rule next to the function and use a proof assistant called AnTT to check the evidence that the implementation follows it.</p>
+</section>
+<section id="compare">
+<h2>02　Where would your usual tools catch the bug?</h2>
+<p>Suppose both arguments are integers and the function always returns the second. Consider everyday toolchains without third-party verifiers.</p>
+<ul>
+<li><strong>Python / JavaScript</strong> can run this function. A test with reversed arguments catches the bug. Property-based testing can generate such inputs.</li>
+<li><strong>Java / Go / TypeScript</strong> can check numeric argument and return types. Returning y still type-checks. A test could also require the result to be at least x.</li>
+<li><strong>Rust</strong> uses ownership and borrowing to rule out many memory errors in safe code. Both u8 values are copyable. Picking the wrong one still compiles.</li>
+<li><strong>Rattle</strong> requires a verified build to cover x greater than y if the contract specifies the maximum. Always returning y violates that contract. Omit the requirement and the tool cannot infer your intent.</li>
+</ul>
+</section>
+<section id="benefits">
+<h2>03　What is worth proving?</h2>
+<p>Two u8 values yield just 65,536 pairs. Exhaustive testing is practical. Two u64 values yield 2 to the power of 128 pairs, yet comparing them still gives just two branches to reason about. A proof can cover many inputs at once. Callers can rely on the proven contract.</p>
+<p>Specifications and proofs take work to maintain. A branch change can break a proof and a specification can be wrong. Start with a costly, precise failure such as cancelling the wrong turn. Keep integration tests for network retries and user interactions.</p>
+</section>
+<section id="ai">
+<h2>04　Why does this workflow suit coding agents?</h2>
+<p>Ask an agent to fix larger and it might patch one case. Freeze the contract and the compiler can spell out the remaining proof obligations. The agent can read a goal, revise the code, supply a proof and rerun the check. A temporary <code>?</code> in a proof asks the build to show the missing goal.</p>
+<p>Developers review the rules and assumptions. AnTT checks the proof. That feedback supports iteration and reduces the need to review long proofs line by line. It gives no evidence that models inherently prefer Rattle. A failed proof search may simply need another lemma.</p>
+</section>
+<section id="modules">
+<h2>05　How to read a project</h2>
+<p>Open <a href="https://github.com/anthropics/rattle/tree/main/rattle/tests/programs/separate/a">example a</a>. A crate is a build unit, here a small library. Follow one function through it.</p>
+<ol>
+<li><code>src/lib.rt</code> holds the signature, contract and implementation. Find max.</li>
+<li><code>specs/Lib.antt</code> defines larger. Check what “larger” actually means.</li>
+<li><code>proofs/Lib.antt</code> contains max-needs and the branch proof. Optional <code>lemmas/</code> files can share proofs across crates.</li>
+<li><code>BUILD.bazel</code> declares targets, dependencies and verification options. Builds that skip proofs carry no verification guarantees.</li>
+</ol>
+</section>
+
+<section id="contract">
+<h2>06　Who owes what?</h2>
+<p>Cover the implementation of <a href="https://github.com/anthropics/rattle/blob/main/rattle/tests/programs/separate/a/src/lib.rt">max</a>. Can you write tests from its contract alone?</p>
+<pre><code>#[total]
+pub fn max(x: u8, y: u8) -&gt; u8
+    ensures { result ≡ specs.larger x y }
+{
+    if x &lt; y { y } else { x }
+}</code></pre>
+<p><code>ensures</code> constrains the result on normal return. The symbol ≡ means equality and spaces separate arguments. In <a href="https://github.com/anthropics/rattle/blob/main/rattle/tests/programs/separate/a/specs/Lib.antt">specs/Lib.antt</a>, <code>larger x y = cond (ltb x y) y x</code> selects y when x is smaller and x otherwise.</p>
+<p>There is no <code>requires</code> clause, so callers can supply any pair of u8 values. Verified callers must prove any preconditions. They are never checked at runtime. <code>#[total]</code> also rules out panics and requires termination under assumptions including no thread starvation. Keep potentially blocking I/O outside.</p>
+<details><summary>Is it enough to require the result to be at least both inputs?</summary>
+<p>Always returning 255 would satisfy that rule. Try 2 and 5. Require the answer to equal one of the inputs as well, or use the exact definition above.</p></details>
+</section>
+<section id="proof">
+<h2>07　Who checks an AI-written proof?</h2>
+<p>The compiler generates proof obligations. Find <code>needs.max-needs</code> in <a href="https://github.com/anthropics/rattle/blob/main/rattle/tests/programs/separate/a/proofs/Lib.antt">proofs/Lib.antt</a>. Think of a record with one field to fill here, called <code>returns</code>.</p>
+<pre><code>max = record { returns = λ known.
+  elim known.if-x-y.branch [
+    inl way ↦ grind_qf | inr way ↦ grind_qf
+  ] }</code></pre>
+<p><code>known</code> holds available facts. <code>elim</code> splits the branches. On the left x is smaller, so y matches the specification. On the right x wins, including ties. <code>grind_qf</code> searches for proofs using equalities and arithmetic. AnTT checks the result.</p>
+<p><strong>Agent exercise.</strong> Freeze the contract, specifications and build settings. Ask the agent to list what each branch knows before editing the implementation and proof. Review the diff for narrowed inputs, changed definitions or skipped checks. A sound proof can still establish the wrong requirement.</p>
+</section>
+<section id="cancel">
+<h2>08　What happens to the first ticket?</h2>
+<p>Read <code>take_two</code> in the <a href="https://github.com/anthropics/rattle/blob/main/rattle/tests/programs/cancel/src/main.rt">cancellation example</a>. It takes two tickets or none. Here are its three clauses.</p>
+<pre><code>requires { next.old &lt; 100 }
+ensures { (result ≡ 2 * next.old + 1) ×
+          (next.new ≡ next.old + 2) }
+canceled { next.new ≡ next.old }</code></pre>
+<p><code>old</code> refers to the value before the call and <code>new</code> to the value when the mutable borrow ends. The × means both statements hold. Starting at 10, success returns 10 + 11 and leaves 12. Dropping the future between tickets must leave 10.</p>
+<details><summary>How can the counter stay at 10 after the first ticket?</summary>
+<p>Both operations update a local <code>copy</code>. Only after both awaits does the function write <code>*next = copy</code>. Updating the original first would leave 11 on cancellation. External effects do not roll back automatically.</p></details>
+</section>
+<section id="lab">
+<h2>09　Which turn owns a late cancellation?</h2>
+<p>Turn 7 finishes and turn 8 starts. A cancel click from turn 7 arrives now. The ticket example already knew which future to drop. A DSH-style agent runtime has to choose. Assume one active turn and no ID reuse while old messages can arrive.</p>
+<div class="lab">
+<div class="label">JAVASCRIPT SIMULATION · NO AnTT PROOF</div>
+<p><code>start(7) → finish(7) → start(8) → cancel(7)</code></p>
+<div aria-live="polite">
+<p id="event">0 / 4　Ready</p>
+<p>Stop on any cancel　<strong id="blind">Idle</strong></p>
+<p>Match the turn ID　<strong id="checked">Idle</strong></p>
+<p id="hint">Pause after step three and predict the outcome.</p>
+</div>
+<button id="next" type="button">Next step</button>
+<button id="reset" type="button">Reset</button>
+</div>
+<p>Let S be the state and active the current turn. Write two rules in pseudocode.</p>
+<pre><code>active ≠ target  ⇒  S' = S
+active = target  ⇒  active' = None</code></pre>
+<p>The first protects the new turn. The second makes valid cancellations effective. Ignoring every cancel satisfies the first alone. Requiring a matching target as a precondition would exclude the late event we want to check.</p>
+<p><strong>Next exercise.</strong> Tag tool replies with turn and call IDs. Accept only pending calls for the active turn, then remove the pending entry. Trace an old reply, a duplicate and a valid first reply. Only the last should append to context, exactly once.</p>
+<details><summary>What if IDs restart at 7 after a reboot?</summary>
+<p>The stale cancel can match again. Pair the turn ID with a session generation that survives restarts without reuse. Capture the target at click time. Reading the current ID on delivery would send cancel(8) to the core.</p></details>
+</section>
+<section id="build">
+<h2>10　Break a proof on purpose</h2>
+<p>Check the <a href="https://github.com/anthropics/rattle/tree/main/rattle">build prerequisites</a> including x86-64 Linux with AVX2, gcc, Bazelisk installed as bazel, rustup and network access. Bootstrap takes about 4–6 hours on 12 cores with 32 GiB RAM. Use an isolated development environment.</p>
+<pre><code>git clone https://github.com/anthropics/rattle.git
+cd rattle/rattle
+(cd ../antt &amp;&amp; rustup target add x86_64-unknown-linux-musl)
+./bootstrap.sh
+echo hello | bazel run //tests/programs/cat
+bazel build //tests/programs/separate/a:a</code></pre>
+<ol>
+<li>Record the commit and baseline build. Resolve any environment failures first.</li>
+<li>In <code>tests/programs/separate/a/src/lib.rt</code>, change only the first return branch of max from y to x. Keep the contract and proof. Repeat the final command.</li>
+<li>Expect the return proof to fail. Try x = 2 and y = 5. Record the first relevant diagnostic and confirm the cause. The compiler may not print a counterexample.</li>
+<li>Undo that edit and rebuild. Inspect <a href="https://github.com/anthropics/rattle/blob/main/rattle/tests/programs/separate/a/BUILD.bazel">BUILD.bazel</a> for skipped checks. <code>--unproved</code> gives no guarantees.</li>
+</ol>
+<p>These are reproduction instructions. The Rattle toolchain has not been run for this tutorial.</p>
+</section>
+<section id="boundary">
+<h2>11　Ready to build a harness?</h2>
+<p>Map the <a href="https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md">trust boundary</a>. Proofs concern MIR, the compiler’s intermediate representation. For qualifying programs without foreign code the verified backend carries guarantees to an x86-64 Linux executable. We still trust source lowering, the AnTT kernel and other components. Resource exhaustion can still abort execution.</p>
+<p>Try a pure <code>step(state, event)</code>. In this design Queue saves a message for the next turn and Steer delivers it to the specified current turn. Keep model requests, logging and tools in Python. Test reordering, retries and restarts there.</p>
+<p><strong>Self-check.</strong> Can you write a wrong implementation that satisfies a weak contract? Can you make the broken version fail for the expected proof obligation and verify the fix? Which adapter bug can survive a verified core? Save your answers as the first design note.</p>
+<p><a href="https://github.com/anthropics/rattle">Rattle is a research preview</a>. It is unmaintained, accepts no contributions and has not been security audited. Use it here for learning and experiments.</p>
+<a href="#intro">Back to lesson one ↑</a>
+</section>
+</article>
+</main>
+<script src="/rattle/wiki.js"></script>
+</body>
+</html>

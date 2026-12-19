@@ -31,7 +31,7 @@ SLUGS = {
     'agent-infra-opensandbox': 'opensandbox-architecture-and-internals',
     'agent-infra-localmcp': 'localmcp-java-reflection-spring-ai',
 }
-records = []
+records = [{'url': ORIGIN + path} for path in ('/rattle/', '/rattle/en/')]
 search_entries = []
 SECTIONS = {
     'notes': ('Research-Notes', 'Research Notes', 'All notes'),

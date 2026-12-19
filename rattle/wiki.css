@@ -1,0 +1,53 @@
+:root{color-scheme:light dark;--paper:#fcfcfb;--ink:#161616;--rule:#dededb;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+@media(prefers-color-scheme:dark){:root{--paper:#151515;--ink:#f1f1ee;--rule:#3d3d3a}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);min-height:100svh;}
+.top{min-height:3.75rem;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding-inline:1.5rem;border-bottom:1px solid var(--rule)}
+.top a{color:inherit;text-decoration:none}
+.top a:hover{text-decoration:underline;text-underline-offset:.2em}
+.top-nav{display:flex;align-items:center;gap:clamp(.65rem,2vw,1.8rem);font-size:.88rem;white-space:nowrap}
+.top-nav a{display:flex;align-items:center;gap:.25em;min-height:3.75rem;position:relative}
+.top-nav a[aria-current]{font-weight:650}
+.top-nav a[aria-current]::after{content:"";position:absolute;inset:auto 0 0;height:2px;background:var(--ink)}
+
+.nav-short{display:none}
+@media(max-width:38rem){
+  .top{padding:0 .6rem}
+  .top-nav{flex-wrap:wrap;justify-content:center;gap:0 .7rem;font-size:.82rem}
+  .top-nav a{min-height:2.65rem}
+  .nav-full{display:none}.nav-short{display:inline}
+}
+:root{--accent:#006956;--panel:#edf4f1}
+@media(prefers-color-scheme:dark){:root{--accent:#79dec1;--panel:#1b2a26}}
+main{display:grid;grid-template-columns:12rem minmax(0,43rem);gap:5vw;max-width:64rem;margin:4rem auto;padding:0 1.2rem;line-height:1.85;overflow-wrap:anywhere}
+@media(max-width:26rem){.top-nav{font-size:.76rem;column-gap:.55rem}.top-nav svg{display:none}}
+aside{align-self:start;position:sticky;top:2rem;font-size:.92rem}
+aside a{display:block;text-decoration:none;color:inherit;padding:.38rem 0}
+aside a:hover,a,.label{color:var(--accent);text-underline-offset:.22em}
+.label{font:600 .79rem "Space Grotesk",sans-serif;letter-spacing:.11em}
+h1{font-size:clamp(2.8rem,6vw,4.4rem);line-height:1.1;letter-spacing:-.05em;margin:.6rem 0 1rem}
+h2{font-size:1.46rem;line-height:1.4}
+section{border-top:1px solid var(--rule);margin-top:2.5rem;padding-top:1rem;scroll-margin-top:1rem}
+pre,.lab{background:var(--panel);padding:1.1rem;border-radius:.6rem}
+code,pre{font: .91rem/1.65 ui-monospace,monospace}
+pre{overflow:auto}
+summary,button{cursor:pointer}
+summary{font-weight:600;color:var(--accent)}
+button{border:1px solid var(--accent);background:transparent;color:var(--accent);padding:.5rem .85rem;border-radius:2rem;font:inherit}
+button:first-of-type{background:var(--accent);color:var(--paper)}
+button:disabled{opacity:.55;cursor:default}
+.lab p{margin:.55rem 0}
+@media(max-width:48rem){
+ main{display:flex;flex-direction:column;margin:2rem auto}
+ aside{position:static;border-bottom:1px solid var(--rule);padding-bottom:.8rem}
+ aside a{display:inline-block;margin-right:1rem}
+ article{min-width:0}
+}
+.languages{display:flex;gap:1rem;border-bottom:1px solid var(--rule);padding-bottom:.5rem;margin-bottom:.6rem}
+html[lang="en"] .languages [lang="en"],html[lang="zh-CN"] .languages [lang="zh-CN"]{font-weight:bold;text-decoration:underline;color:var(--accent)}
+aside{max-height:90vh;overflow:auto}
+li{margin:.6rem 0}
+@media(max-width:48rem){
+  aside{width:100%}
+  .chapters{display:flex;overflow-x:auto;white-space:nowrap}
+  .languages{margin:0;padding:0;border:0}
+}

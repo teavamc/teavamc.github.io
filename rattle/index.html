@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rattle Wiki · Teavamc</title>
+<meta name="description" content="给开发者的 Rattle 自学教程。从主流语言、测试与 AI 辅助开发到 AnTT 证明和异步取消。">
+<link rel="canonical" href="https://teavamc.github.io/rattle/">
+<link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/rattle/">
+<link rel="alternate" hreflang="en" href="https://teavamc.github.io/rattle/en/">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/fonts/type.css">
+<link rel="stylesheet" href="/rattle/wiki.css">
+</head>
+<body>
+<header class="top">
+<nav class="top-nav" aria-label="Site navigation">
+<a href="https://github.com/teavamc" aria-label="GitHub Profile">GitHub<span class="nav-full">Profile</span> <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 10L10 2M3 2H10V9" fill="none" stroke="currentColor" stroke-width="1.25"/></svg></a>
+<a href="/">Home</a>
+<a href="/contributions/" aria-label="Open Source Contributions"><span class="nav-full">Open Source Contributions</span><span class="nav-short" aria-hidden="true">Contributions</span></a>
+<a href="/notes/" aria-label="Research Notes"><span class="nav-full">Research Notes</span><span class="nav-short" aria-hidden="true">Notes</span></a>
+<a href="/rattle/" aria-current="page">Rattle Wiki</a>
+</nav>
+</header>
+<main>
+<aside>
+<nav class="languages" aria-label="Language"><a lang="zh-CN" href="/rattle/">中文</a><a lang="en" href="/rattle/en/">English</a></nav>
+<nav class="chapters" aria-label="学习目录">
+<a href="#intro">01　语言介绍</a>
+<a href="#compare">02　主流语言对比</a>
+<a href="#benefits">03　优势与代价</a>
+<a href="#ai">04　AI 如何参与</a>
+<a href="#modules">05　项目模块</a>
+<a href="#contract">06　读懂契约</a>
+<a href="#proof">07　拆开证明</a>
+<a href="#cancel">08　取消与回滚</a>
+<a href="#lab">09　迟到的取消</a>
+<a href="#build">10　动手验证</a>
+<a href="#boundary">11　开项前自测</a>
+</nav></aside>
+<article>
+<div class="label">TEAVAMC　/　开发者自学指南</div>
+<h1>Rattle Wiki</h1>
+<p><a href="https://github.com/anthropics/rattle">官方仓库</a>　<a href="https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md">语言指南</a>　<a href="https://github.com/anthropics/rattle/tree/main/skills">Agent Skills</a></p>
+
+<p>代码能编译，单元测试也全绿。换一组没测过的输入，它还会按约定工作吗？我们从一个两行就能写错的函数开始。</p>
+<section id="intro">
+<h2>01　Rattle 是什么语言？</h2>
+<p>Rattle 是 Anthropic 开源的一门通用系统编程语言，目前处于研究预览阶段。写过 Rust 的人会认出所有权、借用、模式匹配和 async。第一次接触这些概念也没关系，先看一个 Python 例子。</p>
+<pre><code>def larger(x, y):
+    return y
+
+assert larger(2, 5) == 5</code></pre>
+<p>测试通过了。交换参数，预期仍是 5，实际却是 2。测试给出一个例子，<strong>契约</strong>写下整类输入都应满足的规则。Rattle 让你在函数旁写下规则，再用名为 AnTT 的证明助手检查实现是否满足它。</p>
+</section>
+<section id="compare">
+<h2>02　换成你熟悉的语言，会在哪一步发现错误？</h2>
+<p>假设两个参数都是整数，函数总是返回第二个参数。只看各语言常用的标准工具，先放下第三方验证器。</p>
+<ul>
+<li><strong>Python / JavaScript</strong>　函数能运行。加一个参数顺序相反的测试，或用性质测试生成输入，就有机会发现错误。</li>
+<li><strong>Java / Go / TypeScript</strong>　即使声明了数字参数和数字返回值，返回 y 也符合类型。可以再用测试表达「结果至少和 x 一样大」。</li>
+<li><strong>Rust</strong>　安全 Rust 的所有权和借用检查能防止许多内存错误。这里两个 u8 都可以复制，选错一个仍能编译。</li>
+<li><strong>Rattle</strong>　若契约要求结果等于较大值，验证构建就要覆盖 x 大于 y 的情况。永远返回 y 无法满足它。漏掉这条契约，工具也不会猜出你的意图。</li>
+</ul>
+</section>
+<section id="benefits">
+<h2>03　什么值得花时间证明？</h2>
+<p>两个 u8 只有 65,536 种组合，完全可以穷举测试。换成两个 u64 就有 2 的 128 次方种组合，而“按大小分两支”的推理依然只有两支。证明能用一段推理覆盖许多输入，调用者也能直接使用函数承诺的结论。</p>
+<p>代价是维护规格和证明。改分支可能要重写证明，规格本身也可能写错。适合先挑边界明确、出错代价高的规则，比如取消请求只能作用于目标轮次。网络重试和界面交互仍要用集成测试观察。</p>
+</section>
+<section id="ai">
+<h2>04　为什么这套工作方式适合 AI？</h2>
+<p>给编程助手一句“修好 larger”，它可能只补一个特例。把验收条件写成固定契约，编译器就能列出还缺哪些证明。Agent 可以读目标、修改实现、补证明，再运行检查。遇到未完成的证明，可用 <code>?</code> 让构建显示此处需要的命题。</p>
+<p>开发者负责审查规则和假设，AnTT 检查证明。这样的反馈便于反复修正，也能减少逐行审阅长证明的负担。它没有说明模型天生更擅长 Rattle，证明搜索失败也可能只是缺少引理。</p>
+</section>
+<section id="modules">
+<h2>05　打开项目，先读哪些模块？</h2>
+<p>从<a href="https://github.com/anthropics/rattle/tree/main/rattle/tests/programs/separate/a">官方示例 a</a>开始。crate 是一个构建单元，可以把它当成一个小型库。沿着同一个函数读下去。</p>
+<ol>
+<li><code>src/lib.rt</code>　搜索 max，读函数签名、契约和实现。</li>
+<li><code>specs/Lib.antt</code>　找到 larger，确认“较大值”究竟怎么定义。</li>
+<li><code>proofs/Lib.antt</code>　搜索 max-needs，看每个分支怎么证明。跨库复用的证明还可以放进可选的 <code>lemmas/</code>。</li>
+<li><code>BUILD.bazel</code>　检查构建目标、依赖和验证选项。跳过证明的构建没有验证保证。</li>
+</ol>
+</section>
+<section id="contract">
+<h2>06　谁为哪句话负责？</h2>
+<p>Rattle 是一门类似 Rust 的通用语言。实现写在函数体里，契约和证明用证明助手 AnTT 的语言表达。读<a href="https://github.com/anthropics/rattle/blob/main/rattle/tests/programs/separate/a/src/lib.rt">官方示例</a>时，先遮住最后一行，试着只凭契约写出测试用例。</p>
+<pre><code>#[total]
+pub fn max(x: u8, y: u8) -&gt; u8
+    ensures { result ≡ specs.larger x y }
+{
+    if x &lt; y { y } else { x }
+}</code></pre>
+<p><code>ensures</code> 约束正常返回时的结果。<code>≡</code> 表示相等，空格表示传参。打开 <a href="https://github.com/anthropics/rattle/blob/main/rattle/tests/programs/separate/a/specs/Lib.antt">specs/Lib.antt</a>，找到 <code>larger x y = cond (ltb x y) y x</code>。当 x 小于 y 时选 y，否则选 x。</p>
+<p>这里没有 <code>requires</code>，调用者可以给出任意两个 u8。若写了前置条件，已验证的调用者要证明它成立，运行时不会自动检查。<code>#[total]</code> 还要求函数不 panic，并在没有线程饥饿等假设下终止。可能阻塞的 I/O 要放在外层。</p>
+<details><summary>自测　只要求结果不小于两个输入，够吗？</summary>
+<p>不够。永远返回 255 也满足这个要求。用输入 2 和 5 就能看出问题。补上「结果必须等于某个输入」，或者直接使用上面的精确定义。</p></details>
+</section>
+<section id="proof">
+<h2>07　AI 写的证明，由谁检查？</h2>
+<p>编译器为函数生成待证明的命题。打开 <a href="https://github.com/anthropics/rattle/blob/main/rattle/tests/programs/separate/a/proofs/Lib.antt">proofs/Lib.antt</a>，搜索 <code>needs.max-needs</code>。把它想成一个要填完的结构体。这里要填的字段叫 <code>returns</code>。</p>
+<pre><code>max = record { returns = λ known.
+  elim known.if-x-y.branch [
+    inl way ↦ grind_qf | inr way ↦ grind_qf
+  ] }</code></pre>
+<p><code>known</code> 收集现场事实。<code>elim</code> 按分支拆题。走左边时已经知道 x 小于 y，返回 y 正好符合定义。走右边时要把相等也算进去，返回 x 同样成立。<code>grind_qf</code> 搜索等式和算术证明，AnTT 检查生成的证明。</p>
+<p><strong>给 Agent 的练习</strong>　冻结契约、规格和构建配置，只允许修改实现与证明。请它先列出两个分支各自知道什么，再补证明。审查差异时检查有没有缩小输入范围、改写规格或跳过验证。独立检查能发现无效证明，错误的需求仍然需要人来发现。</p>
+</section>
+<section id="cancel">
+<h2>08　取消时，已经领的票怎么办？</h2>
+<p>读<a href="https://github.com/anthropics/rattle/blob/main/rattle/tests/programs/cancel/src/main.rt">官方 cancel 示例</a>的 <code>take_two</code>。它要么领两张票，要么一张也不领。下面摘出三条契约。</p>
+<pre><code>requires { next.old &lt; 100 }
+ensures { (result ≡ 2 * next.old + 1) ×
+          (next.new ≡ next.old + 2) }
+canceled { next.new ≡ next.old }</code></pre>
+<p><code>old</code> 是调用前的值，<code>new</code> 是可变借用结束时的值，<code>×</code> 表示两件事都成立。假设下一张票号是 10，正常完成就返回 10 + 11，下一张是 12。若在两次领票之间丢弃 Future，下一张仍须是 10。</p>
+<details><summary>练习　第一张已经拿到了，为什么还能保持 10？</summary>
+<p>两次领票都修改局部副本 <code>copy</code>。只有两次等待都结束，函数才执行 <code>*next = copy</code>。试着把第一次领票改为直接修改原值，中途取消就会留下 11。这里没有自动撤销外部操作的能力。</p></details>
+</section>
+<section id="lab">
+<h2>09　迟到的取消到底属于谁？</h2>
+<p>第 7 轮任务已经结束，第 8 轮刚启动。用户在第 7 轮点过的「取消」现在才送到。怎样向自己证明，第 8 轮还活着？</p>
+<p>上一节选定了要丢弃的 Future。运行时还得先选对它。下面是为 DSH 设计的简化模型，假设同一时刻最多运行一轮，轮次编号在旧消息可能到达期间不会复用。</p>
+<div class="lab">
+<div class="label">JavaScript 模拟 · 未经 AnTT 验证</div>
+<p><code>start(7) → finish(7) → start(8) → cancel(7)</code></p>
+<div aria-live="polite">
+<p id="event">0 / 4　等待开始</p>
+<p>收到取消就停　<strong id="blind">空闲</strong></p>
+<p>先核对轮次号　<strong id="checked">空闲</strong></p>
+<p id="hint">第三步后，先猜一猜两种实现的下一步。</p>
+</div>
+<button id="next" type="button">下一步</button>
+<button id="reset" type="button">重置</button>
+</div>
+<p>把状态记为 S，当前轮次为 active。给取消操作写下两条规则（伪代码）。</p>
+<pre><code>active ≠ target  ⇒  S' = S
+active = target  ⇒  active' = None</code></pre>
+<p>第一条保护新任务，第二条保证有效取消真的生效。只写第一条，永远忽略取消也能通过。若用 <code>requires</code> 限定目标必须等于当前轮次，就把最想检查的迟到场景排除在外了。</p>
+<p><strong>再走一步</strong>　给工具回包带上轮次号和调用号。只有轮次仍在运行、调用号仍在等待时才接收，写入后移除等待项。手推三种情况：旧轮回包、同轮重复回包、合法首次回包。前两次上下文不变，最后一种恰好追加一次。</p>
+<details><summary>挑战　服务重启后又从 7 开始编号呢？</summary>
+<p>旧的 cancel(7) 又能命中。可以把会话代次与轮次组成标识，并确保重启后代次不会重复。还要检查适配层是否在用户点击时保存目标，若到投递时才读取当前轮次，核心收到的就已经是错误的 cancel(8)。</p></details>
+</section>
+<section id="build">
+<h2>10　亲手让一次验证失败</h2>
+<p><a href="https://github.com/anthropics/rattle/tree/main/rattle">官方构建说明</a>要求支持 AVX2 的 x86-64 Linux、gcc、以 bazel 命名的 Bazelisk、rustup 和网络等。源码自举的参考配置为 12 核、32 GiB 内存，耗时约 4–6 小时。准备好依赖后，在隔离的开发环境里操作。</p>
+<pre><code>git clone https://github.com/anthropics/rattle.git
+cd rattle/rattle
+(cd ../antt &amp;&amp; rustup target add x86_64-unknown-linux-musl)
+./bootstrap.sh
+echo hello | bazel run //tests/programs/cat
+bazel build //tests/programs/separate/a:a</code></pre>
+<ol>
+<li>先记录提交号和原版构建结果。若原版就失败，先解决环境问题。</li>
+<li>在 <code>tests/programs/separate/a/src/lib.rt</code> 中只把 max 的第一个返回分支从 y 改成 x。保留原契约和证明，重复最后一条命令。</li>
+<li>预期返回值的证明无法成立。反例是 x = 2、y = 5。自己记录首条相关诊断，检查失败是否确实来自证明。编译器未必会给出反例。</li>
+<li>撤销刚才那一处修改，重新构建。阅读 <a href="https://github.com/anthropics/rattle/blob/main/rattle/tests/programs/separate/a/BUILD.bazel">BUILD.bazel</a>，确认没有跳过证明。<code>--unproved</code> 不提供验证保证。</li>
+</ol>
+<p>以上是复现实验步骤，尚未在本站运行 Rattle 工具链。</p>
+</section>
+<section id="boundary">
+<h2>11　什么时候可以开始写 harness？</h2>
+<p>先画清<a href="https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md">信任边界</a>。证明针对编译器中间表示 MIR。对满足条件且不含外部代码的程序，已验证后端把保证传到 x86-64 Linux 可执行文件。仍需信任源码到 MIR 的转换、AnTT 内核等组件。资源耗尽仍可导致程序中止。</p>
+<p>第一版可以把事件处理写成纯函数 <code>step(state, event)</code>。Queue 把消息留给下一轮，Steer 把消息交给指定的当前轮。这是本练习的设计约定。Python 负责模型请求、日志和工具调用，分别测试事件乱序、重试和重启。</p>
+<p><strong>开项前自测</strong>　能否写出一个满足弱契约却明显错误的实现？能否让错误版因预期的证明义务失败，再让修正版通过？能否指出一个即使核心通过验证，适配层仍能引入的错误？把这三份答案留作项目第一篇设计记录。</p>
+<p><a href="https://github.com/anthropics/rattle">Rattle 目前是研究预览</a>，官方声明不维护、不接受贡献，也未完成安全审计。这里只把它用于学习和实验。</p>
+<a href="#intro">回到第一课 ↑</a>
+</section>
+</article>
+</main>
+<script src="/rattle/wiki.js"></script>
+</body>
+</html>
