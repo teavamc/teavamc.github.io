@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https: data:; connect-src 'self' https://teavamc-readers.teavamc.workers.dev https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<meta name="reader-service" content="https://teavamc-readers.teavamc.workers.dev">
+<script defer src="/analytics/readers.js?v=3"></script>
+<title>Projects and proofs · TEAVAMC</title>
+<link rel="canonical" href="https://teavamc.github.io/rattle/en/proofs/">
+<link rel="alternate" hreflang="zh" href="https://teavamc.github.io/rattle/proofs/">
+<link rel="alternate" hreflang="en" href="https://teavamc.github.io/rattle/en/proofs/">
+<meta name="description" content="How to read a project Open example a . A crate is a build unit, here a small library. Follow one function through it. src/lib.rt holds the signature, contr">
+<script defer src="/rattle/wiki.js?v=2"></script>
+<link rel="stylesheet" href="/wiki/reader.css?v=83c89b3f91ca">
+<script src="/wiki/markdown-it.min.js" defer></script>
+<script src="/wiki/reader.js?v=11" defer></script>
+<script src="/wiki/search.js?v=2" defer></script>
+<script src="/wiki/outline.js?v=3" defer></script>
+<link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/type.css?v=2">
+</head>
+<body data-wiki-root="Rattle" data-wiki-title="Rattle Wiki" data-wiki-index-label="All lessons">
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+<a class="wordmark" href="/" aria-label="TEAVAMC home">TEAVAMC</a>
+<nav class="top-nav" aria-label="Site navigation">
+<a href="https://github.com/teavamc" aria-label="GitHub Profile">GitHub<span class="nav-full">Profile</span> <span aria-hidden="true">↗</span></a>
+<a href="/">Home</a>
+<a href="/contributions/" aria-label="Open Source Contributions"><span class="nav-full">Open Source Contributions</span><span class="nav-short" aria-hidden="true">Contributions</span></a>
+<a href="/notes/" aria-label="Research Notes"><span class="nav-full">Research Notes</span><span class="nav-short" aria-hidden="true">Notes</span></a>
+<a href="/rattle/" aria-current="page">Rattle Wiki</a>
+</nav>
+<button id="open-search" type="button" hidden aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k">
+<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+Search <kbd>Ctrl K</kbd></button>
+</header>
+<dialog id="search" aria-label="Search articles">
+<div class="search-bar">
+<input type="search" aria-label="Search articles" placeholder="Title, project, PR or text" maxlength="150" autocomplete="off" autofocus>
+<button type="button" aria-label="Close search">Close</button>
+</div>
+<div class="scopes" role="group" aria-label="Search in">
+<button type="button" data-scope="all">All</button>
+<button type="button" data-scope="notes">Notes</button>
+<button type="button" data-scope="contributions">Contributions</button>
+<button type="button" data-scope="rattle">Rattle</button>
+</div>
+<p role="status" id="search-status"></p>
+<div id="matches"></div>
+</dialog>
+<main class="layout">
+<aside class="aside">
+<details id="menu" open>
+<summary>Index</summary>
+<p class="wiki-updated">Last updated · <time datetime="2026-12-19T12:04:47+08:00">Dec 19, 12:04</time><span class="wiki-time-zone"> UTC+8</span></p>
+<nav aria-label="Wiki index" id="index"><a href="/rattle/en/" data-page="Home">All lessons</a><section class="group"><a href="/rattle/en/basics/" data-page="basics">From tests to contracts</a><ul><li><a href="/rattle/en/basics/#intro">What is Rattle?</a></li><li><a href="/rattle/en/basics/#compare">Where would your usual tools catch the bug?</a></li><li><a href="/rattle/en/basics/#benefits">What is worth proving?</a></li><li><a href="/rattle/en/basics/#ai">Why does this workflow suit coding agents?</a></li></ul></section><section class="group"><a href="/rattle/en/proofs/" data-page="proofs" aria-current="page">Projects and proofs</a><ul><li><a href="/rattle/en/proofs/#modules">How to read a project</a></li><li><a href="/rattle/en/proofs/#contract">Who owes what?</a></li><li><a href="/rattle/en/proofs/#proof">Who checks an AI-written proof?</a></li></ul></section><section class="group"><a href="/rattle/en/runtime/" data-page="runtime">Cancellation and runtimes</a><ul><li><a href="/rattle/en/runtime/#cancel">What happens to the first ticket?</a></li><li><a href="/rattle/en/runtime/#lab">Which turn owns a late cancellation?</a></li><li><a href="/rattle/en/runtime/#build">Break a proof on purpose</a></li><li><a href="/rattle/en/runtime/#boundary">Ready to build a harness?</a></li></ul></section></nav>
+</details>
+</aside>
+<section class="pane" aria-label="Wiki content" id="content" tabindex="-1">
+<p class="eyebrow" id="context">Wiki / Rattle · <a hreflang="zh" href="/rattle/proofs/">中文</a></p>
+<article id="article" aria-busy="false" data-id="proofs"><h1>Projects and proofs</h1><div class="reading-info"><time datetime="2026-12-19">Dec 19, 2026</time><span>2 min read</span><span id="article-views" hidden></span></div>
+<h2 id="modules">How to read a project</h2>
+<p>Open <a href="https://github.com/anthropics/rattle/tree/main/rattle/tests/programs/separate/a">example a</a>. A crate is a build unit, here a small library. Follow one function through it.</p>
+<ol>
+<li><code>src/lib.rt</code> holds the signature, contract and implementation. Find max.</li>
+<li><code>specs/Lib.antt</code> defines larger. Check what “larger” actually means.</li>
+<li><code>proofs/Lib.antt</code> contains max-needs and the branch proof. Optional <code>lemmas/</code> files can share proofs across crates.</li>
+<li><code>BUILD.bazel</code> declares targets, dependencies and verification options. Builds that skip proofs carry no verification guarantees.</li>
+</ol>
+
+
+<h2 id="contract">Who owes what?</h2>
+<p>Cover the implementation of <a href="https://github.com/anthropics/rattle/blob/main/rattle/tests/programs/separate/a/src/lib.rt">max</a>. Can you write tests from its contract alone?</p>
+<pre><code>#[total]
+pub fn max(x: u8, y: u8) -&gt; u8
+    ensures { result ≡ specs.larger x y }
+{
+    if x &lt; y { y } else { x }
+}</code></pre>
+<p><code>ensures</code> constrains the result on normal return. The symbol ≡ means equality and spaces separate arguments. In <a href="https://github.com/anthropics/rattle/blob/main/rattle/tests/programs/separate/a/specs/Lib.antt">specs/Lib.antt</a>, <code>larger x y = cond (ltb x y) y x</code> selects y when x is smaller and x otherwise.</p>
+<p>There is no <code>requires</code> clause, so callers can supply any pair of u8 values. Verified callers must prove any preconditions. They are never checked at runtime. <code>#[total]</code> also rules out panics and requires termination under assumptions including no thread starvation. Keep potentially blocking I/O outside.</p>
+<details><summary>Is it enough to require the result to be at least both inputs?</summary>
+<p>Always returning 255 would satisfy that rule. Try 2 and 5. Require the answer to equal one of the inputs as well, or use the exact definition above.</p></details>
+
+<h2 id="proof">Who checks an AI-written proof?</h2>
+<p>The compiler generates proof obligations. Find <code>needs.max-needs</code> in <a href="https://github.com/anthropics/rattle/blob/main/rattle/tests/programs/separate/a/proofs/Lib.antt">proofs/Lib.antt</a>. Think of a record with one field to fill here, called <code>returns</code>.</p>
+<pre><code>max = record { returns = λ known.
+  elim known.if-x-y.branch [
+    inl way ↦ grind_qf | inr way ↦ grind_qf
+  ] }</code></pre>
+<p><code>known</code> holds available facts. <code>elim</code> splits the branches. On the left x is smaller, so y matches the specification. On the right x wins, including ties. <code>grind_qf</code> searches for proofs using equalities and arithmetic. AnTT checks the result.</p>
+<p><strong>Agent exercise.</strong> Freeze the contract, specifications and build settings. Ask the agent to list what each branch knows before editing the implementation and proof. Review the diff for narrowed inputs, changed definitions or skipped checks. A sound proof can still establish the wrong requirement.</p>
+
+</article>
+<p id="status" class="visually-hidden" role="status"></p>
+</section>
+</main>
+</body>
+</html>

@@ -254,6 +254,13 @@
   // Native navigation updates head metadata, history and fragment links together.
   menu.open = !mobile.matches;
   mobile.addEventListener('change', () => { menu.open = !mobile.matches; });
+  // Locally authored guides already contain their complete article and index.
+  if (root === 'Rattle') {
+    index.addEventListener('click', event => {
+      if (mobile.matches && event.target.closest('a')) menu.open = false;
+    });
+    return;
+  }
   (async () => {
     try {
       if (!engine) throw new Error('Markdown renderer unavailable');

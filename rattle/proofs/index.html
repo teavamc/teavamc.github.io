@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https: data:; connect-src 'self' https://teavamc-readers.teavamc.workers.dev https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<meta name="reader-service" content="https://teavamc-readers.teavamc.workers.dev">
+<script defer src="/analytics/readers.js?v=3"></script>
+<title>读懂项目与证明 · TEAVAMC</title>
+<link rel="canonical" href="https://teavamc.github.io/rattle/proofs/">
+<link rel="alternate" hreflang="zh" href="https://teavamc.github.io/rattle/proofs/">
+<link rel="alternate" hreflang="en" href="https://teavamc.github.io/rattle/en/proofs/">
+<meta name="description" content="打开项目，先读哪些模块？ 从 官方示例 a 开始。crate 是一个构建单元，可以把它当成一个小型库。沿着同一个函数读下去。 src/lib.rt 搜索 max，读函数签名、契约和实现。 specs/Lib.antt 找到 larger，确认“较大值”究竟怎么定义。 proofs/Lib.antt 搜索 ma">
+<script defer src="/rattle/wiki.js?v=2"></script>
+<link rel="stylesheet" href="/wiki/reader.css?v=83c89b3f91ca">
+<script src="/wiki/markdown-it.min.js" defer></script>
+<script src="/wiki/reader.js?v=11" defer></script>
+<script src="/wiki/search.js?v=2" defer></script>
+<script src="/wiki/outline.js?v=3" defer></script>
+<link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/type.css?v=2">
+</head>
+<body data-wiki-root="Rattle" data-wiki-title="Rattle Wiki" data-wiki-index-label="全部课程">
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+<a class="wordmark" href="/" aria-label="TEAVAMC home">TEAVAMC</a>
+<nav class="top-nav" aria-label="Site navigation">
+<a href="https://github.com/teavamc" aria-label="GitHub Profile">GitHub<span class="nav-full">Profile</span> <span aria-hidden="true">↗</span></a>
+<a href="/">Home</a>
+<a href="/contributions/" aria-label="Open Source Contributions"><span class="nav-full">Open Source Contributions</span><span class="nav-short" aria-hidden="true">Contributions</span></a>
+<a href="/notes/" aria-label="Research Notes"><span class="nav-full">Research Notes</span><span class="nav-short" aria-hidden="true">Notes</span></a>
+<a href="/rattle/" aria-current="page">Rattle Wiki</a>
+</nav>
+<button id="open-search" type="button" hidden aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k">
+<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+Search <kbd>Ctrl K</kbd></button>
+</header>
+<dialog id="search" aria-label="Search articles">
+<div class="search-bar">
+<input type="search" aria-label="Search articles" placeholder="Title, project, PR or text" maxlength="150" autocomplete="off" autofocus>
+<button type="button" aria-label="Close search">Close</button>
+</div>
+<div class="scopes" role="group" aria-label="Search in">
+<button type="button" data-scope="all">All</button>
+<button type="button" data-scope="notes">Notes</button>
+<button type="button" data-scope="contributions">Contributions</button>
+<button type="button" data-scope="rattle">Rattle</button>
+</div>
+<p role="status" id="search-status"></p>
+<div id="matches"></div>
+</dialog>
+<main class="layout">
+<aside class="aside">
+<details id="menu" open>
+<summary>Index</summary>
+<p class="wiki-updated">Last updated · <time datetime="2026-12-19T12:04:47+08:00">Dec 19, 12:04</time><span class="wiki-time-zone"> UTC+8</span></p>
+<nav aria-label="Wiki index" id="index"><a href="/rattle/" data-page="Home">全部课程</a><section class="group"><a href="/rattle/basics/" data-page="basics">从单元测试到契约</a><ul><li><a href="/rattle/basics/#intro">Rattle 是什么语言？</a></li><li><a href="/rattle/basics/#compare">换成你熟悉的语言，会在哪一步发现错误？</a></li><li><a href="/rattle/basics/#benefits">什么值得花时间证明？</a></li><li><a href="/rattle/basics/#ai">为什么这套工作方式适合 AI？</a></li></ul></section><section class="group"><a href="/rattle/proofs/" data-page="proofs" aria-current="page">读懂项目与证明</a><ul><li><a href="/rattle/proofs/#modules">打开项目，先读哪些模块？</a></li><li><a href="/rattle/proofs/#contract">谁为哪句话负责？</a></li><li><a href="/rattle/proofs/#proof">AI 写的证明，由谁检查？</a></li></ul></section><section class="group"><a href="/rattle/runtime/" data-page="runtime">异步取消与运行时</a><ul><li><a href="/rattle/runtime/#cancel">取消时，已经领的票怎么办？</a></li><li><a href="/rattle/runtime/#lab">迟到的取消到底属于谁？</a></li><li><a href="/rattle/runtime/#build">亲手让一次验证失败</a></li><li><a href="/rattle/runtime/#boundary">什么时候可以开始写 harness？</a></li></ul></section></nav>
+</details>
+</aside>
+<section class="pane" aria-label="Wiki content" id="content" tabindex="-1">
+<p class="eyebrow" id="context">Wiki / Rattle · <a hreflang="en" href="/rattle/en/proofs/">English</a></p>
+<article id="article" aria-busy="false" data-id="proofs"><h1>读懂项目与证明</h1><div class="reading-info"><time datetime="2026-12-19">Dec 19, 2026</time><span>3 min read</span><span id="article-views" hidden></span></div>
+<h2 id="modules">打开项目，先读哪些模块？</h2>
+<p>从<a href="https://github.com/anthropics/rattle/tree/main/rattle/tests/programs/separate/a">官方示例 a</a>开始。crate 是一个构建单元，可以把它当成一个小型库。沿着同一个函数读下去。</p>
+<ol>
+<li><code>src/lib.rt</code>　搜索 max，读函数签名、契约和实现。</li>
+<li><code>specs/Lib.antt</code>　找到 larger，确认“较大值”究竟怎么定义。</li>
+<li><code>proofs/Lib.antt</code>　搜索 max-needs，看每个分支怎么证明。跨库复用的证明还可以放进可选的 <code>lemmas/</code>。</li>
+<li><code>BUILD.bazel</code>　检查构建目标、依赖和验证选项。跳过证明的构建没有验证保证。</li>
+</ol>
+
+<h2 id="contract">谁为哪句话负责？</h2>
+<p>Rattle 是一门类似 Rust 的通用语言。实现写在函数体里，契约和证明用证明助手 AnTT 的语言表达。读<a href="https://github.com/anthropics/rattle/blob/main/rattle/tests/programs/separate/a/src/lib.rt">官方示例</a>时，先遮住最后一行，试着只凭契约写出测试用例。</p>
+<pre><code>#[total]
+pub fn max(x: u8, y: u8) -&gt; u8
+    ensures { result ≡ specs.larger x y }
+{
+    if x &lt; y { y } else { x }
+}</code></pre>
+<p><code>ensures</code> 约束正常返回时的结果。<code>≡</code> 表示相等，空格表示传参。打开 <a href="https://github.com/anthropics/rattle/blob/main/rattle/tests/programs/separate/a/specs/Lib.antt">specs/Lib.antt</a>，找到 <code>larger x y = cond (ltb x y) y x</code>。当 x 小于 y 时选 y，否则选 x。</p>
+<p>这里没有 <code>requires</code>，调用者可以给出任意两个 u8。若写了前置条件，已验证的调用者要证明它成立，运行时不会自动检查。<code>#[total]</code> 还要求函数不 panic，并在没有线程饥饿等假设下终止。可能阻塞的 I/O 要放在外层。</p>
+<details><summary>自测　只要求结果不小于两个输入，够吗？</summary>
+<p>不够。永远返回 255 也满足这个要求。用输入 2 和 5 就能看出问题。补上「结果必须等于某个输入」，或者直接使用上面的精确定义。</p></details>
+
+<h2 id="proof">AI 写的证明，由谁检查？</h2>
+<p>编译器为函数生成待证明的命题。打开 <a href="https://github.com/anthropics/rattle/blob/main/rattle/tests/programs/separate/a/proofs/Lib.antt">proofs/Lib.antt</a>，搜索 <code>needs.max-needs</code>。把它想成一个要填完的结构体。这里要填的字段叫 <code>returns</code>。</p>
+<pre><code>max = record { returns = λ known.
+  elim known.if-x-y.branch [
+    inl way ↦ grind_qf | inr way ↦ grind_qf
+  ] }</code></pre>
+<p><code>known</code> 收集现场事实。<code>elim</code> 按分支拆题。走左边时已经知道 x 小于 y，返回 y 正好符合定义。走右边时要把相等也算进去，返回 x 同样成立。<code>grind_qf</code> 搜索等式和算术证明，AnTT 检查生成的证明。</p>
+<p><strong>给 Agent 的练习</strong>　冻结契约、规格和构建配置，只允许修改实现与证明。请它先列出两个分支各自知道什么，再补证明。审查差异时检查有没有缩小输入范围、改写规格或跳过验证。独立检查能发现无效证明，错误的需求仍然需要人来发现。</p>
+
+</article>
+<p id="status" class="visually-hidden" role="status"></p>
+</section>
+</main>
+</body>
+</html>

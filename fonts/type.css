@@ -25,7 +25,7 @@ article h1 {
 }
 article :is(h2,h3), .work h2 { font-weight: 620 }
 .work li a, #index li a { text-wrap: balance }
-.wordmark + .top-nav a[href="https://github.com/teavamc"] span {
+.wordmark + .top-nav a[href="https://github.com/teavamc"] span[aria-hidden] {
   display: inline-block;
   width: .65em;
   height: .65em;

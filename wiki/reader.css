@@ -186,3 +186,15 @@ article :is(h1,h2,h3,h4,h5,h6) code {
   padding: 0;
   overflow-wrap: anywhere;
 }
+
+/* Keep the shared navigation and search scopes usable with five links. */
+.scopes{flex-wrap:wrap}
+@media(max-width:58rem){.nav-full{display:none}.nav-short{display:inline}}
+@media(max-width:27rem){
+  .top-nav{gap:.5rem;font-size:.76rem}
+}
+@media(max-width:22rem){
+  .top{padding-inline:.5rem}
+  .top-nav{gap:.4rem}
+  .wordmark + .top-nav a:first-child span[aria-hidden]{display:none}
+}

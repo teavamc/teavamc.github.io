@@ -9,7 +9,7 @@ from playwright.sync_api import sync_playwright
 
 def verify_search(browser, base):
     entries = json.loads((Path(__file__).resolve().parents[1] / 'search.json').read_text())
-    for section, width in [('notes', 375), ('contributions', 1280)]:
+    for section, width in [('notes', 375), ('contributions', 1280), ('rattle', 375)]:
         page = browser.new_page(viewport={'width': width, 'height': 768})
         page.route('**/*', lambda r: r.continue_() if r.request.url.startswith(base + '/') else r.abort())
         page.goto(f'{base}/{section}/')

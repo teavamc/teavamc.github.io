@@ -18,6 +18,7 @@ from playwright.sync_api import sync_playwright
 
 from check_figures import verify_build
 from contributors import refresh
+from render_rattle import render_rattle
 from readership import refresh_readership
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,7 +32,7 @@ SLUGS = {
     'agent-infra-opensandbox': 'opensandbox-architecture-and-internals',
     'agent-infra-localmcp': 'localmcp-java-reflection-spring-ai',
 }
-records = [{'url': ORIGIN + path} for path in ('/rattle/', '/rattle/en/')]
+records = []
 search_entries = []
 SECTIONS = {
     'notes': ('Research-Notes', 'Research Notes', 'All notes'),
@@ -139,7 +140,7 @@ def publish_figure(src):
 def reader(section):
     root, title, label = SECTIONS[section]
     active = {key: ' aria-current="page"' if section == key else '' for key in SECTIONS}
-    return READER.substitute(root=root, title=title, label=label, updated=updated, style_version=STYLE_VERSION,
+    return READER.substitute(rattle='', root=root, title=title, label=label, updated=updated, style_version=STYLE_VERSION,
                              suffix='' if root == 'Home' else '/' + root, **active)
 
 
@@ -292,6 +293,9 @@ with sync_playwright() as pw:
     for section, (root, _, _) in SECTIONS.items():
         pages(page, section, root, logo)
     page.close()
+    paths, entries = render_rattle()
+    records.extend({'url': ORIGIN + path} for path in paths)
+    search_entries.extend(entries)
     (ROOT/'search.json').write_text(json.dumps(search_entries, ensure_ascii=False, indent=2)+'\n')
     verify_build(browser)
     browser.close()

@@ -17,15 +17,19 @@ git status --short
 
 The renderer copies referenced SVGs from docs/figures to /figures/ and fails on missing or malformed sources. Commit the local copies with the generated pages. Keep original Wiki URLs stable for GitHub readers and as a fallback if a local file fails.
 
-The renderer uses the site's bundled Markdown-it with raw HTML disabled. Both sections use _build/reader.html, wiki/reader.css, wiki/reader.js and wiki/outline.js. Edit section labels in _build/render.py, the homepage in index.html, and page summaries in _build/descriptions.json. Check any custom slug in SLUGS before publishing. Review the generated HTML, social images, sitemap.xml and feed.xml together and push to main. Review obsolete URLs manually when removing or renaming an article.
+The renderer uses the site's bundled Markdown-it with raw HTML disabled. All three sections use _build/reader.html, wiki/reader.css, wiki/reader.js and wiki/outline.js. Edit section labels in _build/render.py, the homepage in index.html, and page summaries in _build/descriptions.json. Check any custom slug in SLUGS before publishing. Review the generated HTML, social images, sitemap.xml and feed.xml together and push to main. Review obsolete URLs manually when removing or renaming an article.
 
 Browsers can fetch newer Markdown between builds. Crawlers and link previews use the published snapshots. Share the clean article paths listed in [the sitemap](https://teavamc.github.io/sitemap.xml). Legacy /wiki/ and ?page= links use JavaScript redirects that preserve fragments and tracking parameters.
 
 The default build starts a temporary loopback server and checks all illustrated pages with external requests blocked. It verifies image decoding, local zoom links, a single retry against a simulated original and the text fallback. A failed check stops the build. After deployment, the same checks can run against the live site with `python _build/check_figures.py https://teavamc.github.io`.
 
+## Rattle Wiki
+
+Edit the trusted article fragments in `_build/rattle-zh.html` and `_build/rattle-en.html`. Keep matching h2 IDs in both languages so chapter links and language switching work. The group starts are defined in `_build/render_rattle.py`. Run `python _build/render_rattle.py` to refresh the bilingual indexes, articles, sitemap and search without the external Wiki checkout. The full render includes this step. Only the cancellation demo and language links need Rattle-specific JavaScript. Use the shared reader template and CSS for the layout.
+
 ## Article search
 
-Use Search or Ctrl/⌘ K on any reader page. The dialog starts in the current section and can search both sections with All. Terms match across the project, PR number, title and article text. Arrow keys select a result, Enter opens it and Escape closes the dialog.
+Use Search or Ctrl/⌘ K on any reader page. The dialog starts in the current section and can search all three sections with All. Terms match across the project, PR number, title and article text. Arrow keys select a result, Enter opens it and Escape closes the dialog.
 
 The renderer regenerates `search.json` from article pages. Publish it alongside the HTML on every rebuild. Search loads this file on first use and runs locally in the browser. Wiki edits appear in search after the next site build.
 The local build also checks search scope, result links and keyboard navigation. Run `python _build/check_search.py https://teavamc.github.io` to check the published site.

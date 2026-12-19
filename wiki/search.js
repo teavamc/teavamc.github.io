@@ -5,7 +5,7 @@
   const scopes = dialog.querySelectorAll('[data-scope]');
   const status = dialog.querySelector('#search-status');
   const matches = dialog.querySelector('#matches');
-  let scope = document.body.dataset.wikiRoot === 'Home' ? 'contributions' : 'notes';
+  let scope = document.querySelector('.top-nav [aria-current]').pathname.split('/')[1];
   let articles;
   let loading;
 

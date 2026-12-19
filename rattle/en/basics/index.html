@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https: data:; connect-src 'self' https://teavamc-readers.teavamc.workers.dev https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<meta name="reader-service" content="https://teavamc-readers.teavamc.workers.dev">
+<script defer src="/analytics/readers.js?v=3"></script>
+<title>From tests to contracts · TEAVAMC</title>
+<link rel="canonical" href="https://teavamc.github.io/rattle/en/basics/">
+<link rel="alternate" hreflang="zh" href="https://teavamc.github.io/rattle/basics/">
+<link rel="alternate" hreflang="en" href="https://teavamc.github.io/rattle/en/basics/">
+<meta name="description" content="What is Rattle? Rattle is an open-source, general-purpose systems language from Anthropic, currently in research preview. Rust developers will recognize ow">
+<script defer src="/rattle/wiki.js?v=2"></script>
+<link rel="stylesheet" href="/wiki/reader.css?v=83c89b3f91ca">
+<script src="/wiki/markdown-it.min.js" defer></script>
+<script src="/wiki/reader.js?v=11" defer></script>
+<script src="/wiki/search.js?v=2" defer></script>
+<script src="/wiki/outline.js?v=3" defer></script>
+<link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/type.css?v=2">
+</head>
+<body data-wiki-root="Rattle" data-wiki-title="Rattle Wiki" data-wiki-index-label="All lessons">
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+<a class="wordmark" href="/" aria-label="TEAVAMC home">TEAVAMC</a>
+<nav class="top-nav" aria-label="Site navigation">
+<a href="https://github.com/teavamc" aria-label="GitHub Profile">GitHub<span class="nav-full">Profile</span> <span aria-hidden="true">↗</span></a>
+<a href="/">Home</a>
+<a href="/contributions/" aria-label="Open Source Contributions"><span class="nav-full">Open Source Contributions</span><span class="nav-short" aria-hidden="true">Contributions</span></a>
+<a href="/notes/" aria-label="Research Notes"><span class="nav-full">Research Notes</span><span class="nav-short" aria-hidden="true">Notes</span></a>
+<a href="/rattle/" aria-current="page">Rattle Wiki</a>
+</nav>
+<button id="open-search" type="button" hidden aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k">
+<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+Search <kbd>Ctrl K</kbd></button>
+</header>
+<dialog id="search" aria-label="Search articles">
+<div class="search-bar">
+<input type="search" aria-label="Search articles" placeholder="Title, project, PR or text" maxlength="150" autocomplete="off" autofocus>
+<button type="button" aria-label="Close search">Close</button>
+</div>
+<div class="scopes" role="group" aria-label="Search in">
+<button type="button" data-scope="all">All</button>
+<button type="button" data-scope="notes">Notes</button>
+<button type="button" data-scope="contributions">Contributions</button>
+<button type="button" data-scope="rattle">Rattle</button>
+</div>
+<p role="status" id="search-status"></p>
+<div id="matches"></div>
+</dialog>
+<main class="layout">
+<aside class="aside">
+<details id="menu" open>
+<summary>Index</summary>
+<p class="wiki-updated">Last updated · <time datetime="2026-12-19T12:04:47+08:00">Dec 19, 12:04</time><span class="wiki-time-zone"> UTC+8</span></p>
+<nav aria-label="Wiki index" id="index"><a href="/rattle/en/" data-page="Home">All lessons</a><section class="group"><a href="/rattle/en/basics/" data-page="basics" aria-current="page">From tests to contracts</a><ul><li><a href="/rattle/en/basics/#intro">What is Rattle?</a></li><li><a href="/rattle/en/basics/#compare">Where would your usual tools catch the bug?</a></li><li><a href="/rattle/en/basics/#benefits">What is worth proving?</a></li><li><a href="/rattle/en/basics/#ai">Why does this workflow suit coding agents?</a></li></ul></section><section class="group"><a href="/rattle/en/proofs/" data-page="proofs">Projects and proofs</a><ul><li><a href="/rattle/en/proofs/#modules">How to read a project</a></li><li><a href="/rattle/en/proofs/#contract">Who owes what?</a></li><li><a href="/rattle/en/proofs/#proof">Who checks an AI-written proof?</a></li></ul></section><section class="group"><a href="/rattle/en/runtime/" data-page="runtime">Cancellation and runtimes</a><ul><li><a href="/rattle/en/runtime/#cancel">What happens to the first ticket?</a></li><li><a href="/rattle/en/runtime/#lab">Which turn owns a late cancellation?</a></li><li><a href="/rattle/en/runtime/#build">Break a proof on purpose</a></li><li><a href="/rattle/en/runtime/#boundary">Ready to build a harness?</a></li></ul></section></nav>
+</details>
+</aside>
+<section class="pane" aria-label="Wiki content" id="content" tabindex="-1">
+<p class="eyebrow" id="context">Wiki / Rattle · <a hreflang="zh" href="/rattle/basics/">中文</a></p>
+<article id="article" aria-busy="false" data-id="basics"><h1>From tests to contracts</h1><div class="reading-info"><time datetime="2026-12-19">Dec 19, 2026</time><span>2 min read</span><span id="article-views" hidden></span></div>
+<h2 id="intro">What is Rattle?</h2>
+<p>Rattle is an open-source, general-purpose systems language from Anthropic, currently in research preview. Rust developers will recognize ownership, borrowing, pattern matching and async. You can start with plain Python.</p>
+<pre><code>def larger(x, y):
+    return y
+
+assert larger(2, 5) == 5</code></pre>
+<p>The test passes. Swap the arguments and you get 2 instead of 5. A test gives an example. A <strong>contract</strong> states a rule for every allowed input. Rattle lets you put that rule next to the function and use a proof assistant called AnTT to check the evidence that the implementation follows it.</p>
+
+<h2 id="compare">Where would your usual tools catch the bug?</h2>
+<p>Suppose both arguments are integers and the function always returns the second. Consider everyday toolchains without third-party verifiers.</p>
+<ul>
+<li><strong>Python / JavaScript</strong> can run this function. A test with reversed arguments catches the bug. Property-based testing can generate such inputs.</li>
+<li><strong>Java / Go / TypeScript</strong> can check numeric argument and return types. Returning y still type-checks. A test could also require the result to be at least x.</li>
+<li><strong>Rust</strong> uses ownership and borrowing to rule out many memory errors in safe code. Both u8 values are copyable. Picking the wrong one still compiles.</li>
+<li><strong>Rattle</strong> requires a verified build to cover x greater than y if the contract specifies the maximum. Always returning y violates that contract. Omit the requirement and the tool cannot infer your intent.</li>
+</ul>
+
+<h2 id="benefits">What is worth proving?</h2>
+<p>Two u8 values yield just 65,536 pairs. Exhaustive testing is practical. Two u64 values yield 2 to the power of 128 pairs, yet comparing them still gives just two branches to reason about. A proof can cover many inputs at once. Callers can rely on the proven contract.</p>
+<p>Specifications and proofs take work to maintain. A branch change can break a proof and a specification can be wrong. Start with a costly, precise failure such as cancelling the wrong turn. Keep integration tests for network retries and user interactions.</p>
+
+<h2 id="ai">Why does this workflow suit coding agents?</h2>
+<p>Ask an agent to fix larger and it might patch one case. Freeze the contract and the compiler can spell out the remaining proof obligations. The agent can read a goal, revise the code, supply a proof and rerun the check. A temporary <code>?</code> in a proof asks the build to show the missing goal.</p>
+<p>Developers review the rules and assumptions. AnTT checks the proof. That feedback supports iteration and reduces the need to review long proofs line by line. It gives no evidence that models inherently prefer Rattle. A failed proof search may simply need another lemma.</p>
+
+</article>
+<p id="status" class="visually-hidden" role="status"></p>
+</section>
+</main>
+</body>
+</html>
