@@ -1,41 +1,61 @@
-name: Inspect bookshelf typography and cover spacing
+name: Verify the public site and both homepage views
 on:
   push:
     branches: [build/dec20-shelf]
 permissions:
   contents: read
 jobs:
-  preview:
+  check:
+    if: github.repository == 'teavamc/teavamc.github.io'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
           ref: d0783627ad643e6d9672c5efd776652432569ab0
           persist-credentials: false
-      - name: Capture desktop and mobile layouts for review
+      - name: Prepare Chromium
         run: |
-          python -m py_compile _build/render.py
-          python -m pip install -q playwright
-          python -m http.server 8181 --bind 127.0.0.1 > "$RUNNER_TEMP/http.log" 2>&1 &
-          trap 'kill "$!"' EXIT
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Verify deployed readers and image fallback
+        run: python _build/check_figures.py https://teavamc.github.io
+      - name: Verify both home layouts and the published contribution links
+        run: |
           python - <<'PY'
           from playwright.sync_api import sync_playwright
-          import base64,textwrap
-          with sync_playwright() as pw:
-              b = pw.chromium.launch(channel='chrome')
-              for mode, width, height, scale in [('light',1340,1024,0.84),('dark',390,1100,1)]:
-                  p=b.new_page(viewport=dict(width=width,height=height),device_scale_factor=scale,color_scheme=mode,reduced_motion='reduce')
-                  p.route('**/*',lambda r: r.continue_() if r.request.url.startswith('http://127.0.0.1:8181/') else r.abort())
-                  p.goto('http://127.0.0.1:8181/')
-                  p.evaluate('document.fonts.ready')
-                  assert p.locator('[data-previews] code').first.inner_text() == 'initialize()'
-                  assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
-                  assert p.evaluate('Array.from(document.querySelectorAll("[data-previews] a")).every(a=>a.scrollWidth<=a.clientWidth+1)')
-                  data=base64.b64encode(p.screenshot(type='jpeg',quality=76)).decode()
-                  print('::group::'+mode+' JPEG preview')
-                  for part in textwrap.wrap(data,4000):
-                      print('SCREEN-'+mode+' '+part)
-                  print('::endgroup::')
-              b.close()
+          from urllib.request import urlopen
+          from time import sleep
+          import json
+          base = 'https://teavamc.github.io'
+          ids = ["opensandbox-pr-3927","deer-flow-pr-9470","deer-flow-pr-9543","opensandbox-pr-3928","opensandbox-pr-3926","agent-teams-pr-1955","opensandbox-pr-3903","agent-teams-pr-1952","agent-teams-pr-1951","agent-teams-pr-1946","deer-flow-pr-9485","deer-flow-pr-9471","agent-teams-pr-1950","agent-teams-pr-1949","agent-teams-pr-1948","agent-teams-pr-1947","agent-teams-pr-1945","agent-teams-pr-1944","agent-teams-pr-1943","agent-teams-pr-1942","agent-teams-pr-1941"]
+          def fetch(path):
+              return urlopen(base+path, timeout=20).read().decode()
+          search = json.loads(fetch('/search.json'))
+          urls = {item['url'] for item in search}
+          feed = fetch('/feed.xml')
+          sitemap = fetch('/sitemap.xml')
+          for slug in ids:
+              path = '/contributions/'+slug+'/'
+              assert path in urls and path in feed and path in sitemap, path
+              article = fetch(path)
+              assert '/pull/'+slug.split('-')[-1] in article and '-comparison-800x204.svg' in article, path
+          print('21 live PR reports, search entries, feed and sitemap links verified')
+          with sync_playwright() as api:
+              browser = api.chromium.launch()
+              page = browser.new_page(reduced_motion='reduce')
+              page.route('**/*', lambda r: r.continue_() if r.request.url.startswith(base+'/') else r.abort())
+              page.goto(base+'/')
+              page.wait_for_selector('.wordmark')
+              assert not page.locator('.mark').is_visible()
+              assert page.locator('[data-previews="notes"] li').count()==4
+              page.click('#view-switch')
+              page.wait_for_selector('.mark')
+              page.goto(base+'/')
+              assert page.locator('.mark').is_visible()
+              page.click('#view-switch')
+              page.wait_for_selector('.wordmark')
+              assert not page.locator('.mark').is_visible()
+              print('Bookshelf, classic and saved choice verified on Pages')
+              browser.close()
           PY
