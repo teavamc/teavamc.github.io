@@ -1,0 +1,118 @@
+name: Build the bookshelf and refresh the public archive
+on:
+  push:
+    branches: [build/dec20-shelf]
+permissions:
+  contents: write
+jobs:
+  render:
+    if: github.repository == 'teavamc/teavamc.github.io'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 4eeb7060e3702f04bc1f7b3a3ff5694c7dcf468f
+      - name: Read the published Wiki and report sources
+        run: |
+          git clone https://github.com/teavamc/engineering-notes.wiki.git "$RUNNER_TEMP/wiki"
+          git clone --depth 1 https://github.com/teavamc/engineering-notes.git "$RUNNER_TEMP/notes"
+          git -C "$RUNNER_TEMP/wiki" log -1 --oneline
+          test -s "$RUNNER_TEMP/wiki/deer-flow-PR-9543.md"
+      - name: Install the site build tools
+        run: |
+          python -m pip install playwright pillow
+          python -m playwright install --with-deps chromium
+          fc-match 'Liberation Sans'
+      - name: Render both readers, figures, social images, RSS and search
+        run: python _build/render.py "$RUNNER_TEMP/wiki" "$RUNNER_TEMP/notes"
+      - name: Check layout, fallback, report coverage and diagrams
+        run: |
+          python -m http.server 8176 --bind 127.0.0.1 > "$RUNNER_TEMP/server.log" 2>&1 &
+          trap 'kill "$!"' EXIT
+          python - http://127.0.0.1:8176 <<'PY'
+          import json, os, sys
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          from xml.etree import ElementTree
+          base = sys.argv[1]
+          images = Path(os.environ['RUNNER_TEMP']) / 'screens'
+          images.mkdir(exist_ok=True)
+          ids = ["opensandbox-pr-3927","deer-flow-pr-9470","deer-flow-pr-9543","opensandbox-pr-3928","opensandbox-pr-3926","agent-teams-pr-1955","opensandbox-pr-3903","agent-teams-pr-1952","agent-teams-pr-1951","agent-teams-pr-1946","deer-flow-pr-9485","deer-flow-pr-9471","agent-teams-pr-1950","agent-teams-pr-1949","agent-teams-pr-1948","agent-teams-pr-1947","agent-teams-pr-1945","agent-teams-pr-1944","agent-teams-pr-1943","agent-teams-pr-1942","agent-teams-pr-1941"]
+          search = json.loads(Path('search.json').read_text())
+          for slug in ids:
+              path = '/contributions/' + slug + '/'
+              assert (Path('.' + path)/'index.html').is_file(), path
+              assert Path('social/'+slug+'.png').is_file(), path
+              assert sum(r['url']==path for r in search) == 1, path
+              for filename in ('feed.xml','sitemap.xml'):
+                  assert path in Path(filename).read_text(), (path,filename)
+          print('21 reports in search, RSS, sitemap, HTML and social assets')
+          with sync_playwright() as pw:
+              browser = pw.chromium.launch()
+              page = browser.new_page(reduced_motion='reduce')
+              page.set_default_timeout(12000)
+              page.route('**/*',lambda r: r.continue_() if r.request.url.startswith(base + '/') else r.abort())
+              errors = []
+              page.on('pageerror',lambda e: errors.append(str(e)))
+              page.goto(base+'/')
+              page.wait_for_selector('.wordmark')
+              assert not page.locator('.identity').is_visible()
+              assert page.locator('[data-previews] li').count()==8
+              assert page.locator('.merged-total').inner_text().strip().startswith('44 ')
+              for color in ('light','dark'):
+                  page.emulate_media(color_scheme=color)
+                  for width in (1440,1024,800,768,390,320):
+                      page.set_viewport_size({'width':width,'height':1050})
+                      page.evaluate('document.fonts.ready')
+                      assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), (color,width)
+                      for a in page.locator('[data-previews="notes"] a').all():
+                          assert a.evaluate('a=>a.clientWidth+1>=a.scrollWidth && a.clientHeight+1>=a.scrollHeight'), (width,a.inner_text())
+                      if width in (1440,390):
+                          page.screenshot(path=str(images / f'{color}-{width}.png'),full_page=True)
+              page.set_viewport_size({'width':1280,'height':960})
+              page.click('#color-switch')
+              assert page.locator('html').get_attribute('data-theme')=='light'
+              page.click('#open-search')
+              page.fill('#search input','9543')
+              page.wait_for_selector('#matches a[href="/contributions/deer-flow-pr-9543/"]')
+              page.keyboard.press('Escape')
+              page.click('#view-switch')
+              page.wait_for_selector('.mark')
+              page.goto(base+'/')
+              assert page.locator('.mark').is_visible() and not page.locator('.wordmark').is_visible()
+              page.screenshot(path=str(images/'classic.png'))
+              page.click('#view-switch')
+              page.wait_for_selector('.wordmark')
+              page.goto(base+'/')
+              assert page.locator('.wordmark').is_visible() and not page.locator('.mark').is_visible()
+              assert page.locator('html').get_attribute('data-theme')=='light'
+              page.goto(base+'/?view=classic')
+              assert page.locator('.mark').is_visible()
+              page.goto(base+'/?view=shelf')
+              assert page.locator('.wordmark').is_visible()
+              assert not errors,errors
+              for slug in ids:
+                  f=Path('figures')/(slug.replace('-pr-','-')+'-comparison-800x204.svg')
+                  ElementTree.parse(f)
+                  page.goto(base+'/'+f.as_posix())
+                  assert page.evaluate('''() => {
+                     const t=[...document.querySelectorAll('text')].map(x=>x.getBBox());
+                     return t.length===7 && t.every(x=>x.x>=0 && x.x+x.width<=800 && x.y>=0 && x.y+x.height<=204)
+                       && t[3].x+t[3].width+8<t[5].x && t[4].x+t[4].width+8<t[6].x;
+                  }'''),slug
+              browser.close()
+          print('Verified shelf, classic, preferences, search, mobile bounds and 21 figures')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: homepage-screenshots
+          path: ${{ runner.temp }}/screens/
+          retention-days: 5
+      - name: Stage only the generated site for review
+        run: |
+          git add index.html contributions notes rattle figures social search.json feed.xml sitemap.xml analytics
+          git diff --cached --stat | tail -15
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Render the December Wiki update with 21 new contribution reports'
+          git push origin HEAD:refs/heads/release/dec20-shelf
