@@ -110,6 +110,11 @@
   input.addEventListener('input', render);
   document.addEventListener('keydown', event => {
     if (event.isComposing) return;
+    if (event.key === 'Escape' && dialog.open) {
+      event.preventDefault();
+      dialog.close();
+      return;
+    }
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
       event.preventDefault();
       if (dialog.open) input.select();
