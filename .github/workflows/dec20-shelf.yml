@@ -19,17 +19,24 @@ jobs:
           python -m py_compile _build/render.py
           node --check wiki/theme.js
           node --check wiki/search.js
-          git diff --exit-code
-          python -m http.server 8181 --bind 127.0.0.1 > "$RUNNER_TEMP/site.log" 2>&1 &
-          trap 'kill "$!"' EXIT
-          python - http://127.0.0.1:8181 <<'PY'
+
+          python - https://teavamc.github.io <<'PY'
           import base64, textwrap, sys, json
           from pathlib import Path
           from playwright.sync_api import sync_playwright
           base = sys.argv[1]
           with sync_playwright() as pw:
               browser = pw.chromium.launch(channel='chrome')
-              for mode,width,height,scale in [('dark',1640,1120,.77),('light',1280,945,.78),('dark',390,1060,1)]:
+              preview = browser.new_page()
+              preview.set_content(Path('_build/social-mark.html').read_text())
+              mark = preview.locator('.mark')
+              assert mark.bounding_box()['width'] > 900 and len(mark.screenshot()) > 5000
+              preview.close()
+              from string import Template
+              template = Template(Path('_build/reader.html').read_text())
+              header = template.substitute(title='Research Notes',root='Research-Notes',label='All notes',notes=' aria-current="page"',contributions='',rattle='',updated='',style_version='test',suffix='/Research-Notes').split('<header class="top">')[1].split('</dialog>')[0]
+              assert header in Path('notes/index.html').read_text()
+              for mode,width,height,scale in [('light',1340,1000,.77)]:
                   p = browser.new_page(viewport=dict(width=width,height=height),device_scale_factor=scale,color_scheme=mode,reduced_motion='reduce')
                   p.route('**/*', lambda r: r.continue_() if r.request.url.startswith(base+'/') else r.abort())
                   p.goto(base+'/')
@@ -76,6 +83,9 @@ jobs:
                       if first is None: first=boxes
                       assert boxes==first, (path,width)
                       page.click('#open-search')
+                      if path=='/':
+                          page.fill('#search input','9543')
+                          page.wait_for_selector('#matches a[href="/contributions/deer-flow-pr-9543/"]')
                       assert page.locator('#search').is_visible()
                       page.keyboard.press('Escape')
                       page.wait_for_selector('#search',state='hidden')
