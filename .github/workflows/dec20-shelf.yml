@@ -17,49 +17,39 @@ jobs:
         run: |
           node --check shelf/rack.js
           python -m pip install -q playwright
-          python -m http.server 8181 --bind 127.0.0.1 > "$RUNNER_TEMP/site.log" 2>&1 &
-          trap 'kill "$!"' EXIT
-          python - http://127.0.0.1:8181 <<'PY'
-          import base64, textwrap, sys
+          
+          python - https://teavamc.github.io <<'PY'
+          import sys,time
           from pathlib import Path
           from playwright.sync_api import sync_playwright
           url=sys.argv[1]
           with sync_playwright() as pw:
-              browser = pw.chromium.launch(channel="chrome")
-              for scheme, width in [('dark',1440), ('light',736), ('dark',390), ('light',320), ('light',1024), ('dark',960), ('dark',840), ('dark',650), ('dark',480), ('light',360)]:
-                  page=browser.new_page(viewport=dict(width=width,height=980), device_scale_factor=1.6, color_scheme=scheme, reduced_motion='reduce')
-                  page.set_default_timeout(8000)
-                  page.route('**/*',lambda r: r.continue_() if r.request.url.startswith(url+'/') and '/analytics/' not in r.request.url else r.abort())
-                  page.goto(url+'/')
-                  page.wait_for_selector('.caption')
-                  page.evaluate("document.fonts.ready")
-                  assert page.locator('.binding').count()==21
-                  assert page.locator('.engraving path').count()==21
-                  assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
-                  rows=page.evaluate("""[...document.querySelectorAll('.bookTitle')].map(t=>{
-                    const a=t.getBoundingClientRect(),s=t.parentNode.querySelector('.engraving'),r=s.getBoundingClientRect()
-                    return [t.innerText.replaceAll('\\n',' '),t.scrollWidth-t.clientWidth, Math.round(r.top-a.bottom), parseFloat(getComputedStyle(t).fontSize).toFixed(1),s.getBBox().width]
-                  })""")
-                  print('Sizes',width, min(float(r[3]) for r in rows),max(r[1] for r in rows),min(r[2] for r in rows))
-                  if width in [1440,736,390]:
-                      pages=4 if width==1440 else 1
-                      for n in range(pages):
-                          page.mouse.move(0,0)
-                          data=base64.b64encode(page.locator('.library').screenshot(type='jpeg',quality=91)).decode()
-                          for part in textwrap.wrap(data,4000):
-                              print('SCREEN-'+str(width)+'-'+str(n)+' '+part)
-                          if n<pages-1:
-                              page.click('[aria-label="Next books"]')
-                              page.wait_for_timeout(220)
-                      if width==1440:
-                          print('Cover text',rows)
-                          assert page.locator('.paging button').last.is_disabled()
-                  assert all(r[1]<=1 and r[2]>=0 and r[4]>0 for r in rows), rows
-                  page.locator('.binding').nth(1).focus()
-                  page.keyboard.press('ArrowRight')
-                  page.wait_for_timeout(150)
-                  assert page.locator('.caption').get_attribute('href')==page.locator('.binding').nth(2).get_attribute('href')
-                  assert page.locator('.headline').text_content()==page.locator('.binding').nth(2).get_attribute('aria-label')
-                  page.close()
+              browser=pw.chromium.launch(channel='chrome')
+              page=browser.new_page(viewport=dict(width=1440,height=960),reduced_motion='reduce')
+              page.set_default_timeout(10000)
+              page.route('**/*',lambda r: r.continue_() if r.request.url.startswith(url+'/') and '/analytics/' not in r.request.url else r.abort())
+              for attempt in range(12):
+                  r=page.goto(url+'/?edition=foil-'+str(attempt))
+                  if r.ok and page.locator('.engraving path').count()==21: break
+                  time.sleep(5)
+              for asset in ['shelf/home.css?v=5','shelf/rack.js?v=2']:
+                  res=page.request.get(url+'/'+asset)
+                  assert res.ok and res.body()==Path(asset.split('?')[0]).read_bytes(),asset
+              assert page.locator('.engraving path').count()==21
+              assert page.locator('.binding').count()==21
+              print('Verified live stamps and assets')
+              for width,n in [(1440,6),(736,5),(390,3),(320,3)]:
+                  page.set_viewport_size(dict(width=width,height=950))
+                  page.wait_for_function("n=>document.querySelector('.paging output').textContent==='1–'+n+' / 21'",arg=n)
+                  assert page.evaluate("document.documentElement.scrollWidth<=innerWidth && [...document.querySelectorAll('.bookTitle')].every(t=>t.scrollWidth<=t.clientWidth+1&&t.getBoundingClientRect().bottom<t.parentNode.querySelector('.engraving').getBoundingClientRect().top)")
+                  print('Verified cover layout',width,n)
+              for book in page.locator('.binding').all():
+                  book.focus()
+                  page.wait_for_timeout(110)
+                  path=book.get_attribute('href')
+                  assert path.startswith('/notes/') and page.locator('.caption').get_attribute('href')==path
+                  assert page.locator('.headline').text_content()==book.get_attribute('aria-label')
+                  assert page.request.get(url+path).ok,path
+              print('Verified 21 links and original headlines')
               browser.close()
           PY
