@@ -18,6 +18,7 @@ from playwright.sync_api import sync_playwright
 
 from check_figures import verify_build
 from contributors import refresh
+from memos import memo_rows
 from papers import archive_paper, paper_row
 from preview_data import Previews
 from render_rattle import render_rattle
@@ -247,27 +248,13 @@ def pages(page, section, root, logo):
         target.write_text(html)
 
 
-def homepage_previews(text, articles):
-    # Match RSS order, including the Wiki index order for simultaneous publications.
-    for section in SECTIONS:
-        prefix = f'{ORIGIN}/{section}/'
-        latest = [entry for entry in articles if entry['url'].startswith(prefix)]
-        if section != 'notes':
-            latest = latest[:4]
-        if len(latest) < 4:
-            raise ValueError(f'Expected four homepage previews for {section}')
-        rows = []
-        for entry in latest:
-            if section == 'notes':
-                rows.append(paper_rows[entry['url'].removeprefix(ORIGIN)])
-                continue
-            path = escape(entry['url'].removeprefix(ORIGIN))
-            label = escape(entry['articleSection'].replace(' #', ' · #'))
-            headline = escape(entry["headline"])
-            marked = re.sub(r'\b([a-zA-Z_]\w*\(\))', r'<code>\1</code>', headline)
-            if marked != headline:
-                headline = f'<span>{marked}</span>'
-            rows.append(f'<li><a href="{path}"><small>{label}</small>{headline}</a></li>')
+def homepage_previews(text, articles, reports):
+    # Preserve feed order, including simultaneous publications.
+    notes = [paper_rows[e['url'].removeprefix(ORIGIN)] for e in articles
+             if e['url'].startswith(ORIGIN + '/notes/')]
+    for section, rows in [('notes', notes), ('contributions', memo_rows(reports))]:
+        if not rows:
+            raise ValueError(f'Empty homepage section {section}')
         pattern = rf'(<ul [^>]*data-previews="{section}">).*?(</ul>)'
         text, matches = re.subn(pattern, lambda m: '\n'.join([m[1], *rows, m[2]]), text, flags=re.S)
         if matches != 1:
@@ -334,7 +321,7 @@ with sync_playwright() as pw:
 articles = sorted((e for e in records if 'datePublished' in e),
                   key=lambda e: datetime.fromisoformat(e['datePublished']), reverse=True)
 preview_json = previews.render(e['url'].removeprefix(ORIGIN) for e in articles)
-home.write_text(homepage_previews(text, articles))
+home.write_text(homepage_previews(text, articles, json.loads(preview_json)))
 (ROOT / 'contribution-previews.json').write_text(preview_json, encoding='utf-8')
 feeds(articles)
 refresh_readership()

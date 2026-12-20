@@ -6,6 +6,7 @@ from pathlib import Path
 from unittest.mock import patch
 from xml.etree import ElementTree
 
+from memos import memo_rows
 from papers import archive_paper, paper_row
 from preview_data import Previews
 
@@ -16,6 +17,9 @@ class PreviewTests(unittest.TestCase):
     def test_checked_in_snapshot(self):
         rows = json.loads((ROOT / "contribution-previews.json").read_text(encoding="utf-8"))
         self.assertTrue(rows)
+        html = (ROOT / 'index.html').read_text(encoding='utf-8')
+        section = html.split('data-previews="contributions">', 1)[1].split('</ul>', 1)[0]
+        self.assertEqual(section.strip(), '\n'.join(memo_rows(rows)))
         feed = ElementTree.parse(ROOT / "feed.xml")
         urls = [item.findtext("link").removeprefix("https://teavamc.github.io")
                 for item in feed.findall("./channel/item")]
