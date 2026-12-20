@@ -18,7 +18,9 @@ from playwright.sync_api import sync_playwright
 
 from check_figures import verify_build
 from contributors import refresh
-from papers import paper_row
+from memos import memo_rows
+from papers import archive_paper, paper_row
+from preview_data import Previews
 from render_rattle import render_rattle
 from readership import refresh_readership
 
@@ -36,6 +38,7 @@ SLUGS = {
 records = []
 search_entries = []
 paper_rows = {}
+previews = Previews(ARCHIVE, ROOT)
 SECTIONS = {
     'notes': ('Research-Notes', 'Research Notes', 'All notes'),
     'contributions': ('Home', 'Open Source Contributions', 'All contributions'),
@@ -225,7 +228,7 @@ def pages(page, section, root, logo):
             first.href.startsWith('https://github.com/') ? first.outerHTML : '';
           if (pr) meta.remove();
           const paragraphs = [...article.querySelectorAll('p')].map(p=>p.textContent.trim());
-          return {pr, paragraphs, figures:[...article.querySelectorAll('img')].map(img=>img.getAttribute('src')),
+          return {pr, paragraphs, prUrl:pr ? first.href : '', figures:[...article.querySelectorAll('img')].map(img=>img.getAttribute('src')),
             index:document.querySelector('#index').innerHTML, content:article.innerHTML,
             context:document.querySelector('#context').textContent, title:article.querySelector('h1').textContent,
             label:group?.querySelector('a').textContent, number:current.querySelector('.pr-number')?.textContent,
@@ -253,7 +256,14 @@ def pages(page, section, root, logo):
             published = datetime.fromisoformat(dates[0]).date()
             minutes = max(1, (len(result['text'].split()) + 219) // 220)
             if section == 'notes':
-                paper_rows[path] = paper_row(path, result['title'], result['paragraphs'], published, minutes)
+                # A staged note keeps its curated summary when it moves to the Wiki.
+                if source_id in previews.notes or not (archive_note and source_id == NOTE_ID):
+                    card = previews.paper(source_id)
+                else:
+                    card = archive_paper(path, result['paragraphs'])
+                paper_rows[path] = paper_row(path, result['title'], card, published, minutes)
+            elif section == 'contributions':
+                previews.report(path, result['label'], result['number'], result['prUrl'], src.decode('utf-8'))
             pr_link = (result['pr'] + ' · ') if result['pr'] else ''
             byline = (f'<div class="reading-info">{pr_link}<time datetime="{published}">{published:%b %d, %Y}</time>'
                       f'<span>{minutes} min read</span><span id="article-views" hidden></span></div>')
@@ -269,27 +279,13 @@ def pages(page, section, root, logo):
         target.write_text(html)
 
 
-def homepage_previews(text, articles):
-    # Match RSS order, including the Wiki index order for simultaneous publications.
-    for section in SECTIONS:
-        prefix = f'{ORIGIN}/{section}/'
-        latest = [entry for entry in articles if entry['url'].startswith(prefix)]
-        if section != 'notes':
-            latest = latest[:4]
-        if len(latest) < 4:
-            raise ValueError(f'Expected four homepage previews for {section}')
-        rows = []
-        for entry in latest:
-            if section == 'notes':
-                rows.append(paper_rows[entry['url'].removeprefix(ORIGIN)])
-                continue
-            path = escape(entry['url'].removeprefix(ORIGIN))
-            label = escape(entry['articleSection'].replace(' #', ' · #'))
-            headline = escape(entry["headline"])
-            marked = re.sub(r'\b([a-zA-Z_]\w*\(\))', r'<code>\1</code>', headline)
-            if marked != headline:
-                headline = f'<span>{marked}</span>'
-            rows.append(f'<li><a href="{path}"><small>{label}</small>{headline}</a></li>')
+def homepage_previews(text, articles, reports):
+    # Preserve feed order, including simultaneous publications.
+    notes = [paper_rows[e['url'].removeprefix(ORIGIN)] for e in articles
+             if e['url'].startswith(ORIGIN + '/notes/')]
+    for section, rows in [('notes', notes), ('contributions', memo_rows(reports))]:
+        if not rows:
+            raise ValueError(f'Empty homepage section {section}')
         pattern = rf'(<ul [^>]*data-previews="{section}">).*?(</ul>)'
         text, matches = re.subn(pattern, lambda m: '\n'.join([m[1], *rows, m[2]]), text, flags=re.S)
         if matches != 1:
@@ -355,7 +351,9 @@ with sync_playwright() as pw:
     browser.close()
 articles = sorted((e for e in records if 'datePublished' in e),
                   key=lambda e: datetime.fromisoformat(e['datePublished']), reverse=True)
-home.write_text(homepage_previews(text, articles))
+preview_json = previews.render(e['url'].removeprefix(ORIGIN) for e in articles)
+home.write_text(homepage_previews(text, articles, json.loads(preview_json)))
+(ROOT / 'contribution-previews.json').write_text(preview_json, encoding='utf-8')
 feeds(articles)
 refresh_readership()
 print('Rendered', len(records), 'URLs')

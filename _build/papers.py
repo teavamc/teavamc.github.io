@@ -14,18 +14,23 @@ PROJECTS = {
 }
 
 
-def paper_row(path, title, paragraphs, published, minutes):
+def archive_paper(path, paragraphs):
+    """A paper may ship from docs before its Wiki page exists."""
     slug = path.strip('/').split('/')[-1]
-    project, logo = next((value for prefix, value in PROJECTS.items()
+    project, mark = next((value for prefix, value in PROJECTS.items()
                           if slug == prefix or slug.startswith(prefix + '-')),
                          ('Teavamc', 'teavamc'))
-    # Skip bylines, link lists, and figure captions. Prefer the measured result
-    # over the opening aside in the comment lookup diary.
-    intros = [p for p in paragraphs if len(p) > 66 and '·' not in p
-              and not p.startswith(('Figure ', 'Photo ', 'https:'))]
-    excerpt = next(iter(intros), '')
-    if slug == 'multica-six-buffers':
-        excerpt = next((p for p in intros if '11,368' in p), excerpt)
+    summary = next((p for p in paragraphs if len(p) > 66 and '·' not in p
+                    and not p.startswith(('Figure ', 'Photo ', 'https:'))), '')
+    if not summary:
+        raise ValueError(f"Missing paper summary for {path}")
+    return dict(project=project, mark=mark, summary=summary)
+
+
+def paper_row(path, title, card, published, minutes):
+    project = card["project"]
+    logo = escape(card["mark"])
+    excerpt = card["summary"]
     return (
         f'<li class="paper"><a class="sheet" href="{escape(path)}" aria-label="{escape(title)}">'
         f'<span class="leaf"><span class="press-top"><span>{escape(project)}</span>'

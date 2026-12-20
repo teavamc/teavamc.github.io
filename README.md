@@ -11,7 +11,8 @@ Use Python 3.10+, Playwright, Pillow, Chromium, fontconfig and Liberation Sans. 
 ```sh
 git clone https://github.com/teavamc/engineering-notes.git ../engineering-notes
 git clone https://github.com/teavamc/engineering-notes.wiki.git ../engineering-notes.wiki
-python -m pip install playwright pillow
+python -m pip install playwright pillow -r ../engineering-notes/requirements-content.txt
+python ../engineering-notes/check_content.py --wiki ../engineering-notes.wiki
 python -m playwright install chromium
 python _build/render.py ../engineering-notes.wiki ../engineering-notes
 git status --short
@@ -44,7 +45,9 @@ See [analytics setup and reporting](_analytics/README.md) for the optional Cloud
 
 ## Homepage
 
-The homepage shows Research Notes as paper previews in feed order, followed by the latest four contributions. The title, excerpt, publication date, and reading time are generated from each article. Add new project slug prefixes in `_build/papers.py` and store the corresponding gold marks in `brands/notes/`. Cross-project notes can use the Teavamc mark. The links are static. JavaScript adds paging, keyboard navigation and title fitting.
+The homepage shows Research Notes in feed order and the latest twelve numbered contributions in two rows of small notes. Use the [archive content standard](https://github.com/teavamc/engineering-notes/blob/main/CONTENT-STANDARD.md). The Wiki supplies article titles, dates, links and reading time. The research map supplies the project name, summary and mark for each stable page ID. Store new gold marks in `brands/notes/`. Use the Teavamc mark for cross-project articles. An archive-first article uses the same card as its eventual Wiki page. While staging a legacy article without a card, the existing project mapping and introductory paragraph supply a temporary paper. Paper links remain static and the reader adds paging, keyboard navigation and title fitting.
+
+The render also writes `contribution-previews.json` in feed order. Entries use the original site's article paths and canonical PR URLs, including resubmissions with older page IDs. The public file contains measured comparisons or a qualitative outcome. Source quotations remain in the archive. Wiki-only investigations remain in the feed and do not generate numbered previews. The static homepage uses the first twelve entries. Select the numbered link to inspect the upstream PR or the body to read the report. The section heading opens the full archive. Without JavaScript both rows still scroll horizontally. Check the generated file with `python -m unittest discover -s _build -p 'test_preview_data.py'` before publishing.
 
 Edit `_build/reader.html` for the shared header and search dialog, `wiki/header.css` for navigation styles and `wiki/theme.js` for site-wide appearance. A full render copies the header into the homepage. The build uses `_build/social-mark.html` for social images.
 
