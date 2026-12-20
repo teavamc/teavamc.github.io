@@ -212,8 +212,8 @@ def pages(page, section, root, logo):
             page.goto(base+'?page='+key)
         page.wait_for_selector('article[aria-busy=false] h1[id]',timeout=6000)
         source_id = root if key=='Home' else key
-        src = source_bytes(source_id+'.md')
-        sha = hashlib.sha256(src).hexdigest()
+        markdown = source_bytes(source_id+'.md')
+        sha = hashlib.sha256(markdown).hexdigest()
         result = page.evaluate("""urls => {
           const article = document.querySelector('article');
           const current = document.querySelector('#index [aria-current]');
@@ -235,8 +235,8 @@ def pages(page, section, root, logo):
             text:article.innerText,
             story:!!current.closest('li'), intro:paragraphs.find(s=>s.length>60 && !s.includes(' · '))};
         }""",urls)
-        for src in result['figures']:
-            publish_figure(src)
+        for figure_url in result['figures']:
+            publish_figure(figure_url)
         label = result['label'] or 'Engineering Notes'
         if result['number']:
             label += ' #'+result['number']
@@ -263,7 +263,7 @@ def pages(page, section, root, logo):
                     card = archive_paper(path, result['paragraphs'])
                 paper_rows[path] = paper_row(path, result['title'], card, published, minutes)
             elif section == 'contributions':
-                previews.report(path, result['label'], result['number'], result['prUrl'], src.decode('utf-8'))
+                previews.report(path, result['label'], result['number'], result['prUrl'], markdown.decode('utf-8'))
             pr_link = (result['pr'] + ' · ') if result['pr'] else ''
             byline = (f'<div class="reading-info">{pr_link}<time datetime="{published}">{published:%b %d, %Y}</time>'
                       f'<span>{minutes} min read</span><span id="article-views" hidden></span></div>')
