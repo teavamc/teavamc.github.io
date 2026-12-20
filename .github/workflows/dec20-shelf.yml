@@ -11,10 +11,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 24caef21c5eb5ecfe473b178f13e57c85a70d067
+          ref: d0783627ad643e6d9672c5efd776652432569ab0
           persist-credentials: false
       - name: Capture desktop and mobile layouts for review
         run: |
+          python -m py_compile _build/render.py
           python -m pip install -q playwright
           python -m http.server 8181 --bind 127.0.0.1 > "$RUNNER_TEMP/http.log" 2>&1 &
           trap 'kill "$!"' EXIT
@@ -28,6 +29,9 @@ jobs:
                   p.route('**/*',lambda r: r.continue_() if r.request.url.startswith('http://127.0.0.1:8181/') else r.abort())
                   p.goto('http://127.0.0.1:8181/')
                   p.evaluate('document.fonts.ready')
+                  assert p.locator('[data-previews] code').first.inner_text() == 'initialize()'
+                  assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                  assert p.evaluate('Array.from(document.querySelectorAll("[data-previews] a")).every(a=>a.scrollWidth<=a.clientWidth+1)')
                   data=base64.b64encode(p.screenshot(type='jpeg',quality=76)).decode()
                   print('::group::'+mode+' JPEG preview')
                   for part in textwrap.wrap(data,4000):
