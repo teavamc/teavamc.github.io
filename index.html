@@ -40,8 +40,9 @@ body{margin:0;background:var(--paper);color:var(--ink);min-height:100svh}
 <link rel="stylesheet" href="/analytics/readers.css">
 <link rel="stylesheet" href="/wiki/header.css?v=1">
 <script src="/wiki/theme.js?v=1"></script>
-<link rel="stylesheet" href="/shelf/home.css?v=3">
+<link rel="stylesheet" href="/shelf/home.css?v=4">
 <script src="/wiki/search.js?v=4" defer></script>
+<script defer src="/shelf/rack.js?v=1"></script>
 </head>
 <body>
 <header class="top">
@@ -109,13 +110,37 @@ body{margin:0;background:var(--paper);color:var(--ink);min-height:100svh}
 </div>
 </nav>
 <div class="work">
-<section>
+<section class="library">
+<header class="shelf-head">
 <h2><a href="/notes/">Research Notes <span aria-hidden="true">→</span></a></h2>
-<ul data-previews="notes">
-<li><a href="/notes/multica-six-buffers/"><small>Agent Infra</small>The joy of getting one Multica comment down to six buffers</a></li>
-<li><a href="/notes/multica-cursor-and-unread/"><small>Agent Infra</small>Why PostgreSQL filtered 995,000 rows to read 10,000 Multica messages</a></li>
-<li><a href="/notes/multica-timeline/"><small>Agent Infra</small>Why a 55,602-byte Multica timeline allocated 15 MB</a></li>
-<li><a href="/notes/dubbo-mcp-ack/"><small>Agent Infra</small><span>How a 43-byte Dubbo reply broke <code>initialize()</code> in the MCP Java SDK</span></a></li>
+<div class="paging" hidden>
+<output aria-live="polite" aria-label="Visible notes"></output>
+<button type="button" aria-label="Previous books"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M21 12H4m7-7-7 7 7 7"/></svg></button>
+<button type="button" aria-label="Next books"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+</div>
+</header>
+<ul class="rack" data-previews="notes">
+<li class="volume"><a class="binding" href="/notes/multica-six-buffers/"><span class="jacket"><span class="imprint" aria-hidden="true"><span>NOTES</span><span>Nº 01</span></span><span class="bookTitle">The joy of getting one Multica comment down to six buffers</span><span class="colophon">Agent Infra</span></span></a></li>
+<li class="volume"><a class="binding" href="/notes/multica-cursor-and-unread/"><span class="jacket"><span class="imprint" aria-hidden="true"><span>NOTES</span><span>Nº 02</span></span><span class="bookTitle">Why PostgreSQL filtered 995,000 rows to read 10,000 Multica messages</span><span class="colophon">Agent Infra</span></span></a></li>
+<li class="volume"><a class="binding" href="/notes/multica-timeline/"><span class="jacket"><span class="imprint" aria-hidden="true"><span>NOTES</span><span>Nº 03</span></span><span class="bookTitle">Why a 55,602-byte Multica timeline allocated 15 MB</span><span class="colophon">Agent Infra</span></span></a></li>
+<li class="volume"><a class="binding" href="/notes/dubbo-mcp-ack/"><span class="jacket"><span class="imprint" aria-hidden="true"><span>NOTES</span><span>Nº 04</span></span><span class="bookTitle">How a 43-byte Dubbo reply broke <code>initialize()</code> in the MCP Java SDK</span><span class="colophon">Agent Infra</span></span></a></li>
+<li class="volume"><a class="binding" href="/notes/dubbo-mcp-http2/"><span class="jacket"><span class="imprint" aria-hidden="true"><span>NOTES</span><span>Nº 05</span></span><span class="bookTitle">Dubbo finished 20 tool calls. My HTTP/2 client got zero results.</span><span class="colophon">Agent Infra</span></span></a></li>
+<li class="volume"><a class="binding" href="/notes/opensandbox-redis-cancellation/"><span class="jacket"><span class="imprint" aria-hidden="true"><span>NOTES</span><span>Nº 06</span></span><span class="bookTitle">Redis had already removed the sandbox ID. My Python code was still waiting.</span><span class="colophon">Agent Infra</span></span></a></li>
+<li class="volume"><a class="binding" href="/notes/dubbo-earthchen-diary/"><span class="jacket"><span class="imprint" aria-hidden="true"><span>NOTES</span><span>Nº 07</span></span><span class="bookTitle">Five Dubbo approvals in seventeen seconds, and two releases I nearly skipped</span><span class="colophon">Distributed Systems</span></span></a></li>
+<li class="volume"><a class="binding" href="/notes/dubbo-xds-fixture/"><span class="jacket"><span class="imprint" aria-hidden="true"><span>NOTES</span><span>Nº 08</span></span><span class="bookTitle">Why Dubbo reported a connection failure after both invokers were ready</span><span class="colophon">Distributed Systems</span></span></a></li>
+<li class="volume"><a class="binding" href="/notes/dubbo-xds-line-141/"><span class="jacket"><span class="imprint" aria-hidden="true"><span>NOTES</span><span>Nº 09</span></span><span class="bookTitle">Why two unrelated Dubbo PRs failed at line 141</span><span class="colophon">Distributed Systems</span></span></a></li>
+<li class="volume"><a class="binding" href="/notes/dubbo-agent-tools/"><span class="jacket"><span class="imprint" aria-hidden="true"><span>NOTES</span><span>Nº 10</span></span><span class="bookTitle">From LocalMCP to Dubbo: Can a local tool call a remote service?</span><span class="colophon">Agent Infra</span></span></a></li>
+<li class="volume"><a class="binding" href="/notes/hermes-redundant-lessons/"><span class="jacket"><span class="imprint" aria-hidden="true"><span>NOTES</span><span>Nº 11</span></span><span class="bookTitle">How one blank line changed a Hermes lesson probe verdict</span><span class="colophon">Agent Infra</span></span></a></li>
+<li class="volume"><a class="binding" href="/notes/hermes-lesson-probe-writeback/"><span class="jacket"><span class="imprint" aria-hidden="true"><span>NOTES</span><span>Nº 12</span></span><span class="bookTitle">How a winning Hermes skill broke the next evaluation</span><span class="colophon">Agent Infra</span></span></a></li>
+<li class="volume"><a class="binding" href="/notes/hermes-skill-evidence/"><span class="jacket"><span class="imprint" aria-hidden="true"><span>NOTES</span><span>Nº 13</span></span><span class="bookTitle">How does Hermes know a skill got better?</span><span class="colophon">Agent Infra</span></span></a></li>
+<li class="volume"><a class="binding" href="/notes/hermes-skill-visibility/"><span class="jacket"><span class="imprint" aria-hidden="true"><span>NOTES</span><span>Nº 14</span></span><span class="bookTitle">Hermes changed the skill. Who tells the next turn?</span><span class="colophon">Agent Infra</span></span></a></li>
+<li class="volume"><a class="binding" href="/notes/agent-loop-evidence/"><span class="jacket"><span class="imprint" aria-hidden="true"><span>NOTES</span><span>Nº 15</span></span><span class="bookTitle">What earns an agent another turn?</span><span class="colophon">Agent Infra</span></span></a></li>
+<li class="volume"><a class="binding" href="/notes/dubbo-exporter-lifetime/"><span class="jacket"><span class="imprint" aria-hidden="true"><span>NOTES</span><span>Nº 16</span></span><span class="bookTitle">Why two Dubbo registrations held three exporter references</span><span class="colophon">Distributed Systems</span></span></a></li>
+<li class="volume"><a class="binding" href="/notes/deer-flow-second-wake/"><span class="jacket"><span class="imprint" aria-hidden="true"><span>NOTES</span><span>Nº 17</span></span><span class="bookTitle">Why a second batch could not wake the same DeerFlow goal</span><span class="colophon">Agent Infra</span></span></a></li>
+<li class="volume"><a class="binding" href="/notes/deer-flow-goal-wakeups/"><span class="jacket"><span class="imprint" aria-hidden="true"><span>NOTES</span><span>Nº 18</span></span><span class="bookTitle">Why DeerFlow ran the same tool twice after one wake-up</span><span class="colophon">Agent Infra</span></span></a></li>
+<li class="volume"><a class="binding" href="/notes/opensandbox-snapshot-recovery/"><span class="jacket"><span class="imprint" aria-hidden="true"><span>NOTES</span><span>Nº 19</span></span><span class="bookTitle">Snapshot Recovery and Retry Eligibility in OpenSandbox</span><span class="colophon">Agent Infra</span></span></a></li>
+<li class="volume"><a class="binding" href="/notes/opensandbox-architecture-and-internals/"><span class="jacket"><span class="imprint" aria-hidden="true"><span>NOTES</span><span>Nº 20</span></span><span class="bookTitle">OpenSandbox Architecture and Internals</span><span class="colophon">Agent Infra</span></span></a></li>
+<li class="volume"><a class="binding" href="/notes/localmcp-java-reflection-spring-ai/"><span class="jacket"><span class="imprint" aria-hidden="true"><span>NOTES</span><span>Nº 21</span></span><span class="bookTitle">Building LocalMCP with Java Reflection and Spring AI</span><span class="colophon">Agent Infra</span></span></a></li>
 </ul>
 </section>
 <section>

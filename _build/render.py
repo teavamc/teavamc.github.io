@@ -155,7 +155,7 @@ def serve(req):
         if name.endswith('/') and name[:-1] in SECTIONS:
             body = reader(name[:-1])
             req.fulfill(body=body,content_type='text/html')
-        elif name in ('wiki/outline.js', 'wiki/search.js'):
+        elif name in ('wiki/outline.js', 'wiki/search.js', 'shelf/rack.js'):
             # Apply interactive enhancements only in the visitor's browser.
             req.fulfill(body='', content_type='application/javascript')
         elif name in ('wiki/header.css','wiki/theme.js','shelf/home.css','wiki/reader.js','wiki/markdown-it.min.js','index.html','wiki/reader.css','fonts/type.css','fonts/space-grotesk.woff2','fonts/dm-sans.woff2','fonts/geist-mono.woff2'):
@@ -236,8 +236,10 @@ def homepage_previews(text, articles):
     # Match RSS order, including the Wiki index order for simultaneous publications.
     for section in SECTIONS:
         prefix = f'{ORIGIN}/{section}/'
-        latest = [entry for entry in articles if entry['url'].startswith(prefix)][:4]
-        if len(latest) != 4:
+        latest = [entry for entry in articles if entry['url'].startswith(prefix)]
+        if section != 'notes':
+            latest = latest[:4]
+        if len(latest) < 4:
             raise ValueError(f'Expected four homepage previews for {section}')
         rows = []
         for entry in latest:
@@ -245,10 +247,16 @@ def homepage_previews(text, articles):
             label = escape(entry['articleSection'].replace(' #', ' · #'))
             headline = escape(entry["headline"])
             marked = re.sub(r'\b([a-zA-Z_]\w*\(\))', r'<code>\1</code>', headline)
+            if section == 'notes':
+                number = len(rows) + 1
+                rows.append(f'<li class="volume"><a class="binding" href="{path}"><span class="jacket">'
+                            f'<span class="imprint" aria-hidden="true"><span>NOTES</span><span>Nº {number:02}</span></span>'
+                            f'<span class="bookTitle">{marked}</span><span class="colophon">{label}</span></span></a></li>')
+                continue
             if marked != headline:
                 headline = f'<span>{marked}</span>'
             rows.append(f'<li><a href="{path}"><small>{label}</small>{headline}</a></li>')
-        pattern = rf'(<ul data-previews="{section}">).*?(</ul>)'
+        pattern = rf'(<ul [^>]*data-previews="{section}">).*?(</ul>)'
         text, matches = re.subn(pattern, lambda m: '\n'.join([m[1], *rows, m[2]]), text, flags=re.S)
         if matches != 1:
             raise ValueError(f'Expected one preview list for {section}')
