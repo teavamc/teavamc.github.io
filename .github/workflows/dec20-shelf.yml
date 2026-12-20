@@ -11,16 +11,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ff0b2cae920ff85ce1dfc73d9219705ea163c747
+          ref: 3de5c6bea8cd2f99877bb39dfa078c45100518f2
           persist-credentials: false
       - name: Review covers and compare headers across sections
         run: |
           python -m pip install -q playwright
           python -m py_compile _build/render.py
+          node --check shelf/rack.js
           node --check wiki/theme.js
           node --check wiki/search.js
-
-          python - https://teavamc.github.io <<'PY'
+          git diff --exit-code
+          python -m http.server 8181 --bind 127.0.0.1 > "$RUNNER_TEMP/site.log" 2>&1 &
+          trap 'kill "$!"' EXIT
+          python - http://127.0.0.1:8181 <<'PY'
           import base64, textwrap, sys, json
           from pathlib import Path
           from playwright.sync_api import sync_playwright
@@ -36,7 +39,7 @@ jobs:
               template = Template(Path('_build/reader.html').read_text())
               header = template.substitute(title='Research Notes',root='Research-Notes',label='All notes',notes=' aria-current="page"',contributions='',rattle='',updated='',style_version='test',suffix='/Research-Notes').split('<header class="top">')[1].split('</dialog>')[0]
               assert header in Path('notes/index.html').read_text()
-              for mode,width,height,scale in [('light',1340,1000,.77)]:
+              for mode,width,height,scale in [('dark',1640,1040,.88),('light',1280,990,.88),('light',390,850,1)]:
                   p = browser.new_page(viewport=dict(width=width,height=height),device_scale_factor=scale,color_scheme=mode,reduced_motion='reduce')
                   p.route('**/*', lambda r: r.continue_() if r.request.url.startswith(base+'/') else r.abort())
                   p.goto(base+'/')
@@ -47,24 +50,35 @@ jobs:
                       print('SCREEN-'+str(width)+' '+part)
                   print('::endgroup::')
                   p.close()
-              page = browser.new_page(color_scheme='dark')
+              page = browser.new_page(color_scheme='dark',reduced_motion='reduce')
               page.set_default_timeout(7000)
               page.route('**/*', lambda r: r.continue_() if r.request.url.startswith(base+'/') else r.abort())
               errors=[]
               page.on('pageerror',lambda err: errors.append(str(err)))
               page.add_init_script("localStorage.setItem('teavamc.home','classic')")
-              for width in (1640,2048,1024,816,768,390,320):
+              for width in (1640,2048,1024,896,816,768,650,480,390,360,320):
                   page.set_viewport_size(dict(width=width,height=960))
-                  page.goto(base+'/?view=classic')
+                  page.goto(base+'/')
                   page.evaluate('document.fonts.ready')
-                  assert not page.locator('#view-switch, .mark').count()
-                  assert page.locator('[data-previews="notes"] a').count()==4
+                  page.wait_for_selector('.paging output')
+                  assert page.locator('.volume').count()==21
+                  assert page.locator('.engraving').count()==21
                   assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), ('overflow',width)
-                  assert page.locator('main').bounding_box()['width'] >= width*.86, ('width',width,page.locator('main').bounding_box())
-                  assert page.evaluate("""Array.from(document.querySelectorAll('[data-previews="notes"] a')).every(a=>{
-                      let rect=a.getBoundingClientRect();
-                      return rect.left>=0 && rect.right<=innerWidth && getComputedStyle(a).transformStyle==='preserve-3d'
-                  })"""), ('covers',width)
+                  assert page.locator('main').bounding_box()['width'] <= 980
+                  issues=page.evaluate("""[...document.querySelectorAll('.bookTitle')].filter(t=>{
+                    const a=t.getBoundingClientRect(), b=t.parentNode.querySelector('.engraving').getBoundingClientRect();
+                    return a.bottom>b.top+1 || t.scrollWidth>t.clientWidth+1
+                  }).map(t=>t.textContent)""")
+                  print('Cover check',width,page.locator('.binding').first.bounding_box()['width'],issues)
+                  assert not issues,(width,issues)
+                  page.click('button[aria-label="Next books"]')
+                  page.wait_for_function("!document.querySelector('.paging button').disabled")
+                  page.click('button[aria-label="Previous books"]')
+                  page.wait_for_function("document.querySelector('.paging button').disabled")
+                  page.locator('.binding').first.focus()
+                  page.keyboard.press('ArrowRight')
+                  assert page.evaluate("document.activeElement === document.querySelectorAll('.binding')[1]")
+              page.evaluate("window.scrollTo(0,0)")
               page.click('#color-switch')
               page.wait_for_function("document.documentElement.dataset.theme === 'light'")
               for width in [1440,390]:
