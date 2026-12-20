@@ -16,28 +16,33 @@
 <link rel="alternate" hreflang="en" href="https://teavamc.github.io/rattle/en/proofs/">
 <meta name="description" content="打开项目，先读哪些模块？ 从 官方示例 a 开始。crate 是一个构建单元，可以把它当成一个小型库。沿着同一个函数读下去。 src/lib.rt 搜索 max，读函数签名、契约和实现。 specs/Lib.antt 找到 larger，确认“较大值”究竟怎么定义。 proofs/Lib.antt 搜索 ma">
 <script defer src="/rattle/wiki.js?v=2"></script>
-<link rel="stylesheet" href="/wiki/reader.css?v=83c89b3f91ca">
+<link rel="stylesheet" href="/wiki/reader.css?v=5587c0dd665f">
 <script src="/wiki/markdown-it.min.js" defer></script>
 <script src="/wiki/reader.js?v=11" defer></script>
-<script src="/wiki/search.js?v=2" defer></script>
+<script src="/wiki/search.js?v=4" defer></script>
 <script src="/wiki/outline.js?v=3" defer></script>
 <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/type.css?v=2">
+<link rel="stylesheet" href="/wiki/header.css?v=1">
+<script src="/wiki/theme.js?v=1"></script>
 </head>
 <body data-wiki-root="Rattle" data-wiki-title="Rattle Wiki" data-wiki-index-label="全部课程">
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
 <a class="wordmark" href="/" aria-label="TEAVAMC home">TEAVAMC</a>
 <nav class="top-nav" aria-label="Site navigation">
-<a href="https://github.com/teavamc" aria-label="GitHub Profile">GitHub<span class="nav-full">Profile</span> <span aria-hidden="true">↗</span></a>
-<a href="/">Home</a>
-<a href="/contributions/" aria-label="Open Source Contributions"><span class="nav-full">Open Source Contributions</span><span class="nav-short" aria-hidden="true">Contributions</span></a>
 <a href="/notes/" aria-label="Research Notes"><span class="nav-full">Research Notes</span><span class="nav-short" aria-hidden="true">Notes</span></a>
+<a href="/contributions/" aria-label="Open Source Contributions">Contributions</a>
 <a href="/rattle/" aria-current="page">Rattle Wiki</a>
+<a href="https://github.com/teavamc" aria-label="GitHub Profile">GitHub <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 10L10 2M3 2H10V9" fill="none" stroke="currentColor" stroke-width="1.25"/></svg></a>
 </nav>
-<button id="open-search" type="button" hidden aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k">
-<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-Search <kbd>Ctrl K</kbd></button>
+<div class="tools">
+<button id="open-search" type="button" hidden aria-label="Search all articles" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k">
+<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><kbd>Ctrl K</kbd></button>
+<button id="color-switch" type="button" hidden aria-label="Switch color scheme">
+<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path class="moon" d="M20.8 15.1A9.2 9.2 0 0 1 9 3.2a9.2 9.2 0 1 0 11.8 11.9Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.3 2.3m11.4 11.4L20 20M4 20l2.3-2.3M17.7 6.3 20 4"/></g></svg>
+</button>
+</div>
 </header>
 <dialog id="search" aria-label="Search articles">
 <div class="search-bar">
