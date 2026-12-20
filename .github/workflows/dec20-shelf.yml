@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 4b6d8e8fc67050649b950a97071ad45a5fc8197a
+          ref: 5c08d28372b1394069e508a5339a1d8eb4293eb0
           persist-credentials: false
       - name: Review covers and compare headers across sections
         run: |
@@ -39,11 +39,14 @@ jobs:
               template = Template(Path('_build/reader.html').read_text())
               header = template.substitute(title='Research Notes',root='Research-Notes',label='All notes',notes=' aria-current="page"',contributions='',rattle='',updated='',style_version='test',suffix='/Research-Notes').split('<header class="top">')[1].split('</dialog>')[0]
               assert header in Path('notes/index.html').read_text()
-              for mode,width,height,scale in [('dark',1640,1040,.88),('light',1280,990,.88),('light',390,850,1),('dark',320,805,1)]:
+              for mode,width,height,scale in [('dark',1440,950,1),('light',1280,960,1),('dark',736,965,1.5),('light',390,850,1.4),('dark',320,860,1)]:
                   p = browser.new_page(viewport=dict(width=width,height=height),device_scale_factor=scale,color_scheme=mode,reduced_motion='reduce')
                   p.route('**/*', lambda r: r.continue_() if r.request.url.startswith(base+'/') else r.abort())
                   p.goto(base+'/')
                   p.evaluate('document.fonts.ready')
+                  p.wait_for_selector('.caption')
+                  if width==736: p.locator('.library').scroll_into_view_if_needed()
+                  print("Book viewport",width,p.locator('.paging output').text_content())
                   data = base64.b64encode(p.screenshot(type='jpeg',quality=80)).decode()
                   print('::group::Screenshot',width)
                   for part in textwrap.wrap(data,4000):
@@ -56,7 +59,7 @@ jobs:
               errors=[]
               page.on('pageerror',lambda err: errors.append(str(err)))
               page.add_init_script("localStorage.setItem('teavamc.home','classic')")
-              for width in (1640,2048,1024,896,840,816,768,650,480,390,375,360,320):
+              for width in (1640,2048,1024,896,736,840,816,768,650,480,390,375,360,320):
                   page.set_viewport_size(dict(width=width,height=960))
                   page.goto(base+'/')
                   page.evaluate('document.fonts.ready')
@@ -71,6 +74,8 @@ jobs:
                   }).map(t=>t.textContent)""")
                   print('Cover check',width,page.locator('.binding').first.bounding_box()['width'],issues)
                   assert not issues,(width,issues)
+                  assert page.locator('.spine').count()==21
+                  assert page.locator('.caption').get_attribute('href')==page.locator('.binding').first.get_attribute('href')
                   page.click('button[aria-label="Next books"]')
                   page.wait_for_function("!document.querySelector('.paging button').disabled")
                   page.click('button[aria-label="Previous books"]')
