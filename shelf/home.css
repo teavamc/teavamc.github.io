@@ -134,3 +134,9 @@ body:has(#search[open]){overflow:hidden}
   [data-view="shelf"] .tools :is(a,button){padding:.2rem .32rem}
   [data-view="shelf"] [data-previews="notes"]{grid-template-columns:minmax(0,1fr)}
 }
+
+@font-face{font-family:"Geist Mono";src:url("/fonts/geist-mono.woff2") format("woff2");font-weight:100 900;font-display:swap}
+.work li code{font:600 .88em/1 "Geist Mono",ui-monospace,monospace;letter-spacing:-.035em}
+[data-view="shelf"] .work li code{font-weight:500;font-size:.84em}
+#search button{color:var(--ink);cursor:pointer;font:inherit;border:0;background:none}
+#search button:hover,#matches a:hover,#matches a:focus-visible{background:var(--wash)}

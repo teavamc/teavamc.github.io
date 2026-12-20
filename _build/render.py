@@ -243,7 +243,11 @@ def homepage_previews(text, articles):
         for entry in latest:
             path = escape(entry['url'].removeprefix(ORIGIN))
             label = escape(entry['articleSection'].replace(' #', ' · #'))
-            rows.append(f'<li><a href="{path}"><small>{label}</small>{escape(entry["headline"])}</a></li>')
+            headline = escape(entry["headline"])
+            marked = re.sub(r'\b([a-zA-Z_]\w*\(\))', r'<code>\1</code>', headline)
+            if marked != headline:
+                headline = f'<span>{marked}</span>'
+            rows.append(f'<li><a href="{path}"><small>{label}</small>{headline}</a></li>')
         pattern = rf'(<ul data-previews="{section}">).*?(</ul>)'
         text, matches = re.subn(pattern, lambda m: '\n'.join([m[1], *rows, m[2]]), text, flags=re.S)
         if matches != 1:
