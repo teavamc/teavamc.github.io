@@ -5,7 +5,7 @@
   const scopes = dialog.querySelectorAll('[data-scope]');
   const status = dialog.querySelector('#search-status');
   const matches = dialog.querySelector('#matches');
-  let scope = document.querySelector('.top-nav [aria-current]').pathname.split('/')[1];
+  let scope = document.querySelector('.top-nav [aria-current]').pathname.split('/')[1] || 'all';
   let articles;
   let loading;
 

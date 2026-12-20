@@ -158,7 +158,7 @@ def serve(req):
         elif name in ('wiki/outline.js', 'wiki/search.js'):
             # Apply interactive enhancements only in the visitor's browser.
             req.fulfill(body='', content_type='application/javascript')
-        elif name in ('wiki/reader.js','wiki/markdown-it.min.js','index.html','wiki/reader.css','fonts/type.css','fonts/space-grotesk.woff2','fonts/dm-sans.woff2','fonts/geist-mono.woff2'):
+        elif name in ('shelf/home.css','wiki/reader.js','wiki/markdown-it.min.js','index.html','wiki/reader.css','fonts/type.css','fonts/space-grotesk.woff2','fonts/dm-sans.woff2','fonts/geist-mono.woff2'):
             req.fulfill(path=ROOT/name)
         else:
             req.abort()
@@ -283,7 +283,7 @@ with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=shutil.which('chromium'),args=['--no-sandbox'])
     page = browser.new_page(reduced_motion='reduce',color_scheme='light')
     page.route('**/*',serve)
-    page.goto(ORIGIN+'/index.html')
+    page.goto(ORIGIN+'/index.html?view=classic')  # Keep the original word art on social images.
     logo = Image.open(io.BytesIO(page.locator('.mark').screenshot())).convert('L').resize((320,59),Image.Resampling.LANCZOS)
     home = ROOT/'index.html'
     text = refresh(home.read_text())

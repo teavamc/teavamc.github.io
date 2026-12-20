@@ -39,3 +39,7 @@ The homepage counts accepted upstream contributions per original PR. The build r
 ## Readership
 
 See [analytics setup and reporting](_analytics/README.md) for the optional Cloudflare Worker, D1, UTM attribution, and local verification. Article dates and reading estimates work without a statistics service.
+
+## Homepage views
+
+The default [bookshelf](https://teavamc.github.io/?view=shelf) and the [classic view](https://teavamc.github.io/?view=classic) share index.html, article previews, the contribution summary and the readership map. The header switch remembers the choice locally. A view URL overrides that choice for the current visit. The shelf color preference is independent. The renderer uses the classic word art for social cards.

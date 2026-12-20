@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-view="shelf">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -156,9 +156,25 @@ main{display:grid;justify-items:center;align-content:start;padding:clamp(1.9rem,
 <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/type.css">
 <link rel="stylesheet" href="/analytics/readers.css">
+<script>
+(() => {
+  const root = document.documentElement;
+  const view = new URLSearchParams(location.search).get('view');
+  let saved, theme;
+  try {
+    saved = localStorage.getItem('teavamc.home');
+    theme = localStorage.getItem('teavamc.shelf.theme');
+  } catch {}
+  root.dataset.view = (['classic','shelf'].includes(view) ? view : saved) === 'classic' ? 'classic' : 'shelf';
+  if (root.dataset.view === 'shelf' && ['dark','light'].includes(theme)) root.dataset.theme = theme;
+})();
+</script>
+<link rel="stylesheet" href="/shelf/home.css?v=1">
+<script src="/wiki/search.js?v=3" defer></script>
 </head>
 <body>
 <header class="top">
+<a class="wordmark" href="/" aria-label="TEAVAMC home">TEAVAMC</a>
 <nav class="top-nav" aria-label="Site navigation">
 <a href="https://github.com/teavamc" aria-label="GitHub Profile">GitHub<span class="nav-full">Profile</span> <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 10L10 2M3 2H10V9" fill="none" stroke="currentColor" stroke-width="1.25"/></svg></a>
 <a href="/" aria-current="page">Home</a>
@@ -166,7 +182,64 @@ main{display:grid;justify-items:center;align-content:start;padding:clamp(1.9rem,
 <a href="/notes/" aria-label="Research Notes"><span class="nav-full">Research Notes</span><span class="nav-short" aria-hidden="true">Notes</span></a>
 <a href="/rattle/">Rattle Wiki</a>
 </nav>
+<div class="tools">
+<button id="open-search" type="button" hidden aria-label="Search all articles" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k">
+<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><kbd>Ctrl K</kbd></button>
+<button id="color-switch" type="button" hidden aria-label="Switch color scheme">
+<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path class="moon" d="M20.8 15.1A9.2 9.2 0 0 1 9 3.2a9.2 9.2 0 1 0 11.8 11.9Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.3 2.3m11.4 11.4L20 20M4 20l2.3-2.3M17.7 6.3 20 4"/></g></svg>
+</button>
+<a id="view-switch" href="/?view=classic">
+<svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path class="to-classic" d="M1 3h16M1 9h16M1 15h16"/><path class="to-shelf" d="M2 2v14M6 2v14M10 2v14m3-13 3 13"/></svg>
+<span class="to-classic">Classic</span><span class="to-shelf">Bookshelf</span></a>
+</div>
 </header>
+<dialog id="search" aria-label="Search articles">
+<div class="search-bar">
+<input type="search" aria-label="Search articles" placeholder="Title, project, PR or text" maxlength="150" autocomplete="off" autofocus>
+<button type="button" aria-label="Close search">Close</button>
+</div>
+<div class="scopes" role="group" aria-label="Search in">
+<button type="button" data-scope="all">All</button>
+<button type="button" data-scope="notes">Notes</button>
+<button type="button" data-scope="contributions">Contributions</button>
+<button type="button" data-scope="rattle">Rattle</button>
+</div>
+<p role="status" id="search-status"></p>
+<div id="matches"></div>
+</dialog>
+<script>
+(() => {
+  const root = document.documentElement;
+  const isShelf = root.dataset.view === 'shelf';
+  const link = document.querySelector('#view-switch');
+  const next = isShelf ? 'classic' : 'shelf';
+  link.href = '/?view=' + next;
+  link.title = isShelf ? 'Switch to the classic homepage' : 'Switch to the bookshelf';
+  link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    try { localStorage.setItem('teavamc.home', next); } catch {}
+  });
+  if (!isShelf) return;
+  const control = document.querySelector('#color-switch');
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  const dark = () => root.dataset.theme ? root.dataset.theme === 'dark' : system.matches;
+  function label() {
+    const title = dark() ? 'Use light background' : 'Use dark background';
+    control.title = title;
+    control.setAttribute('aria-label',title);
+    control.querySelector('.moon').style.display = dark() ? 'none' : '';
+    control.querySelector('.sun').style.display = dark() ? '' : 'none';
+  }
+  control.addEventListener('click', () => {
+    root.dataset.theme = dark() ? 'light' : 'dark';
+    try { localStorage.setItem('teavamc.shelf.theme',root.dataset.theme); } catch {}
+    label();
+  });
+  control.hidden = false;
+  system.addEventListener('change',label);
+  label();
+})();
+</script>
 <main>
 <h1 style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">Teavamc · Engineering Notes</h1>
 <div class="identity" data-nosnippet><button class="mark" type="button" aria-label="TEAVAMC" disabled><svg class="type-logo" viewBox="0 0 1613 296" aria-hidden="true" focusable="false">
@@ -482,7 +555,7 @@ main{display:grid;justify-items:center;align-content:start;padding:clamp(1.9rem,
 </g>
 </g>
 </g></svg></button></div>
-<p class="tagline">Read the source. Share the findings.</p>
+<p class="tagline">Read the source. <em>Share the findings.</em></p>
 <nav class="credits" aria-label="Accepted open source contributions">
 <div class="credit-heading"><span class="merged-total">44 ACCEPTED CONTRIBUTIONS</span><a href="https://github.com/search?q=author%3Ateavamc+is%3Apr+is%3Aopen+is%3Apublic+-user%3Ateavamc&amp;type=pullrequests">Open PRs ↗</a></div>
 <div class="credit-detail">29 merged PRs · 15 co-authored fixes</div>
@@ -566,6 +639,7 @@ for (const link of document.querySelectorAll('.upstreams a')) {
   });
 }
 (() => {
+  if (document.documentElement.dataset.view !== 'classic') return;
   const mark = document.querySelector('.mark');
   const svg = mark.querySelector('svg');
   const columns = [...mark.querySelectorAll('.word-column')];
