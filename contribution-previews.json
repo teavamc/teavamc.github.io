@@ -1,0 +1,982 @@
+[
+  {
+    "project": "AgentTeams",
+    "pr": 1955,
+    "pr_url": "https://github.com/agentscope-ai/AgentTeams/pull/1955",
+    "url": "/contributions/agent-teams-pr-1955/",
+    "title": "Cancellation retries",
+    "outcome": "The draft recovered all ten cancellations in replay."
+  },
+  {
+    "project": "AgentTeams",
+    "pr": 1952,
+    "pr_url": "https://github.com/agentscope-ai/AgentTeams/pull/1952",
+    "url": "/contributions/agent-teams-pr-1952/",
+    "title": "Slow history reads",
+    "metric": "Median poll time",
+    "before": 13.0224,
+    "after": 10.003,
+    "unit": "s",
+    "direction": "lower"
+  },
+  {
+    "project": "AgentTeams",
+    "pr": 1951,
+    "pr_url": "https://github.com/agentscope-ai/AgentTeams/pull/1951",
+    "url": "/contributions/agent-teams-pr-1951/",
+    "title": "50 pending read receipts",
+    "metric": "Time to return",
+    "before": 5010.48,
+    "after": 50.86,
+    "unit": "ms",
+    "direction": "lower"
+  },
+  {
+    "project": "AgentTeams",
+    "pr": 1950,
+    "pr_url": "https://github.com/agentscope-ai/AgentTeams/pull/1950",
+    "url": "/contributions/agent-teams-pr-1950/",
+    "title": "120 Matrix messages",
+    "outcome": "Both writes fit under the 1 MiB request limit."
+  },
+  {
+    "project": "AgentTeams",
+    "pr": 1949,
+    "pr_url": "https://github.com/agentscope-ai/AgentTeams/pull/1949",
+    "url": "/contributions/agent-teams-pr-1949/",
+    "title": "Competing report writers",
+    "metric": "Wrong files saved",
+    "before": 10,
+    "after": 0,
+    "unit": "count",
+    "direction": "lower"
+  },
+  {
+    "project": "AgentTeams",
+    "pr": 1948,
+    "pr_url": "https://github.com/agentscope-ai/AgentTeams/pull/1948",
+    "url": "/contributions/agent-teams-pr-1948/",
+    "title": "2 task assignments",
+    "metric": "Worker acknowledgments",
+    "before": 0,
+    "after": 2,
+    "unit": "count",
+    "direction": "higher"
+  },
+  {
+    "project": "AgentTeams",
+    "pr": 1947,
+    "pr_url": "https://github.com/agentscope-ai/AgentTeams/pull/1947",
+    "url": "/contributions/agent-teams-pr-1947/",
+    "title": "6 missing message tests",
+    "metric": "Sent for storage",
+    "before": 0,
+    "after": 6,
+    "unit": "count",
+    "direction": "higher"
+  },
+  {
+    "project": "AgentTeams",
+    "pr": 1946,
+    "pr_url": "https://github.com/agentscope-ai/AgentTeams/pull/1946",
+    "url": "/contributions/agent-teams-pr-1946/",
+    "title": "Matrix timeouts",
+    "metric": "Median poll time",
+    "before": 16.006,
+    "after": 13.01,
+    "unit": "s",
+    "direction": "lower"
+  },
+  {
+    "project": "AgentTeams",
+    "pr": 1945,
+    "pr_url": "https://github.com/agentscope-ai/AgentTeams/pull/1945",
+    "url": "/contributions/agent-teams-pr-1945/",
+    "title": "10 failed project writes",
+    "metric": "Reported as successful",
+    "before": 10,
+    "after": 0,
+    "unit": "count",
+    "direction": "lower"
+  },
+  {
+    "project": "AgentTeams",
+    "pr": 1944,
+    "pr_url": "https://github.com/agentscope-ai/AgentTeams/pull/1944",
+    "url": "/contributions/agent-teams-pr-1944/",
+    "title": "Outdated task results",
+    "metric": "Accepted as final",
+    "before": 42,
+    "after": 0,
+    "unit": "count",
+    "direction": "lower"
+  },
+  {
+    "project": "AgentTeams",
+    "pr": 1943,
+    "pr_url": "https://github.com/agentscope-ai/AgentTeams/pull/1943",
+    "url": "/contributions/agent-teams-pr-1943/",
+    "title": "Invalid project plans",
+    "metric": "Rooms created",
+    "before": 14,
+    "after": 0,
+    "unit": "count",
+    "direction": "lower"
+  },
+  {
+    "project": "AgentTeams",
+    "pr": 1942,
+    "pr_url": "https://github.com/agentscope-ai/AgentTeams/pull/1942",
+    "url": "/contributions/agent-teams-pr-1942/",
+    "title": "Conflicting report retries",
+    "outcome": "The original report stays intact."
+  },
+  {
+    "project": "AgentTeams",
+    "pr": 1941,
+    "pr_url": "https://github.com/agentscope-ai/AgentTeams/pull/1941",
+    "url": "/contributions/agent-teams-pr-1941/",
+    "title": "Matrix room fairness",
+    "outcome": "An interrupted room gets the first turn next time."
+  },
+  {
+    "project": "DeerFlow",
+    "pr": 9543,
+    "pr_url": "https://github.com/bytedance/deer-flow/pull/9543",
+    "url": "/contributions/deer-flow-pr-9543/",
+    "title": "JSONL exports",
+    "outcome": "Each page resumes from the last exported position."
+  },
+  {
+    "project": "DeerFlow",
+    "pr": 9485,
+    "pr_url": "https://github.com/bytedance/deer-flow/pull/9485",
+    "url": "/contributions/deer-flow-pr-9485/",
+    "title": "Older run durations",
+    "outcome": "One lookup now covers up to 500 remaining run IDs."
+  },
+  {
+    "project": "DeerFlow",
+    "pr": 9471,
+    "pr_url": "https://github.com/bytedance/deer-flow/pull/9471",
+    "url": "/contributions/deer-flow-pr-9471/",
+    "title": "20 batches",
+    "metric": "SQL queries",
+    "before": 21,
+    "after": 2,
+    "unit": "count",
+    "direction": "lower"
+  },
+  {
+    "project": "DeerFlow",
+    "pr": 9470,
+    "pr_url": "https://github.com/bytedance/deer-flow/pull/9470",
+    "url": "/contributions/deer-flow-pr-9470/",
+    "title": "Worker claims",
+    "outcome": "Other workers can still claim the remaining work."
+  },
+  {
+    "project": "OpenSandbox",
+    "pr": 3928,
+    "pr_url": "https://github.com/opensandbox-group/OpenSandbox/pull/3928",
+    "url": "/contributions/opensandbox-pr-3928/",
+    "title": "Snapshot status",
+    "outcome": "Proposed polling protects final state from stale lists."
+  },
+  {
+    "project": "OpenSandbox",
+    "pr": 3927,
+    "pr_url": "https://github.com/opensandbox-group/OpenSandbox/pull/3927",
+    "url": "/contributions/opensandbox-pr-3927/",
+    "title": "Pod annotations",
+    "outcome": "Proposal limits tenant annotations to approved keys."
+  },
+  {
+    "project": "OpenSandbox",
+    "pr": 3926,
+    "pr_url": "https://github.com/opensandbox-group/OpenSandbox/pull/3926",
+    "url": "/contributions/opensandbox-pr-3926/",
+    "title": "Console resume",
+    "outcome": "Proposed status checks refresh Shell after resume."
+  },
+  {
+    "project": "OpenSandbox",
+    "pr": 3903,
+    "pr_url": "https://github.com/opensandbox-group/OpenSandbox/pull/3903",
+    "url": "/contributions/opensandbox-pr-3903/",
+    "title": "Invalid .NET timeouts",
+    "outcome": "Both entry points reject invalid waits before transport."
+  },
+  {
+    "project": "AgentScope",
+    "pr": 4895,
+    "pr_url": "https://github.com/agentscope-ai/agentscope/pull/4895",
+    "url": "/contributions/agentscope-pr-4895/",
+    "title": "Redis session pages",
+    "outcome": "Pipelining cuts round trips while retaining full records."
+  },
+  {
+    "project": "AgentScope",
+    "pr": 4894,
+    "pr_url": "https://github.com/agentscope-ai/agentscope/pull/4894",
+    "url": "/contributions/agentscope-pr-4894/",
+    "title": "4 parallel file ranges",
+    "metric": "Full file reads",
+    "before": 4,
+    "after": 1,
+    "unit": "count",
+    "direction": "lower"
+  },
+  {
+    "project": "AgentScope",
+    "pr": 4893,
+    "pr_url": "https://github.com/agentscope-ai/agentscope/pull/4893",
+    "url": "/contributions/agentscope-pr-4893/",
+    "title": "Late tool results",
+    "outcome": "A result cannot attach to a different reply."
+  },
+  {
+    "project": "AgentTeams",
+    "pr": 1940,
+    "pr_url": "https://github.com/agentscope-ai/AgentTeams/pull/1940",
+    "url": "/contributions/agent-teams-pr-1940/",
+    "title": "Two slow Matrix rooms",
+    "outcome": "Both rooms share one deadline for history reads."
+  },
+  {
+    "project": "AgentTeams",
+    "pr": 1939,
+    "pr_url": "https://github.com/agentscope-ai/AgentTeams/pull/1939",
+    "url": "/contributions/agent-teams-pr-1939/",
+    "title": "Deleted tasks",
+    "outcome": "Recovery frees cache slots for pending tasks."
+  },
+  {
+    "project": "AgentTeams",
+    "pr": 1938,
+    "pr_url": "https://github.com/agentscope-ai/AgentTeams/pull/1938",
+    "url": "/contributions/agent-teams-pr-1938/",
+    "title": "20 concurrent reports",
+    "metric": "Missing notes",
+    "before": 20,
+    "after": 0,
+    "unit": "count",
+    "direction": "lower"
+  },
+  {
+    "project": "AgentTeams",
+    "pr": 1937,
+    "pr_url": "https://github.com/agentscope-ai/AgentTeams/pull/1937",
+    "url": "/contributions/agent-teams-pr-1937/",
+    "title": "Reassignment retries",
+    "outcome": "A retry repairs the plan without notifying the worker twice."
+  },
+  {
+    "project": "AgentTeams",
+    "pr": 1936,
+    "pr_url": "https://github.com/agentscope-ai/AgentTeams/pull/1936",
+    "url": "/contributions/agent-teams-pr-1936/",
+    "title": "Cancelled assignments",
+    "outcome": "Cancellation stops the completion notice."
+  },
+  {
+    "project": "Apache Dubbo",
+    "pr": 16757,
+    "pr_url": "https://github.com/apache/dubbo/pull/16757",
+    "url": "/contributions/dubbo-pr-16757/",
+    "title": "Forking reads",
+    "outcome": "Duplicate peer selections cannot stall dispatch."
+  },
+  {
+    "project": "Multica",
+    "pr": 13040,
+    "pr_url": "https://github.com/multica-ai/multica/pull/13040",
+    "url": "/contributions/multica-pr-13040/",
+    "title": "Conversation starters",
+    "outcome": "Closing settings flushes the pending edit."
+  },
+  {
+    "project": "Multica",
+    "pr": 13039,
+    "pr_url": "https://github.com/multica-ai/multica/pull/13039",
+    "url": "/contributions/multica-pr-13039/",
+    "title": "Closing an issue draft",
+    "outcome": "Escape preserves the latest description."
+  },
+  {
+    "project": "Multica",
+    "pr": 13038,
+    "pr_url": "https://github.com/multica-ai/multica/pull/13038",
+    "url": "/contributions/multica-pr-13038/",
+    "title": "Project creation",
+    "outcome": "Edits made after submission stay in the draft."
+  },
+  {
+    "project": "Multica",
+    "pr": 13037,
+    "pr_url": "https://github.com/multica-ai/multica/pull/13037",
+    "url": "/contributions/multica-pr-13037/",
+    "title": "Slow save responses",
+    "outcome": "The editor stays open for more recent changes."
+  },
+  {
+    "project": "Multica",
+    "pr": 13036,
+    "pr_url": "https://github.com/multica-ai/multica/pull/13036",
+    "url": "/contributions/multica-pr-13036/",
+    "title": "Undoing an edit",
+    "outcome": "The discarded instructions stay discarded."
+  },
+  {
+    "project": "Multica",
+    "pr": 13034,
+    "pr_url": "https://github.com/multica-ai/multica/pull/13034",
+    "url": "/contributions/multica-pr-13034/",
+    "title": "Overlapping replies",
+    "outcome": "Sending one reply preserves the next draft."
+  },
+  {
+    "project": "Multica",
+    "pr": 13033,
+    "pr_url": "https://github.com/multica-ai/multica/pull/13033",
+    "url": "/contributions/multica-pr-13033/",
+    "title": "Squad instructions",
+    "outcome": "A quick save retains the pasted instructions."
+  },
+  {
+    "project": "Multica",
+    "pr": 13032,
+    "pr_url": "https://github.com/multica-ai/multica/pull/13032",
+    "url": "/contributions/multica-pr-13032/",
+    "title": "Pasted runbooks",
+    "outcome": "Save includes Markdown still waiting in the editor."
+  },
+  {
+    "project": "Multica",
+    "pr": 13031,
+    "pr_url": "https://github.com/multica-ai/multica/pull/13031",
+    "url": "/contributions/multica-pr-13031/",
+    "title": "Cleanup retries",
+    "outcome": "A truncated error no longer delays the retry."
+  },
+  {
+    "project": "Multica",
+    "pr": 13030,
+    "pr_url": "https://github.com/multica-ai/multica/pull/13030",
+    "url": "/contributions/multica-pr-13030/",
+    "title": "Gantt dates",
+    "outcome": "The marker advances at local midnight."
+  },
+  {
+    "project": "Multica",
+    "pr": 13029,
+    "pr_url": "https://github.com/multica-ai/multica/pull/13029",
+    "url": "/contributions/multica-pr-13029/",
+    "title": "Split UTF-8 characters",
+    "outcome": "A truncated error can still mark execution as failed."
+  },
+  {
+    "project": "Multica",
+    "pr": 13021,
+    "pr_url": "https://github.com/multica-ai/multica/pull/13021",
+    "url": "/contributions/multica-pr-13021/",
+    "title": "Project restoration",
+    "outcome": "An archive that wins the race keeps automation paused."
+  },
+  {
+    "project": "Multica",
+    "pr": 13020,
+    "pr_url": "https://github.com/multica-ai/multica/pull/13020",
+    "url": "/contributions/multica-pr-13020/",
+    "title": "Postponed triggers",
+    "outcome": "An obsolete slot can no longer dispatch work."
+  },
+  {
+    "project": "Multica",
+    "pr": 13019,
+    "pr_url": "https://github.com/multica-ai/multica/pull/13019",
+    "url": "/contributions/multica-pr-13019/",
+    "title": "Daily trigger edits",
+    "outcome": "A new schedule skips slots before the edit."
+  },
+  {
+    "project": "Multica",
+    "pr": 13014,
+    "pr_url": "https://github.com/multica-ai/multica/pull/13014",
+    "url": "/contributions/multica-pr-13014/",
+    "title": "Crossed-out mentions",
+    "outcome": "A crossed-out agent receives no new work."
+  },
+  {
+    "project": "Multica",
+    "pr": 13013,
+    "pr_url": "https://github.com/multica-ai/multica/pull/13013",
+    "url": "/contributions/multica-pr-13013/",
+    "title": "Quick actions",
+    "outcome": "Default-only models can return suggestions again."
+  },
+  {
+    "project": "Multica",
+    "pr": 13012,
+    "pr_url": "https://github.com/multica-ai/multica/pull/13012",
+    "url": "/contributions/multica-pr-13012/",
+    "title": "Chat titles",
+    "outcome": "The answer supplies the title instead of reasoning text."
+  },
+  {
+    "project": "Multica",
+    "pr": 13008,
+    "pr_url": "https://github.com/multica-ai/multica/pull/13008",
+    "url": "/contributions/multica-pr-13008/",
+    "title": "Trigger renames",
+    "outcome": "Renaming a trigger preserves concurrent schedule edits."
+  },
+  {
+    "project": "OpenSandbox",
+    "pr": 3886,
+    "pr_url": "https://github.com/opensandbox-group/OpenSandbox/pull/3886",
+    "url": "/contributions/opensandbox-pr-3886/",
+    "title": "Full update queues",
+    "outcome": "Rejected requests get a one-second retry hint."
+  },
+  {
+    "project": "OpenSandbox",
+    "pr": 3885,
+    "pr_url": "https://github.com/opensandbox-group/OpenSandbox/pull/3885",
+    "url": "/contributions/opensandbox-pr-3885/",
+    "title": "Invalid readiness timeouts",
+    "outcome": "Validation runs before Python or JS sends a resume."
+  },
+  {
+    "project": "OpenSandbox",
+    "pr": 3884,
+    "pr_url": "https://github.com/opensandbox-group/OpenSandbox/pull/3884",
+    "url": "/contributions/opensandbox-pr-3884/",
+    "title": "Chunked resume replies",
+    "outcome": "An empty success response no longer requires JSON."
+  },
+  {
+    "project": "OpenSandbox",
+    "pr": 3883,
+    "pr_url": "https://github.com/opensandbox-group/OpenSandbox/pull/3883",
+    "url": "/contributions/opensandbox-pr-3883/",
+    "title": "Fast Sandbox endpoints",
+    "outcome": "Local endpoint lookup bypasses unrelated queued work."
+  },
+  {
+    "project": "OpenSandbox",
+    "pr": 3882,
+    "pr_url": "https://github.com/opensandbox-group/OpenSandbox/pull/3882",
+    "url": "/contributions/opensandbox-pr-3882/",
+    "title": "Interrupted drains",
+    "outcome": "Each deletion finishes before the next ID is taken."
+  },
+  {
+    "project": "OpenSandbox",
+    "pr": 3881,
+    "pr_url": "https://github.com/opensandbox-group/OpenSandbox/pull/3881",
+    "url": "/contributions/opensandbox-pr-3881/",
+    "title": "Graceful pool drain",
+    "outcome": "Reaped sandboxes still reach deletion."
+  },
+  {
+    "project": "OpenSandbox",
+    "pr": 3880,
+    "pr_url": "https://github.com/opensandbox-group/OpenSandbox/pull/3880",
+    "url": "/contributions/opensandbox-pr-3880/",
+    "title": "Kotlin wake retries",
+    "outcome": "The client rechecks the deadline before dispatch."
+  },
+  {
+    "project": "OpenSandbox",
+    "pr": 3879,
+    "pr_url": "https://github.com/opensandbox-group/OpenSandbox/pull/3879",
+    "url": "/contributions/opensandbox-pr-3879/",
+    "title": "JVM state filters",
+    "outcome": "Kotlin and Java clients can select Resuming."
+  },
+  {
+    "project": "Paperclip",
+    "pr": 25839,
+    "pr_url": "https://github.com/paperclipai/paperclip/pull/25839",
+    "url": "/contributions/paperclip-pr-25839/",
+    "title": "Skipped run offers",
+    "outcome": "Long skip sequences switch to indexed queue lookups."
+  },
+  {
+    "project": "Paperclip",
+    "pr": 25838,
+    "pr_url": "https://github.com/paperclipai/paperclip/pull/25838",
+    "url": "/contributions/paperclip-pr-25838/",
+    "title": "100 task blockers",
+    "outcome": "One graph traversal checks all candidate blockers."
+  },
+  {
+    "project": "Paperclip",
+    "pr": 25837,
+    "pr_url": "https://github.com/paperclipai/paperclip/pull/25837",
+    "url": "/contributions/paperclip-pr-25837/",
+    "title": "Annual cron schedules",
+    "outcome": "The search skips days that cannot match."
+  },
+  {
+    "project": "Paperclip",
+    "pr": 25823,
+    "pr_url": "https://github.com/paperclipai/paperclip/pull/25823",
+    "url": "/contributions/paperclip-pr-25823/",
+    "title": "Activity across clock changes",
+    "outcome": "UTC day keys preserve all fourteen dates."
+  },
+  {
+    "project": "Paperclip",
+    "pr": 25822,
+    "pr_url": "https://github.com/paperclipai/paperclip/pull/25822",
+    "url": "/contributions/paperclip-pr-25822/",
+    "title": "Workflow sorting",
+    "outcome": "A sole ready successor bypasses the sorted queue."
+  },
+  {
+    "project": "Spring AI",
+    "pr": 7655,
+    "pr_url": "https://github.com/spring-projects/spring-ai/pull/7655",
+    "url": "/contributions/spring-ai-pr-7655/",
+    "title": "OpenAI SDK migration",
+    "outcome": "Declared fields stay separate from extensions."
+  },
+  {
+    "project": "Spring AI",
+    "pr": 7654,
+    "pr_url": "https://github.com/spring-projects/spring-ai/pull/7654",
+    "url": "/contributions/spring-ai-pr-7654/",
+    "title": "Blocked stream readers",
+    "outcome": "Closing the response releases the waiting reader."
+  },
+  {
+    "project": "Spring AI",
+    "pr": 7653,
+    "pr_url": "https://github.com/spring-projects/spring-ai/pull/7653",
+    "url": "/contributions/spring-ai-pr-7653/",
+    "title": "Large Anthropic replies",
+    "outcome": "The SDK parses a 20,000,001-character string."
+  },
+  {
+    "project": "Multica",
+    "pr": 13000,
+    "pr_url": "https://github.com/multica-ai/multica/pull/13000",
+    "url": "/contributions/multica-pr-13000/",
+    "title": "One MCP comment",
+    "metric": "Buffer accesses",
+    "before": 11368,
+    "after": 6,
+    "unit": "count",
+    "direction": "lower"
+  },
+  {
+    "project": "Multica",
+    "pr": 12998,
+    "pr_url": "https://github.com/multica-ai/multica/pull/12998",
+    "url": "/contributions/multica-pr-12998/",
+    "title": "Older MCP calls",
+    "outcome": "Loading more calls keeps the current client options."
+  },
+  {
+    "project": "Multica",
+    "pr": 12997,
+    "pr_url": "https://github.com/multica-ai/multica/pull/12997",
+    "url": "/contributions/multica-pr-12997/",
+    "title": "Run lists",
+    "outcome": "Lists skip webhook bodies while details retain them."
+  },
+  {
+    "project": "Multica",
+    "pr": 12994,
+    "pr_url": "https://github.com/multica-ai/multica/pull/12994",
+    "url": "/contributions/multica-pr-12994/",
+    "title": "50 latest statuses",
+    "metric": "Run rows read",
+    "before": 250000,
+    "after": 50,
+    "unit": "count",
+    "direction": "lower"
+  },
+  {
+    "project": "Multica",
+    "pr": 12988,
+    "pr_url": "https://github.com/multica-ai/multica/pull/12988",
+    "url": "/contributions/multica-pr-12988/",
+    "title": "5,000 idle triggers",
+    "metric": "SQL calls per tick",
+    "before": 5003,
+    "after": 4,
+    "unit": "count",
+    "direction": "lower"
+  },
+  {
+    "project": "Multica",
+    "pr": 12987,
+    "pr_url": "https://github.com/multica-ai/multica/pull/12987",
+    "url": "/contributions/multica-pr-12987/",
+    "title": "Delayed job claims",
+    "outcome": "The worker gets a full lease starting at claim time."
+  },
+  {
+    "project": "Apache Dubbo",
+    "pr": 16752,
+    "pr_url": "https://github.com/apache/dubbo/pull/16752",
+    "url": "/contributions/dubbo-pr-16752/",
+    "title": "Array replies",
+    "outcome": "Both order IDs reach the MCP client."
+  },
+  {
+    "project": "Apache Dubbo",
+    "pr": 16750,
+    "pr_url": "https://github.com/apache/dubbo/pull/16750",
+    "url": "/contributions/dubbo-pr-16750/",
+    "title": "20 HTTP/2 tool calls",
+    "metric": "Replies received",
+    "before": 0,
+    "after": 20,
+    "unit": "count",
+    "direction": "higher"
+  },
+  {
+    "project": "Apache Dubbo",
+    "pr": 16748,
+    "pr_url": "https://github.com/apache/dubbo/pull/16748",
+    "url": "/contributions/dubbo-pr-16748/",
+    "title": "4 Java MCP clients",
+    "metric": "Clients initialized",
+    "before": 0,
+    "after": 4,
+    "unit": "count",
+    "direction": "higher"
+  },
+  {
+    "project": "Apache Dubbo",
+    "pr": 16747,
+    "pr_url": "https://github.com/apache/dubbo/pull/16747",
+    "url": "/contributions/dubbo-pr-16747/",
+    "title": "Inherited tools",
+    "outcome": "Adding a tool keeps annotated parent methods visible."
+  },
+  {
+    "project": "Multica",
+    "pr": 12977,
+    "pr_url": "https://github.com/multica-ai/multica/pull/12977",
+    "url": "/contributions/multica-pr-12977/",
+    "title": "Manual unread markers",
+    "outcome": "Empty task links skip the comment scan."
+  },
+  {
+    "project": "Multica",
+    "pr": 12976,
+    "pr_url": "https://github.com/multica-ai/multica/pull/12976",
+    "url": "/contributions/multica-pr-12976/",
+    "title": "10,000 chat messages",
+    "metric": "Rows filtered out",
+    "before": 995000,
+    "after": 397,
+    "unit": "count",
+    "direction": "lower"
+  },
+  {
+    "project": "Multica",
+    "pr": 12975,
+    "pr_url": "https://github.com/multica-ai/multica/pull/12975",
+    "url": "/contributions/multica-pr-12975/",
+    "title": "55,602-byte timeline",
+    "metric": "Allocation per request",
+    "before": 15.47,
+    "after": 1.21,
+    "unit": "MB",
+    "direction": "lower"
+  },
+  {
+    "project": "Multica",
+    "pr": 12968,
+    "pr_url": "https://github.com/multica-ai/multica/pull/12968",
+    "url": "/contributions/multica-pr-12968/",
+    "title": "Batch move preview",
+    "outcome": "The preview shares one ancestor lookup."
+  },
+  {
+    "project": "Multica",
+    "pr": 12967,
+    "pr_url": "https://github.com/multica-ai/multica/pull/12967",
+    "url": "/contributions/multica-pr-12967/",
+    "title": "100 agent replies",
+    "metric": "Input queries",
+    "before": 300,
+    "after": 1,
+    "unit": "count",
+    "direction": "lower"
+  },
+  {
+    "project": "Multica",
+    "pr": 12964,
+    "pr_url": "https://github.com/multica-ai/multica/pull/12964",
+    "url": "/contributions/multica-pr-12964/",
+    "title": "Thread pagination",
+    "outcome": "The next page resumes at the last summary that fit."
+  },
+  {
+    "project": "Multica",
+    "pr": 12962,
+    "pr_url": "https://github.com/multica-ai/multica/pull/12962",
+    "url": "/contributions/multica-pr-12962/",
+    "title": "500 visible comments",
+    "metric": "Project lookups",
+    "before": 500,
+    "after": 1,
+    "unit": "count",
+    "direction": "lower"
+  },
+  {
+    "project": "Multica",
+    "pr": 12961,
+    "pr_url": "https://github.com/multica-ai/multica/pull/12961",
+    "url": "/contributions/multica-pr-12961/",
+    "title": "Long reply threads",
+    "outcome": "The query skips hashing every reply body."
+  },
+  {
+    "project": "Apache Dubbo",
+    "pr": 16735,
+    "pr_url": "https://github.com/apache/dubbo/pull/16735",
+    "url": "/contributions/dubbo-pr-16735/",
+    "title": "xDS retry fixture",
+    "outcome": "Setup allows the first update time to arrive."
+  },
+  {
+    "project": "Apache Dubbo",
+    "pr": 16733,
+    "pr_url": "https://github.com/apache/dubbo/pull/16733",
+    "url": "/contributions/dubbo-pr-16733/",
+    "title": "Metadata writes",
+    "outcome": "The test waits for all three writes."
+  },
+  {
+    "project": "Apache Dubbo",
+    "pr": 16731,
+    "pr_url": "https://github.com/apache/dubbo/pull/16731",
+    "url": "/contributions/dubbo-pr-16731/",
+    "title": "xDS error checks",
+    "outcome": "The test waits for the metadata error before reading it."
+  },
+  {
+    "project": "Apache Dubbo",
+    "pr": 16730,
+    "pr_url": "https://github.com/apache/dubbo/pull/16730",
+    "url": "/contributions/dubbo-pr-16730/",
+    "title": "Generic array parameters",
+    "outcome": "The schema retains the element type."
+  },
+  {
+    "project": "Apache Dubbo",
+    "pr": 16729,
+    "pr_url": "https://github.com/apache/dubbo/pull/16729",
+    "url": "/contributions/dubbo-pr-16729/",
+    "title": "Retired Dubbo services",
+    "outcome": "Removing a service also unregisters its tools."
+  },
+  {
+    "project": "DeerFlow",
+    "pr": 9353,
+    "pr_url": "https://github.com/bytedance/deer-flow/pull/9353",
+    "url": "/contributions/deer-flow-pr-9353/",
+    "title": "Paused batch",
+    "outcome": "A failed dependency no longer leaves the batch waiting."
+  },
+  {
+    "project": "Hermes Agent",
+    "pr": 170916,
+    "pr_url": "https://github.com/NousResearch/hermes-agent/pull/170916",
+    "url": "/contributions/hermes-agent-pr-170916/",
+    "title": "Rolled back edits",
+    "outcome": "Only committed edits count as skill activity."
+  },
+  {
+    "project": "Hermes Agent",
+    "pr": 170877,
+    "pr_url": "https://github.com/NousResearch/hermes-agent/pull/170877",
+    "url": "/contributions/hermes-agent-pr-170877/",
+    "title": "Skill removal notices",
+    "outcome": "User text stays separate from the removal notice."
+  },
+  {
+    "project": "Hermes Agent",
+    "pr": 170864,
+    "pr_url": "https://github.com/NousResearch/hermes-agent/pull/170864",
+    "url": "/contributions/hermes-agent-pr-170864/",
+    "title": "Identical saves",
+    "outcome": "Saving unchanged text preserves the activity clock."
+  },
+  {
+    "project": "Hermes Agent",
+    "pr": 170848,
+    "pr_url": "https://github.com/NousResearch/hermes-agent/pull/170848",
+    "url": "/contributions/hermes-agent-pr-170848/",
+    "title": "Skill descriptions",
+    "outcome": "The next turn sees the revised description."
+  },
+  {
+    "project": "Hermes Agent",
+    "pr": 170836,
+    "pr_url": "https://github.com/NousResearch/hermes-agent/pull/170836",
+    "url": "/contributions/hermes-agent-pr-170836/",
+    "title": "Parked goals",
+    "outcome": "A due loop leaves the goal wakeup available."
+  },
+  {
+    "project": "Hermes Agent Self-Evolution",
+    "pr": 354,
+    "pr_url": "https://github.com/NousResearch/hermes-agent-self-evolution/pull/354",
+    "url": "/contributions/hermes-agent-self-evolution-pr-354/",
+    "title": "Skill updates",
+    "outcome": "An ambiguous edit blocks automatic installation."
+  },
+  {
+    "project": "DeerFlow",
+    "pr": 9348,
+    "pr_url": "https://github.com/bytedance/deer-flow/pull/9348",
+    "url": "/contributions/deer-flow-pr-9348/",
+    "title": "Completed batch",
+    "outcome": "One wake triggers a single status check."
+  },
+  {
+    "project": "DeerFlow",
+    "pr": 9346,
+    "pr_url": "https://github.com/bytedance/deer-flow/pull/9346",
+    "url": "/contributions/deer-flow-pr-9342/",
+    "title": "Manual worker retries",
+    "outcome": "Polling no longer changes which worker restarts."
+  },
+  {
+    "project": "DeerFlow",
+    "pr": 9345,
+    "pr_url": "https://github.com/bytedance/deer-flow/pull/9345",
+    "url": "/contributions/deer-flow-pr-9341/",
+    "title": "Automatic goal retries",
+    "outcome": "An old reply no longer triggers another turn."
+  },
+  {
+    "project": "OpenSandbox",
+    "pr": 3758,
+    "pr_url": "https://github.com/opensandbox-group/OpenSandbox/pull/3758",
+    "url": "/contributions/opensandbox-pr-3758/",
+    "title": "Pool shutdown",
+    "outcome": "An active shrink gets time to finish deletion."
+  },
+  {
+    "project": "Spring AI",
+    "pr": 7628,
+    "pr_url": "https://github.com/spring-projects/spring-ai/pull/7628",
+    "url": "/contributions/spring-ai-pr-7628/",
+    "title": "Concurrent streams",
+    "outcome": "Each subscriber receives its own final answer."
+  },
+  {
+    "project": "Spring AI",
+    "pr": 7627,
+    "pr_url": "https://github.com/spring-projects/spring-ai/pull/7627",
+    "url": "/contributions/spring-ai-pr-7627/",
+    "title": "Denied bookings",
+    "outcome": "The weather lookup keeps its call allowance."
+  },
+  {
+    "project": "Spring AI",
+    "pr": 7626,
+    "pr_url": "https://github.com/spring-projects/spring-ai/pull/7626",
+    "url": "/contributions/spring-ai-pr-7626/",
+    "title": "Paused tool calls",
+    "outcome": "Memory retains the complete payload after resumption."
+  },
+  {
+    "project": "Spring AI",
+    "pr": 7625,
+    "pr_url": "https://github.com/spring-projects/spring-ai/pull/7625",
+    "url": "/contributions/spring-ai-pr-7625/",
+    "title": "Tool call limits",
+    "outcome": "The model receives the limit error on its next turn."
+  },
+  {
+    "project": "Spring AI",
+    "pr": 7624,
+    "pr_url": "https://github.com/spring-projects/spring-ai/pull/7624",
+    "url": "/contributions/spring-ai-pr-7624/",
+    "title": "Tagged tool errors",
+    "outcome": "The response retains its error flag and image."
+  },
+  {
+    "project": "OpenSandbox",
+    "pr": 3753,
+    "pr_url": "https://github.com/opensandbox-group/OpenSandbox/pull/3753",
+    "url": "/contributions/opensandbox-pr-3753/",
+    "title": "Cancelled pool cleanup",
+    "outcome": "The sandbox is deleted before cancellation returns."
+  },
+  {
+    "project": "Apache Dubbo",
+    "pr": 16721,
+    "pr_url": "https://github.com/apache/dubbo/pull/16721",
+    "url": "/contributions/dubbo-pr-16721/",
+    "title": "Triple request tracing",
+    "outcome": "The server records the request on Spring Boot 4."
+  },
+  {
+    "project": "OpenSandbox",
+    "pr": 3752,
+    "pr_url": "https://github.com/opensandbox-group/OpenSandbox/pull/3752",
+    "url": "/contributions/opensandbox-pr-3752/",
+    "title": "Sandbox filters",
+    "outcome": "The CLI accepts Resuming as a filter."
+  },
+  {
+    "project": "OpenSandbox",
+    "pr": 3751,
+    "pr_url": "https://github.com/opensandbox-group/OpenSandbox/pull/3751",
+    "url": "/contributions/opensandbox-pr-3751/",
+    "title": "CLI metrics warnings",
+    "outcome": "Warnings go to stderr and leave the data stream clean."
+  },
+  {
+    "project": "Apache Dubbo",
+    "pr": 16716,
+    "pr_url": "https://github.com/apache/dubbo/pull/16716",
+    "url": "/contributions/dubbo-pr-16716/",
+    "title": "Registry rollback",
+    "outcome": "A failed export leaves the other listener active."
+  },
+  {
+    "project": "OpenSandbox",
+    "pr": 3730,
+    "pr_url": "https://github.com/opensandbox-group/OpenSandbox/pull/3730",
+    "url": "/contributions/opensandbox-pr-3730/",
+    "title": "Cold Python imports",
+    "outcome": "The repository loads in a fresh interpreter."
+  },
+  {
+    "project": "OpenSandbox",
+    "pr": 3729,
+    "pr_url": "https://github.com/opensandbox-group/OpenSandbox/pull/3729",
+    "url": "/contributions/opensandbox-pr-3729/",
+    "title": "Wake deadlines",
+    "outcome": "A retry that would exceed the deadline never starts."
+  },
+  {
+    "project": "OpenSandbox",
+    "pr": 3728,
+    "pr_url": "https://github.com/opensandbox-group/OpenSandbox/pull/3728",
+    "url": "/contributions/opensandbox-pr-3728/",
+    "title": "Committed snapshots",
+    "outcome": "A later read can save a pending worker result."
+  },
+  {
+    "project": "OpenSandbox",
+    "pr": 3726,
+    "pr_url": "https://github.com/opensandbox-group/OpenSandbox/pull/3726",
+    "url": "/contributions/opensandbox-pr-3726/",
+    "title": "Snapshot write failures",
+    "outcome": "A temporary lock leaves the snapshot eligible for retry."
+  }
+]
