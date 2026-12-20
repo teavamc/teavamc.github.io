@@ -18,7 +18,7 @@ from playwright.sync_api import sync_playwright
 
 from check_figures import verify_build
 from contributors import refresh
-from papers import paper_row
+from papers import archive_paper, paper_row
 from preview_data import Previews
 from render_rattle import render_rattle
 from readership import refresh_readership
@@ -201,7 +201,7 @@ def pages(page, section, root, logo):
             first.href.startsWith('https://github.com/') ? first.outerHTML : '';
           if (pr) meta.remove();
           const paragraphs = [...article.querySelectorAll('p')].map(p=>p.textContent.trim());
-          return {pr, prUrl:pr ? first.href : '', figures:[...article.querySelectorAll('img')].map(img=>img.getAttribute('src')),
+          return {pr, paragraphs, prUrl:pr ? first.href : '', figures:[...article.querySelectorAll('img')].map(img=>img.getAttribute('src')),
             index:document.querySelector('#index').innerHTML, content:article.innerHTML,
             context:document.querySelector('#context').textContent, title:article.querySelector('h1').textContent,
             label:group?.querySelector('a').textContent, number:current.querySelector('.pr-number')?.textContent,
@@ -224,7 +224,12 @@ def pages(page, section, root, logo):
             published = datetime.fromisoformat(dates[0]).date()
             minutes = max(1, (len(result['text'].split()) + 219) // 220)
             if section == 'notes':
-                paper_rows[path] = paper_row(path, result['title'], previews.paper(source_id), published, minutes)
+                # A staged docs article may precede its Wiki entry. Indexed notes require a card.
+                if not (WIKI / (source_id + '.md')).is_file() and (ARCHIVE / 'docs' / (source_id + '.md')).is_file():
+                    card = archive_paper(path, result['paragraphs'])
+                else:
+                    card = previews.paper(source_id)
+                paper_rows[path] = paper_row(path, result['title'], card, published, minutes)
             elif section == 'contributions':
                 previews.report(path, result['label'], result['number'], result['prUrl'], src.decode('utf-8'))
             pr_link = (result['pr'] + ' · ') if result['pr'] else ''

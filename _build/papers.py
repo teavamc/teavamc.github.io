@@ -1,6 +1,30 @@
 """Generate the article links on the homepage, in the same order as the feed."""
 from html import escape
 
+PROJECTS = {
+    'multica': ('Multica', 'multica'),
+    'dubbo': ('Dubbo', 'dubbo'),
+    'hermes': ('Hermes', 'hermes'),
+    'opensandbox': ('OpenSandbox', 'opensandbox'),
+    'deer-flow': ('DeerFlow', 'deer-flow'),
+    'localmcp': ('Spring AI', 'spring'),
+    'spring-ai': ('Spring AI', 'spring'),
+    'agent-loop': ('Agents', 'teavamc'),
+}
+
+
+def archive_paper(path, paragraphs):
+    """A paper may ship from docs before its Wiki page exists."""
+    slug = path.strip('/').split('/')[-1]
+    project, mark = next((value for prefix, value in PROJECTS.items()
+                          if slug == prefix or slug.startswith(prefix + '-')),
+                         ('Teavamc', 'teavamc'))
+    summary = next((p for p in paragraphs if len(p) > 66 and '·' not in p
+                    and not p.startswith(('Figure ', 'Photo ', 'https:'))), '')
+    if not summary:
+        raise ValueError(f"Missing paper summary for {path}")
+    return dict(project=project, mark=mark, summary=summary)
+
 
 def paper_row(path, title, card, published, minutes):
     project = card["project"]

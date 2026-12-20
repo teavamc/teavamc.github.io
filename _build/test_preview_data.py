@@ -6,7 +6,7 @@ from pathlib import Path
 from unittest.mock import patch
 from xml.etree import ElementTree
 
-from papers import paper_row
+from papers import archive_paper, paper_row
 from preview_data import Previews
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -50,6 +50,13 @@ class PreviewTests(unittest.TestCase):
             previews = Previews(None, ROOT)
         with self.assertRaises(ValueError):
             previews.report("/test/", "AgentTeams", "1944", url, "42 stale reports")
+
+    def test_staged_article_keeps_a_paper_before_wiki_publication(self):
+        summary = "A" * 70
+        card = archive_paper("/notes/dubbo-agent-tools/", ["Figure 1. " + summary, summary])
+        self.assertEqual(card, dict(project="Dubbo", mark="dubbo", summary=summary))
+        with self.assertRaises(ValueError):
+            archive_paper("/notes/dubbo-agent-tools/", [])
 
     def test_paper_uses_escaped_summary(self):
         card = dict(project="A & B", mark="teavamc", summary="Before < after")
