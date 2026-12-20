@@ -3,7 +3,7 @@ from html import escape
 
 
 def paper_row(path, title, card, published, minutes):
-    project = escape(card["project"])
+    project = card["project"]
     logo = escape(card["mark"])
     excerpt = card["summary"]
     return (
