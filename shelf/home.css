@@ -115,12 +115,11 @@ a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offs
  box-shadow:inset 0 1.75cqw .65cqw #0002,inset 0 -1.7cqw .5cqw #0003;border-block:1.6cqw solid var(--cloth);border-left:2cqw solid var(--cloth);border-radius:1cqw;
 }
 .imprint,.bookTitle,.colophon{position:absolute;left:14%;right:9%}
-.imprint{top:8.3%;display:flex;align-items:center;justify-content:space-between;font:600 5.85cqw/1.1 "Space Grotesk",sans-serif;letter-spacing:.072em;text-transform:uppercase;color:var(--stamp)}
-.imprint svg{width:8cqw;height:8cqw}
-.bookTitle{top:19.3%;font:400 16.6cqw/.98 Georgia,"Times New Roman",serif;letter-spacing:-.06em;text-wrap:balance}
+.imprint{top:8.3%;font:600 5.85cqw/1.1 "Space Grotesk",sans-serif;letter-spacing:.072em;text-transform:uppercase;color:var(--stamp)}
+.bookTitle{top:19.3%;font:400 15.9cqw/1.01 Georgia,"Times New Roman",serif;letter-spacing:-.048em;text-wrap:balance}
 .bookTitle span{display:block;white-space:nowrap}
 .colophon{bottom:6%;color:var(--stamp);text-align:center;font:500 5.5cqw/1 ui-monospace,monospace;letter-spacing:.125em;text-transform:uppercase}
-.engraving{position:absolute;top:54.5%;height:28.5%;left:11%;width:82%;overflow:visible;color:var(--stamp);filter:drop-shadow(0 .25px .25px #0003)}
+.engraving{position:absolute;top:69%;left:52.5%;width:35%;height:auto;transform:translate(-50%,-50%);filter:drop-shadow(0 .35px .25px #0003)}
 .jacket .foil{position:absolute;inset:0;background:linear-gradient(112deg,transparent 26%,#fff1 44%,transparent 61%);background-size:280% 100%;background-position:90% 0;transition:background-position .75s;pointer-events:none}
 .work .caption{display:flex;align-items:baseline;gap:.9em;line-height:1.38;font-size:clamp(.92rem,1.72cqw,1.06rem);min-height:2.9em;margin:0 0 1.1rem}
 .caption .serial{font:.8em/1 ui-monospace,monospace;color:var(--gold);white-space:nowrap}

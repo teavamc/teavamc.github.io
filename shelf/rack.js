@@ -9,79 +9,79 @@
   const covers = {
   "multica-six-buffers": [
     "Multica",
-    "Six|Buffers"
+    "Tuning a|Comment|Lookup"
   ],
   "multica-cursor-and-unread": [
     "Multica",
-    "995,000|Rows"
+    "The Cost of|Paging|Through Chat"
   ],
   "multica-timeline": [
     "Multica",
-    "15 MB|Allocated"
+    "Why a|Timeline|Used 15 MB"
   ],
   "dubbo-mcp-ack": [
     "Dubbo",
-    "The 43-Byte|Reply"
+    "A Stalled|MCP|Handshake"
   ],
   "dubbo-mcp-http2": [
     "Dubbo",
-    "20 Lost|Replies"
+    "Lost Tool|Replies on|HTTP/2"
   ],
   "opensandbox-redis-cancellation": [
     "OpenSandbox",
-    "Waiting|on Redis"
+    "A Race in|Sandbox|Cleanup"
   ],
   "dubbo-earthchen-diary": [
     "Dubbo",
-    "Five|Approvals"
+    "Inside Five|PR Reviews"
   ],
   "dubbo-xds-fixture": [
     "Dubbo",
-    "Two Ready|Invokers"
+    "An xDS|Startup|Timeout"
   ],
   "dubbo-xds-line-141": [
     "Dubbo",
-    "Line 141"
+    "A Race in|an xDS Test"
   ],
   "dubbo-agent-tools": [
     "Dubbo",
-    "Local to|Remote"
+    "Calling RPC|Services|from MCP"
   ],
   "hermes-redundant-lessons": [
     "Hermes",
-    "One Blank|Line"
+    "The Lesson|Probe That|Never Ran"
   ],
   "hermes-lesson-probe-writeback": [
     "Hermes",
-    "A Winning|Skill"
+    "Why a Saved|Skill Failed|to Load"
   ],
   "hermes-skill-evidence": [
     "Hermes",
-    "Measuring|a Skill"
+    "Did the Skill|Improve?"
   ],
   "hermes-skill-visibility": [
     "Hermes",
-    "The Next|Turn"
+    "Stale Skill|Descriptions"
   ],
   "agent-loop-evidence": [
     "Agents",
-    "Another|Turn"
+    "When Should|an Agent|Continue?"
   ],
   "dubbo-exporter-lifetime": [
     "Dubbo",
-    "Three|References"
+    "An Exporter|That Never|Shut Down"
   ],
   "deer-flow-second-wake": [
     "DeerFlow",
-    "A Second|Wake"
+    "Why a Goal|Stayed Asleep"
   ],
   "deer-flow-goal-wakeups": [
     "DeerFlow",
-    "One Wake,|Two Calls"
+    "Why a Tool|Ran Twice"
   ],
   "opensandbox-snapshot-recovery": [
     "OpenSandbox",
-    "Snapshot|Recovery"
+    "Retrying|Snapshot|Recovery"
   ],
   "opensandbox-architecture-and-internals": [
     "OpenSandbox",
@@ -104,21 +104,28 @@
     caption.querySelector('.serial').textContent='Nº '+String(i+1).padStart(2,'0');
     caption.querySelector('.headline').textContent=book.getAttribute('aria-label');
   }
+  // A single foil stamp per cover. Each path uses the same 64-unit die.
+  const stamps = [
+    'M8 48L13 12L23 6L17 43Z M21 46L27 13L38 8L30 41Z M29 47L43 17L54 15L39 42Z M19 52L58 30V41L19 57Z',
+    'M6 30A26 26 0 0 1 58 30Z M6 34H58L56 41H8Z M11 45H53Q32 69 11 45Z',
+    'M32 5A27 27 0 1 0 32 59A27 27 0 1 0 32 5Z M37 12A20 20 0 1 0 37 52A20 20 0 1 0 37 12Z M42 26A6 6 0 1 0 42 38A6 6 0 1 0 42 26Z',
+    'M6 7H30V31A24 24 0 0 1 6 7Z M34 7V31H58A24 24 0 0 0 34 7Z M6 35H30V59A24 24 0 0 0 6 35Z M34 35H58A24 24 0 0 1 34 59Z',
+    'M3 52L28 10H39L14 52Z M21 52L46 10H57L32 52Z M39 52L52 30L62 52Z',
+    'M8 56V31A24 24 0 1 1 56 31V56H45V31A13 13 0 1 0 19 31V56Z M25 49A7 7 0 1 0 39 49A7 7 0 1 0 25 49Z',
+  ];
   function engraving(i) {
-    let curves = '';
     const id = 'stamp-'+i;
-    for (let j=0; j<20; j++) {
-      const t=j/19;
-      switch(i%6) {
-        case 0: curves+='<ellipse cx="60" cy="'+(18+t*38)+'" rx="'+(50-15*Math.sin(t*Math.PI))+'" ry="16"/>'; break;
-        case 1: curves+='<path d="M'+(5+30*t)+' 66 L'+(51+22*t)+' 5 L'+(115-34*t)+' 66Z"/>';break;
-        case 2: curves+='<ellipse cx="60" cy="37" rx="47" ry="17" transform="rotate('+(t*115-60)+' 60 37) scale(1 .92)"/>';break;
-        case 3: curves+='<path d="M0 '+(10+48*t)+'C30 '+(-27+122*t)+' 36 '+(91-108*t)+' 60 37S90 '+(14+t*41)+' 120 '+(53-t*39)+'"/>'; break;
-        case 4: curves+='<rect x="31" y="8" width="58" height="58" transform="rotate('+(t*80)+' 60 37)"/>';break;
-        case 5: curves+='<ellipse cx="'+(24+t*72)+'" cy="37" rx="13" ry="32" transform="rotate('+(42*Math.cos(Math.PI*t))+' '+(24+t*72)+' 37)"/>'; break;
-      }
-    }
-    return '<svg class="engraving" aria-hidden="true" viewBox="0 0 120 74" stroke-width=".84" fill="none"><defs><linearGradient id="'+id+'" x2="1" y2=".34"><stop stop-color="var(--dim)"/><stop offset=".34" stop-color="var(--bright)"/><stop offset=".62" stop-color="var(--stamp)"/><stop offset="1" stop-color="var(--dim)"/></linearGradient></defs><g stroke="url(#'+id+')">'+curves+'</g></svg>';
+    return `<svg class="engraving" aria-hidden="true" viewBox="0 0 64 64">
+      <defs>
+        <linearGradient id="${id}" x1="0" y1="0" x2="1" y2=".65">
+          <stop stop-color="var(--dim)"/>
+          <stop offset=".42" stop-color="var(--bright)"/>
+          <stop offset=".7" stop-color="var(--stamp)"/>
+          <stop offset="1" stop-color="var(--dim)"/>
+        </linearGradient>
+      </defs>
+      <path fill="url(#${id})" fill-rule="evenodd" d="${stamps[i % stamps.length]}"/>
+    </svg>`;
   }
   books.forEach((book,i)=>{
     const slug=book.pathname.split('/').filter(Boolean).pop();
@@ -131,12 +138,13 @@
     if (covers[slug]) {
       for(const line of short.split('|')){
         const span=document.createElement('span');
-        span.textContent=line; title.append(span);
+        span.textContent=line;
+        if (title.childElementCount) title.append(' ');
+        title.append(span);
       }
     } else { title.textContent=full; title.style.fontSize='9cqw'; }
     const imprint = book.querySelector('.imprint');
-    imprint.innerHTML='<span></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 0V20M0 10H20M3 3L17 17M17 3L3 17"/></svg>';
-    imprint.firstChild.textContent=series;
+    imprint.textContent=series;
     book.querySelector('.colophon').textContent='Nº '+num;
     book.querySelector('.jacket').insertAdjacentHTML('beforeend',engraving(i)+'<span class="foil"></span>');
     book.insertAdjacentHTML('afterbegin','<span aria-hidden="true" class="rear"></span><span aria-hidden="true" class="paper-edge"></span><span aria-hidden="true" class="spine"><b>'+num+'</b><em>Research</em><i></i></span>');
@@ -165,7 +173,7 @@
     update();
     for (const el of labels) el.style.removeProperty('font-size');
     for (let pass = 0; pass < 20; pass++) {
-      const large = labels.map(el => el.offsetHeight > el.parentElement.offsetHeight * .272 || el.scrollWidth > el.clientWidth + 1);
+      const large = labels.map(el => el.offsetHeight > el.parentElement.offsetHeight * .306 || el.scrollWidth > el.clientWidth + 1);
       if (!large.some(Boolean)) break;
       const sizes=labels.map(el => parseFloat(getComputedStyle(el).fontSize));
       large.forEach((shrink,i) => {
