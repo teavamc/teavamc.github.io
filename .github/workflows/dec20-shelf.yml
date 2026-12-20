@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 9d9aa8364a9a6f06428fcafe49dc67684c81f788
+          ref: 5fa68cfe0e5a6fb210f2b1c21a1cc52b9702bd18
           persist-credentials: true
       - name: Review covers and compare headers across sections
         run: |
@@ -80,7 +80,7 @@ jobs:
                   assert not page.locator('#view-switch, .mark').count()
                   assert page.locator('[data-previews="notes"] a').count()==4
                   assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), ('overflow',width)
-                  assert page.locator('main').bounding_box()['width'] >= width*.86
+                  assert page.locator('main').bounding_box()['width'] >= width*.86, ('width',width,page.locator('main').bounding_box())
                   assert page.evaluate("""Array.from(document.querySelectorAll('[data-previews="notes"] a')).every(a=>{
                       let rect=a.getBoundingClientRect();
                       return rect.left>=0 && rect.right<=innerWidth && getComputedStyle(a).transformStyle==='preserve-3d'
@@ -115,4 +115,4 @@ jobs:
           git add notes contributions rattle
           git diff --cached --stat | tail -5
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh all published section headers from the reader template'
-          git push origin HEAD:refs/heads/release/bookshelf-depth-1
+          git push origin HEAD:refs/heads/release/bookshelf-depth-2
