@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: bd8ef2e27ac4c63705f2605b2a84f4c832db62a6
+          ref: 261cf9b6e8d57268c3e8cae98347f1a5d4820265
           persist-credentials: false
       - name: Check note generation, gold marks and responsive navigation
         run: |
@@ -55,6 +55,7 @@ jobs:
               assert all(row in html for row in rendered)
               print('Verified generated content for 21 papers including original headlines, metadata and excerpts')
               page.close()
+              issues=[]
               for width,slots in [(1440,5),(1024,5),(940,4),(800,4),(736,3),(600,3),(520,2),(390,2),(360,2),(320,2)]:
                   p=browser.new_page(viewport=dict(width=width,height=1000),device_scale_factor=1.45,color_scheme='dark' if width in (1440,800,390,320) else 'light',reduced_motion='reduce')
                   p.set_default_timeout(6500)
@@ -75,8 +76,9 @@ jobs:
                     const [tag,t,c,m]=[...el.children];
                     const gap=(x,y)=>y.offsetTop-x.offsetTop-x.offsetHeight;
                     return gap(tag,t)<0 || gap(t,c)<0 || gap(c,m)<-1 || t.scrollWidth>t.clientWidth+1 || m.scrollWidth>m.clientWidth+1 || tag.scrollWidth>tag.clientWidth+1;
-                  }).map(l=>l.querySelector('.press-title').textContent)""")
-                  assert not problems,(width,problems)
+                  }).map(l=>[l.querySelector('.press-title').textContent, ...[...l.children].map(el=>[el.offsetTop,el.offsetHeight,el.clientWidth,el.scrollWidth])])""")
+                  if problems: print('Sizes issues',width,problems)
+                  issues.extend(problems)
                   p.click('[aria-label="Next notes"]')
                   p.wait_for_function("!document.querySelector('.paging button').disabled")
                   p.click('[aria-label="Previous notes"]')
@@ -91,6 +93,7 @@ jobs:
                       assert p.locator('.paging button').last.is_disabled()
                       assert p.locator('.paging output').text_content()==f'{22-slots}–21 / 21'
                   p.close()
+              assert not issues,issues[:2]
               print('Verified layout, pagination, logos and keyboard navigation')
               browser.close()
           PY
