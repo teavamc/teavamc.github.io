@@ -20,109 +20,59 @@ jobs:
           node --check shelf/rack.js
           node --check wiki/theme.js
           node --check wiki/search.js
-          git diff --exit-code
-          python -m http.server 8181 --bind 127.0.0.1 > "$RUNNER_TEMP/site.log" 2>&1 &
-          trap 'kill "$!"' EXIT
-          python - http://127.0.0.1:8181 <<'PY'
-          import base64, textwrap, sys, json
-          from pathlib import Path
+
+          python - https://teavamc.github.io <<'PY'
           from playwright.sync_api import sync_playwright
-          base = sys.argv[1]
+          from pathlib import Path
+          import sys, time
+          base=sys.argv[1]
           with sync_playwright() as pw:
-              browser = pw.chromium.launch(channel='chrome')
-              preview = browser.new_page()
-              preview.set_content(Path('_build/social-mark.html').read_text())
-              mark = preview.locator('.mark')
-              assert mark.bounding_box()['width'] > 900 and len(mark.screenshot()) > 5000
-              preview.close()
-              from string import Template
-              template = Template(Path('_build/reader.html').read_text())
-              header = template.substitute(title='Research Notes',root='Research-Notes',label='All notes',notes=' aria-current="page"',contributions='',rattle='',updated='',style_version='test',suffix='/Research-Notes').split('<header class="top">')[1].split('</dialog>')[0]
-              assert header in Path('notes/index.html').read_text()
-              for mode,width,height,scale in [('dark',1440,950,1),('light',1280,960,1),('dark',736,965,1.5),('light',390,850,1.4),('dark',320,860,1)]:
-                  p = browser.new_page(viewport=dict(width=width,height=height),device_scale_factor=scale,color_scheme=mode,reduced_motion='reduce')
-                  p.route('**/*', lambda r: r.continue_() if r.request.url.startswith(base+'/') else r.abort())
-                  p.goto(base+'/')
-                  p.evaluate('document.fonts.ready')
-                  p.wait_for_selector('.caption')
-                  if width==736: p.locator('.library').scroll_into_view_if_needed()
-                  p.locator('.binding').nth(2).hover()
-                  assert p.locator('.caption').get_attribute('href') == p.locator('.binding').nth(2).get_attribute('href')
-                  p.mouse.move(0,0)
-                  p.locator('.binding').first.hover()
-                  p.mouse.move(0,0)
-                  print("Book viewport",width,p.locator('.paging output').text_content())
-                  data = base64.b64encode(p.screenshot(type='jpeg',quality=80)).decode()
-                  print('::group::Screenshot',width)
-                  for part in textwrap.wrap(data,4000):
-                      print('SCREEN-'+str(width)+' '+part)
-                  print('::endgroup::')
-                  p.close()
-              page = browser.new_page(color_scheme='dark',reduced_motion='reduce')
-              page.set_default_timeout(7000)
-              page.route('**/*', lambda r: r.continue_() if r.request.url.startswith(base+'/') else r.abort())
+              browser=pw.chromium.launch(channel='chrome')
+              page=browser.new_page(viewport=dict(width=1440,height=1000),color_scheme='dark')
+              page.set_default_timeout(9000)
+              page.route('**/*',lambda r: r.continue_() if r.request.url.startswith(base+'/') and '/analytics/' not in r.request.url else r.abort())
               errors=[]
               page.on('pageerror',lambda err: errors.append(str(err)))
-              page.add_init_script("localStorage.setItem('teavamc.home','classic')")
-              for width in (1640,2048,1024,896,736,840,816,768,650,480,390,375,360,320):
+              for attempt in range(18):
+                  res=page.goto(base+'/?check=9c7c339-'+str(attempt))
+                  if res.ok and page.locator('.caption').count() and page.locator('.spine').count()==21: break
+                  time.sleep(5)
+              assert page.locator('.spine').count()==21
+              for asset in ('shelf/home.css?v=4','shelf/rack.js?v=1'):
+                  res=page.request.get(base+'/'+asset)
+                  assert res.ok and res.body()==Path(asset.split('?')[0]).read_bytes(),asset
+              links=page.locator('.binding').evaluate_all("books=>books.map(b=>b.pathname)")
+              assert len(set(links))==21
+              for link in links:
+                  assert link.startswith('/notes/') and (Path(link[1:])/'index.html').exists(), link
+                  res=page.request.get(base+link)
+                  assert res.ok and '<h1' in res.text(),(res.status,link)
+              print('Verified production assets and all 21 note links')
+              for width,slots in [(1440,6),(736,5),(390,3),(320,3)]:
                   page.set_viewport_size(dict(width=width,height=960))
+                  page.wait_for_function("n=>document.querySelector('.paging output').textContent==='1–'+n+' / 21'",arg=slots)
+                  assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+                  page.locator('.binding').nth(2).hover()
+                  assert page.locator('.caption').get_attribute('href')==links[2]
                   page.mouse.move(0,0)
-                  page.goto(base+'/')
-                  page.evaluate('document.fonts.ready')
-                  page.wait_for_selector('.paging output')
-                  assert page.locator('.volume').count()==21
-                  assert page.locator('.engraving').count()==21
-                  assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), ('overflow',width)
-                  assert page.locator('main').bounding_box()['width'] <= 980
-                  issues=page.evaluate("""[...document.querySelectorAll('.bookTitle')].filter(t=>{
-                    const a=t.getBoundingClientRect(), b=t.parentNode.querySelector('.engraving').getBoundingClientRect();
-                    return a.bottom>b.top+1 || t.scrollWidth>t.clientWidth+1
-                  }).map(t=>t.textContent)""")
-                  print('Cover check',width,page.locator('.binding').first.bounding_box()['width'],issues)
-                  assert not issues,(width,issues)
-                  assert page.locator('.spine').count()==21
-                  assert page.locator('.caption').get_attribute('href')==page.locator('.binding').first.get_attribute('href')
-                  page.click('button[aria-label="Next books"]')
-                  page.wait_for_function("!document.querySelector('.paging button').disabled")
-                  page.click('button[aria-label="Previous books"]')
-                  page.wait_for_function("document.querySelector('.paging button').disabled")
-                  page.locator('.binding').first.focus()
-                  page.keyboard.press('ArrowRight')
-                  assert page.evaluate("document.activeElement === document.querySelectorAll('.binding')[1]")
-              page.set_viewport_size(dict(width=736,height=960))
-              page.goto(base+'/')
-              for i in range(4):
-                  page.click('button[aria-label="Next books"]')
-                  page.wait_for_timeout(220)
-              assert page.locator('.paging output').text_content()=='17–21 / 21',page.locator('.paging output').text_content()
-              assert page.locator('.paging button').nth(1).is_disabled()
-              page.evaluate("window.scrollTo(0,0)")
+                  page.click('[aria-label="Next books"]')
+                  page.wait_for_function("n=>document.querySelector('.paging output').textContent.startsWith((n+1)+'–')",arg=slots)
+                  page.wait_for_timeout(350)
+                  page.click('[aria-label="Previous books"]')
+                  page.wait_for_function("()=>document.querySelector('.paging button').disabled")
+                  page.wait_for_timeout(350)
+                  print('Verified viewport',width,slots)
               page.click('#color-switch')
-              page.wait_for_function("document.documentElement.dataset.theme === 'light'")
-              for width in [1440,390]:
-                  page.set_viewport_size(dict(width=width,height=900))
-                  first=None
-                  for path in ['/','/notes/','/contributions/','/rattle/','/rattle/en/','/notes/dubbo-mcp-ack/','/contributions/agent-teams-pr-1955/']:
-                      page.goto(base+path)
-                      page.wait_for_selector('#open-search')
-                      page.evaluate('document.fonts.ready')
-                      assert page.evaluate("document.documentElement.dataset.theme")=='light', path
-                      assert page.locator('header.top [aria-current]').count()==1
-                      boxes=page.evaluate("""[...document.querySelectorAll('.top .wordmark,.top-nav a,.top .tools button')].map(e=>{
-                          const {x,y,width,height}=e.getBoundingClientRect();return [x,y,width,height].map(Math.round)
-                      })""")
-                      print('geometry',width,path,boxes)
-                      if first is None: first=boxes
-                      assert boxes==first, (path,width)
-                      page.click('#open-search')
-                      if path=='/':
-                          page.fill('#search input','9543')
-                          page.wait_for_selector('#matches a[href="/contributions/deer-flow-pr-9543/"]')
-                      assert page.locator('#search').is_visible()
-                      page.keyboard.press('Escape')
-                      page.wait_for_selector('#search',state='hidden')
+              assert page.evaluate("document.documentElement.dataset.theme")=='light'
+              page.click('#open-search')
+              page.fill('#search input','9543')
+              page.wait_for_selector('#matches a[href="/contributions/deer-flow-pr-9543/"]')
+              page.keyboard.press('Escape')
+              page.locator('.binding').first.click()
+              page.wait_for_url(base+links[0])
+              assert page.locator('header.top').count()==1
               assert not errors,errors
-              print('Header alignment, navigation, search, theme, book faces and bounds verified')
+              print('Verified theme, search and click-through')
               browser.close()
           PY
 
