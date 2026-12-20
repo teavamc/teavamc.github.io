@@ -59,6 +59,32 @@ def git(*args):
     return subprocess.check_output(['git', '-C', WIKI, *args], text=True).strip()
 
 
+# This note ships through an archive PR before it appears in the Wiki.
+# Use the Wiki as soon as its index includes the article.
+NOTE_ID = 'agentteams-task-reliability'
+NOTE_FILE = Path('docs') / (NOTE_ID + '.md')
+archive_note = f'/wiki/{NOTE_ID})' not in (WIKI / 'Research-Notes.md').read_text()
+
+
+def source_bytes(name):
+    if not archive_note or name not in ('Research-Notes.md', 'agent-infra.md', NOTE_FILE.name):
+        return (WIKI / name).read_bytes()
+    article = (ARCHIVE / NOTE_FILE).read_text()
+    if name == NOTE_FILE.name:
+        figures = 'https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/'
+        return article.replace('](figures/', '](' + figures).encode()
+    source = (WIKI / name).read_text()
+    url = 'https://github.com/teavamc/engineering-notes/wiki/' + NOTE_ID
+    if url + ')' not in source:
+        marker = ('/wiki/agent-infra)' if name == 'Research-Notes.md' else '## Engineering notes')
+        marker += '\n\n'
+        if marker not in source:
+            raise ValueError(f'Cannot find Agent Infra in {name}')
+        title = article.splitlines()[0].removeprefix('# ')
+        source = source.replace(marker, f'{marker}- [{title}]({url})\n', 1)
+    return source.encode()
+
+
 def route(section, key):
     if key == 'Home':
         return f'/{section}/'
@@ -154,7 +180,7 @@ def serve(req):
     if url.startswith(RAW):
         name = url[len(RAW):]
         assert re.fullmatch(r'[a-zA-Z0-9_-]+\.md', name)
-        req.fulfill(body=(WIKI/name).read_bytes(),headers={'Access-Control-Allow-Origin':'*'},content_type='text/plain')
+        req.fulfill(body=source_bytes(name),headers={'Access-Control-Allow-Origin':'*'},content_type='text/plain')
     elif url.startswith(ORIGIN+'/'):
         name = url[len(ORIGIN)+1:]
         if name.endswith('/') and name[:-1] in SECTIONS:
@@ -186,8 +212,8 @@ def pages(page, section, root, logo):
             page.goto(base+'?page='+key)
         page.wait_for_selector('article[aria-busy=false] h1[id]',timeout=6000)
         source_id = root if key=='Home' else key
-        src = (WIKI/(source_id+'.md')).read_bytes()
-        sha = hashlib.sha256(src).hexdigest()
+        markdown = source_bytes(source_id+'.md')
+        sha = hashlib.sha256(markdown).hexdigest()
         result = page.evaluate("""urls => {
           const article = document.querySelector('article');
           const current = document.querySelector('#index [aria-current]');
@@ -209,8 +235,8 @@ def pages(page, section, root, logo):
             text:article.innerText,
             story:!!current.closest('li'), intro:paragraphs.find(s=>s.length>60 && !s.includes(' · '))};
         }""",urls)
-        for src in result['figures']:
-            publish_figure(src)
+        for figure_url in result['figures']:
+            publish_figure(figure_url)
         label = result['label'] or 'Engineering Notes'
         if result['number']:
             label += ' #'+result['number']
@@ -218,21 +244,26 @@ def pages(page, section, root, logo):
         if result['story']:
             search_entries.append(dict(section=section, url=path, title=result['title'], project=label,
                                        text=' '.join(result['text'].split())))
-            history = git('log','--format=%cI','--',source_id+'.md').splitlines()
+            if archive_note and source_id == NOTE_ID:
+                history = subprocess.check_output(
+                    ['git', '-C', ARCHIVE, 'log', '--format=%cI', '--', NOTE_FILE],
+                    text=True).splitlines()
+            else:
+                history = git('log','--format=%cI','--',source_id+'.md').splitlines()
             dates = FIRST_PUBLISHED.get(source_id, history[-1]), history[0]
         desc = DESC.get(source_id) or (result['intro'] or result['title'])[:160]
         if dates:
             published = datetime.fromisoformat(dates[0]).date()
             minutes = max(1, (len(result['text'].split()) + 219) // 220)
             if section == 'notes':
-                # A staged docs article may precede its Wiki entry. Indexed notes require a card.
-                if not (WIKI / (source_id + '.md')).is_file() and (ARCHIVE / 'docs' / (source_id + '.md')).is_file():
-                    card = archive_paper(path, result['paragraphs'])
-                else:
+                # A staged note keeps its curated summary when it moves to the Wiki.
+                if source_id in previews.notes or not (archive_note and source_id == NOTE_ID):
                     card = previews.paper(source_id)
+                else:
+                    card = archive_paper(path, result['paragraphs'])
                 paper_rows[path] = paper_row(path, result['title'], card, published, minutes)
             elif section == 'contributions':
-                previews.report(path, result['label'], result['number'], result['prUrl'], src.decode('utf-8'))
+                previews.report(path, result['label'], result['number'], result['prUrl'], markdown.decode('utf-8'))
             pr_link = (result['pr'] + ' · ') if result['pr'] else ''
             byline = (f'<div class="reading-info">{pr_link}<time datetime="{published}">{published:%b %d, %Y}</time>'
                       f'<span>{minutes} min read</span><span id="article-views" hidden></span></div>')

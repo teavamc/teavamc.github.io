@@ -7,6 +7,14 @@
     <description>Agent infrastructure research and open source contributions.</description>
     <language>en</language>
     <item>
+      <title>Keeping task decisions, reports and Matrix delivery consistent in AgentTeams</title>
+      <link>https://teavamc.github.io/notes/agentteams-task-reliability/</link>
+      <guid>https://teavamc.github.io/notes/agentteams-task-reliability/</guid>
+      <description>Across 18 AgentTeams PRs, I traced lost assignments, cancellations overwritten during review and a five-second wait behind Matrix read receipts.</description>
+      <category>Agent Infra</category>
+      <pubDate>Sun, 20 Dec 2026 21:52:23 +0800</pubDate>
+    </item>
+    <item>
       <title>A Leader retried past a successful cancellation</title>
       <link>https://teavamc.github.io/contributions/agent-teams-pr-1955/</link>
       <guid>https://teavamc.github.io/contributions/agent-teams-pr-1955/</guid>

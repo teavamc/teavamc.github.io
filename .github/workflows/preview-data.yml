@@ -8,7 +8,7 @@ permissions:
 jobs:
   previews:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
@@ -22,6 +22,30 @@ jobs:
       - run: python -m pip install playwright
       - run: python -m playwright install chromium
       - run: python _build/check_shelves.py
+      - name: Rebuild research papers with the published archive and Wiki
+        if: github.event_name == 'pull_request'
+        run: |
+          python -m pip install pillow
+          git clone --quiet https://github.com/teavamc/engineering-notes.git "$RUNNER_TEMP/archive"
+          git clone --quiet https://github.com/teavamc/engineering-notes.wiki.git "$RUNNER_TEMP/wiki"
+          cp index.html "$RUNNER_TEMP/home-before.html"
+          python _build/render.py "$RUNNER_TEMP/wiki" "$RUNNER_TEMP/archive"
+          python - <<'PY'
+          from pathlib import Path
+          import os
+          from html import escape
+          import json
+          temp = Path(os.environ['RUNNER_TEMP'])
+          notes = json.loads((temp / 'archive/cards/research-notes.json').read_text())
+          for home in [temp / 'home-before.html', Path('index.html')]:
+              html = home.read_text()
+              for key, card in notes.items():
+                  copy = escape(card['summary'])
+                  assert f'class="press-copy">{copy}</span>' in html, (home, key)
+              print(f'Checked {len(notes)} curated paper summaries in {home.name}')
+          PY
+          python _build/check_shelves.py
+          python -m unittest discover -s _build -p 'test_preview_data.py' -v
   published:
     if: github.event_name == 'push'
     needs: previews

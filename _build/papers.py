@@ -2,6 +2,7 @@
 from html import escape
 
 PROJECTS = {
+    'agentteams': ('AgentTeams', 'agentteams'),
     'multica': ('Multica', 'multica'),
     'dubbo': ('Dubbo', 'dubbo'),
     'hermes': ('Hermes', 'hermes'),

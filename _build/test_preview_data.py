@@ -14,6 +14,26 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class PreviewTests(unittest.TestCase):
+    def test_agentteams_paper_and_article(self):
+        slug = 'agentteams-task-reliability'
+        path = '/notes/' + slug + '/'
+        home = (ROOT / 'index.html').read_text(encoding='utf-8')
+        self.assertEqual(home.count('class="sheet" href="' + path + '"'), 1)
+        paper = home.split('class="sheet" href="' + path + '"')[1].split('</li>')[0]
+        self.assertIn('/brands/notes/agentteams.svg', paper)
+        self.assertIn('class="press-copy">', paper)
+        self.assertNotIn('class="press-copy"></span>', paper)
+        note = (ROOT / 'notes' / slug / 'index.html').read_text(encoding='utf-8')
+        self.assertIn('data-id="' + slug + '"', note)
+        self.assertEqual(note.count('src="/figures/agentteams-'), 5)
+        self.assertIn('50.86 ms', note)
+        entries = json.loads((ROOT / 'search.json').read_text(encoding='utf-8'))
+        self.assertEqual(sum(entry["url"] == path for entry in entries), 1)
+        for name in ('feed.xml', 'sitemap.xml'):
+            links = [node.text for node in ElementTree.parse(ROOT / name).iter()
+                     if node.tag.split('}')[-1] in ('link', 'loc')]
+            self.assertEqual(links.count('https://teavamc.github.io' + path), 1)
+
     def test_checked_in_snapshot(self):
         rows = json.loads((ROOT / "contribution-previews.json").read_text(encoding="utf-8"))
         self.assertTrue(rows)

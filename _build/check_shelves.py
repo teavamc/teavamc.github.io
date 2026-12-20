@@ -42,6 +42,13 @@ def check(page, width, columns):
           el.scrollHeight <= el.clientHeight + 1 &&
           [...el.querySelectorAll('strong, small, b, .outcome')].every(t => t.scrollWidth <= t.clientWidth + 1);
     })"""), width
+    first_paper = page.locator('.library .paper').first
+    assert first_paper.evaluate("""el => {
+        const title = el.querySelector('.press-title');
+        const copy = el.querySelector('.press-copy');
+        const mark = el.querySelector('.engraving');
+        return mark.naturalWidth > 0 && title.offsetTop + title.offsetHeight <= copy.offsetTop + 1;
+    }"""), width
     paper = page.locator('.library .paper').first.evaluate('e => e.offsetWidth')
     assert cards.first.evaluate('e => e.offsetWidth') < paper
     first = page.locator('.library output').text_content()
