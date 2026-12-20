@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 5c08d28372b1394069e508a5339a1d8eb4293eb0
+          ref: 9c7c33960be99b7cb67b35d9817f078e4d5b4f5a
           persist-credentials: false
       - name: Review covers and compare headers across sections
         run: |
@@ -46,6 +46,11 @@ jobs:
                   p.evaluate('document.fonts.ready')
                   p.wait_for_selector('.caption')
                   if width==736: p.locator('.library').scroll_into_view_if_needed()
+                  p.locator('.binding').nth(2).hover()
+                  assert p.locator('.caption').get_attribute('href') == p.locator('.binding').nth(2).get_attribute('href')
+                  p.mouse.move(0,0)
+                  p.locator('.binding').first.hover()
+                  p.mouse.move(0,0)
                   print("Book viewport",width,p.locator('.paging output').text_content())
                   data = base64.b64encode(p.screenshot(type='jpeg',quality=80)).decode()
                   print('::group::Screenshot',width)
@@ -61,6 +66,7 @@ jobs:
               page.add_init_script("localStorage.setItem('teavamc.home','classic')")
               for width in (1640,2048,1024,896,736,840,816,768,650,480,390,375,360,320):
                   page.set_viewport_size(dict(width=width,height=960))
+                  page.mouse.move(0,0)
                   page.goto(base+'/')
                   page.evaluate('document.fonts.ready')
                   page.wait_for_selector('.paging output')
@@ -83,6 +89,13 @@ jobs:
                   page.locator('.binding').first.focus()
                   page.keyboard.press('ArrowRight')
                   assert page.evaluate("document.activeElement === document.querySelectorAll('.binding')[1]")
+              page.set_viewport_size(dict(width=736,height=960))
+              page.goto(base+'/')
+              for i in range(4):
+                  page.click('button[aria-label="Next books"]')
+                  page.wait_for_timeout(220)
+              assert page.locator('.paging output').text_content()=='17–21 / 21',page.locator('.paging output').text_content()
+              assert page.locator('.paging button').nth(1).is_disabled()
               page.evaluate("window.scrollTo(0,0)")
               page.click('#color-switch')
               page.wait_for_function("document.documentElement.dataset.theme === 'light'")
