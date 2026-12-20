@@ -1,44 +1,93 @@
 {
-  "asOf": "2026-12-17 08:01 UTC",
+  "asOf": "2026-12-20 10:26 UTC",
   "periods": {
     "7": {
-      "views": 19,
-      "visits": 7,
+      "views": 56,
+      "visits": 31,
       "countries": [
         {
           "code": "US",
-          "views": 19
+          "views": 54
+        },
+        {
+          "code": "MY",
+          "views": 1
+        },
+        {
+          "code": "JP",
+          "views": 1
         }
       ]
     },
     "30": {
-      "views": 19,
-      "visits": 7,
+      "views": 56,
+      "visits": 31,
       "countries": [
         {
           "code": "US",
-          "views": 19
+          "views": 54
+        },
+        {
+          "code": "MY",
+          "views": 1
+        },
+        {
+          "code": "JP",
+          "views": 1
         }
       ]
     },
     "all": {
-      "views": 19,
-      "visits": 7,
+      "views": 56,
+      "visits": 31,
       "countries": [
         {
           "code": "US",
-          "views": 19
+          "views": 54
+        },
+        {
+          "code": "MY",
+          "views": 1
+        },
+        {
+          "code": "JP",
+          "views": 1
         }
       ]
     }
   },
   "articles": {
+    "/contributions/agent-teams-pr-1936/": 0,
+    "/contributions/agent-teams-pr-1937/": 0,
+    "/contributions/agent-teams-pr-1938/": 0,
+    "/contributions/agent-teams-pr-1939/": 0,
+    "/contributions/agent-teams-pr-1940/": 0,
+    "/contributions/agent-teams-pr-1941/": 0,
+    "/contributions/agent-teams-pr-1942/": 0,
+    "/contributions/agent-teams-pr-1943/": 0,
+    "/contributions/agent-teams-pr-1944/": 0,
+    "/contributions/agent-teams-pr-1945/": 0,
+    "/contributions/agent-teams-pr-1946/": 0,
+    "/contributions/agent-teams-pr-1947/": 0,
+    "/contributions/agent-teams-pr-1948/": 0,
+    "/contributions/agent-teams-pr-1949/": 0,
+    "/contributions/agent-teams-pr-1950/": 0,
+    "/contributions/agent-teams-pr-1951/": 0,
+    "/contributions/agent-teams-pr-1952/": 0,
+    "/contributions/agent-teams-pr-1955/": 0,
+    "/contributions/agentscope-pr-4893/": 0,
+    "/contributions/agentscope-pr-4894/": 0,
+    "/contributions/agentscope-pr-4895/": 0,
     "/contributions/deepagents-history-read-failure/": 0,
     "/contributions/deepagents-state-nul-upload/": 0,
     "/contributions/deer-flow-pr-9341/": 0,
     "/contributions/deer-flow-pr-9342/": 0,
     "/contributions/deer-flow-pr-9348/": 1,
     "/contributions/deer-flow-pr-9353/": 0,
+    "/contributions/deer-flow-pr-9470/": 0,
+    "/contributions/deer-flow-pr-9471/": 0,
+    "/contributions/deer-flow-pr-9485/": 0,
+    "/contributions/deer-flow-pr-9543/": 0,
     "/contributions/dubbo-pr-16716/": 0,
     "/contributions/dubbo-pr-16721/": 0,
     "/contributions/dubbo-pr-16729/": 0,
@@ -50,6 +99,7 @@
     "/contributions/dubbo-pr-16748/": 0,
     "/contributions/dubbo-pr-16750/": 0,
     "/contributions/dubbo-pr-16752/": 0,
+    "/contributions/dubbo-pr-16757/": 0,
     "/contributions/hermes-agent-pr-170836/": 0,
     "/contributions/hermes-agent-pr-170848/": 0,
     "/contributions/hermes-agent-pr-170864/": 0,
@@ -64,6 +114,30 @@
     "/contributions/multica-pr-12975/": 0,
     "/contributions/multica-pr-12976/": 0,
     "/contributions/multica-pr-12977/": 0,
+    "/contributions/multica-pr-12987/": 0,
+    "/contributions/multica-pr-12988/": 0,
+    "/contributions/multica-pr-12994/": 0,
+    "/contributions/multica-pr-12997/": 0,
+    "/contributions/multica-pr-12998/": 0,
+    "/contributions/multica-pr-13000/": 0,
+    "/contributions/multica-pr-13008/": 0,
+    "/contributions/multica-pr-13012/": 0,
+    "/contributions/multica-pr-13013/": 0,
+    "/contributions/multica-pr-13014/": 0,
+    "/contributions/multica-pr-13019/": 0,
+    "/contributions/multica-pr-13020/": 0,
+    "/contributions/multica-pr-13021/": 0,
+    "/contributions/multica-pr-13029/": 0,
+    "/contributions/multica-pr-13030/": 0,
+    "/contributions/multica-pr-13031/": 0,
+    "/contributions/multica-pr-13032/": 0,
+    "/contributions/multica-pr-13033/": 0,
+    "/contributions/multica-pr-13034/": 0,
+    "/contributions/multica-pr-13036/": 0,
+    "/contributions/multica-pr-13037/": 0,
+    "/contributions/multica-pr-13038/": 0,
+    "/contributions/multica-pr-13039/": 0,
+    "/contributions/multica-pr-13040/": 0,
     "/contributions/opensandbox-pr-3726/": 0,
     "/contributions/opensandbox-pr-3728/": 0,
     "/contributions/opensandbox-pr-3729/": 0,
@@ -72,11 +146,31 @@
     "/contributions/opensandbox-pr-3752/": 0,
     "/contributions/opensandbox-pr-3753/": 0,
     "/contributions/opensandbox-pr-3758/": 0,
+    "/contributions/opensandbox-pr-3879/": 0,
+    "/contributions/opensandbox-pr-3880/": 0,
+    "/contributions/opensandbox-pr-3881/": 0,
+    "/contributions/opensandbox-pr-3882/": 0,
+    "/contributions/opensandbox-pr-3883/": 0,
+    "/contributions/opensandbox-pr-3884/": 0,
+    "/contributions/opensandbox-pr-3885/": 0,
+    "/contributions/opensandbox-pr-3886/": 0,
+    "/contributions/opensandbox-pr-3903/": 0,
+    "/contributions/opensandbox-pr-3926/": 0,
+    "/contributions/opensandbox-pr-3927/": 0,
+    "/contributions/opensandbox-pr-3928/": 0,
+    "/contributions/paperclip-pr-25822/": 0,
+    "/contributions/paperclip-pr-25823/": 0,
+    "/contributions/paperclip-pr-25837/": 0,
+    "/contributions/paperclip-pr-25838/": 0,
+    "/contributions/paperclip-pr-25839/": 0,
     "/contributions/spring-ai-pr-7624/": 0,
     "/contributions/spring-ai-pr-7625/": 0,
     "/contributions/spring-ai-pr-7626/": 0,
     "/contributions/spring-ai-pr-7627/": 0,
     "/contributions/spring-ai-pr-7628/": 0,
+    "/contributions/spring-ai-pr-7653/": 0,
+    "/contributions/spring-ai-pr-7654/": 0,
+    "/contributions/spring-ai-pr-7655/": 0,
     "/notes/agent-loop-evidence/": 0,
     "/notes/deer-flow-goal-wakeups/": 0,
     "/notes/deer-flow-second-wake/": 0,
@@ -93,6 +187,7 @@
     "/notes/hermes-skill-visibility/": 0,
     "/notes/localmcp-java-reflection-spring-ai/": 0,
     "/notes/multica-cursor-and-unread/": 1,
+    "/notes/multica-six-buffers/": 0,
     "/notes/multica-timeline/": 0,
     "/notes/opensandbox-architecture-and-internals/": 0,
     "/notes/opensandbox-redis-cancellation/": 0,

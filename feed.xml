@@ -7,6 +7,174 @@
     <description>Agent infrastructure research and open source contributions.</description>
     <language>en</language>
     <item>
+      <title>A Leader retried past a successful cancellation</title>
+      <link>https://teavamc.github.io/contributions/agent-teams-pr-1955/</link>
+      <guid>https://teavamc.github.io/contributions/agent-teams-pr-1955/</guid>
+      <description>I received HTTP 200 for cancellation and then saw the Leader report a successful acceptance. The project marked the node completed while the task still said cancelled.</description>
+      <category>AgentTeams #1955</category>
+      <pubDate>Sun, 20 Dec 2026 10:17:35 +0000</pubDate>
+    </item>
+    <item>
+      <title>A fifth Controller read started after the history deadline</title>
+      <link>https://teavamc.github.io/contributions/agent-teams-pr-1952/</link>
+      <guid>https://teavamc.github.io/contributions/agent-teams-pr-1952/</guid>
+      <description>I saw a GET start 10.4165 seconds into a ten-second history round. Its result could no longer be committed, but the call still kept live work waiting.</description>
+      <category>AgentTeams #1952</category>
+      <pubDate>Sun, 20 Dec 2026 10:17:35 +0000</pubDate>
+    </item>
+    <item>
+      <title>Fifty pending receipts delayed live work by five seconds</title>
+      <link>https://teavamc.github.io/contributions/agent-teams-pr-1951/</link>
+      <guid>https://teavamc.github.io/contributions/agent-teams-pr-1951/</guid>
+      <description>I had an accepted item ready to return. It waited behind fifty failing Matrix PUTs even though the Controller had already replied.</description>
+      <category>AgentTeams #1951</category>
+      <pubDate>Sun, 20 Dec 2026 10:17:35 +0000</pubDate>
+    </item>
+    <item>
+      <title>Sixty Chinese messages stalled the Matrix device cursor</title>
+      <link>https://teavamc.github.io/contributions/agent-teams-pr-1950/</link>
+      <guid>https://teavamc.github.io/contributions/agent-teams-pr-1950/</guid>
+      <description>I saw the same token on five consecutive polls. Sixty messages produced a 1,094,386-byte body against a Controller limit of 1,048,576 bytes.</description>
+      <category>AgentTeams #1950</category>
+      <pubDate>Sun, 20 Dec 2026 10:17:35 +0000</pubDate>
+    </item>
+    <item>
+      <title>The losing writer replaced the winning task report</title>
+      <link>https://teavamc.github.io/contributions/agent-teams-pr-1949/</link>
+      <guid>https://teavamc.github.io/contributions/agent-teams-pr-1949/</guid>
+      <description>I paused leader A, let B deliver its report, then resumed A. The requester received B, the summary agreed with B, and `result.md` contained A.</description>
+      <category>AgentTeams #1949</category>
+      <pubDate>Sun, 20 Dec 2026 10:17:35 +0000</pubDate>
+    </item>
+    <item>
+      <title>The plan assigned work that the worker could not acknowledge</title>
+      <link>https://teavamc.github.io/contributions/agent-teams-pr-1948/</link>
+      <guid>https://teavamc.github.io/contributions/agent-teams-pr-1948/</guid>
+      <description>I saw an assigned task in the main plan while the worker still had a prepared child. Automatic dispatch skipped the child and the worker could not acknowledge it.</description>
+      <category>AgentTeams #1948</category>
+      <pubDate>Sun, 20 Dec 2026 10:17:35 +0000</pubDate>
+    </item>
+    <item>
+      <title>A quarantined sync window hid an earlier Matrix message</title>
+      <link>https://teavamc.github.io/contributions/agent-teams-pr-1947/</link>
+      <guid>https://teavamc.github.io/contributions/agent-teams-pr-1947/</guid>
+      <description>I put one valid message just before a truncated window. Every visible event was quarantined, and the worker advanced without saving a way back to that message.</description>
+      <category>AgentTeams #1947</category>
+      <pubDate>Sun, 20 Dec 2026 10:17:35 +0000</pubDate>
+    </item>
+    <item>
+      <title>A Matrix timeout paid for the last state read twice</title>
+      <link>https://teavamc.github.io/contributions/agent-teams-pr-1946/</link>
+      <guid>https://teavamc.github.io/contributions/agent-teams-pr-1946/</guid>
+      <description>I measured a sixteen-second poll with a ten-second history budget. Six seconds were spent on two reads after the round had already expired.</description>
+      <category>AgentTeams #1946</category>
+      <pubDate>Sun, 20 Dec 2026 10:17:35 +0000</pubDate>
+    </item>
+    <item>
+      <title>A delivered report left the project in progress</title>
+      <link>https://teavamc.github.io/contributions/agent-teams-pr-1945/</link>
+      <guid>https://teavamc.github.io/contributions/agent-teams-pr-1945/</guid>
+      <description>I found two answers to the same completion request. The leader saw success while the project still listed the task as `in_progress`.</description>
+      <category>AgentTeams #1945</category>
+      <pubDate>Sun, 20 Dec 2026 10:17:35 +0000</pubDate>
+    </item>
+    <item>
+      <title>An old child result survived a return to revision</title>
+      <link>https://teavamc.github.io/contributions/agent-teams-pr-1944/</link>
+      <guid>https://teavamc.github.io/contributions/agent-teams-pr-1944/</guid>
+      <description>I could send the requester a final report while a child was already back in revision. The second read showed the change, but the file still existed.</description>
+      <category>AgentTeams #1944</category>
+      <pubDate>Sun, 20 Dec 2026 10:17:35 +0000</pubDate>
+    </item>
+    <item>
+      <title>A project room opened with no runnable task</title>
+      <link>https://teavamc.github.io/contributions/agent-teams-pr-1943/</link>
+      <guid>https://teavamc.github.io/contributions/agent-teams-pr-1943/</guid>
+      <description>I could create a project that immediately ran out of work. The parent needed its child to finish, and the child needed that same parent to finish first.</description>
+      <category>AgentTeams #1943</category>
+      <pubDate>Sun, 20 Dec 2026 10:17:35 +0000</pubDate>
+    </item>
+    <item>
+      <title>A project retry replaced the report behind an existing receipt</title>
+      <link>https://teavamc.github.io/contributions/agent-teams-pr-1942/</link>
+      <guid>https://teavamc.github.io/contributions/agent-teams-pr-1942/</guid>
+      <description>I sent report A once. Ten retries with report B returned success, even though the requester still had A and the saved file now said B.</description>
+      <category>AgentTeams #1942</category>
+      <pubDate>Sun, 20 Dec 2026 10:17:35 +0000</pubDate>
+    </item>
+    <item>
+      <title>Half the Matrix rooms never got a full turn</title>
+      <link>https://teavamc.github.io/contributions/agent-teams-pr-1941/</link>
+      <guid>https://teavamc.github.io/contributions/agent-teams-pr-1941/</guid>
+      <description>I counted four committed pages in four rounds on both revisions. Only the per-room cursors showed that two rooms had made no progress at all.</description>
+      <category>AgentTeams #1941</category>
+      <pubDate>Sun, 20 Dec 2026 10:17:35 +0000</pubDate>
+    </item>
+    <item>
+      <title>A ten-row JSONL export page kept rescanning earlier results</title>
+      <link>https://teavamc.github.io/contributions/deer-flow-pr-9543/</link>
+      <guid>https://teavamc.github.io/contributions/deer-flow-pr-9543/</guid>
+      <description>I kept the ten-row memory limit and counted 1,004 SQL statements while exporting 5,000 short reports. The output itself did not need to change.</description>
+      <category>DeerFlow #9543</category>
+      <pubDate>Sun, 20 Dec 2026 10:17:35 +0000</pubDate>
+    </item>
+    <item>
+      <title>A hundred older runs added a hundred duration queries</title>
+      <link>https://teavamc.github.io/contributions/deer-flow-pr-9485/</link>
+      <guid>https://teavamc.github.io/contributions/deer-flow-pr-9485/</guid>
+      <description>I could load durations for a hundred recent runs with one query. Moving the same number of requested runs outside the recent page raised the count to 101.</description>
+      <category>DeerFlow #9485</category>
+      <pubDate>Sun, 20 Dec 2026 10:17:35 +0000</pubDate>
+    </item>
+    <item>
+      <title>A twenty-batch page needed twenty-one queries</title>
+      <link>https://teavamc.github.io/contributions/deer-flow-pr-9471/</link>
+      <guid>https://teavamc.github.io/contributions/deer-flow-pr-9471/</guid>
+      <description>I counted one query to find the page and twenty more to give its batches their item counts.</description>
+      <category>DeerFlow #9471</category>
+      <pubDate>Sun, 20 Dec 2026 10:17:35 +0000</pubDate>
+    </item>
+    <item>
+      <title>One PostgreSQL claim locked work meant for another worker</title>
+      <link>https://teavamc.github.io/contributions/deer-flow-pr-9470/</link>
+      <guid>https://teavamc.github.io/contributions/deer-flow-pr-9470/</guid>
+      <description>I asked two workers to claim one item apiece. The first took A and the second returned an empty list while B was still queued.</description>
+      <category>DeerFlow #9470</category>
+      <pubDate>Sun, 20 Dec 2026 10:17:35 +0000</pubDate>
+    </item>
+    <item>
+      <title>A snapshot stayed in Creating after the operation finished</title>
+      <link>https://teavamc.github.io/contributions/opensandbox-pr-3928/</link>
+      <guid>https://teavamc.github.io/contributions/opensandbox-pr-3928/</guid>
+      <description>I watched a snapshot finish in the mock backend while the console row continued to say Creating. A failure looked exactly the same as a success.</description>
+      <category>OpenSandbox #3928</category>
+      <pubDate>Sun, 20 Dec 2026 10:17:35 +0000</pubDate>
+    </item>
+    <item>
+      <title>Where an exact Pod annotation disappears in BatchSandbox</title>
+      <link>https://teavamc.github.io/contributions/opensandbox-pr-3927/</link>
+      <guid>https://teavamc.github.io/contributions/opensandbox-pr-3927/</guid>
+      <description>I traced a requested SNAT annotation from the sandbox request to the Pod template. The plugin needs the exact key, which makes even a well-intended prefix change significant.</description>
+      <category>OpenSandbox #3927</category>
+      <pubDate>Sun, 20 Dec 2026 10:17:35 +0000</pubDate>
+    </item>
+    <item>
+      <title>Resume finished while the console still disabled Shell</title>
+      <link>https://teavamc.github.io/contributions/opensandbox-pr-3926/</link>
+      <guid>https://teavamc.github.io/contributions/opensandbox-pr-3926/</guid>
+      <description>I clicked Resume once. The server accepted it, the sandbox reached Running, and the detail view still showed Resuming with Shell disabled.</description>
+      <category>OpenSandbox #3926</category>
+      <pubDate>Sun, 20 Dec 2026 10:17:35 +0000</pubDate>
+    </item>
+    <item>
+      <title>An invalid readiness timeout still sent the resume request</title>
+      <link>https://teavamc.github.io/contributions/opensandbox-pr-3903/</link>
+      <guid>https://teavamc.github.io/contributions/opensandbox-pr-3903/</guid>
+      <description>I requested a 60-second sandbox lifetime with zero seconds for readiness. Both C# entry points sent the resume POST before reporting a timeout.</description>
+      <category>OpenSandbox #3903</category>
+      <pubDate>Sun, 20 Dec 2026 10:17:35 +0000</pubDate>
+    </item>
+    <item>
       <title>A 20-session page waited for every indexed Redis record</title>
       <link>https://teavamc.github.io/contributions/agentscope-pr-4895/</link>
       <guid>https://teavamc.github.io/contributions/agentscope-pr-4895/</guid>
