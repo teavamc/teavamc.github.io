@@ -158,7 +158,7 @@ def serve(req):
         elif name in ('wiki/outline.js', 'wiki/search.js'):
             # Apply interactive enhancements only in the visitor's browser.
             req.fulfill(body='', content_type='application/javascript')
-        elif name in ('shelf/home.css','wiki/reader.js','wiki/markdown-it.min.js','index.html','wiki/reader.css','fonts/type.css','fonts/space-grotesk.woff2','fonts/dm-sans.woff2','fonts/geist-mono.woff2'):
+        elif name in ('wiki/header.css','wiki/theme.js','shelf/home.css','wiki/reader.js','wiki/markdown-it.min.js','index.html','wiki/reader.css','fonts/type.css','fonts/space-grotesk.woff2','fonts/dm-sans.woff2','fonts/geist-mono.woff2'):
             req.fulfill(path=ROOT/name)
         else:
             req.abort()
@@ -287,10 +287,18 @@ with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=shutil.which('chromium'),args=['--no-sandbox'])
     page = browser.new_page(reduced_motion='reduce',color_scheme='light')
     page.route('**/*',serve)
-    page.goto(ORIGIN+'/index.html?view=classic')  # Keep the original word art on social images.
+    page.set_content((ROOT / '_build/social-mark.html').read_text())
     logo = Image.open(io.BytesIO(page.locator('.mark').screenshot())).convert('L').resize((320,59),Image.Resampling.LANCZOS)
+    page.goto(ORIGIN+'/index.html')
     home = ROOT/'index.html'
     text = refresh(home.read_text())
+    # The reader template owns the site navigation and search dialog.
+    pattern = r'<header class="top">.*?</dialog>'
+    header = re.search(pattern, reader('notes'), re.S).group(0)
+    header = header.replace(' aria-current="page"', '').replace(
+        'aria-label="TEAVAMC home"', 'aria-label="TEAVAMC home" aria-current="page"')
+    text, count = re.subn(pattern, lambda _: header, text, flags=re.S)
+    assert count == 1
     head = metadata('/','teavamc','Teavamc · Engineering Notes','Agent infrastructure',page.locator('meta[name=description]').get_attribute('content'),logo)
     text = re.sub(r'<title>.*?(?=<style>)',lambda _:head+'\n',text,flags=re.S)
     text = re.sub(r'/(notes|contributions)/\?page=([\w-]+)',lambda m:route(m[1],m[2]),text)

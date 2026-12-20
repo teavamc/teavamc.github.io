@@ -40,6 +40,6 @@ The homepage counts accepted upstream contributions per original PR. The build r
 
 See [analytics setup and reporting](_analytics/README.md) for the optional Cloudflare Worker, D1, UTM attribution, and local verification. Article dates and reading estimates work without a statistics service.
 
-## Homepage views
+## Homepage
 
-The default [bookshelf](https://teavamc.github.io/?view=shelf) and the [classic view](https://teavamc.github.io/?view=classic) share index.html, article previews, the contribution summary and the readership map. The header switch remembers the choice locally. A view URL overrides that choice for the current visit. The shelf color preference is independent. The renderer uses the classic word art for social cards.
+The bookshelf is the only homepage. Edit `_build/reader.html` for the shared header and search dialog, `wiki/header.css` for navigation styles and `wiki/theme.js` for site-wide appearance. A full render copies the header into the homepage. The renderer fills both preview lists and uses `_build/social-mark.html` for social images. Keep version changes in Git. The last revision before the shelf layout is [5ff201f](https://github.com/teavamc/teavamc.github.io/commit/5ff201fb9ed1212e2d905fc343225c6b49c30def). For a layout rollback, restore the homepage template and matching renderer from that revision on a branch, then regenerate the previews from the current Wiki. Keep published articles and analytics intact.

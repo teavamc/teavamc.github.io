@@ -1,20 +1,10 @@
 :root{color-scheme:light dark;--body:#303030;--paper:#fcfcfb;--ink:#161616;--muted:#5e5e5e;--wire:#a5a5a1;--rule:#dededb;--wash:#f0f0ee;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 @media(prefers-color-scheme:dark){:root{--body:#ddd;--paper:#151515;--ink:#f1f1ee;--muted:#a9a9a6;--wire:#797973;--rule:#3d3d3a;--wash:#232323}}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink)}a{color:inherit}a:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
-.top{--header:3.75rem;min-height:var(--header);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem;padding-inline:1.5rem;border-bottom:1px solid var(--rule);background:var(--paper);position:sticky;top:0;z-index:3}
-.top a{text-decoration:none}
-.top a:hover{text-decoration:underline;text-underline-offset:.2em}
-.top-nav{display:flex;align-items:center;gap:clamp(.65rem,2vw,1.8rem);font-size:.88rem;white-space:nowrap}
-.top-nav a{display:flex;align-items:center;gap:.25em;min-height:var(--header);position:relative}
-.top-nav a[aria-current]{font-weight:650}
-.top-nav a[aria-current]::after{content:"";position:absolute;inset:auto 0 0;height:2px;background:var(--ink)}
-.wordmark{justify-self:start;font-size:1.1rem;font-weight:800;letter-spacing:-.05em;font-style:italic}
-/* Reserve the page scrollbar on short and long indexes alike. */
-html{scrollbar-gutter:stable}
-.layout{--block-gap:2.5rem;--page-gap:3rem;--nav-gap:1.05rem;width:100%;display:grid;grid-template-columns:18rem minmax(0,1fr);min-height:calc(100svh - 3.75rem)}
-.aside{border-right:1px solid var(--rule);padding:var(--block-gap) var(--nav-gap);scrollbar-width:thin;scrollbar-gutter:stable;min-width:0;align-self:start;position:sticky;top:3.75rem;height:calc(100svh - 3.75rem);overflow:auto}
+.layout{--block-gap:2.5rem;--page-gap:3rem;--nav-gap:1.05rem;width:100%;display:grid;grid-template-columns:18rem minmax(0,1fr);min-height:calc(100svh - var(--header))}
+.aside{border-right:1px solid var(--rule);padding:var(--block-gap) var(--nav-gap);scrollbar-width:thin;scrollbar-gutter:stable;min-width:0;align-self:start;position:sticky;top:var(--header);height:calc(100svh - var(--header));overflow:auto}
 .pane{width:min(100%,56rem);margin-inline:auto;padding:var(--block-gap) var(--page-gap);min-width:0}
-.pane,article [id]{scroll-margin-top:4.5rem}
+.pane,article [id]{scroll-margin-top:calc(var(--header) + .75rem)}
 .pane:focus{outline:none}
 summary,.eyebrow,.tag{font:600 .74rem/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.085em;color:var(--muted);text-transform:uppercase}
 summary{list-style:none;display:flex;justify-content:space-between;cursor:pointer;margin:0;padding:0 .45rem .6rem}
@@ -35,12 +25,12 @@ summary::-webkit-details-marker{display:none}summary::after{content:"+"}details[
 #outline{min-width:0;overflow-wrap:anywhere}
 @media(min-width:72rem){
   .layout:has(> #outline:not([hidden])){grid-template-columns:18rem minmax(0,1fr) clamp(14rem,19vw,18rem)}
-  .layout > #outline{position:sticky;top:3.75rem;align-self:start;max-height:calc(100svh - 3.75rem);overflow:auto;scrollbar-width:thin;overscroll-behavior:contain;padding:var(--block-gap) var(--nav-gap)}
+  .layout > #outline{position:sticky;top:var(--header);align-self:start;max-height:calc(100svh - var(--header));overflow:auto;scrollbar-width:thin;overscroll-behavior:contain;padding:var(--block-gap) var(--nav-gap)}
 }
-.pane > #outline{position:sticky;top:3.75rem;z-index:2;background:var(--paper);border-bottom:1px solid var(--rule);margin:calc(-1 * var(--block-gap)) 0 1.25rem}
+.pane > #outline{position:sticky;top:var(--header);z-index:2;background:var(--paper);border-bottom:1px solid var(--rule);margin:calc(-1 * var(--block-gap)) 0 1.25rem}
 .pane > #outline summary{padding:.9rem 0}
 .pane > #outline nav{max-height:50svh;overflow:auto;padding-bottom:.6rem}
-.pane:has(> #outline:not([hidden])) article [id]{scroll-margin-top:7.5rem}
+.pane:has(> #outline:not([hidden])) article [id]{scroll-margin-top:calc(var(--header) + 3.75rem)}
 #outline nav{counter-reset:section}
 #outline a{display:grid;grid-template-columns:1.7rem 1fr;align-items:baseline;font-size:.86rem;line-height:1.6;padding:.42rem .45rem;text-decoration:none;color:var(--muted)}
 #outline a::before{counter-increment:section;content:counter(section,decimal-leading-zero);font: .74rem ui-monospace,monospace}
@@ -71,14 +61,11 @@ article a{text-decoration-thickness:1px;text-underline-offset:.2em}
 article pre{padding:1rem;background:var(--wash);overflow:auto;border:1px solid var(--rule);border-radius:4px}
 article code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.87em}
 article > :last-child{margin-block-end:0}
-.visually-hidden,.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.skip:focus{position:fixed;z-index:2;left:1rem;top:.5rem;background:var(--paper);padding:.5rem}
+.visually-hidden,.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.skip:focus{position:fixed;z-index:5;left:1rem;top:.5rem;background:var(--paper);padding:.5rem}
 @media(max-width:65rem){
   .layout{--block-gap:2rem;--page-gap:1.6rem;--nav-gap:.65rem;grid-template-columns:14rem minmax(0,1fr)}
 }
 @media(max-width:44rem){
-.top{grid-template-columns:minmax(0,1fr);gap:0;padding:.65rem 1.125rem 0;position:static}
-.top-nav{grid-row:2;grid-column:1/-1;gap:clamp(.6rem,4vw,1.3rem);font-size:.82rem;max-width:100%;overflow:auto}
-.top-nav a{min-height:2.6rem;flex:none}
 .layout{--block-gap:1.5rem;--page-gap:max(1.2rem,5vw);display:block}
 .pane,article [id]{scroll-margin-top:1rem}
 #index{padding-bottom:.45rem}
@@ -105,36 +92,8 @@ article > :last-child{margin-block-end:0}
   .compare td:not(:first-child)::before{content:attr(data-label);display:block;color:var(--ink);font-weight:600;font-size:.82rem}
   .compare td:last-child{padding-bottom:.9rem}
 }
-.nav-short{display:none}
-@media(max-width:30rem){.nav-full{display:none}.nav-short{display:inline}.top-nav{gap:clamp(.5rem,2.65vw,.9rem)}}
 
-/* Search stays available even when the mobile index is collapsed. */
-#open-search,#search button{color:var(--ink);cursor:pointer;border:0;background:none;font:inherit}
-#open-search:not([hidden]){display:flex;align-items:center;gap:.5rem;justify-self:end;padding:.5rem .7rem;font-size:.87rem;border:1px solid var(--rule);border-radius:.5rem}
-#open-search kbd{font: .72rem ui-monospace,monospace;color:var(--muted);margin-left:.55rem}
-#open-search:hover,#search button:hover,#matches a:hover,#matches a:focus{background:var(--wash)}
-#search{width:min(39rem,94vw);margin:10dvh auto auto;padding:0;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:.85rem;box-shadow:0 16px 72px #0002}
-#search[open]{display:flex;flex-direction:column;max-height:78dvh}
-#search::backdrop{background:#1117}
-body:has(#search[open]){overflow:hidden}
-.search-bar,.scopes{display:flex;align-items:center;gap:.5rem;padding:.75rem 1rem 0}
-.search-bar{border-bottom:1px solid var(--rule);padding-block:.65rem}
-.search-bar input{min-width:0;flex:1;background:transparent;color:inherit;font:inherit;border:0;padding:.6rem .25rem}
-.search-bar input:focus{outline:none}
-.search-bar:focus-within{border-color:var(--ink)}
-#search .search-bar button{font-size:.88rem;padding:.6rem;border-radius:.4rem}
-#search .scopes button{border-radius:2rem;font-size:.85rem;padding:.5rem .8rem}
-#search .scopes [aria-pressed=true]{background:var(--ink);color:var(--paper)}
-#search-status{font-size:.8rem;color:var(--muted);padding:.75rem 1.25rem;margin:0}
-#matches{overflow:auto;overscroll-behavior:contain}
-#matches a{display:grid;gap:.25rem;padding:.85rem 1.25rem;text-decoration:none;border-top:1px solid var(--rule);overflow-wrap:anywhere;line-height:1.45;outline-offset:-3px}
-#matches small,#matches span{color:var(--muted);font-size:.84rem}
-#matches strong{font-weight:600}
-#matches mark{background:transparent;color:var(--ink);text-decoration:underline;text-underline-offset:.15em}
-@media(max-width:60rem){#open-search kbd{display:none}}
 @media(max-width:44rem){
-  .top{grid-template-columns:1fr auto}
-  #open-search{grid-column:2;grid-row:1}
   #search{margin-top:3dvh}
   #search[open]{max-height:92dvh}
   .scopes{gap:.15rem;padding-inline:.55rem}
@@ -185,16 +144,4 @@ article :is(h1,h2,h3,h4,h5,h6) code {
   background: none;
   padding: 0;
   overflow-wrap: anywhere;
-}
-
-/* Keep the shared navigation and search scopes usable with five links. */
-.scopes{flex-wrap:wrap}
-@media(max-width:58rem){.nav-full{display:none}.nav-short{display:inline}}
-@media(max-width:27rem){
-  .top-nav{gap:.5rem;font-size:.76rem}
-}
-@media(max-width:22rem){
-  .top{padding-inline:.5rem}
-  .top-nav{gap:.4rem}
-  .wordmark + .top-nav a:first-child span[aria-hidden]{display:none}
 }

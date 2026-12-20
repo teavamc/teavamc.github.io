@@ -1,0 +1,65 @@
+html{scrollbar-gutter:stable}
+:root{
+  --gutter:clamp(1rem,2.1vw,3rem);--header:4rem;
+  --paper:#faf9f6;--ink:#181816;--body:#30302d;--secondary:#66635b;--gold:#805613;
+  --rule:#d9d5cb;--wire:#a5a5a1;--muted:var(--secondary);--wash:color-mix(in srgb,var(--ink) 6%,var(--paper))
+}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+@supports(color:light-dark(black,white)){
+  :root{
+    --paper:light-dark(#faf9f6,#141412);--ink:light-dark(#181816,#f3efe6);--body:light-dark(#30302d,#dedbd4);
+    --secondary:light-dark(#66635b,#b9b5ab);--rule:light-dark(#d9d5cb,#3c3932);--gold:light-dark(#805613,#e3c188);
+    --wire:light-dark(#a5a5a1,#797973)
+  }
+}
+.top{
+  display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:clamp(1rem,2.35vw,3rem);
+  padding-inline:var(--gutter);height:var(--header);background:var(--paper);color:var(--ink);
+  position:sticky;top:0;z-index:4;font-family:"Space Grotesk",sans-serif
+}
+.top::after{position:absolute;bottom:0;inset-inline:var(--gutter);content:"";height:1px;background:var(--rule)}
+.top a{color:inherit;text-decoration:none}
+.wordmark{justify-self:start;font-size:1.1rem;font-weight:800;letter-spacing:-.05em;font-style:italic}
+.top-nav,.tools,.top-nav a,.tools button:not([hidden]){display:flex;align-items:center}
+.top-nav{white-space:nowrap;font-weight:500;font-size:.94rem;gap:clamp(.9rem,2.4vw,2rem)}
+.top-nav a{gap:.22em;position:relative;min-height:var(--header)}
+.top-nav a[aria-current]::after{content:"";position:absolute;inset:auto 0 0;height:2px;z-index:1;background:var(--gold)}
+.top-nav a:hover,.tools button:hover{color:var(--gold)}
+.tools{gap:.4rem;margin-right:-.5rem}
+.tools button{justify-content:center;min-width:2.45rem;min-height:2.65rem;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+.tools button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+#open-search kbd,.nav-short{display:none}
+@media(max-width:50rem){
+  :root{--header:5.75rem}
+  .top{grid-template-columns:1fr auto;grid-template-rows:3rem 2.75rem;gap:0}
+  .top-nav{grid-area:2/1/3/3;justify-content:space-between;gap:.25rem;font-size:clamp(.72rem,3.2vw,.94rem)}
+  .top-nav a{min-height:2.75rem}
+}
+@media(max-width:44rem){.top{position:relative}}
+@media(max-width:34rem){.nav-short{display:inline}.nav-full{display:none}}
+@media(max-width:22rem){:root{--gutter:.75rem}.top-nav svg{display:none}}
+#search button{color:var(--ink);cursor:pointer;border:0;background:none;font:inherit}
+#search button:hover,#matches a:hover,#matches a:focus{background:var(--wash)}
+#search{width:min(39rem,94vw);margin:10dvh auto auto;padding:0;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:.85rem;box-shadow:0 16px 72px #0002}
+#search[open]{display:flex;flex-direction:column;max-height:78dvh}
+#search::backdrop{background:#1117}
+body:has(#search[open]){overflow:hidden}
+.search-bar,.scopes{display:flex;align-items:center;gap:.5rem;padding:.75rem 1rem 0}
+.search-bar{border-bottom:1px solid var(--rule);padding-block:.65rem}
+.search-bar input{min-width:0;flex:1;background:transparent;color:inherit;font:inherit;border:0;padding:.6rem .25rem}
+.search-bar input:focus{outline:none}
+.search-bar:focus-within{border-color:var(--ink)}
+#search .search-bar button{font-size:.88rem;padding:.6rem;border-radius:.4rem}
+#search .scopes button{border-radius:2rem;font-size:.85rem;padding:.5rem .8rem}
+#search .scopes [aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#search-status{font-size:.8rem;color:var(--muted);padding:.75rem 1.25rem;margin:0}
+#matches{overflow:auto;overscroll-behavior:contain}
+#matches a{display:grid;gap:.25rem;padding:.85rem 1.25rem;text-decoration:none;border-top:1px solid var(--rule);overflow-wrap:anywhere;line-height:1.45;outline-offset:-3px}
+#matches small,#matches span{color:var(--muted);font-size:.84rem}
+#matches strong{font-weight:600}
+#matches mark{background:transparent;color:var(--ink);text-decoration:underline;text-underline-offset:.15em}
+
+#matches a{color:inherit}
+.scopes{flex-wrap:wrap}
+@media(max-width:32rem){#search .scopes button{padding:.5rem .58rem}}
