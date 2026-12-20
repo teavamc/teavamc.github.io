@@ -2,6 +2,8 @@
 
 The [public GitHub Wiki](https://github.com/teavamc/engineering-notes/wiki) is the source of articles. Edit Home for contributions and Research-Notes for research. Each h2 links to a project page followed by a list of full Wiki links to articles. Keep the page IDs stable.
 
+The [AgentTeams research note](https://github.com/teavamc/engineering-notes/blob/main/docs/agentteams-task-reliability.md) ships through the archive and site PRs. Until the Wiki lists it, the renderer reads the Markdown, figures and publication date from the archive checkout and includes it under Agent Infra. The Wiki checkout stays unchanged.
+
 ## Publish after a Wiki change
 
 Use Python 3.10+, Playwright, Pillow, Chromium, fontconfig and Liberation Sans. Clone the Wiki with its history for RSS and structured article dates. Keep the source repository alongside the Wiki. Pull both before subsequent builds.

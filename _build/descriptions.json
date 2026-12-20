@@ -1,4 +1,5 @@
 {
+  "agentteams-task-reliability": "Across 18 AgentTeams PRs, I traced lost assignments, cancellations overwritten during review and a five-second wait behind Matrix read receipts.",
   "multica-six-buffers": "I got an MCP lookup down to six buffer accesses and the request still took 100 ms. A diary of four Multica patches and one very persistent dropdown.",
   "multica-timeline": "I traced a 55,602-byte response through PostgreSQL and Go, caught a field my first patch missed and measured the extra cost when run output was empty.",
   "multica-cursor-and-unread": "I counted the rows PostgreSQL discarded across 200 pages of chat history, then checked why 100 manual unread markers triggered 100 comment scans.",
