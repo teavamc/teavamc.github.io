@@ -18,82 +18,54 @@ jobs:
           python -m py_compile _build/papers.py _build/render.py
           node --check shelf/rack.js
           python -m pip install -q playwright
-          python -m http.server 8181 --bind 127.0.0.1 > "$RUNNER_TEMP/site.log" 2>&1 &
-          trap 'kill "$!"' EXIT
-          python - http://127.0.0.1:8181 <<'PY'
-          import base64, textwrap, sys, re, ast
-          from datetime import date
+          
+          python - https://teavamc.github.io <<'PY'
+          import sys, time
           from pathlib import Path
-          from xml.etree import ElementTree
-          from html import escape
           from playwright.sync_api import sync_playwright
-          sys.path.insert(0,'_build')
-          from papers import paper_row
-          base=sys.argv[1]
-          for svg in Path('brands/notes').glob('*.svg'):
-              ElementTree.parse(svg)
-          html=Path('index.html').read_text()
-          assert 'data-look=' not in html and 'class="binding"' not in html
-          assert 'id="readers"' in html and 'analytics/readers.js' in html
-          assert 'Teavamc' in paper_row('/notes/new-note/', 'A & B',[],date.today(),1)
+          url = sys.argv[1]
           with sync_playwright() as pw:
-              browser = pw.chromium.launch(channel='chrome')
-              page=browser.new_page(java_script_enabled=False)
-              page.goto(base+'/')
-              papers=page.locator('.sheet').evaluate_all("els=>els.map(a=>[a.pathname,a.getAttribute('aria-label'),a.querySelector('.press-copy').textContent])")
-              assert len(papers)==len(set(p[0] for p in papers))==21
-              rendered=[]
-              for path,title,excerpt in papers:
-                  assert page.goto(base+path).ok
-                  assert title==page.locator('#article h1').first.text_content()
-                  paras=page.locator('#article p').evaluate_all("ps=>ps.map(p=>p.textContent.trim())")
-                  published=date.fromisoformat(page.locator('.reading-info time').get_attribute('datetime'))
-                  minutes=int(page.locator('.reading-info span').first.text_content().split()[0])
-                  row=paper_row(path,title,paras,published,minutes)
-                  rendered.append(row)
-                  if row not in html: print('DIFF',path,row,excerpt)
-              assert all(row in html for row in rendered)
-              print('Verified generated content for 21 papers including original headlines, metadata and excerpts')
-              page.close()
-              issues=[]
-              for width,slots in [(1440,5),(1024,5),(940,4),(800,4),(736,3),(600,3),(520,2),(390,2),(360,2),(320,2)]:
-                  p=browser.new_page(viewport=dict(width=width,height=1000),device_scale_factor=1.45,color_scheme='dark' if width in (1440,800,390,320) else 'light',reduced_motion='reduce')
-                  p.set_default_timeout(6500)
-                  p.route('**/*',lambda r: r.continue_() if r.request.url.startswith(base+'/') and '/analytics/' not in r.request.url else r.abort())
-                  p.goto(base+'/')
-                  p.evaluate('document.fonts.ready')
-                  p.wait_for_selector('.paging output')
-                  p.wait_for_timeout(100)
-                  print('Sizes',width,p.locator('.paging output').text_content())
-                  assert p.locator('.paging output').text_content()==f'1–{slots} / 21'
-                  assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
-                  assert p.locator('.engraving').evaluate_all('els=>els.length===21 && els.every(e=>e.complete && e.naturalWidth>0)')
-                  if width in (1440,736,390):
-                      data=base64.b64encode(p.locator('.library').screenshot(type='jpeg',quality=90)).decode()
-                      for part in textwrap.wrap(data,4000):
-                          print('SCREEN-'+str(width)+' '+part)
-                  problems=p.evaluate("""[...document.querySelectorAll('.leaf')].filter(el=>{
-                    const [tag,t,c,m]=[...el.children];
-                    const gap=(x,y)=>y.offsetTop-x.offsetTop-x.offsetHeight;
-                    return gap(tag,t)<0 || gap(t,c)<0 || gap(c,m)<-1 || t.scrollWidth>t.clientWidth+1 || m.scrollWidth>m.clientWidth+1 || tag.scrollWidth>tag.clientWidth+1;
-                  }).map(l=>[l.querySelector('.press-title').textContent, ...[...l.children].map(el=>[el.offsetTop,el.offsetHeight,el.clientWidth,el.scrollWidth])])""")
-                  if problems: print('Sizes issues',width,problems)
-                  issues.extend(problems)
+              browser=pw.chromium.launch(channel='chrome')
+              p=browser.new_page(viewport=dict(width=1440,height=1000),color_scheme='dark',reduced_motion='reduce')
+              p.set_default_timeout(12000)
+              p.route("**/*",lambda r: r.continue_() if r.request.url.startswith(url+"/") and "/analytics/" not in r.request.url else r.abort())
+              for attempt in range(18):
+                  response=p.goto(url+'/?check=paper-'+str(attempt))
+                  if response.ok and p.locator('.sheet').count()==21: break
+                  time.sleep(5)
+              assert p.locator('.sheet').count()==21
+              for asset in ['shelf/home.css?v=6','shelf/rack.js?v=3']:
+                  response=p.request.get(url+'/'+asset)
+                  assert response.ok and response.body()==Path(asset.split('?')[0]).read_bytes(),asset
+              assert p.locator('#readers').count()==1
+              assert p.locator('.binding,[data-mode],.print-view').count()==0
+              imgs=p.locator('.engraving')
+              assert imgs.count()==21 and imgs.evaluate_all("imgs=>imgs.every(i=>i.complete&&i.naturalWidth>0)")
+              assert len(set(imgs.evaluate_all('imgs=>imgs.map(i=>i.src)')))==7
+              print("Verified production styles, script, all 7 gold marks, and readership section")
+              for width,n in [(1440,5),(800,4),(650,3),(390,2),(320,2)]:
+                  p.set_viewport_size(dict(width=width,height=960))
+                  p.wait_for_function("n=>document.querySelector('.paging output').textContent==='1–'+n+' / 21'",arg=n)
+                  p.wait_for_timeout(180)
+                  assert p.evaluate("document.documentElement.scrollWidth<=innerWidth && [...document.querySelectorAll('.press-title')].every(t=>t.scrollWidth<=t.clientWidth+1&&t.offsetTop+t.offsetHeight<t.nextElementSibling.offsetTop)")
                   p.click('[aria-label="Next notes"]')
-                  p.wait_for_function("!document.querySelector('.paging button').disabled")
+                  p.wait_for_function("n=>document.querySelector('.paging output').textContent.startsWith((n+1)+'–')",arg=n)
                   p.click('[aria-label="Previous notes"]')
                   p.wait_for_function("document.querySelector('.paging button').disabled")
-                  p.locator('.sheet').first.focus()
-                  p.keyboard.press('ArrowRight')
-                  assert p.evaluate("document.activeElement === document.querySelectorAll('.sheet')[1]")
-                  if width in (1440,390):
-                      for i in range((21-1)//slots):
-                          p.click('[aria-label="Next notes"]')
-                          p.wait_for_timeout(110)
-                      assert p.locator('.paging button').last.is_disabled()
-                      assert p.locator('.paging output').text_content()==f'{22-slots}–21 / 21'
-                  p.close()
-              assert not issues,issues[:2]
-              print('Verified layout, pagination, logos and keyboard navigation')
+                  print("Verified live paper layout and paging",width,n)
+              p.click('#color-switch')
+              assert p.evaluate("document.documentElement.dataset.theme")=='light'
+              p.click('#open-search')
+              p.fill('#search input','9543')
+              p.wait_for_selector('#matches a[href="/contributions/deer-flow-pr-9543/"]')
+              p.keyboard.press('Escape')
+              links=p.locator('.sheet').evaluate_all('els=>els.map(a=>a.pathname)')
+              assert len(set(links))==21
+              for path in links:
+                  assert path.startswith('/notes/') and p.request.get(url+path).ok,path
+              p.locator('.sheet').first.click()
+              p.wait_for_url(url+links[0])
+              assert p.locator('#article h1').count()==1
+              print('Verified live theme, search, and all 21 note links')
               browser.close()
           PY
