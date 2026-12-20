@@ -18,6 +18,7 @@ from playwright.sync_api import sync_playwright
 
 from check_figures import verify_build
 from contributors import refresh
+from papers import paper_row
 from render_rattle import render_rattle
 from readership import refresh_readership
 
@@ -34,6 +35,7 @@ SLUGS = {
 }
 records = []
 search_entries = []
+paper_rows = {}
 SECTIONS = {
     'notes': ('Research-Notes', 'Research Notes', 'All notes'),
     'contributions': ('Home', 'Open Source Contributions', 'All contributions'),
@@ -155,6 +157,8 @@ def serve(req):
         if name.endswith('/') and name[:-1] in SECTIONS:
             body = reader(name[:-1])
             req.fulfill(body=body,content_type='text/html')
+        elif re.fullmatch(r'brands/notes/[a-z-]+\.svg', name):
+            req.fulfill(path=ROOT/name, content_type='image/svg+xml')
         elif name in ('wiki/outline.js', 'wiki/search.js', 'shelf/rack.js'):
             # Apply interactive enhancements only in the visitor's browser.
             req.fulfill(body='', content_type='application/javascript')
@@ -195,7 +199,7 @@ def pages(page, section, root, logo):
             first.href.startsWith('https://github.com/') ? first.outerHTML : '';
           if (pr) meta.remove();
           const paragraphs = [...article.querySelectorAll('p')].map(p=>p.textContent.trim());
-          return {pr, figures:[...article.querySelectorAll('img')].map(img=>img.getAttribute('src')),
+          return {pr, paragraphs, figures:[...article.querySelectorAll('img')].map(img=>img.getAttribute('src')),
             index:document.querySelector('#index').innerHTML, content:article.innerHTML,
             context:document.querySelector('#context').textContent, title:article.querySelector('h1').textContent,
             label:group?.querySelector('a').textContent, number:current.querySelector('.pr-number')?.textContent,
@@ -217,6 +221,8 @@ def pages(page, section, root, logo):
         if dates:
             published = datetime.fromisoformat(dates[0]).date()
             minutes = max(1, (len(result['text'].split()) + 219) // 220)
+            if section == 'notes':
+                paper_rows[path] = paper_row(path, result['title'], result['paragraphs'], published, minutes)
             pr_link = (result['pr'] + ' · ') if result['pr'] else ''
             byline = (f'<div class="reading-info">{pr_link}<time datetime="{published}">{published:%b %d, %Y}</time>'
                       f'<span>{minutes} min read</span><span id="article-views" hidden></span></div>')
@@ -243,16 +249,13 @@ def homepage_previews(text, articles):
             raise ValueError(f'Expected four homepage previews for {section}')
         rows = []
         for entry in latest:
+            if section == 'notes':
+                rows.append(paper_rows[entry['url'].removeprefix(ORIGIN)])
+                continue
             path = escape(entry['url'].removeprefix(ORIGIN))
             label = escape(entry['articleSection'].replace(' #', ' · #'))
             headline = escape(entry["headline"])
             marked = re.sub(r'\b([a-zA-Z_]\w*\(\))', r'<code>\1</code>', headline)
-            if section == 'notes':
-                number = len(rows) + 1
-                rows.append(f'<li class="volume"><a class="binding" href="{path}"><span class="jacket">'
-                            f'<span class="imprint" aria-hidden="true"><span>NOTES</span><span>Nº {number:02}</span></span>'
-                            f'<span class="bookTitle">{marked}</span><span class="colophon">{label}</span></span></a></li>')
-                continue
             if marked != headline:
                 headline = f'<span>{marked}</span>'
             rows.append(f'<li><a href="{path}"><small>{label}</small>{headline}</a></li>')

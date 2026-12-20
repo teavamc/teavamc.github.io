@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Teavamc</title>
+  <defs>
+    <linearGradient id="foil" x1="0" y1=".1" x2=".86" y2=".94">
+      <stop stop-color="#875719"/>
+      <stop offset=".4" stop-color="#bc904d"/>
+      <stop offset=".68" stop-color="#996922"/>
+      <stop offset="1" stop-color="#744715"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#foil)"><rect width="32" height="32" rx="7"/><path fill="#f6f3e9" d="M7 6H28L25 12H20L16 26H9L13 12H5Z"/></g>
+</svg>
