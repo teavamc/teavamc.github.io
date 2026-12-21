@@ -527,7 +527,7 @@
       <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
     </item>
     <item>
-      <title>把 Multica 单条评论查询降到只访问 6 个缓冲区的乐趣</title>
+      <title>一次 Multica 评论查询，如何把缓冲区访问从 11,368 次降到 6 次</title>
       <link>https://teavamc.github.io/zh/notes/multica-six-buffers/</link>
       <guid>https://teavamc.github.io/zh/notes/multica-six-buffers/</guid>
       <description>单条 MCP 评论查询从访问 11,368 个缓冲区降到 6 个，整个请求为什么还是要 100 毫秒？</description>
@@ -719,7 +719,7 @@
       <pubDate>Thu, 17 Dec 2026 09:05:35 +0800</pubDate>
     </item>
     <item>
-      <title>17 秒内收到 5 个 Dubbo 批准，我却差点漏看两次发布</title>
+      <title>17 秒内，5 个 Dubbo PR 通过评审，我却差点漏看两个版本</title>
       <link>https://teavamc.github.io/zh/notes/dubbo-earthchen-diary/</link>
       <guid>https://teavamc.github.io/zh/notes/dubbo-earthchen-diary/</guid>
       <description>20:02:43 到 20:03:00，EarthChen 接连批准了我的 5 个 Dubbo 补丁。</description>
