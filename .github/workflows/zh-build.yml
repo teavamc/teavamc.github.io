@@ -1,44 +1,36 @@
-name: Validate Chinese static edition
+name: Verify public bilingual pages
 on:
   push:
     branches: [localize/zh-reader-f67c87a]
 permissions:
-  contents: write
+  contents: read
 jobs:
-  render:
+  verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Compile bilingual snapshots
+      - run: pip install -q playwright beautifulsoup4==4.13.5
+      - run: python -m playwright install chromium
+      - name: Verify live paired routes
         run: |
-          pip install -q beautifulsoup4==4.13.5 playwright
-          python _build/zh_render.py --pending > /tmp/pending.json
-          python -c "import json; assert not any(json.load(open('/tmp/pending.json')).values())"
-          python _build/zh_render.py
-          git add index.html notes contributions rattle zh sitemap.xml _build/zh
-          python _build/zh_render.py
-          git diff --exit-code --stat
-      - name: Stage outputs
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          if ! git diff --cached --quiet; then
-            git commit -qm 'Build complete bilingual static snapshots'
-            git push origin HEAD:refs/heads/localize/zh-reader-f67c87a
-          fi
-      - name: Test both languages
-        run: |
-          python -m playwright install chromium
-          python _build/check_zh.py
-          python _build/check_shelves.py
+          python _build/check_live_shelves.py
           cd _build
           python - <<'PY'
-          from check_figures import verify_build,sync_playwright
+          from check_zh import exercise,sync_playwright
+          from check_search import verify_search
+          from check_figures import verify
+          base='https://teavamc.github.io'
           with sync_playwright() as p:
               b=p.chromium.launch()
-              verify_build(b)
+              exercise(b,base)
+              verify_search(b,base)
+              verify(b,base)
               b.close()
           PY
