@@ -29,8 +29,9 @@ jobs:
       - name: Inspect the public profile preview as an embedded image
         continue-on-error: true
         run: |
-          curl -fLsS --retry 2 https://raw.githubusercontent.com/teavamc/teavamc/380dc61c7ad31e3c771a41bbd6a84377b88407b2/preview/focus-sphere/profile.svg -o sphere.svg
-          echo '<style>body{margin:0}</style><img src="sphere.svg">' >sphere.html
+          curl -fLsS --retry 2 https://raw.githubusercontent.com/teavamc/teavamc/80f9cc7756c0446e5024d20ec0ab9850acb54821/preview/focus-sphere/profile.svg -o sphere.svg
+          curl -fLsS --retry 2 https://raw.githubusercontent.com/teavamc/teavamc/80f9cc7756c0446e5024d20ec0ab9850acb54821/assets/profile.svg -o still.svg
+          echo '<style>body{margin:0}</style><picture><source media="(prefers-reduced-motion: reduce)" srcset="still.svg"><img src="sphere.svg"></picture>' >sphere.html
           python - <<'PY'
           from playwright.sync_api import sync_playwright
           import base64, pathlib
@@ -50,6 +51,7 @@ jobs:
               p=b.new_page(viewport={'width':900,'height':790},device_scale_factor=1.6,reduced_motion='reduce')
               p.goto(pathlib.Path('sphere.html').resolve().as_uri())
               p.evaluate('document.images[0].decode()')
+              assert p.evaluate('document.images[0].currentSrc').endswith('still.svg')
               shot(p,'stillImg')
               p.goto(pathlib.Path('sphere.svg').resolve().as_uri())
               print('Reduced motion:',p.locator('#focus-cloud').is_visible())

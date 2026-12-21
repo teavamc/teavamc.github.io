@@ -119,7 +119,10 @@
       tooltip.setAttribute('aria-hidden','true');
       star.append(tooltip);
       for(const event of ['mouseenter','focus'])star.addEventListener(event,()=>{
-        const x=star.getBoundingClientRect().left+14;
+        const rect=star.getBoundingClientRect();
+        const x=rect.left+14;
+        tooltip.style.bottom=rect.top < tooltip.offsetHeight+85 ? 'auto' : '';
+        tooltip.style.top=rect.top < tooltip.offsetHeight+85 ? 'calc(100% + .22rem)' : '';
         const dx=Math.max(10+tooltip.offsetWidth/2-x,Math.min(0,innerWidth-10-tooltip.offsetWidth/2-x));
         tooltip.style.setProperty('--dx',dx+'px');
       });
