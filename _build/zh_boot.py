@@ -6,7 +6,7 @@ import subprocess
 from pathlib import Path
 from huggingface_hub import hf_hub_download, list_repo_files
 
-url="https://api.github.com/repos/ggml-org/llama.cpp/releases/latest"
+url="https://api.github.com/repos/ggml-org/llama.cpp/releases/tags/b13562"
 release=requests.get(url,timeout=30)
 release.raise_for_status()
 assets=release.json()['assets']
