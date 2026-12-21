@@ -3,16 +3,11 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
 from playwright.sync_api import sync_playwright
 from pathlib import Path
-import base64,os,json,sys
+import json,sys
 
 ROOT=Path(__file__).resolve().parents[1]
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*args):pass
-
-def shot(page,target,label):
-    if not os.environ.get('SCREENSHOTS'):return
-    jpg=target.screenshot(type='jpeg',quality=69,animations='disabled')
-    print('SHOT',label,base64.b64encode(jpg).decode(),flush=True)
 
 def verify(browser,base):
     for width,zh,theme in [(1560,True,'dark'),(1280,False,'light'),(820,True,'light'),(390,True,'dark'),(320,False,'dark')]:
@@ -30,11 +25,6 @@ def verify(browser,base):
         assert days.count()==len(data['days'])
         assert page.locator('.activity-days').evaluate("g=>new Set([...g.children].map(c=>c.offsetTop)).size")==7
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
-        if width in (1560,390):shot(page,page.locator('main .intro'),'hero'+str(width))
-        if width==1560 and os.environ.get('SCREENSHOTS'):
-            page.set_viewport_size({'width':1560,'height':448})
-            shot(page,page,'fullHome')
-            page.set_viewport_size({'width':1560,'height':960})
         days.last.focus()
         page.keyboard.press('ArrowLeft')
         assert days.nth(days.count()-8).evaluate('b=>document.activeElement===b')
@@ -46,7 +36,6 @@ def verify(browser,base):
         page.evaluate("() => new Promise(resolve => requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true))))")
         assert page.locator('.atlas-lines').evaluate('c=>c.width>=c.clientWidth && c.height>=c.clientHeight && c.width>0')
         page.evaluate("Promise.all([...document.querySelectorAll('.peak-mark img')].map(i=>i.decode()))")
-        if width in (1560,1280,390):shot(page,page.locator('.atlas'),'atlas'+str(width))
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),width
         assert page.locator('.peak').count()==page.locator('article > h2').count()>0
         for node in page.locator('.peak').all():
