@@ -19,6 +19,10 @@
     "Keeping task decisions, reports and Matrix delivery consistent in AgentTeams",
     "I cut the wait for a new Matrix message from 5 s to 51 ms with 50 receipts pending."
   ],
+  "/notes/agentteams-agentscope-harness/": [
+    "AgentTeams and AgentScope in practice",
+    "How a code revision affects review dependencies, harness integration and cloud sandbox isolation."
+  ],
   "/notes/multica-six-buffers/": [
     "The joy of getting one Multica comment down to six buffers",
     "Today I got it down from 11,368 to 6 for one MCP comment lookup. Then I ran the whole request again on the same connections and got about 100 ms. Almost exactly where I’d started."

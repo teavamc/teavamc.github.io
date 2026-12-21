@@ -20,5 +20,6 @@
   "/notes/deer-flow-goal-wakeups/": "后台批次结束后，智能体连续查询了两次状态，耗尽了等待目标仅剩的两轮机会。",
   "/notes/opensandbox-snapshot-recovery/": "第一次更新受阻时我立刻释放了 SQLite 写锁，恰好让 OpenSandbox 保存了错误的结果。",
   "/notes/opensandbox-architecture-and-internals/": "Kubernetes 已经能启动容器、挂载存储、执行命令。再加一层 OpenSandbox 能解决什么问题？",
-  "/notes/localmcp-java-reflection-spring-ai/": "每次请求结束后都能丢掉智能体，因为它依赖的大部分服务早就在运行。"
+  "/notes/localmcp-java-reflection-spring-ai/": "每次请求结束后都能丢掉智能体，因为它依赖的大部分服务早就在运行。",
+  "/notes/agentteams-agentscope-harness/": "从一次代码返工看任务依赖、异构运行时协作和云沙箱隔离。"
 }

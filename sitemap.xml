@@ -506,6 +506,10 @@
     <lastmod>2026-12-16T10:35:57+08:00</lastmod>
   </url>
   <url>
+    <loc>https://teavamc.github.io/notes/agentteams-agentscope-harness/</loc>
+    <lastmod>2026-12-21T16:37:18Z</lastmod>
+  </url>
+  <url>
     <loc>https://teavamc.github.io/notes/agentteams-task-reliability/</loc>
     <lastmod>2026-12-20T21:52:23+08:00</lastmod>
   </url>
@@ -981,6 +985,9 @@
   </url>
   <url>
     <loc>https://teavamc.github.io/zh/notes/agent-loop-evidence/</loc>
+  </url>
+  <url>
+    <loc>https://teavamc.github.io/zh/notes/agentteams-agentscope-harness/</loc>
   </url>
   <url>
     <loc>https://teavamc.github.io/zh/notes/agentteams-task-reliability/</loc>

@@ -7,6 +7,14 @@
     <description>智能体基础设施研究笔记与开源贡献。</description>
     <language>zh-CN</language>
     <item>
+      <title>AgentTeams 与 AgentScope 的架构与选型</title>
+      <link>https://teavamc.github.io/zh/notes/agentteams-agentscope-harness/</link>
+      <guid>https://teavamc.github.io/zh/notes/agentteams-agentscope-harness/</guid>
+      <description>从一次代码返工看任务依赖、异构运行时协作和云沙箱隔离。</description>
+      <category>智能体基础设施</category>
+      <pubDate>Mon, 21 Dec 2026 16:37:18 +0000</pubDate>
+    </item>
+    <item>
       <title>AgentTeams 如何让任务决策、报告与 Matrix 消息投递保持一致</title>
       <link>https://teavamc.github.io/zh/notes/agentteams-task-reliability/</link>
       <guid>https://teavamc.github.io/zh/notes/agentteams-task-reliability/</guid>
