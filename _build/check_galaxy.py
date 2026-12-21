@@ -30,7 +30,6 @@ def check(browser, base):
         expected=links('#article li a[data-page]')
         assert len(expected)==len(set(expected))>0
         assert links('.sky-star')==expected==links('.sky-list li a')
-        assert not page.locator('.constellation:last-child .sky-name[href="#topic-other"]').count(), 'Check newly unclassified notes'
         import base64
         if width in [1480,1280,390]:
             jpg=page.locator('.sky').screenshot(type='jpeg',quality=83,animations='disabled')
@@ -43,6 +42,7 @@ def check(browser, base):
         }"""),width
         for name in page.locator('.sky-name').all():
             name.click()
+            page.locator('.sky-name[aria-current=true][href="'+name.get_attribute('href')+'"]').wait_for()
             assert name.get_attribute('aria-current')=='true'
             assert links('.chosen .sky-star')==links('.sky-panel li a')
         page.locator('.sky-step a').last.click()

@@ -234,10 +234,10 @@
       const alpha=(1-t*t)*(arm%2?.50:1)*(.35+random()*.65);
       const color=t<.24?gold:(arm%2?gold:blue);
       if(i<1400) {
-        glow(x,y,size*(.03+random()*.096),color,alpha*.021);
+        glow(x,y,size*(.03+random()*.096),color,alpha*.03);
       } else {
         const dot=.3+random()**4*1.08;
-        ctx.fillStyle='rgba('+(random()<.33?ivory:color)+','+alpha*.48+')';
+        ctx.fillStyle='rgba('+(random()<.33?ivory:color)+','+alpha*.60+')';
         ctx.fillRect(x,y,dot,dot);
       }
     }
