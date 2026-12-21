@@ -29,25 +29,32 @@ def check(browser, base):
         links=lambda selector: sorted(page.locator(selector).evaluate_all('as=>as.map(a=>a.pathname)'))
         expected=links('#article li a[data-page]')
         assert len(expected)==len(set(expected))>0
-        assert links('.sky-star')==expected==links('.sky-list li a')
+        assert links('.sky-list li a')==expected
+        assert page.locator('.sky-star').count()==page.locator('.sky-list section').count()
+        assert page.locator('.sky-name').evaluate_all("as=>as.every(a=>a.querySelectorAll('.sky-star').length===1)")
+        import base64
+        if width in [1480,1280,390,320]:
+            jpg=page.locator('.sky').screenshot(type='jpeg',quality=83,animations='disabled')
+            print('SHOT sky'+str(width),base64.b64encode(jpg).decode(),flush=True)
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), (width,page.evaluate("[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth).map(e=>e.className).slice(0,8)"))
-        assert page.locator('.sky-name,.sky-star').evaluate_all("""items=>{
+        assert page.locator('.sky-name').evaluate_all("""items=>{
             const rects=items.map(el=>el.getBoundingClientRect());
             return rects.every((a,i)=>a.left>=0 && a.right<=innerWidth && !rects.slice(0,i).some(b=>
               Math.min(a.right,b.right)-Math.max(a.left,b.left)>2 && Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>2))
         }"""),width
-        for name in page.locator('.sky-name').all():
-            name.click()
+        for idx,name in enumerate(page.locator('.sky-name').all()):
+            name.locator('.sky-star').click()
             page.locator('.sky-name[aria-current=true][href="'+name.get_attribute('href')+'"]').wait_for()
             assert name.get_attribute('aria-current')=='true'
-            assert links('.chosen .sky-star')==links('.sky-panel li a')
+            assert links(f'.sky-list section:nth-child({idx+1}) li a')==links('.sky-panel li a')
+            assert int(name.locator('sup').inner_text())==len(links('.sky-panel li a'))
         page.locator('.sky-step a').last.click()
         page.locator('.sky-nav a[href="#list"]').click()
         page.locator('.sky-list').wait_for()
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
         page.locator('.sky-list h2 a').first.click()
         page.locator('.sky-panel').wait_for()
-        star=page.locator('.chosen .sky-star').first
+        star=page.locator('.sky-panel li a').first
         target=star.get_attribute('href')
         star.click()
         page.wait_for_url(base+target)

@@ -7,28 +7,15 @@
   const t=(cn,en)=>zh?cn:en;
   // Match stable page IDs, independent of translation. Specific rules precede project defaults.
   const topics=[
-    ['scheduling','调度与唤醒','Agent scheduling',/^(agentteams-|agent-loop-|deer-flow-)/,21,22],
-    ['learning','技能学习与评估','Skill evaluation',/^hermes-/,54,13],
-    ['sandbox','沙箱运行时','Sandbox runtimes',/opensandbox/,83,30],
-    ['performance','查询与内存优化','Queries & memory',/^multica-/,78,68],
-    ['mcp','MCP 与工具调用','MCP & tools',/mcp/,48,81],
-    ['rpc','RPC 与服务注册','RPC & registration',/^dubbo-(agent-tools|exporter-)/,16,71],
-    ['ci','CI 与版本验证','CI & releases',/^dubbo-/,23,46],
-    ['other','其他研究','Other research',/.*/,66,45]
+    ['scheduling','智能体调度','Agent scheduling',/^(agentteams-|agent-loop-|deer-flow-)/,47,43],
+    ['learning','技能学习与评估','Skill evaluation',/^hermes-/,29,16],
+    ['sandbox','云沙箱与恢复','Cloud sandboxes',/opensandbox/,69,21],
+    ['performance','查询与内存优化','Queries & memory',/^multica-/,83,49],
+    ['mcp','MCP 与工具调用','MCP & tools',/mcp/,63,76],
+    ['rpc','RPC 与服务注册','RPC & registration',/^dubbo-(agent-tools|exporter-)/,26,71],
+    ['ci','CI 与版本验证','CI & releases',/^dubbo-/,15,41],
+    ['other','其他研究','Other research',/.*/,58,60]
   ];
-  const patterns=[
-    [[-48,6],[-20,-13],[10,7],[46,-6]],
-    [[-47,-8],[-14,7],[14,-13],[47,5]],
-    [[-33,9],[0,-12],[36,1]],
-    [[-34,-10],[-2,8],[36,-6]],
-    [[-36,2],[-3,-10],[34,9]],
-    [[-20,-7],[20,8]],
-    [[-22,7],[22,-10]]
-  ];
-  function shape(count,i) {
-    if(patterns[i]?.length===count)return patterns[i];
-    return Array.from({length:count},(_,j)=>[(j-(count-1)/2)*Math.min(34,100/Math.max(1,count-1)),(j%2?1:-1)*8]);
-  }
   const el=(tag,cls,text)=>{
     const node=document.createElement(tag);
     node.className=cls;
@@ -46,7 +33,7 @@
   const stats=el('span','sky-stats');
   const nav=el('nav','sky-nav');
   nav.setAttribute('aria-label',t('笔记视图','Note views'));
-  const mapLink=link('','#galaxy',t('星图','Galaxy'));
+  const mapLink=link('','#galaxy',t('星图','Star map'));
   const listLink=link('','#list',t('列表','List'));
   nav.append(mapLink,listLink);
   head.append(title,stats,nav);
@@ -55,7 +42,7 @@
   const canvas=el('canvas','sky-dust');
   canvas.setAttribute('aria-hidden','true');
   const groups=el('div','sky-groups');
-  const hint=el('div','sky-hint',t('选主题看目录，点星星读笔记','Select a topic or open a note by its star'));
+  const hint=el('div','sky-hint',t('点击星点，查看该分类的笔记','Select a star to browse a category'));
   const panel=el('section','sky-panel');
   panel.setAttribute('aria-live','polite');
   panel.setAttribute('aria-atomic','true');
@@ -87,52 +74,28 @@
       const number=el('span','sky-no',pad(i+1));
       number.setAttribute('aria-hidden','true');
       a.append(number,el('span','',n.title));
-      const star=g.stars[i];
-      for(const event of ['mouseenter','focus'])a.addEventListener(event,()=>star.classList.add('lit'));
-      for(const event of ['mouseleave','blur'])a.addEventListener(event,()=>star.classList.remove('lit'));
       item.append(a);
       ul.append(item);
     }
     return ul;
   }
-  function constellation(g,index){
-    const box=el('div','constellation');
+  // A single link covers the star, label and count for each category.
+  function category(g,index){
+    const box=el('div','sky-node');
     box.style.setProperty('--x',g.x+'%');
     box.style.setProperty('--y',g.y+'%');
-    box.style.setProperty('--mx',((index===6 && catalog.length===7)?50:index%2?75:25)+'%');
-    box.style.setProperty('--my',(11+Math.floor(index/2)*23+(index%2?4:0))+'%');
-    const points=shape(g.notes.length,g.i);
-    const belt=el('div','sky-belt');
-    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
-    svg.setAttribute('aria-hidden','true');
-    svg.setAttribute('viewBox','-60 -20 120 40');
-    const path=document.createElementNS(svg.namespaceURI,'polyline');
-    path.setAttribute('points',points.join(' '));
-    svg.append(path);
-    belt.append(svg);
-    g.stars=g.notes.map((n,i)=>{
-      const star=link('sky-star',n.href);
-      star.setAttribute('aria-label',n.title);
-      star.style.left=(60+points[i][0])+'px';
-      star.style.top=(20+points[i][1])+'px';
-      const tooltip=el('span','sky-tip',n.title);
-      tooltip.setAttribute('aria-hidden','true');
-      star.append(tooltip);
-      for(const event of ['mouseenter','focus'])star.addEventListener(event,()=>{
-        const rect=star.getBoundingClientRect();
-        const x=rect.left+14;
-        tooltip.style.bottom=rect.top < tooltip.offsetHeight+85 ? 'auto' : '';
-        tooltip.style.top=rect.top < tooltip.offsetHeight+85 ? 'calc(100% + .22rem)' : '';
-        const dx=Math.max(10+tooltip.offsetWidth/2-x,Math.min(0,innerWidth-10-tooltip.offsetWidth/2-x));
-        tooltip.style.setProperty('--dx',dx+'px');
-      });
-      belt.append(star);
-      return star;
-    });
-    g.link=link('sky-name',route(g),g.title);
-    g.link.append(el('sup','',g.notes.length));
-    g.link.setAttribute('aria-label',g.title+' · '+g.notes.length+t(' 篇',' notes'));
-    box.append(belt,g.link);
+    const mobile=[[50,42],[25,10],[75,16],[75,62],[46,81],[24,60],[24,27]];
+    const [x,y]=catalog.length===7?mobile[index]:[index%2?75:25,11+Math.floor(index/2)*22+index%2*5];
+    box.style.setProperty('--mx',x+'%');
+    box.style.setProperty('--my',y+'%');
+    g.link=link('sky-name',route(g));
+    const dot=el('span','sky-star');
+    dot.setAttribute('aria-hidden','true');
+    const label=el('span','sky-label',g.title);
+    label.append(el('sup','',g.notes.length));
+    g.link.append(dot,label);
+    g.link.setAttribute('aria-label',g.title+' · '+g.notes.length+t(' 篇笔记',' notes'));
+    box.append(g.link);
     return box;
   }
   function display(){
@@ -158,10 +121,10 @@
       else b.link.removeAttribute('aria-current');
     });
     const row=el('div','sky-step');
-    row.append(el('span','',t('主题 ','Topic ')+pad(current+1)+' / '+pad(catalog.length)));
+    row.append(el('span','',t('分类 ','Category ')+pad(current+1)+' / '+pad(catalog.length)));
     for(const d of [-1,1]){
       const arrow=link('',route(catalog[(current+d+catalog.length)%catalog.length]),d===1?'→':'←');
-      arrow.setAttribute('aria-label',d===1?t('下一主题','Next topic'):t('上一主题','Previous topic'));
+      arrow.setAttribute('aria-label',d===1?t('下一分类','Next category'):t('上一分类','Previous category'));
       row.append(arrow);
     }
     const heading=el('h2','',g.title);
@@ -178,8 +141,8 @@
       return;
     }
     const total=catalog.reduce((n,g)=>n+g.notes.length,0);
-    stats.textContent=catalog.length+t(' 个主题  ·  ',' topics  ·  ')+total+t(' 篇笔记',' notes');
-    groups.replaceChildren(...catalog.map(constellation));
+    stats.textContent=catalog.length+t(' 个分类  ·  ',' categories  ·  ')+total+t(' 篇笔记',' notes');
+    groups.replaceChildren(...catalog.map(category));
     all.replaceChildren(...catalog.map(g=>{
       const section=el('section','');
       const h=el('h2','');
@@ -189,7 +152,7 @@
     }));
     display();
   }
-  // Seeded spiral arms, seen at an angle. Render once on resize, not on every frame.
+  // A seeded band of stardust behind the category links. Render once on resize, not on every frame.
   function drawSky(canvas) {
     const w=canvas.clientWidth, h=canvas.clientHeight;
     if (!w || !h) return;
@@ -203,8 +166,8 @@
     const random=()=> (seed=Math.imul(seed,16807)>>>0)/4294967296;
     const noise=()=> random()+random()+random()-1.5;
     const tau=2*Math.PI;
-    const size=Math.min(w*.54,h*.83);
-    ctx.translate(w*.505,h*.485);
+    const size=Math.min(w,h);
+    ctx.translate(w*.5,h*.46);
     ctx.globalCompositeOperation='lighter';
     function glow(x,y,r,color,alpha) {
       const g=ctx.createRadialGradient(x,y,0,x,y,r);
@@ -214,52 +177,47 @@
       ctx.fillStyle=g;
       ctx.fillRect(x-r,y-r,r*2,r*2);
     }
-    for(let i=0;i<w*h/180;i++){
+    for(let i=0;i<w*h/138;i++){
       const x=(random()-.5)*w, y=(random()-.5)*h;
       const p=random()**6, s=.4+p*1.05;
       ctx.fillStyle='rgba(216,218,230,'+(.07+p*.53)+')';
       ctx.fillRect(x,y,s,s);
       if(p>.975)glow(x,y,4,'190,207,255',.16);
     }
-    ctx.rotate(-.40);
-    ctx.scale(1,.62);
-    const gold='255,192,121', blue='138,171,240', ivory='255,238,205';
-    glow(0,0,size*.91,blue,.095);
-    glow(0,0,size*.48,gold,.14);
-    // Vary the width, density and hue of each arm along its length.
-    for(let i=0;i<49000;i++){
-      const arm=i%4, t=random(), a=arm*1.5708+4.6*Math.log(.45+t)+.52;
-      const r=size*(.025+t*.97);
-      const band=Math.sin(15*t+arm)*.025+Math.sin(39*t+arm)*.009;
-      const angle=a+band+noise()*(i%3?.19:.52);
-      const spread=.035*size*t;
-      const x=r*Math.cos(angle)+noise()*spread, y=r*Math.sin(angle)+noise()*spread;
-      const alpha=(1-t*t)*(arm%2?.50:1)*(.35+random()*.65);
-      const color=t<.24?gold:(arm%2?gold:blue);
-      if(i<1400) {
-        glow(x,y,size*(.03+random()*.096),color,alpha*.03);
+    ctx.rotate(-.49);
+    const blue='126,164,237', gold='253,193,122';
+    const extent=Math.hypot(w,h);
+    for(let i=0;i<26000;i++){
+      const x=(random()-.5)*extent;
+      const p=x/size;
+      const bend=.036*Math.sin(p*10)+.017*Math.cos(p*20);
+      const side=i%3===0?1:-1;
+      const offset=noise()*(.11+.06*Math.cos(p*6))+.047*side;
+      const y=size*(bend+offset);
+      const color=(p+.22*Math.sin(p*6)+noise()*.45>0)?gold:blue;
+      const strength=(.52+.24*Math.cos(12*p+side))*(1-Math.min(1,Math.abs(offset)*3));
+      if(i<1000){
+        glow(x,y,size*(.025+.12*random()),color,.029*strength);
       } else {
-        const dot=.3+random()**4*1.08;
-        ctx.fillStyle='rgba('+(random()<.33?ivory:color)+','+alpha*.60+')';
-        ctx.fillRect(x,y,dot,dot);
+        const r=.4+random()**5*.9;
+        ctx.fillStyle='rgba('+color+','+strength*.5*random()+')';
+        ctx.fillRect(x,y,r,r);
       }
     }
-    glow(0,0,size*.23,gold,.35);
-    glow(0,0,size*.104,gold,.54);
-    glow(0,0,size*.042,ivory,.96);
-    ctx.scale(1,1/.62);
-    glow(0,0,size*.016,ivory,1);
-    // A thin reference orbit and sparse ticks around the edge of the disk.
-    ctx.scale(1,.71);
-    ctx.lineWidth=.75;
-    ctx.strokeStyle='rgba(232,207,170,.16)';
-    ctx.beginPath();
-    ctx.arc(0,0,size*.86,0,tau);
-    ctx.stroke();
-    for(let i=0;i<120;i++){
-      ctx.rotate(tau/120);
-      ctx.fillStyle='rgba(230,210,175,'+(i%5===0?.38:.17)+')';
-      ctx.fillRect(size*.86,-.45,i%5===0?6:2,.9);
+    // Very fine celestial graticule, separate from the seven interactive markers.
+    ctx.strokeStyle='rgba(196,190,172,.095)';
+    ctx.lineWidth=.8;
+    for(let i=-3;i<=3;i++){
+      ctx.beginPath();
+      ctx.arc(-.15*size,1.95*size,(2+i*.23)*size,Math.PI,2*Math.PI);
+      ctx.stroke();
+    }
+    for(let i=-5;i<=5;i++){
+      const a=i*.13;
+      ctx.beginPath();
+      ctx.moveTo(-.15*size+Math.sin(a)*size,1.95*size-Math.cos(a)*size);
+      ctx.lineTo(-.15*size+Math.sin(a)*size*3,1.95*size-Math.cos(a)*size*3);
+      ctx.stroke();
     }
   }
 
