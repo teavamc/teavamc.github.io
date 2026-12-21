@@ -90,6 +90,10 @@ def render_rattle():
 
 
 if __name__ == '__main__':
+    raise SystemExit('Rattle is archived and is not published by this site build.')
+
+
+def publish_archived_rattle():
     paths, entries = render_rattle()
     search = ROOT / 'search.json'
     existing = [e for e in json.loads(search.read_text()) if e['section'] != 'rattle']

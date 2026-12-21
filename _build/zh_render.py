@@ -220,24 +220,12 @@ def run(pending=False,approve=False):
         write(ROOT/'zh'/file.relative_to(ROOT),frame(str(soup),'/zh'+url))
         write(file,frame(clean,url))
     assert set(entries)==set(translated)
-    for f in sorted((ROOT/'rattle').rglob('index.html')):
-        route='/'+str(f.relative_to(ROOT)).removesuffix('index.html')
-        s=f.read_text()
-        if not route.startswith('/rattle/en/'):
-            def nav(m):
-                group=BeautifulSoup(m[0],'html.parser')
-                interface(group)
-                for a in group.select('a[href]'):
-                    if a['href'] in ('/','/notes/','/contributions/'):a['href']='/zh'+a['href']
-                return str(group)
-            s=re.sub(r'<header class="top">.*?</dialog>',nav,s,flags=re.S)
-        write(f,frame(s,route))
     search=[]
     for a in load(ROOT/'search.json'):
         u=a['url']
         if u in entries:
             search.append(dict(a,url='/zh'+u,title=TITLES[u],project=local(a['project']),text=translated[u]))
-        elif not u.startswith('/rattle/en/'):search.append(a)
+        elif not u.startswith('/rattle/'):search.append(a)
     save(ROOT/'zh/search.json',search)
     xmlfiles(descriptions,urls)
     if approve:save(ZH/'sources.json',sources)

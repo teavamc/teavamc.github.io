@@ -8,3 +8,6 @@ html[lang="zh-CN"] .press-copy{line-height:1.32;max-height:3.96em}
 html[lang="zh-CN"] .press-meta{font-size:clamp(8px,5.1cqw,12px)}
 html[lang="zh-CN"] .reading-info{flex-wrap:wrap}
 @media(min-width:50rem) and (max-width:57rem){.top-nav{gap:.8rem;font-size:.86rem}.top{gap:1rem}}
+
+/* Keep stale reader snapshots from displaying the archived module. */
+.top-nav a[href="/rattle/"],.top-nav a[href="/rattle/en/"],button[data-scope="rattle"]{display:none!important}

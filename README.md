@@ -6,7 +6,7 @@ The [AgentTeams research note](https://github.com/teavamc/engineering-notes/blob
 
 ## Chinese and English
 
-The default browser language is Simplified Chinese. The header switches between paired routes and remembers an explicit choice. English URLs and chapter IDs stay stable. Chinese pages live at /zh/, /zh/notes/ and /zh/contributions/. Both editions share the original article's analytics key. Rattle retains its own bilingual paths.
+The default browser language is Simplified Chinese. The header switches between paired routes and remembers an explicit choice. English URLs and chapter IDs stay stable. Chinese pages live at /zh/, /zh/notes/ and /zh/contributions/. Both editions share the original article's analytics key.
 
 Use the [publication skill](https://github.com/teavamc/engineering-notes/blob/main/.agents/skills/site-publisher/SKILL.md) for changes. The agent writes translations before publication. The static builder and readers require no translation service. Run the preparation pass with TEAVAMC_PREPARE_ZH=1, then run `python _build/zh_render.py --pending` to get new paragraph keys and changed metadata. Fill _build/zh/ with the reviewed translations. Preserve every [K0] style token in order. Accept reviewed metadata with `python _build/zh_render.py --accept-metadata`. Always finish with the standard build and bilingual checks below. Only deploy the complete output.
 
@@ -33,13 +33,9 @@ Browsers can fetch newer Markdown between builds. Crawlers and link previews use
 
 The default build starts a temporary loopback server and checks all illustrated pages with external requests blocked. It verifies image decoding, local zoom links, a single retry against a simulated original and the text fallback. A failed check stops the build. After deployment, the same checks can run against the live site with `python _build/check_figures.py https://teavamc.github.io`.
 
-## Rattle Wiki
-
-Edit the trusted article fragments in `_build/rattle-zh.html` and `_build/rattle-en.html`. Keep matching h2 IDs in both languages so chapter links and language switching work. The group starts are defined in `_build/render_rattle.py`. Run `python _build/render_rattle.py` to refresh the bilingual indexes, articles, sitemap and search without the external Wiki checkout. The full render includes this step. Only the cancellation demo and language links need Rattle-specific JavaScript. Use the shared reader template and CSS for the layout.
-
 ## Article search
 
-Use Search or Ctrl/⌘ K on any reader page. The dialog starts in the current section and can search all three sections with All. Terms match across the project, PR number, title and article text. Arrow keys select a result, Enter opens it and Escape closes the dialog.
+Use Search or Ctrl/⌘ K on any reader page. The dialog starts in the current section and can search both sections with All. Terms match across the project, PR number, title and article text. Arrow keys select a result, Enter opens it and Escape closes the dialog.
 
 The renderer regenerates `search.json` from article pages. Publish it alongside the HTML on every rebuild. Search loads this file on first use and runs locally in the browser. Wiki edits appear in search after the next site build.
 The local build also checks search scope, result links and keyboard navigation. Run `python _build/check_search.py https://teavamc.github.io` to check the published site.

@@ -22,7 +22,6 @@ from contributors import refresh
 from memos import memo_rows
 from papers import archive_paper, paper_row
 from preview_data import Previews
-from render_rattle import render_rattle
 from readership import refresh_readership
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -172,7 +171,7 @@ def publish_figure(src):
 def reader(section):
     root, title, label = SECTIONS[section]
     active = {key: ' aria-current="page"' if section == key else '' for key in SECTIONS}
-    return READER.substitute(rattle='', root=root, title=title, label=label, updated=updated, style_version=STYLE_VERSION,
+    return READER.substitute(root=root, title=title, label=label, updated=updated, style_version=STYLE_VERSION,
                              suffix='' if root == 'Home' else '/' + root, **active)
 
 
@@ -344,9 +343,6 @@ with sync_playwright() as pw:
     for section, (root, _, _) in SECTIONS.items():
         pages(page, section, root, logo)
     page.close()
-    paths, entries = render_rattle()
-    records.extend({'url': ORIGIN + path} for path in paths)
-    search_entries.extend(entries)
     (ROOT/'search.json').write_text(json.dumps(search_entries, ensure_ascii=False, indent=2)+'\n')
     verify_build(browser)
     browser.close()
