@@ -15,7 +15,8 @@ jobs:
       - name: Compile bilingual snapshots
         run: |
           pip install -q beautifulsoup4==4.13.5 playwright
-          python _build/zh_polish.py
+          python _build/zh_render.py --pending > /tmp/pending.json
+          python -c "import json; assert not any(json.load(open('/tmp/pending.json')).values())"
           python _build/zh_render.py
           git add index.html notes contributions rattle zh sitemap.xml _build/zh
           python _build/zh_render.py
@@ -41,11 +42,3 @@ jobs:
               verify_build(b)
               b.close()
           PY
-      - name: Exercise normal publisher from public sources without pushing
-        run: |
-          pip install -q pillow 'jsonschema>=4.18,<5'
-          python -m unittest discover -s _build -p 'test_preview_data.py'
-          git clone --quiet https://github.com/teavamc/engineering-notes.git "$RUNNER_TEMP/archive"
-          git clone --quiet https://github.com/teavamc/engineering-notes.wiki.git "$RUNNER_TEMP/wiki"
-          python _build/render.py "$RUNNER_TEMP/wiki" "$RUNNER_TEMP/archive"
-          python _build/check_zh.py

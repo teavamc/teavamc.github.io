@@ -1,10 +1,10 @@
 {
-  "/notes/dubbo-earthchen-diary/": "17 秒内收到 5 个 Dubbo 批准，我却差点漏看两次发布",
+  "/notes/dubbo-earthchen-diary/": "17 秒内，5 个 Dubbo PR 通过评审，我却差点漏看两个版本",
   "/notes/dubbo-xds-fixture/": "两个 Invoker 都已就绪，Dubbo 为什么还报连接失败？",
   "/notes/dubbo-xds-line-141/": "两个互不相关的 Dubbo PR，为什么都在第 141 行失败？",
   "/notes/dubbo-exporter-lifetime/": "Dubbo 注册了两次服务，为什么有三份 Exporter 引用？",
   "/notes/agentteams-task-reliability/": "AgentTeams 如何让任务决策、报告与 Matrix 消息投递保持一致",
-  "/notes/multica-six-buffers/": "把 Multica 单条评论查询降到只访问 6 个缓冲区的乐趣",
+  "/notes/multica-six-buffers/": "一次 Multica 评论查询，如何把缓冲区访问从 11,368 次降到 6 次",
   "/notes/multica-cursor-and-unread/": "读 10,000 条 Multica 消息，PostgreSQL 为什么过滤了 995,000 行？",
   "/notes/multica-timeline/": "55,602 字节的 Multica 时间线，为什么分配了 15 MB 内存？",
   "/notes/dubbo-mcp-ack/": "43 字节的 Dubbo 响应，如何让 MCP Java SDK 的 initialize() 失效",

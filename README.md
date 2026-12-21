@@ -4,6 +4,12 @@ The [public GitHub Wiki](https://github.com/teavamc/engineering-notes/wiki) is t
 
 The [AgentTeams research note](https://github.com/teavamc/engineering-notes/blob/main/docs/agentteams-task-reliability.md) ships through the archive and site PRs. Until the Wiki lists it, the renderer reads the Markdown, figures and publication date from the archive checkout and includes it under Agent Infra. The Wiki checkout stays unchanged.
 
+## Chinese and English
+
+The default browser language is Simplified Chinese. The header switches between paired routes and remembers an explicit choice. English URLs and chapter IDs stay stable. Chinese pages live at /zh/, /zh/notes/ and /zh/contributions/. Both editions share the original article's analytics key. Rattle retains its own bilingual paths.
+
+Use the [publication skill](https://github.com/teavamc/engineering-notes/blob/main/.agents/skills/site-publisher/SKILL.md) for changes. The agent writes translations before publication. The static builder and readers require no translation service. Run the preparation pass with TEAVAMC_PREPARE_ZH=1, then run `python _build/zh_render.py --pending` to get new paragraph keys and changed metadata. Fill _build/zh/ with the reviewed translations. Preserve every [K0] style token in order. Accept reviewed metadata with `python _build/zh_render.py --accept-metadata`. Always finish with the standard build and bilingual checks below. Only deploy the complete output.
+
 ## Publish after a Wiki change
 
 Use Python 3.10+, Playwright, Pillow, Chromium, fontconfig and Liberation Sans. Clone the Wiki with its history for RSS and structured article dates. Keep the source repository alongside the Wiki. Pull both before subsequent builds.
@@ -11,10 +17,11 @@ Use Python 3.10+, Playwright, Pillow, Chromium, fontconfig and Liberation Sans. 
 ```sh
 git clone https://github.com/teavamc/engineering-notes.git ../engineering-notes
 git clone https://github.com/teavamc/engineering-notes.wiki.git ../engineering-notes.wiki
-python -m pip install playwright pillow -r ../engineering-notes/requirements-content.txt
+python -m pip install playwright pillow beautifulsoup4==4.13.5 -r ../engineering-notes/requirements-content.txt
 python ../engineering-notes/check_content.py --wiki ../engineering-notes.wiki
 python -m playwright install chromium
 python _build/render.py ../engineering-notes.wiki ../engineering-notes
+python _build/check_zh.py
 git status --short
 ```
 

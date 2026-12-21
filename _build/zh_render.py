@@ -37,6 +37,8 @@ def frame(text,url):
 def local(s):
     s=compact(s)
     if s in UI:return UI[s]
+    if s.endswith(' on GitHub'):return '在 GitHub 查看 '+s.removesuffix(' on GitHub')
+    if s.startswith('Wiki / Index ·'):return s.replace('Wiki / Index','目录')
     for pattern,repl in [
         (r'(\d+) ACCEPTED CONTRIBUTIONS',r'\1 项贡献获采纳'),
         (r'(\d+) merged PRs · (\d+) co-authored fixes',r'合并了 \1 个 PR · 共同署名修复 \2 项'),
@@ -64,7 +66,7 @@ def interface(parent,skip_article=False):
     for t in parent.select('time[datetime]'):
         d=t['datetime']
         if re.match(r'\d{4}-\d\d-\d\d',d):
-            t.string=f'{d[:4]}年{int(d[5:7])}月{int(d[8:10])}日'+(' '+d[11:16]+' UTC+8' if 'T' in d else '')
+            t.string=f'{d[:4]}年{int(d[5:7])}月{int(d[8:10])}日'+(' '+d[11:16] if 'T' in d else '')
 
 def translate(soup,a):
     table=load(catalog(a))

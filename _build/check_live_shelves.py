@@ -63,3 +63,28 @@ for path in figures | {mark}:
 image = re.search(r'<meta property="og:image" content="https://teavamc\.github\.io(/social/[a-zA-Z0-9_-]+\.png)"', article)[1]
 assert binary(image).startswith(b'\x89PNG\r\n\x1a\n')
 print(f'Public paper {paper}, article, mark, {len(figures)} figures, search, feed, sitemap and social card verified.')
+
+# Pages can serve the previous release for a short period after the push.
+chinese = json.loads((root / 'zh/search.json').read_text())
+deadline = time.monotonic() + 300
+while True:
+    try:
+        if (json.loads(fetch('/zh/search.json')) == chinese and
+                '/wiki/language.js' in fetch('/') and '研究笔记' in fetch('/zh/')):
+            break
+    except (TimeoutError, URLError, ValueError) as exc:
+        print(exc)
+    if time.monotonic() >= deadline:
+        raise SystemExit('The live Chinese search index differs from the release')
+    time.sleep(10)
+for route in ('/zh'+paper, '/zh'+links[0]):
+    entry = next(a for a in chinese if a['url'] == route)
+    public = fetch(route)
+    assert 'lang="zh-CN"' in public and origin+route in public
+    assert entry['title'] in re.search(r'<title>(.*?)</title>',public)[1].replace('&amp;', '&')
+    assert 'class="language"' in public
+for path in ['/zh/feed.xml','/sitemap.xml']:
+    urls = [node.text for node in ElementTree.fromstring(binary(path)).iter()
+            if node.tag.split('}')[-1] in ('link', 'loc')]
+    assert urls.count(origin + '/zh' + paper) == 1, path
+print('Verified the public Chinese homepage, full search index, research note, PR, feed and sitemap.')
