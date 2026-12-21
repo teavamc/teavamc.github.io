@@ -1,0 +1,21 @@
+name: Check public activity calendar
+on:
+  push:
+    branches: [ui/github-calendar-ad8ba18]
+permissions:
+  contents: read
+  pages: read
+jobs:
+  calendar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch public activity
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/$GITHUB_REPOSITORY/pages --jq '[.build_type,.source.branch]' || true
+          python _build/activity.py
+          cat shelf/activity.json
