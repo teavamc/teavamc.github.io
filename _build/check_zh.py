@@ -42,6 +42,12 @@ def exercise(browser,base):
         tagline = page.locator('.tagline[lang="en"]')
         assert tagline.text_content().strip() == 'Read the source. Share the findings.'
         assert tagline.locator('em').evaluate('el => getComputedStyle(el).fontStyle') == 'italic'
+        size, lines = tagline.evaluate("""el => {
+            const css = getComputedStyle(el);
+            return [parseFloat(css.fontSize), Math.round(el.offsetHeight / parseFloat(css.lineHeight))];
+        }""")
+        assert size <= 52 and lines == 2, (width, size, lines)
+        print(f'{width}px viewport, tagline {size}px on {lines} lines')
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),width
         assert page.locator('.memo').count()==12
         assert page.locator('.sheet').count()==len([a for a in pages() if a['section']=='notes'])

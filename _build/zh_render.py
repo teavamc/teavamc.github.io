@@ -27,7 +27,8 @@ def frame(text,url):
         zh='/zh'+en
     def wrap(t):return '<!-- locale -->'+t+'<!-- /locale -->'
     links='' if rattle else ''.join(f'<link rel="alternate" hreflang="{lang}" href="{HOST}{path}">' for lang,path in [('zh-CN',zh),('en',en),('x-default',zh)])
-    text=text.replace('</head>',wrap(links+'<link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script>')+'</head>')
+    locale_css='/wiki/language.css?v=2' if en=='/' else '/wiki/language.css'
+    text=text.replace('</head>',wrap(links+f'<link rel="stylesheet" href="{locale_css}"><script src="/wiki/language.js"></script>')+'</head>')
     lang,to,label=('en',en,'EN') if cn else ('zh',zh,'中文')
     toggle=f'<a class="language" lang="{lang}" hreflang="{lang}" href="{to}?lang={lang}" aria-label="{"English" if cn else "切换到中文"}">{label}</a>'
     text,n=re.subn(r'<div class="tools">',lambda m:m[0]+wrap(toggle),text,count=1)

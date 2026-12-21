@@ -72,6 +72,8 @@ while True:
         zh_home = fetch('/zh/')
         if (json.loads(fetch('/zh/search.json')) == chinese and
                 '/wiki/language.js' in fetch('/') and '研究笔记' in zh_home and
+                all(href in zh_home for href in re.findall(r'href="(/(?:shelf/home|wiki/language)\.css[^"]*)"', home)) and
+                fetch('/shelf/home.css') == (root / 'shelf/home.css').read_text() and
                 '<p class="tagline" lang="en">Read the source. <em>Share the findings.</em></p>' in zh_home):
             break
     except (TimeoutError, URLError, ValueError) as exc:

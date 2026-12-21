@@ -18,7 +18,7 @@ a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offs
 :root{--display:Georgia,"Times New Roman",serif}
 :root main{width:min(980px,100% - 2 * clamp(18px,5.4vw,64px));margin-inline:auto;padding:0}
 :root main{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;padding-block:clamp(2rem,3.3vw,3.35rem) 5rem;gap:0 4%}
-:root .tagline{justify-self:start;margin:0;text-align:left;font:400 clamp(2.65rem,5.05vw,3.95rem)/1.02 var(--display);letter-spacing:-.057em;color:var(--ink)}
+:root .tagline{justify-self:start;margin:0;text-align:left;font:400 min(4.6vw,3.25rem)/1.07 var(--display);letter-spacing:-.057em;color:var(--ink)}
 :root .tagline em{display:block;font-style:italic;color:var(--secondary);letter-spacing:-.055em}
 :root .credits{margin:0;justify-self:end;align-items:stretch;gap:0;width:min(100%,23rem)}
 :root .credit-heading{justify-content:space-between;letter-spacing:.08em;line-height:1.5rem}
@@ -103,12 +103,11 @@ a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offs
 @container(max-width:151px){.leaf .press-copy{-webkit-line-clamp:2;max-height:2.5em}}
 :root .work section+section{margin-top:1rem}
 @media(max-width:60rem){
-  :root .tagline{font-size:5.4vw}
   :root main{grid-template-columns:1fr 1fr}
 }
 @media(max-width:49rem){
   :root main{display:block}
-  :root .tagline{font-size:clamp(2.2rem,10.1vw,4rem)}
+  :root .tagline{font-size:min(9.3vw,3.25rem)}
   :root .credits{margin-top:2rem;width:100%}
   :root .upstreams{grid-template-columns:repeat(4,1fr);gap:1rem}
 }
