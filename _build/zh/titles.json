@@ -134,5 +134,6 @@
   "/contributions/spring-ai-pr-7627/": "预订被拒绝，却用掉了查询天气的调用额度",
   "/contributions/spring-ai-pr-7626/": "暂停的工具调用在写入记忆时丢失了参数",
   "/contributions/spring-ai-pr-7625/": "为什么模型始终看不到工具调用次数超限的错误？",
-  "/contributions/spring-ai-pr-7624/": "添加请求标签，为什么抹掉了工具的错误标记和图片？"
+  "/contributions/spring-ai-pr-7624/": "添加请求标签，为什么抹掉了工具的错误标记和图片？",
+  "/notes/agentteams-agentscope-harness/": "AgentTeams 与 AgentScope 的架构与选型"
 }

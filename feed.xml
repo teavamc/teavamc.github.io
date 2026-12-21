@@ -7,6 +7,14 @@
     <description>Agent infrastructure research and open source contributions.</description>
     <language>en</language>
     <item>
+      <title>AgentTeams and AgentScope in practice</title>
+      <link>https://teavamc.github.io/notes/agentteams-agentscope-harness/</link>
+      <guid>https://teavamc.github.io/notes/agentteams-agentscope-harness/</guid>
+      <description>The official AgentScope 2.0 overview places AgentTeams and QwenPaw in the application area above the framework. My first design question is what I want the syst</description>
+      <category>Agent Infra</category>
+      <pubDate>Mon, 21 Dec 2026 16:37:18 +0000</pubDate>
+    </item>
+    <item>
       <title>Keeping task decisions, reports and Matrix delivery consistent in AgentTeams</title>
       <link>https://teavamc.github.io/notes/agentteams-task-reliability/</link>
       <guid>https://teavamc.github.io/notes/agentteams-task-reliability/</guid>

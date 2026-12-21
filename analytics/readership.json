@@ -1,13 +1,13 @@
 {
-  "asOf": "2026-12-20 10:26 UTC",
+  "asOf": "2026-12-21 16:41 UTC",
   "periods": {
     "7": {
-      "views": 56,
-      "visits": 31,
+      "views": 112,
+      "visits": 51,
       "countries": [
         {
           "code": "US",
-          "views": 54
+          "views": 109
         },
         {
           "code": "MY",
@@ -15,17 +15,21 @@
         },
         {
           "code": "JP",
+          "views": 1
+        },
+        {
+          "code": "DE",
           "views": 1
         }
       ]
     },
     "30": {
-      "views": 56,
-      "visits": 31,
+      "views": 112,
+      "visits": 51,
       "countries": [
         {
           "code": "US",
-          "views": 54
+          "views": 109
         },
         {
           "code": "MY",
@@ -33,17 +37,21 @@
         },
         {
           "code": "JP",
+          "views": 1
+        },
+        {
+          "code": "DE",
           "views": 1
         }
       ]
     },
     "all": {
-      "views": 56,
-      "visits": 31,
+      "views": 112,
+      "visits": 51,
       "countries": [
         {
           "code": "US",
-          "views": 54
+          "views": 109
         },
         {
           "code": "MY",
@@ -51,6 +59,10 @@
         },
         {
           "code": "JP",
+          "views": 1
+        },
+        {
+          "code": "DE",
           "views": 1
         }
       ]
@@ -172,6 +184,8 @@
     "/contributions/spring-ai-pr-7654/": 0,
     "/contributions/spring-ai-pr-7655/": 0,
     "/notes/agent-loop-evidence/": 0,
+    "/notes/agentteams-agentscope-harness/": 0,
+    "/notes/agentteams-task-reliability/": 1,
     "/notes/deer-flow-goal-wakeups/": 0,
     "/notes/deer-flow-second-wake/": 0,
     "/notes/dubbo-agent-tools/": 0,
@@ -186,11 +200,11 @@
     "/notes/hermes-skill-evidence/": 0,
     "/notes/hermes-skill-visibility/": 0,
     "/notes/localmcp-java-reflection-spring-ai/": 0,
-    "/notes/multica-cursor-and-unread/": 1,
-    "/notes/multica-six-buffers/": 0,
+    "/notes/multica-cursor-and-unread/": 2,
+    "/notes/multica-six-buffers/": 3,
     "/notes/multica-timeline/": 0,
     "/notes/opensandbox-architecture-and-internals/": 0,
-    "/notes/opensandbox-redis-cancellation/": 0,
+    "/notes/opensandbox-redis-cancellation/": 1,
     "/notes/opensandbox-snapshot-recovery/": 0
   }
 }

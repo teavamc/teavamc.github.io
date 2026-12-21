@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https: data:; connect-src 'self' https://teavamc-readers.teavamc.workers.dev https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<meta name="reader-service" content="https://teavamc-readers.teavamc.workers.dev">
+<script defer src="/analytics/readers.js?v=4"></script>
+<title>AgentTeams and AgentScope in practice · Teavamc</title>
+<link rel="canonical" href="https://teavamc.github.io/notes/agentteams-agentscope-harness/">
+<link rel="alternate" type="application/rss+xml" title="Engineering Notes" href="/feed.xml">
+<meta name="description" content="The official AgentScope 2.0 overview places AgentTeams and QwenPaw in the application area above the framework. My first design question is what I want the syst">
+<meta name="author" content="Teavamc">
+<meta property="og:title" content="AgentTeams and AgentScope in practice · Teavamc">
+<meta property="og:description" content="The official AgentScope 2.0 overview places AgentTeams and QwenPaw in the application area above the framework. My first design question is what I want the syst">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Teavamc · Engineering Notes">
+<meta property="og:url" content="https://teavamc.github.io/notes/agentteams-agentscope-harness/">
+<meta property="og:image" content="https://teavamc.github.io/social/agentteams-agentscope-harness.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Agent Infra — AgentTeams and AgentScope in practice">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AgentTeams and AgentScope in practice · Teavamc">
+<meta name="twitter:description" content="The official AgentScope 2.0 overview places AgentTeams and QwenPaw in the application area above the framework. My first design question is what I want the syst">
+<meta name="twitter:image" content="https://teavamc.github.io/social/agentteams-agentscope-harness.png">
+<meta name="twitter:image:alt" content="Agent Infra — AgentTeams and AgentScope in practice">
+<meta property="article:published_time" content="2026-12-21T16:37:18Z">
+<meta property="article:modified_time" content="2026-12-21T16:37:18Z">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/notes/agentteams-agentscope-harness/", "name": "AgentTeams and AgentScope in practice", "description": "The official AgentScope 2.0 overview places AgentTeams and QwenPaw in the application area above the framework. My first design question is what I want the syst", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/agentteams-agentscope-harness.png", "inLanguage": "en", "headline": "AgentTeams and AgentScope in practice", "mainEntityOfPage": "https://teavamc.github.io/notes/agentteams-agentscope-harness/", "datePublished": "2026-12-21T16:37:18Z", "dateModified": "2026-12-21T16:37:18Z", "articleSection": "Agent Infra"}</script>
+<link rel="stylesheet" href="/wiki/reader.css?v=5587c0dd665f">
+<script src="/wiki/markdown-it.min.js" defer></script>
+<script src="/wiki/reader.js?v=12" defer></script>
+<script src="/wiki/search.js?v=5" defer></script>
+<script src="/wiki/outline.js?v=4" defer></script>
+<link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/type.css?v=2">
+<link rel="stylesheet" href="/wiki/header.css?v=1">
+<script src="/wiki/theme.js?v=2"></script>
+<!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/notes/agentteams-agentscope-harness/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/notes/agentteams-agentscope-harness/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/notes/agentteams-agentscope-harness/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
+<body data-wiki-root="Research-Notes" data-wiki-title="Research Notes" data-wiki-index-label="All notes">
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+<a class="wordmark" href="/" aria-label="TEAVAMC home">TEAVAMC</a>
+<nav class="top-nav" aria-label="Site navigation">
+<a href="/">Home</a>
+<a href="/notes/" aria-current="page" aria-label="Research Notes"><span class="nav-full">Research Notes</span><span class="nav-short" aria-hidden="true">Notes</span></a>
+<a href="/contributions/" aria-label="Open Source Contributions">Contributions</a>
+<a href="https://github.com/teavamc" aria-label="GitHub Profile">GitHub <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 10L10 2M3 2H10V9" fill="none" stroke="currentColor" stroke-width="1.25"/></svg></a>
+</nav>
+<div class="tools"><!-- locale --><a class="language" lang="zh" hreflang="zh" href="/zh/notes/agentteams-agentscope-harness/?lang=zh" aria-label="切换到中文">中文</a><!-- /locale -->
+<button id="open-search" type="button" hidden aria-label="Search all articles" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k">
+<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><kbd>Ctrl K</kbd></button>
+<button id="color-switch" type="button" hidden aria-label="Switch color scheme">
+<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path class="moon" d="M20.8 15.1A9.2 9.2 0 0 1 9 3.2a9.2 9.2 0 1 0 11.8 11.9Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.3 2.3m11.4 11.4L20 20M4 20l2.3-2.3M17.7 6.3 20 4"/></g></svg>
+</button>
+</div>
+</header>
+<dialog id="search" aria-label="Search articles">
+<div class="search-bar">
+<input type="search" aria-label="Search articles" placeholder="Title, project, PR or text" maxlength="150" autocomplete="off" autofocus>
+<button type="button" aria-label="Close search">Close</button>
+</div>
+<div class="scopes" role="group" aria-label="Search in">
+<button type="button" data-scope="all">All</button>
+<button type="button" data-scope="notes">Notes</button>
+<button type="button" data-scope="contributions">Contributions</button>
+</div>
+<p role="status" id="search-status"></p>
+<div id="matches"></div>
+</dialog>
+<main class="layout">
+<aside class="aside">
+<details id="menu" open>
+<summary>Index</summary>
+<p class="wiki-updated">Last updated · <time id="wiki-updated" datetime="2026-12-22T00:37:18+08:00" data-revision="832b9f1a183bd7317d50dd7e0efcfc8b14385a68">Dec 22, 00:37</time><span class="wiki-time-zone"> UTC+8</span></p>
+<nav aria-label="Wiki index" id="index"><a href="/notes/" data-page="Home" title="All notes">All notes</a><section class="group"><a href="/notes/distributed-systems/" data-page="distributed-systems" title="Distributed Systems">Distributed Systems</a><ul><li><a href="/notes/dubbo-earthchen-diary/" data-page="dubbo-earthchen-diary" title="Five Dubbo approvals in seventeen seconds, and two releases I nearly skipped">Five Dubbo approvals in seventeen seconds, and two releases I nearly skipped</a></li><li><a href="/notes/dubbo-xds-fixture/" data-page="dubbo-xds-fixture" title="Why Dubbo reported a connection failure after both invokers were ready">Why Dubbo reported a connection failure after both invokers were ready</a></li><li><a href="/notes/dubbo-xds-line-141/" data-page="dubbo-xds-line-141" title="Why two unrelated Dubbo PRs failed at line 141">Why two unrelated Dubbo PRs failed at line 141</a></li><li><a href="/notes/dubbo-exporter-lifetime/" data-page="dubbo-exporter-lifetime" title="Why two Dubbo registrations held three exporter references">Why two Dubbo registrations held three exporter references</a></li></ul></section><section class="group"><a href="/notes/agent-infra/" data-page="agent-infra" title="Agent Infra">Agent Infra</a><ul><li><a href="/notes/agentteams-task-reliability/" data-page="agentteams-task-reliability" title="Keeping task decisions, reports and Matrix delivery consistent in AgentTeams">Keeping task decisions, reports and Matrix delivery consistent in AgentTeams</a></li><li><a href="/notes/agentteams-agentscope-harness/" data-page="agentteams-agentscope-harness" title="AgentTeams and AgentScope in practice" aria-current="page">AgentTeams and AgentScope in practice</a></li><li><a href="/notes/multica-six-buffers/" data-page="multica-six-buffers" title="The joy of getting one Multica comment down to six buffers">The joy of getting one Multica comment down to six buffers</a></li><li><a href="/notes/multica-cursor-and-unread/" data-page="multica-cursor-and-unread" title="Why PostgreSQL filtered 995,000 rows to read 10,000 Multica messages">Why PostgreSQL filtered 995,000 rows to read 10,000 Multica messages</a></li><li><a href="/notes/multica-timeline/" data-page="multica-timeline" title="Why a 55,602-byte Multica timeline allocated 15 MB">Why a 55,602-byte Multica timeline allocated 15 MB</a></li><li><a href="/notes/dubbo-mcp-ack/" data-page="dubbo-mcp-ack" title="How a 43-byte Dubbo reply broke initialize() in the MCP Java SDK">How a 43-byte Dubbo reply broke initialize() in the MCP Java SDK</a></li><li><a href="/notes/dubbo-mcp-http2/" data-page="dubbo-mcp-http2" title="Dubbo finished 20 tool calls. My HTTP/2 client got zero results.">Dubbo finished 20 tool calls. My HTTP/2 client got zero results.</a></li><li><a href="/notes/opensandbox-redis-cancellation/" data-page="opensandbox-redis-cancellation" title="Redis had already removed the sandbox ID. My Python code was still waiting.">Redis had already removed the sandbox ID. My Python code was still waiting.</a></li><li><a href="/notes/dubbo-agent-tools/" data-page="dubbo-agent-tools" title="From LocalMCP to Dubbo: Can a local tool call a remote service?">From LocalMCP to Dubbo: Can a local tool call a remote service?</a></li><li><a href="/notes/hermes-redundant-lessons/" data-page="hermes-redundant-lessons" title="How one blank line changed a Hermes lesson probe verdict">How one blank line changed a Hermes lesson probe verdict</a></li><li><a href="/notes/hermes-lesson-probe-writeback/" data-page="hermes-lesson-probe-writeback" title="How a winning Hermes skill broke the next evaluation">How a winning Hermes skill broke the next evaluation</a></li><li><a href="/notes/hermes-skill-evidence/" data-page="hermes-skill-evidence" title="How does Hermes know a skill got better?">How does Hermes know a skill got better?</a></li><li><a href="/notes/hermes-skill-visibility/" data-page="hermes-skill-visibility" title="Hermes changed the skill. Who tells the next turn?">Hermes changed the skill. Who tells the next turn?</a></li><li><a href="/notes/agent-loop-evidence/" data-page="agent-loop-evidence" title="What earns an agent another turn?">What earns an agent another turn?</a></li><li><a href="/notes/deer-flow-second-wake/" data-page="deer-flow-second-wake" title="Why a second batch could not wake the same DeerFlow goal">Why a second batch could not wake the same DeerFlow goal</a></li><li><a href="/notes/deer-flow-goal-wakeups/" data-page="deer-flow-goal-wakeups" title="Why DeerFlow ran the same tool twice after one wake-up">Why DeerFlow ran the same tool twice after one wake-up</a></li><li><a href="/notes/opensandbox-snapshot-recovery/" data-page="opensandbox-snapshot-recovery" title="Snapshot Recovery and Retry Eligibility in OpenSandbox">Snapshot Recovery and Retry Eligibility in OpenSandbox</a></li><li><a href="/notes/opensandbox-architecture-and-internals/" data-page="agent-infra-opensandbox" title="OpenSandbox Architecture and Internals">OpenSandbox Architecture and Internals</a></li><li><a href="/notes/localmcp-java-reflection-spring-ai/" data-page="agent-infra-localmcp" title="Building LocalMCP with Java Reflection and Spring AI">Building LocalMCP with Java Reflection and Spring AI</a></li></ul></section></nav>
+</details>
+</aside>
+<section class="pane" aria-label="Wiki content" id="content" tabindex="-1">
+<p class="eyebrow" id="context">Wiki / Agent Infra</p>
+<article id="article" aria-busy="false" data-id="agentteams-agentscope-harness" data-snapshot="3ac4dbbb2535ac3918aa1de17050761033084a40959270c07e583deb17223a52"><h1 id="agentteams-and-agentscope-in-practice">AgentTeams and AgentScope in practice</h1><div class="reading-info"><time datetime="2026-12-21">Dec 21, 2026</time><span>14 min read</span><span id="article-views" hidden></span></div>
+<p>The <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/assets/images/agentscope.png">official AgentScope 2.0 overview</a> places AgentTeams and QwenPaw in the application area above the framework. My first design question is what I want the system to manage. Is it the model and tool calls within a reasoning loop, or a group of independently running workers handing off results?</p>
+<p>Both systems support multi-agent work. AgentScope lets an application define the reasoning loop and optionally host multiple sessions as a service. AgentTeams manages teams, worker lifecycles and task dependencies outside each agent harness. The diagram shows where the projects fit in the ecosystem. The deployment configuration determines which harness a worker actually runs.</p>
+<p>When CI already ties reviews and tests to a revision, I would keep those rules in CI and use AgentScope for model calls and tools. When independently managed workers need to divide, revise and reassign work according to dependencies, I would evaluate AgentTeams first.</p>
+<h2 id="architecture">Architecture</h2>
+<p>The first diagram groups the components of a deployable platform. The second groups packages in a Python library. They count different things. Vertical position indicates responsibility, independent of call order.</p>
+<h3 id="agentteams-platform-architecture">AgentTeams platform architecture</h3>
+<p>The <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/docs/zh-cn/design/architecture.md">official architecture guide</a> separates the controller stack from Manager and Worker deployments. Reading the logical and deployment diagrams together, I group the platform into <strong>4 layers and 11 logical components</strong>. The CLI inside a worker container belongs to the access layer. The backend managing the same container belongs to the control layer.</p>
+<p><img src="/figures/agentteams-architecture-960x809.svg" alt="Eleven AgentTeams components grouped by access, control, agent runtime and infrastructure." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/agentteams-architecture-960x809.svg" loading="lazy" referrerpolicy="no-referrer"></p>
+<p>Figure 1. AgentTeams responsibilities. Local mode bundles several services in a single container. Kubernetes can deploy them separately. The same logical boundaries apply in both deployments.</p>
+<p>Consider worker creation. Among the 32 immediate packages <a href="https://github.com/agentscope-ai/AgentTeams/tree/192d1b8215bebdbb2b741c95d63a0631a41eb482/agentteams-controller/internal">inside the controller</a>, <code>server</code> handles requests, <code>controller</code> reconciles desired and actual state, and <code>backend</code> manages containers or pods. Adding a container platform starts at the backend interface. Changing tool invocation starts at the integration between the harness and TeamHarness.</p>
+<p>The <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/docs/design/architecture.md#L7-L15">controller</a> manages human users, teams, managers and workers. A user submits a request through Matrix. The manager can route it to a team leader, who plans the work and assigns nodes to workers. Each worker’s <code>spec.runtime</code> selects its harness.</p>
+<p><a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/docs/design/state-and-storage-layers.md#L9-L50">Three records</a> serve different purposes. The controller tracks member configuration and status. Matrix holds room messages. Object storage holds tasks, artifacts and notification records. To decide whether testing can start, the scheduler checks prerequisites and submissions in the plan. A room message saying that review is complete lacks that information.</p>
+<h3 id="agentscope-python-package-structure">AgentScope Python package structure</h3>
+<p>The blue framework area in the official overview contains seven major blocks. Agent Service manages sessions, background jobs and a workspace pool. In the middle, Agent Engine coordinates reasoning, permission checks and tool execution. Event System streams events, and Workspace supplies files and execution environments. Below them, Model connects providers, Context Management compresses or offloads context, and Agent Middleware lets applications intervene in reasoning and execution.</p>
+<p>One block can span several packages. The engine alone touches <code>agent</code>, <code>permission</code> and <code>tool</code>. I counted the immediate subdirectories of the <a href="https://github.com/agentscope-ai/agentscope/tree/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope">Python 2.0.14dev source tree</a> containing <code>__init__.py</code>. The <strong>27 subpackages</strong> fall into <strong>5 layers</strong> by primary responsibility. This includes the private <code>_utils</code> package and excludes standalone modules at the root and nested packages.</p>
+<p><img src="/figures/agentscope-architecture-960x1212.svg" alt="The 27 AgentScope subpackages grouped by access, orchestration, execution, capabilities and foundations." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/agentscope-architecture-960x1212.svg" loading="lazy" referrerpolicy="no-referrer"></p>
+<p>Figure 2. AgentScope packages. An application can use the agent directly with its choice of models, tools and workspaces. The service entry point is optional for embedded use.</p>
+<p>The <a href="https://github.com/agentscope-ai/docs/blob/aa454589c0ec2e378ce1ba0c3ad7ff1810cb8ff7/zh/versions/2.0.13/deploy/agent-service.mdx#%E8%B5%84%E6%BA%90%E6%A8%A1%E5%9E%8B">official 2.0.13 service diagram</a> expands the resource model within <code>app</code>. A user ID defines a tenant boundary. Inside it, credentials, agents, sessions, workspaces, messages and schedules are six persistent resources. The message bus is the seventh resource. One agent can have multiple sessions. Each session owns its messages and binds to a workspace. Whether two sessions see the same files depends on workspace allocation.</p>
+<p>An application configures an <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/agent/_agent.py#L137-L253">agent</a> with a model, toolkit and middleware. A call to <code>reply_stream</code> exposes reasoning, tool calls and replies as events. The application can customize confirmation before a tool call, context compression and model selection. In AgentTeams, such changes depend on the interfaces each harness exposes.</p>
+<p>For a service deployment, the <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/app/_app.py#L119-L140">application factory</a> accepts three components. Storage persists agents and sessions, MessageBus carries messages across sessions, and WorkspaceManager allocates tool environments. Even with <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/app/storage/__init__.py">SQL or Redis storage</a>, multiple processes need a <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/app/message_bus/__init__.py">message bus</a> that can communicate across process boundaries.</p>
+<h2 id="review-and-revision">Review and revision</h2>
+<p>A development task goes through implementation, independent review and regression testing. After a reviewer requests a change, the developer submits a revision. Testing needs two inputs, the revised code and a review of that revision. Checking only that code was submitted and a review passed can pair new code with an old approval.</p>
+<p>I use this workflow to compare AgentTeams with the Python edition of AgentScope. <strong>The key difference is where the system records dependencies.</strong> The AgentTeams controller maintains a task graph across workers. It can record a correction and a fresh review as separate prerequisites for testing. Of the collaboration mechanisms in AgentScope, its standard operating procedure (SOP) engine records verdicts within a step and passes the preceding submission to the next step.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Mechanism</th>
+<th>Input to the next participant</th>
+<th>What remains to verify</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AgentTeams task graph</td>
+<td>Upstream submissions and artifacts linked by the plan</td>
+<td>Whether the downstream worker verified the referenced version</td>
+</tr>
+<tr>
+<td>AgentScope SOP</td>
+<td>The previous step’s submission</td>
+<td>Whether it identifies the reviewed revision and verdict</td>
+</tr>
+<tr>
+<td>TeamPipeline</td>
+<td>The member’s final reply goes to the leader</td>
+<td>Whether the leader issues the next call in dependency order</td>
+</tr>
+<tr>
+<td>TeamSay</td>
+<td>A message in the target session’s inbox</td>
+<td>Whether the recipient processed it and recorded a decision</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="how-agentteams-revises-test-dependencies">How AgentTeams revises test dependencies</h3>
+<p>In the <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/agentteams-controller/internal/server/task_handoff_test.go#L204-L304">upstream revision test</a>, the original plan runs implementation, review and testing in order. The leader rejects the review submission and adds a correction and a second review under the same parent task. The tester waits after the correction and receives an assignment only after the second review. Its <code>depends_on</code> now includes the IDs of both new nodes.</p>
+<p>The original implementation remains complete. The original review retains its submission ID and is marked for revision. The dependency history identifies the new inputs while preserving the reason for the earlier rejection.</p>
+<p>Completing a node and accepting the entire request are separate decisions. For nodes eligible for <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/agentteams-controller/internal/server/task_handoff.go#L43-L87">direct handoff</a>, the controller can assign ready successors after submission. Explicit approval gates still require a decision, and the leader accepts the final result. <a href="https://github.com/agentscope-ai/AgentTeams/blob/bdc4f640828d8ca3eb8db2cee53eebd875d827f5/manager/agent/team-leader-agent/skills/task-management/references/dag-tasks.md#L34-L70">Earlier instructions</a> prescribed per-node leader checks. That rule does not apply to every node in the tested revision.</p>
+<h3 id="how-agentscope-sop-records-verdicts">How AgentScope SOP records verdicts</h3>
+<p>The <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/README_zh.md#L75-L79">experimental Python SOP engine</a> defines ordered steps with executors and verifiers. In the <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/tests/app_sop_service_test.py#L312-L346">rejection test</a>, the next attempt receives the reviewer’s feedback. The step retains both verdicts after the correction passes. When <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/tests/sop_engine_test.py#L479-L502">verification pauses</a>, only verification resumes. The executor ran once and the verifier twice.</p>
+<p>For the development workflow, I would make implementation and verification one step and testing the next. The <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/sop/_engine.py#L109-L184">input to the test step</a> comes from the preceding submission. I would include the revision and artifact digest and check the verdict for that revision before testing. The workflow can <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/tests/sop_engine_test.py#L524-L564">resume from serialized state</a>. A stateful executor needs <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/sop/_state.py#L108-L128">separate persistence</a> for its session.</p>
+<h3 id="delegation-and-messaging">Delegation and messaging</h3>
+<p>With <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/pipeline/_team_pipeline.py#L113-L150">TeamPipeline</a>, a leader decides what to do next from members’ replies. The <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/pipeline/_team_pipeline.py#L303-L432">scheduler</a> can run different members concurrently and return results in call order. A review that depends on implementation must be delegated after implementation returns. The default <code>reset_members=True</code> clears member context when the leader finishes its reply. Results needed in later turns require separate storage.</p>
+<p><a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/app/_tool/_team_say.py#L280-L307">TeamSay</a> sends messages across sessions. It writes to the inbox, then checks whether a consumer is already registered before requesting a wake-up. A successful send confirms the producer completed delivery. The reviewer must still record a verdict.</p>
+<p><img src="/figures/agentteams-agentscope-handoff-960x658.svg" alt="Recovery projects the saved result into the plan. Retrying a whole send and retrying a wake leave different inbox counts." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/agentteams-agentscope-handoff-960x658.svg" loading="lazy" referrerpolicy="no-referrer"></p>
+<p>Figure 3. The top panel follows recovery after a failed parent update. The lower panel compares independent retries. Queue counts measure entries, not model executions.</p>
+<p>I interrupted each path after its first write. AgentTeams recovered the saved submission and assigned the next task. In AgentScope, a failure between the inbox write and the wake-up left a message that a resend duplicated. These tests cover task recovery and message delivery respectively. They do not rank the reliability of the two frameworks.</p>
+<h2 id="collaboration-across-harnesses">Collaboration across harnesses</h2>
+<p><strong>Codex and Claude Code can take different roles in implementation and review. The integration determines who owns submission and recovery.</strong> Changing models affects inference. Changing harnesses can also change tool invocation, session formats and recovery behavior.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Integration</th>
+<th>Task owner</th>
+<th>When to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Independent workers</td>
+<td>Each worker accepts and submits its own tasks</td>
+<td>Separate identities, permissions, notifications and recovery records</td>
+</tr>
+<tr>
+<td>Command-line tool</td>
+<td>The calling worker submits the result</td>
+<td>A single coding operation or a command result</td>
+</tr>
+<tr>
+<td>Remote agent</td>
+<td>The remote service executes and the application maps task IDs</td>
+<td>An existing service must support continuation or cancellation</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="the-agentteams-task-protocol">The AgentTeams task protocol</h3>
+<p>The <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/agentteams-controller/internal/backend/interface.go#L35-L80">runtime configuration</a> recognizes QwenPaw, CoPaw, OpenClaw, Hermes, OpenHuman, DeepSeek Harness, Codex, Claude Code, OpenCode and Qoder. Deployment also depends on <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/helm/agentteams/values.yaml#L335-L365">available images</a> and role support. The documentation marks <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/docs/development/opencode-harness.md#L1-L10">OpenCode</a> as a candidate and <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/docs/design/qoder-harness.md#L1-L11">Qoder</a> as experimental. Pi and CFuse are absent from the built-in list at this revision.</p>
+<p>Independent workers use a <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/docs/design/harness-integration-guide.md#L148-L175">task adapter</a> to accept work with <code>begin</code>, execute in the assigned workspace and register a result with <code>submit</code>. The next worker gets <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/docs/design/harness-integration-guide.md#L285-L300">task and submission IDs, a conclusion and file references</a>. Each harness keeps its native session. The reviewer reads the referenced files. With <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/manager/agent/worker-skills/coding-cli/SKILL.md#L1-L23">command-line delegation</a>, the original worker retains responsibility for acceptance and submission.</p>
+<p>Two adapter tests illustrate the division of work. <a href="https://github.com/agentteams-group/agentteams-harness-hermes/blob/ac50686c89c630f11f8f135d7e7c7e22501e3930/src/hermes_matrix/public_tasks.py#L153-L211">The Hermes adapter</a> binds the output directory to its terminal and restores the prior directory afterwards. Its <a href="https://github.com/agentteams-group/agentteams-harness-hermes/blob/ac50686c89c630f11f8f135d7e7c7e22501e3930/tests/test_public_tasks.py#L69-L112">context test</a> retains the path in the prompt and omits the full preview. <a href="https://github.com/agentteams-group/agentteams-harness-deepseek/blob/3db5fc6de3a841062856e123fecef27be3c658ee/scripts/matrix_bridge.py#L815-L847">The DeepSeek adapter</a> sends a pending notification for an already saved result. In the corresponding <a href="https://github.com/agentteams-group/agentteams-harness-deepseek/blob/3db5fc6de3a841062856e123fecef27be3c658ee/tests/test_task_recovery.py#L129-L189">recovery test</a>, the model runner received zero calls.</p>
+<h3 id="local-members-and-remote-calls-in-agentscope">Local members and remote calls in AgentScope</h3>
+<p>The Python SDK provides a local Agent, RealtimeAgent for live audio and A2AAgent for remote services. Their interfaces differ. TeamPipeline requires a local Agent at this revision. I passed both types through the same member validator. It accepted the local Agent and rejected A2AAgent.</p>
+<p>For an existing remote service, I would expose the <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/agent/_a2a_agent.py#L200-L216">A2A client</a> as a tool to a local member, persist <code>context_id</code> and <code>task_id</code>, and handle cancellation and artifact retrieval in the application. The <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/tests/a2a_agent_test.py#L706-L765">continuation test</a> covers a remote task awaiting input. Each CLI needs a separate protocol compatibility check.</p>
+<h2 id="cloud-sandboxes-and-file-isolation">Cloud sandboxes and file isolation</h2>
+<p>AgentTeams deploys a worker with its native tools. The AgentScope Workspace interface routes selected tools to an execution environment. Both can use containers. What differs is whether the container runs a whole worker or selected tool operations.</p>
+<p><img src="/figures/agentteams-agentscope-sandbox-960x660.svg" alt="The open source AgentTeams bootstrap skips the sandbox backend. AgentScope checks reuse by workspace ID before looking up or creating a remote sandbox." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/agentteams-agentscope-sandbox-960x660.svg" loading="lazy" referrerpolicy="no-referrer"></p>
+<p>Figure 4. The dashed box marks a backend implemented in the repository but absent from the tested open source registry. The lower panel shows how AgentScope selects, resumes or creates a sandbox.</p>
+<h3 id="backend-registration-in-agentteams">Backend registration in AgentTeams</h3>
+<p>The tested embedded deployment registers Docker. In a cluster, the default <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/agentteams-controller/internal/backend/kubernetes.go#L222-L408">Kubernetes backend</a> creates a Pod for each worker. The repository also contains <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/agentteams-controller/internal/backend/sandbox.go#L221-L248">sandbox provisioning code</a>, so I tested construction and startup registration separately.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Entry point</th>
+<th>Observed behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Construct SandboxBackend with a test plugin</td>
+<td>The plugin received a SandboxClaim with image and volume settings.</td>
+</tr>
+<tr>
+<td>Select the sandbox backend in cluster mode</td>
+<td>The open source factory warned that the option was unsupported and registered zero backends.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/agentteams-controller/internal/backend/sandbox_test.go#L410-L447">plugin test</a> establishes that the backend can construct a request. Given the <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/agentteams-controller/internal/app/app.go#L1034-L1063">startup code</a>, a deployment requiring a dedicated cloud sandbox per task still needs a verified provider integration and allocation and cleanup policies.</p>
+<h3 id="workspaces-and-sandbox-instances-in-agentscope">Workspaces and sandbox instances in AgentScope</h3>
+<p><a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/workspace/__init__.py">Workspace options</a> include local directories, Docker, Bubblewrap, Apple Container, Kubernetes, E2B, Daytona and OpenSandbox. With OpenSandbox, the application runs the model loop. Commands routed through the workspace use the <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/workspace/_opensandbox/_opensandbox_backend.py#L94-L154">remote command interface</a>. Registering a Python function alone leaves it in the application.</p>
+<p>The <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/app/workspace_manager/_opensandbox_workspace_manager.py#L53-L81">workspace manager</a> defaults to allocation per agent, subject to explicit bindings. <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/app/_tool/_agent_create.py#L436-L451">Creating a member</a> can give a new session the leader’s workspace. <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/app/_tool/_agent_invite.py#L346-L377">Inviting a member</a> involves an ownership check. In the tests, a same-owner invitation retained the invited agent’s workspace. A cross-owner invitation did not reuse its private workspace.</p>
+<p>A workspace ID alone cannot identify the remote instance. On a cache miss the framework <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/workspace/_opensandbox/_opensandbox_workspace.py#L320-L400">selects the newest matching instance</a> among running and paused sandboxes. In the provider simulation, it resumed a newer paused instance even though an older one was still running.</p>
+<p>For independent review I would persist the file version and digest at submission and verify them again at the start of review and testing. A shared workspace can give two members access to a common path without guaranteeing that they read the same bytes.</p>
+<h2 id="switching-harnesses-during-a-task">Switching harnesses during a task</h2>
+<p>Assigning different tasks to separate harnesses requires member identities, task permissions and a shared handoff protocol. Moving a running task between harnesses also requires determining whether the original process can still submit, which operations completed and which results still need delivery.</p>
+<p>The AgentTeams <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/docs/design/harness-recovery-boundaries.md#L10-L32">recovery protocol</a> retains the worker identity and task ID. The new harness reads shared configuration, completed steps, remaining work and artifacts. An execution generation identifies the current attempt. <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/agentteams-controller/internal/server/task_submit.go#L77-L118">Submission validation</a> also checks process and instance identity. Native session reuse depends on compatible runtime, checkpoint, digest and expiry.</p>
+<p>An external tool may finish writing a file or publishing a release before its response is lost. I would query the destination using the original operation ID. If the destination offers neither lookup nor idempotent submission, I would pause for manual verification. Restoring a session cannot determine the outcome of an external operation.</p>
+<h2 id="choosing-an-architecture">Choosing an architecture</h2>
+<p>I would first identify the system authorized to accept the result. The table maps the requirements of the development workflow to implementation choices.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>First choice to evaluate</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Independent work streams must converge on reviewed revisions</td>
+<td>AgentTeams task graph</td>
+<td>Prerequisites and revisions can be inspected separately.</td>
+</tr>
+<tr>
+<td>A fixed sequence with retries within a step</td>
+<td>AgentScope SOP</td>
+<td>The step retains verdicts and supports human review and resumption.</td>
+</tr>
+<tr>
+<td>The leader chooses the next member from prior results</td>
+<td>AgentScope TeamPipeline</td>
+<td>Delegation returns a tool result to the leader.</td>
+</tr>
+<tr>
+<td>CI owns releases and needs model calls and remote tools</td>
+<td>AgentScope SDK and workspaces</td>
+<td>The application can configure models, tools and execution environments separately.</td>
+</tr>
+<tr>
+<td>Member images, identities and room access need central management</td>
+<td>AgentTeams controller</td>
+<td>Workers are managed resources. Operations include the controller, Matrix and object storage.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="integration-with-existing-ci-and-cloud-sandboxes">Integration with existing CI and cloud sandboxes</h3>
+<p>Consider Codex implementing a change, Claude Code reviewing it and a cloud sandbox running regression tests. If CI already ties revisions to approvals and test results, I would leave merge decisions there. The application can call each coding tool and record the exit status, revision and test report.</p>
+<p>If development and review also need independently managed workers, AgentTeams could own the task graph. A worker could invoke AgentScope for tool execution and verify the returned artifact before submission. CI would accept only reviews and tests matching the current revision. This is a proposed integration. I have not tested the two harnesses together end to end.</p>
+<h2 id="methods-and-limits">Methods and limits</h2>
+<p>I used <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/README.md">AgentTeams 192d1b82</a> and <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/README.md">Python AgentScope d1ad690f</a>, which reports <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/_version.py">version</a> 2.0.14dev. These checks exercise specific code paths without a live cloud sandbox, model or Matrix cluster. They do not compare throughput, cost or model success rates.</p>
+<h3 id="failed-parent-update">Failed parent update</h3>
+<p>In the <a href="https://github.com/teavamc/engineering-notes/blob/748d259e9925738008bdf17f2d4fdfca2c37e6cf/_preview/agentteams-agentscope-harness/lab/projection_test.go">controller test</a> I used an in-memory object store and blocked only the conditional write recording the submission ID on the parent. Implementation had finished while review remained <code>planned</code>. The submission endpoint can <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/agentteams-controller/internal/server/task_handoff.go#L58-L87">return HTTP 200</a> with <code>mainProjection</code> and <code>dispatchStatus</code> both <code>pending</code>.</p>
+<p>Restoring writes alone left the reviewer waiting. The first <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/agentteams-controller/internal/server/task_notifications.go#L222-L244">recovery scan</a> recorded the original submission ID on the parent. After <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/agentteams-controller/internal/server/task_plan_dispatch.go#L131-L191">checking prerequisites</a>, the controller marked review <code>assigned</code>. A second scan preserved the transaction ID. That field can already be populated while a task waits, so its presence alone cannot establish assignment.</p>
+<h3 id="failed-wake-up-after-enqueue">Failed wake-up after enqueue</h3>
+<p>The <a href="https://github.com/teavamc/engineering-notes/blob/748d259e9925738008bdf17f2d4fdfca2c37e6cf/_preview/agentteams-agentscope-harness/lab/note_trace.py">messaging tests</a> used a real Redis process with disk persistence off and a separate database per case. No background process drained messages. The producer writes to the inbox and checks consumer registration <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/app/_bus_ops.py#L1770-L1811">under one lock</a>. If no consumer is registered, it releases the lock and calls <code>enqueue_run_trigger</code>. I raised an exception at that call.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Test condition</th>
+<th>Inbox A</th>
+<th>Inbox B</th>
+<th>Total wake entries</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Send to an idle session</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Send with a registered consumer</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Wake fails on an idle session</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Repeat the entire send</td>
+<td>2</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Retry only the wake request</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Second wake fails during broadcast</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Repeat the broadcast</td>
+<td>2</td>
+<td>2</td>
+<td>3</td>
+</tr>
+</tbody>
+</table></div>
+<p>A normal send and a failed wake can both leave one inbox entry and zero wake entries. Diagnosis also requires consumer registration and session state. Retrying only the wake is a control in this experiment. Concurrent consumption and changing leases complicate that choice in production.</p>
+<p>I also verified the <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/app/_bus_ops.py#L1814-L1865">consumer exit check</a>. It drains and reinserts messages, preserving the payload but changing the Redis Stream entry ID. For operations such as publishing a release, deduplication needs a business request ID that stays stable across retries.</p>
+<h3 id="workspace-reuse-and-lease-renewal">Workspace reuse and lease renewal</h3>
+<p>I kept the user and agent fixed, doubled remote construction and retained the <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/app/workspace_manager/_opensandbox_workspace_manager.py#L247-L330">workspace cache logic</a>. Two sessions bound to one workspace could reuse a local object. A failed reuse check forced reconstruction even when both IDs were unchanged. This observation says nothing about remote file retention.</p>
+<p>The <a href="https://github.com/teavamc/engineering-notes/blob/748d259e9925738008bdf17f2d4fdfca2c37e6cf/_preview/agentteams-agentscope-harness/lab/workspace_trace.py">provider tests</a> used simulated SDK responses. An empty lookup caused creation. A 404 during renewal after attachment aborted initialization. For a 503, the <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/workspace/_opensandbox/_opensandbox_workspace.py#L244-L291">renewal logic</a> retained the handle and scheduled an earlier retry.</p>
+<h3 id="reproduction-materials">Reproduction materials</h3>
+<p>The <a href="https://github.com/teavamc/engineering-notes/actions/runs/50818237007">run log</a> covers three rounds of controller recovery, Redis and OpenSandbox checks, plus 8 adapter tests and 38 SOP tests. The <a href="https://github.com/teavamc/engineering-notes/blob/bbe9af5fd6276e256a8d9340c273b156b9f013a9/.github/workflows/trace-stage-boundaries.yml">workflow</a> lists revisions and commands. <a href="https://github.com/teavamc/engineering-notes/blob/54810177ffeef6d7720d2565a4b6d33104170fdd/.github/workflows/research-harness.yml">Baseline tests</a> cover member types, direct handoff and backend registration. Transitive dependencies are not fully pinned.</p>
+</article>
+<p id="status" class="visually-hidden" role="status"></p>
+</section>
+</main>
+</body>
+</html>
