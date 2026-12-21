@@ -1,0 +1,88 @@
+name: Check home navigation
+on:
+  push:
+    branches: [ui/home-link-395e1f3]
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Refresh the shared navigation
+        run: |
+          pip install -q beautifulsoup4==4.13.5 playwright
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          count = 0
+          for p in Path('.').rglob('index.html'):
+              s=p.read_text()
+              if 'class="top-nav"' not in s: continue
+              cn=p.parts[0]=='zh' or (p.parts[0]=='rattle' and p.parts[1]!='en')
+              current=str(p) in ('index.html','zh/index.html')
+              nav=re.search(r'<nav [^>]*class="top-nav"[^>]*>',s)
+              if current:
+                  s=s.replace(' aria-current="page"','',1)
+              a='<a href="/">Home</a>'
+              if current:a='<a href="/" aria-current="page">Home</a>'
+              if cn:a='<a href="/zh/">主页</a>' if not current else '<a aria-current="page" href="/zh/">主页</a>'
+              s=s.replace(nav[0],nav[0]+'\n'+a,1)
+              p.write_text(s)
+              count+=1
+          print('Updated',count,'headers')
+          PY
+          git add index.html notes contributions rattle zh
+          python _build/zh_render.py
+          git diff --exit-code --stat
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -qm "Refresh the shared bilingual header on existing pages"
+          git push origin HEAD:refs/heads/ui/home-link-395e1f3
+      - name: Verify both languages and narrow screens
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk
+          python -m playwright install chromium
+          python _build/check_zh.py
+          python - <<'PY'
+          import re,base64
+          from pathlib import Path
+          from bs4 import BeautifulSoup
+          from _build.check_projects import ThreadingHTTPServer,Quiet,Thread,sync_playwright
+          count=0
+          for p in Path('.').rglob('index.html'):
+              s=p.read_text()
+              if 'class="top-nav"' not in s:continue
+              nav=BeautifulSoup(re.search(r'<nav [^>]*class="top-nav".*?</nav>',s,re.S)[0],'html.parser')
+              home=nav.a
+              assert len(nav.select('a[aria-current="page"]'))==1,p
+              assert home.has_attr('aria-current')==(str(p) in ['index.html','zh/index.html']),p
+              assert home.get('href')==('/zh/' if home.text=='主页' else '/'),p
+              count+=1
+          print('Checked',count,'navigation bars')
+          with ThreadingHTTPServer(('127.0.0.1',0),Quiet) as server,sync_playwright() as pw:
+              Thread(target=server.serve_forever,daemon=True).start()
+              b=pw.chromium.launch()
+              origin='http://127.0.0.1:'+str(server.server_port)
+              for width in [320,375,545,800,801,913,1440]:
+                  page=b.new_page(viewport={'width':width,'height':680},color_scheme='dark')
+                  page.route('**/*',lambda r:r.continue_() if r.request.url.startswith(origin+'/') else r.abort())
+                  for path,home in [('/zh/','/zh/'),('/?lang=en','/'),('/contributions/','/'),('/rattle/en/','/'),('/rattle/','/zh/'),('/zh/notes/','/zh/')]:
+                      page.goto(origin+path)
+                      page.evaluate('document.fonts.ready')
+                      link=page.locator('.top-nav a').first
+                      assert link.get_attribute('href')==home,(path,width)
+                      assert page.locator('.top-nav').evaluate('n=>n.getBoundingClientRect().right<=innerWidth && [...n.children].every(a=>a.offsetTop===n.firstElementChild.offsetTop)'),(path,width)
+                      assert page.locator('.top').evaluate('n=>n.scrollWidth<=innerWidth'),(path,width)
+                      if width in [1440,320] and path=='/zh/':
+                          print('SHOT nav'+str(width),base64.b64encode(page.locator('.top').screenshot(type='jpeg',quality=89)).decode())
+                  print('Verified header at',width,flush=True)
+                  page.close()
+              b.close()
+              server.shutdown()
+          PY
