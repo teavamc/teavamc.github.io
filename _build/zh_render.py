@@ -77,7 +77,15 @@ def translate(soup,a):
         else:
             tag.clear()
             apply(tag,atoms,v)
-    article.h1.string=TITLES[a['url']]
+    title=TITLES[a['url']]
+    codes=list(article.h1.select('code'))
+    article.h1.clear()
+    for code in codes:
+        prefix,match,title=title.partition(code.text)
+        assert match,(a['url'],code.text)
+        article.h1.append(prefix)
+        article.h1.append(code)
+    article.h1.append(title)
     for t in article.select('.reading-info'):interface(t)
     assert before==[t.text for t in article.select('pre,code')],a['url']
     assert links==[t['href'] for t in article.select('a[href]')],a['url']

@@ -12,6 +12,26 @@ jobs:
       - name: Compile bilingual snapshots
         run: |
           pip install -q beautifulsoup4==4.13.5 playwright
+          python - <<'PY'
+          import json,pathlib,re
+          bad=0
+          allrows=0
+          for f in sorted(pathlib.Path('_build/zh/articles').glob('*.json')):
+              rows=json.loads(f.read_text())
+              for i,(k,v) in enumerate(rows.items()):
+                  allrows+=1
+                  flags=[]
+                  if not re.search('[一-鿿]',v) and re.search('[a-z]{2,}',k): flags.append('nozh')
+                  if re.search(r'[a-z]{3,} [a-z]{3,} [a-z]{3,}',v):flags.append('eng')
+                  if re.search(r'身份证|旧金山|申请人|翻译为|译文|翻译成|方括号|以下是|[0-9]在v中|正如.*所提到|你可以使用|您可以',v):flags.append('odd')
+                  nums=lambda s:sorted(re.findall(r'\d+(?:[.,]\d+)*',re.sub(r'\[K\d+\]','',s)))
+                  if nums(k)!=nums(v):flags.append('num')
+                  if len(v)>len(k)*1.05+15 or len(v)<len(k)*0.19:flags.append('len')
+                  if flags:
+                      print('FLAG',f.stem,i,flags,v[:140])
+                      bad+=1
+          print('Total rows',allrows,'Flagged',bad)
+          PY
           python _build/zh_render.py --accept-metadata
           git add index.html notes contributions rattle zh sitemap.xml _build/zh
           python _build/zh_render.py
