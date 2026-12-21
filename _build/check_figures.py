@@ -28,6 +28,7 @@ def check(browser, base):
         url = base + '/' + path.parent.relative_to(root).as_posix() + '/'
         response = page.goto(url)
         assert response.ok, url
+        page.evaluate("document.querySelectorAll('article img').forEach(img => img.loading='eager')")
         images = page.locator('article img')
         assert images.count() == path.read_text().count('<img '), url
         for img in images.all():
@@ -36,7 +37,10 @@ def check(browser, base):
             if sample is None:
                 sample = (url, img.get_attribute('src'), original)
             img.scroll_into_view_if_needed()
-            img.evaluate('el => el.decode()')
+            try:
+                img.evaluate('el => el.decode()')
+            except Exception as exc:
+                raise AssertionError((url, img.get_attribute('src'), original)) from exc
             assert img.evaluate("""el => el.naturalWidth > 0 &&
                 el.src.startsWith(location.origin + '/figures/') &&
                 el.closest('a')?.href === el.src"""), url
