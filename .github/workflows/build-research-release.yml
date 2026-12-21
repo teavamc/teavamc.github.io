@@ -1,0 +1,93 @@
+name: Build bilingual research release
+on:
+  push:
+    branches: [publish/harness-site-10790a8]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: site
+          ref: a3e283ce722cf789137a9e6a914b80824dd531cc
+      - uses: actions/checkout@v4
+        with:
+          path: archive
+          repository: teavamc/engineering-notes
+          ref: e28d3a9f6bf83ffc1e03e152e8dead96e09a5647
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: translation
+          repository: teavamc/engineering-notes
+          ref: 10790a8ab6c5dc887e2dc82c94f84caee232630f
+          sparse-checkout: _preview/agentteams-agentscope-harness
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare final sources
+        run: |
+          git clone -q https://github.com/teavamc/engineering-notes.wiki.git wiki
+          git -C wiki rev-parse HEAD
+          python -m pip install -q playwright pillow beautifulsoup4==4.13.5 -r archive/requirements-content.txt
+          python archive/check_content.py --wiki wiki
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from shutil import copyfile
+          site = Path('site')
+          draft = Path('translation/_preview/agentteams-agentscope-harness/')
+          data = json.loads((draft/'metadata.json').read_text())
+          key = data['id']
+          url = f'/notes/{key}/'
+          body = Path(f'archive/docs/{key}.md').read_text().replace('](figures/', '](https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/')
+          assert Path(f'wiki/{key}.md').read_text()==body
+          zh = site / '_build' / 'zh'
+          for file, field in [('titles.json','title'), ('summaries.json','summary')]:
+              target = zh / file
+              mapping = json.loads(target.read_text())
+              mapping[url] = data[field]
+              target.write_text(json.dumps(mapping, ensure_ascii=False, indent=2)+'\n')
+          fname = f'notes--{key}.json'
+          copyfile(draft / 'site/_build/zh/articles' / fname, zh / 'articles' / fname)
+          PY
+          python -m playwright install chromium >/dev/null
+      - name: Build and verify both languages
+        working-directory: site
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: |
+          TEAVAMC_PREPARE_ZH=1 python _build/render.py ../wiki ../archive
+          python _build/zh_render.py --pending
+          python _build/zh_render.py --accept-metadata
+          python _build/zh_render.py --pending
+          python _build/render.py ../wiki ../archive
+          python _build/check_zh.py
+          python _build/check_galaxy.py
+          python _build/check_shelves.py
+          python -m unittest discover -s _build -p 'test_preview_data.py'
+          python - <<'PY'
+          from bs4 import BeautifulSoup
+          from pathlib import Path
+          for lang in ['','zh/']:
+              url='/'+lang+'notes/agentteams-agentscope-harness/'
+              doc=BeautifulSoup(Path(url[1:]+'index.html').read_text(),'html.parser')
+              print('Article',url,doc.article.h1.text)
+              assert len(doc.article.select('img'))==4
+              assert len(doc.article.select('table'))==5
+              for file in [lang+'search.json',lang+'feed.xml',lang+'index.html','sitemap.xml',lang+'notes/index.html']:
+                  assert url in Path(file).read_text(), file
+          PY
+      - name: Stage only the verified output on a separate branch
+        working-directory: site
+        run: |
+          git add -A
+          git diff --cached --stat | tail -40
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm 'Publish AgentTeams and AgentScope in practice in Chinese and English'
+          git push origin HEAD:refs/heads/release/harness-build-10790a8
+          git rev-parse HEAD
