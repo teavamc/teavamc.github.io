@@ -1,0 +1,74 @@
+/* Research Notes, in the same header and palette as the projects index. */
+.layout.with-sky{display:block;min-height:0}
+.with-sky :is(.aside,#article,#context,#outline),.sky[hidden],.sky [hidden],.sky-back[hidden]{display:none}
+.with-sky .pane{width:min(100%,92rem);padding:clamp(1.6rem,3vw,3.25rem) clamp(1rem,3.6vw,3.6rem) 1.5rem}
+.sky{font-family:"Space Grotesk","DM Sans",system-ui,sans-serif;color:var(--ink)}
+.sky a,.sky-back{color:inherit;text-decoration:none}
+.sky a:focus-visible,.sky-back:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.sky-head,.sky-nav,.sky-step{display:flex;align-items:center;gap:1.4rem}
+.sky-head{flex-wrap:wrap;row-gap:.5rem;padding-bottom:1.2rem;border-bottom:1px solid var(--rule)}
+.sky h1{font-size:clamp(1.55rem,2.5vw,2.35rem);letter-spacing:-.04em;margin:0;line-height:1.25}
+.sky:lang(zh) h1{letter-spacing:normal}
+.sky-stats,.sky-back{color:var(--secondary);font-size:.86rem;white-space:pre-wrap}
+.sky-nav{margin-left:auto;font-weight:550;color:var(--secondary);font-size:.91rem}
+.sky-nav a{padding:.5rem 0;border-bottom:2px solid transparent}
+.sky-nav a[aria-current]{color:var(--gold);border-color:currentColor}
+.sky a:hover,.sky-back:hover{color:var(--gold)}
+.sky-spread{display:grid;grid-template-columns:minmax(0,1fr) clamp(18rem,27vw,24rem);gap:clamp(1rem,2.4vw,2.8rem);align-items:center}
+.sky-field{position:relative;isolation:isolate;height:clamp(35rem,71svh,47rem)}
+.sky-dust,.sky-groups{position:absolute;width:100%;height:100%;inset:0}
+.sky-dust{pointer-events:none;mask-image:radial-gradient(ellipse 67% 66%,black 53%,transparent 100%);mix-blend-mode:screen}
+:root[data-theme=light] .sky-dust{mix-blend-mode:multiply;filter:invert(1) sepia(.3)}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]) .sky-dust{mix-blend-mode:multiply;filter:invert(1) sepia(.3)}}
+.sky-hint{position:absolute;inset:auto 0 .5rem;text-align:center;font-size:.79rem;color:var(--secondary);pointer-events:none}
+.constellation{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);text-align:center}
+.constellation:is(:hover,:focus-within){z-index:2}
+.sky-belt{position:relative;margin:auto;width:120px;height:40px}
+.sky-belt svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--ink);stroke-opacity:.5;stroke-width:1}
+.sky-star{position:absolute;display:grid;place-items:center;width:28px;height:28px;transform:translate(-50%,-50%)}
+.sky-star::before{content:"";position:absolute;width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 4px currentColor,0 0 12px currentColor}
+.sky-star:nth-of-type(2)::before{width:8px;height:8px}
+.sky-star::after{content:"";width:19px;height:19px;background:currentColor;clip-path:polygon(50% 0,56% 42%,100% 50%,56% 58%,50% 100%,44% 58%,0 50%,44% 42%)}
+.sky-star:not(:nth-of-type(2))::after{width:12px;height:12px}
+.sky-star:is(:hover,:focus-visible,.lit)::before{outline:1px solid var(--gold);outline-offset:6px}
+.sky-star:is(:hover,:focus-visible){z-index:3}
+.sky-tip{position:absolute;bottom:calc(100% + .22rem);left:50%;transform:translateX(calc(-50% + var(--dx,0px)));width:max-content;max-width:min(18rem,90vw);background:var(--paper);color:var(--ink);line-height:1.5;padding:.5rem .75rem;font-size:.85rem;border:1px solid var(--rule);pointer-events:none;visibility:hidden;box-shadow:0 4px 15px #0002}
+@media(hover:hover){.sky-star:hover .sky-tip{visibility:visible}}
+.sky-star:focus-visible .sky-tip{visibility:visible}
+.sky-name{display:inline-block;padding:.38rem .25rem;font-size:clamp(.92rem,1.2vw,1.13rem);line-height:1.4;font-weight:600;white-space:nowrap;text-shadow:0 0 5px var(--paper),0 0 10px var(--paper),0 0 14px var(--paper)}
+.sky sup{margin-left:.36rem;font:500 .7rem/1 ui-monospace,monospace;color:var(--gold)}
+.constellation:is(.chosen,:hover,:focus-within){color:var(--gold)}
+.constellation:is(.chosen,:hover,:focus-within) svg{stroke:currentColor;stroke-opacity:1;stroke-width:1.4}
+.chosen .sky-name{box-shadow:inset 0 -1px}
+.sky-panel{padding-left:clamp(1.3rem,2.5vw,2.5rem);border-left:1px solid var(--rule);scroll-margin:5rem 0 1rem}
+.sky-step{gap:.45rem;color:var(--secondary);font:500 .79rem/1.4 ui-monospace,monospace}
+.sky-step span{margin-right:auto}
+.sky-step a{display:grid;place-items:center;font:400 1.45rem/1 "Space Grotesk",sans-serif;width:2rem;height:2.25rem}
+.sky h2{font-size:clamp(1.3rem,1.84vw,1.75rem);margin:.65rem 0 1rem;font-weight:600;letter-spacing:-.025em}
+.sky h2 sup{font-size:.85rem}
+.sky-entries{list-style:none;margin:0;padding:0}
+.sky-entries li{border-top:1px solid var(--rule)}
+.sky-entries a{display:flex;gap:.85rem;align-items:baseline;font-size:1rem;line-height:1.58;padding:1.05rem 0;overflow-wrap:anywhere}
+.sky-no{color:var(--gold);font:500 .75rem/1.4 ui-monospace,monospace}
+.sky-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.8rem 6%;padding-top:1.6rem}
+.sky-back{display:inline-block;margin-bottom:1rem}
+@media(max-width:60rem){
+  .sky-spread{display:block}
+  .sky-field{height:clamp(29rem,68vw,37rem)}
+  .sky-panel{padding:1rem 0;border-left:none;border-top:1px solid var(--rule)}
+  .sky-panel h2{margin-top:0}
+  .sky-hint{bottom:1rem}
+  .sky-list{display:block}
+  .sky-list section{margin-bottom:2rem}
+}
+@media(max-width:38rem){
+  .sky-head{gap:.4rem .75rem;padding-bottom:.9rem}
+  .sky-stats{order:3;flex-basis:100%;font-size:.8rem}
+  .sky-nav{gap:.95rem;font-size:.84rem}
+  .sky-field{height:30rem}
+  .constellation{left:var(--mx);top:var(--my)}
+  .sky-name{font-size:clamp(.75rem,3.45vw,.95rem)}
+  .sky sup{margin-left:.18rem}
+  .sky-entries a{font-size:.96rem;padding:.8rem 0}
+  .sky-hint{font-size:.73rem;bottom:.65rem}
+}

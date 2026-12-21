@@ -1,0 +1,61 @@
+name: Check research galaxy
+on:
+  push:
+    branches: [ui/research-galaxy-7202c16]
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Render note indexes
+        run: |
+          pip install -q beautifulsoup4==4.13.5 playwright
+          python _build/zh_render.py
+          git add zh/notes/index.html notes/index.html
+          git diff --exit-code --stat
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -qm 'Build the two Research Notes indexes'
+            git push origin HEAD:refs/heads/ui/research-galaxy-7202c16
+          fi
+      - run: python -m playwright install chromium
+      - name: Inspect the public profile preview as an embedded image
+        continue-on-error: true
+        run: |
+          curl -fLsS --retry 2 https://raw.githubusercontent.com/teavamc/teavamc/b5a722a18320ff4e7549b0443bf9fc345ad0eba1/preview/focus-sphere/profile.svg -o sphere.svg
+          echo '<style>body{margin:0}</style><img src="sphere.svg">' >sphere.html
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          import base64, pathlib
+          def shot(p,k):
+              img=p.screenshot(type='jpeg',quality=91,clip={'x':606,'y':5,'width':288,'height':218})
+              print('SHOT',k,base64.b64encode(img).decode(),flush=True)
+          with sync_playwright() as pw:
+              b=pw.chromium.launch()
+              p=b.new_page(viewport={'width':900,'height':790},device_scale_factor=1.6)
+              p.goto(pathlib.Path('sphere.html').resolve().as_uri())
+              p.evaluate('document.images[0].decode()')
+              shot(p,'orb0')
+              p.wait_for_timeout(2750)
+              shot(p,'orb3')
+              p.wait_for_timeout(2850)
+              shot(p,'orb6')
+              p.emulate_media(reduced_motion='reduce')
+              p.reload()
+              p.evaluate('document.images[0].decode()')
+              shot(p,'still')
+              b.close()
+          PY
+      - name: Browser tests
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -qq -y fonts-noto-cjk
+          python _build/check_galaxy.py
+          python _build/check_zh.py
