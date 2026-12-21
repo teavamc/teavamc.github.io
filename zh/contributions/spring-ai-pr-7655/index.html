@@ -10,14 +10,14 @@
 <link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
-<script defer="" src="/analytics/readers.js?v=3"></script>
+<script defer="" src="/analytics/readers.js?v=4"></script>
 <title>迁移到 OpenAI Java SDK 5 时如何区分不同提供方的字段 · Teavamc</title>
 <link href="https://teavamc.github.io/zh/contributions/spring-ai-pr-7655/" rel="canonical"/>
 <link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
-<meta content="我需要一个重新生成的工具调用，以携带提供者的思维签名，同时避免重复Spring AI已经代表的标准字段。" name="description"/>
+<meta content="我需要一个重新生成的工具调用，以携带提供者的思维签名，同时避免重复 Spring AI 已经代表的标准字段。" name="description"/>
 <meta content="Teavamc" name="author"/>
 <meta content="迁移到 OpenAI Java SDK 5 时如何区分不同提供方的字段 · Teavamc" property="og:title"/>
-<meta content="我需要一个重新生成的工具调用，以携带提供者的思维签名，同时避免重复Spring AI已经代表的标准字段。" property="og:description"/>
+<meta content="我需要一个重新生成的工具调用，以携带提供者的思维签名，同时避免重复 Spring AI 已经代表的标准字段。" property="og:description"/>
 <meta content="article" property="og:type"/>
 <meta content="Teavamc · 工程笔记" property="og:site_name"/>
 <meta content="https://teavamc.github.io/zh/contributions/spring-ai-pr-7655/" property="og:url"/>
@@ -28,21 +28,21 @@
 <meta content="迁移到 OpenAI Java SDK 5 时如何区分不同提供方的字段 · Teavamc" property="og:image:alt"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="迁移到 OpenAI Java SDK 5 时如何区分不同提供方的字段 · Teavamc" name="twitter:title"/>
-<meta content="我需要一个重新生成的工具调用，以携带提供者的思维签名，同时避免重复Spring AI已经代表的标准字段。" name="twitter:description"/>
+<meta content="我需要一个重新生成的工具调用，以携带提供者的思维签名，同时避免重复 Spring AI 已经代表的标准字段。" name="twitter:description"/>
 <meta content="https://teavamc.github.io/social/spring-ai-pr-7655.png" name="twitter:image"/>
 <meta content="迁移到 OpenAI Java SDK 5 时如何区分不同提供方的字段 · Teavamc" name="twitter:image:alt"/>
 <meta content="2026-12-18T03:39:23Z" property="article:published_time"/>
 <meta content="2026-12-18T03:39:23Z" property="article:modified_time"/>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/contributions/spring-ai-pr-7655/", "name": "迁移到 OpenAI Java SDK 5 时如何区分不同提供方的字段", "description": "我需要一个重新生成的工具调用，以携带提供者的思维签名，同时避免重复Spring AI已经代表的标准字段。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/spring-ai-pr-7655.png", "inLanguage": "zh-CN", "headline": "迁移到 OpenAI Java SDK 5 时如何区分不同提供方的字段", "mainEntityOfPage": "https://teavamc.github.io/zh/contributions/spring-ai-pr-7655/", "datePublished": "2026-12-18T03:39:23Z", "dateModified": "2026-12-18T03:39:23Z", "articleSection": "Spring AI #7655"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/contributions/spring-ai-pr-7655/", "name": "迁移到 OpenAI Java SDK 5 时如何区分不同提供方的字段", "description": "我需要一个重新生成的工具调用，以携带提供者的思维签名，同时避免重复 Spring AI 已经代表的标准字段。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/spring-ai-pr-7655.png", "inLanguage": "zh-CN", "headline": "迁移到 OpenAI Java SDK 5 时如何区分不同提供方的字段", "mainEntityOfPage": "https://teavamc.github.io/zh/contributions/spring-ai-pr-7655/", "datePublished": "2026-12-18T03:39:23Z", "dateModified": "2026-12-18T03:39:23Z", "articleSection": "Spring AI #7655"}</script>
 <link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
 <script defer="" src="/wiki/markdown-it.min.js"></script>
-<script defer="" src="/wiki/reader.js?v=11"></script>
-<script defer="" src="/wiki/search.js?v=4"></script>
-<script defer="" src="/wiki/outline.js?v=3"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
 <link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
 <link href="/fonts/type.css?v=2" rel="stylesheet"/>
 <link href="/wiki/header.css?v=1" rel="stylesheet"/>
-<script src="/wiki/theme.js?v=1"></script>
+<script src="/wiki/theme.js?v=2"></script>
 <!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/contributions/spring-ai-pr-7655/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/contributions/spring-ai-pr-7655/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/contributions/spring-ai-pr-7655/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
 <body data-wiki-index-label="All contributions" data-wiki-root="Home" data-wiki-title="Open Source Contributions">
 <a class="skip" href="#content">跳到正文</a>
@@ -88,21 +88,21 @@
 <p class="eyebrow" id="context">开源贡献 / Spring AI / PR 7655</p>
 <article aria-busy="false" data-id="spring-ai-PR-7655" id="article"><p><a data-page="Home" href="/zh/contributions/">全部报告</a> · <a data-page="spring-ai" href="/zh/contributions/spring-ai/">Spring AI</a></p>
 <h1 id="keeping-provider-fields-distinct-during-the-openai-java-sdk-5-migration">迁移到 OpenAI Java SDK 5 时如何区分不同提供方的字段</h1><div class="reading-info"><a href="https://github.com/spring-projects/spring-ai/pull/7655">PR #7655</a> · <time datetime="2026-12-18">2026年12月18日</time><span>1 分钟</span><span hidden="" id="article-views"></span></div>
-<p>我需要一个重新生成的工具调用，以携带提供者的思维签名，同时避免重复Spring AI已经代表的标准字段。</p>
+<p>我需要一个重新生成的工具调用，以携带提供者的思维签名，同时避免重复 Spring AI 已经代表的标准字段。</p>
 <h2 id="before-the-fix">修复前</h2>
 <p><img alt="Same 482 test IDs across the SDK migration. Before the change, 4.101.0 · 482 passed." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/spring-ai-7655-before-760x184.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/spring-ai-7655-before-760x184.svg"/></p>
-<p><em>图1。在SDK迁移过程中，有相同的482个测试ID——4.101.0版本，其中482个通过了测试。</em></p>
+<p><em>图 1　在 SDK 迁移过程中，有相同的 482 个测试 ID——4.101.0 版本，其中 482 个通过了测试。</em></p>
 <h2 id="how-i-reproduced-it">复现过程</h2>
-<p>我检查了阻塞和流式配置中额外的键以及嵌套的额外内容。我比较了两个SDK版本中的各个JUnit ID和结果。</p>
+<p>我检查了阻塞和流式配置中额外的键以及嵌套的额外内容。我比较了两个 SDK 版本中的各个 JUnit ID 和结果。</p>
 <h2 id="root-cause">根因</h2>
-<p>SDK 5的accessor_allProperties()方法包含了声明过的字段以及扩展字段。直接替换_additionalProperties()方法也会复制标准字段。现在，必需的getter方法返回的是Optional类型。</p>
+<p>SDK 5 的 accessor_allProperties()方法包含了声明过的字段以及扩展字段。直接替换_additionalProperties()方法也会复制标准字段。现在，必需的 getter 方法返回的是 Optional 类型。</p>
 <h2 id="after-the-fix">修复后</h2>
-<p>在收集扩展信息时，我排除了已声明的SDK字段，并在早期API需要某个值时使用了OrThrow。可选字段仍保留其原有的处理方式。</p>
+<p>在收集扩展信息时，我排除了已声明的 SDK 字段，并在早期 API 需要某个值时使用了 OrThrow。可选字段仍保留其原有的处理方式。</p>
 <p><img alt="Same 482 test IDs across the SDK migration. After the change, 5.7.0 · 482 passed." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/spring-ai-7655-after-760x184.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/spring-ai-7655-after-760x184.svg"/></p>
-<p><em>图2。相同的482个测试ID在SDK迁移过程中保持不变——5.7.0版本，其中482个测试ID通过了测试。</em></p>
+<p><em>图 2　相同的 482 个测试 ID 在 SDK 迁移过程中保持不变——5.7.0 版本，其中 482 个测试 ID 通过了测试。</em></p>
 <h2 id="verification-and-limits">验证与局限</h2>
-<p>4.101.0和5.7.0版本都通过了相同的482个测试ID，没有遗漏。我更新了新API的测试环境。直接SDK的用户可能需要重新编译。新的SDK需要Kotlin 2.3.0或更高版本。没有进行任何与OpenAI或Azure的实时调用。</p>
-<p><a href="https://github.com/spring-projects/spring-ai/pull/7655/files">审查补丁</a> · <a href="https://github.com/spring-projects/spring-ai/pull/7655/commits/d0d96c843ffb1a046a5996c0a5d80ddc16f3651b">PR修订版d0d96c8</a></p>
+<p>4.101.0 和 5.7.0 版本都通过了相同的 482 个测试 ID，没有遗漏。我更新了新 API 的测试环境。直接 SDK 的用户可能需要重新编译。新的 SDK 需要 Kotlin 2.3.0 或更高版本。没有进行任何与 OpenAI 或 Azure 的实时调用。</p>
+<p><a href="https://github.com/spring-projects/spring-ai/pull/7655/files">查看补丁</a> · <a href="https://github.com/spring-projects/spring-ai/pull/7655/commits/d0d96c843ffb1a046a5996c0a5d80ddc16f3651b">提交 d0d96c8</a></p>
 </article>
 <p class="visually-hidden" id="status" role="status"></p>
 </section>

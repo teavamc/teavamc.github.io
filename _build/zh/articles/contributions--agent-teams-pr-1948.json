@@ -1,11 +1,11 @@
 {
-  "[K0]Included in the v1.3.0 hotfix[K1] via [K2]. The [K3]maintainer confirmed inclusion[K4] and closed my original PR.": "[K0] 包含在 v1.3.0 的紧急修复补丁中。[K1] 通过 [K2] 进行了集成。[K3] 维护者确认已包含该内容。[K4] 并且已经关闭了我最初的拉取请求。",
+  "[K0]Included in the v1.3.0 hotfix[K1] via [K2]. The [K3]maintainer confirmed inclusion[K4] and closed my original PR.": "[K0]已纳入 v1.3.0 热修复版本[K1]，对应提交为 [K2]。[K3]维护者确认已收录[K4]，随后关闭了我原先的 PR。",
   "I saw an assigned task in the main plan while the worker still had a prepared child. Automatic dispatch skipped the child and the worker could not acknowledge it.": "我在主计划中看到了一个分配的任务，而工作进程仍然有一个准备好的孩子。自动调度跳过了孩子，工作进程无法识别这一情况。",
   "After a failed child write, ten retries reported success. Neither worker acknowledgement succeeded, even once storage recovered.": "在一次失败的子写入操作之后，进行了十次重试，最终成功。甚至在一次存储恢复的情况下，也没有工作进程得到确认。",
-  "[K0]Figure 1. Retry after the child assignment write fails.[K1]": "[K0]图1. 在子任务写入失败后进行重试。[K1]",
-  "I started a two-step plan, allowed the notification and failed the child assignment write. After restoring simulated storage I retried [K0] five times in fresh workspaces, repeated with [K1] and checked [K2] through MCP.": "我启动了一个两步计划，允许了通知，并未能完成儿童任务的写作。在恢复模拟存储后，我在新的工作空间中重试了[K0]五次，重复使用了[K1]，并通过MCP检查了[K2]。",
+  "[K0]Figure 1. Retry after the child assignment write fails.[K1]": "[K0]图 1　在子任务写入失败后进行重试。[K1]",
+  "I started a two-step plan, allowed the notification and failed the child assignment write. After restoring simulated storage I retried [K0] five times in fresh workspaces, repeated with [K1] and checked [K2] through MCP.": "我启动了一个两步计划，允许了通知，并未能完成儿童任务的写作。在恢复模拟存储后，我在新的工作空间中重试了[K0]五次，重复使用了[K1]，并通过 MCP 检查了[K2]。",
   "The parent advertised the assignment before the child had saved the state required for acknowledgement. A retry saw the advanced plan and skipped the missing transition.": "在子程序保存了确认所需的状态之前，父程序就已经发布了公告。通过重试操作，实现了高级计划，并跳过了缺失的过渡步骤。",
   "For planned nodes with the same assignee I committed the child first. Both acknowledgements then succeeded after recovery. Continued failure produced zero false successes in ten retries. Project ordering was unchanged.": "对于具有相同负责人的计划节点，我优先处理了子任务。在恢复后，两个确认都成功了。连续失败在十次尝试后仍未产生任何虚假成功。项目的顺序保持不变。",
-  "All six healthy, parent-failure and lost-response controls still worked. All 361 MCP tests passed. The transient failure caused two sends with one transaction ID. Deduplication depends on the transport, and already stranded nodes still need repair.": "所有六个健康的、父节点故障的、以及丢失响应的控制节点都仍然正常工作。所有361个MCP测试都通过了。瞬态故障导致两次发送操作，其中一次使用了相同的事务ID。去重处理依赖于传输过程，而已经陷入困境的节点仍需修复。",
-  "[K0]Review the patch[K1] · [K2]PR revision d652edc[K3] · [K4]Replay evidence[K5]": "[K0]审核补丁[K1] · [K2]PR修订版d652edc[K3] · [K4]重放证据[K5]"
+  "All six healthy, parent-failure and lost-response controls still worked. All 361 MCP tests passed. The transient failure caused two sends with one transaction ID. Deduplication depends on the transport, and already stranded nodes still need repair.": "所有六个健康的、父节点故障的、以及丢失响应的控制节点都仍然正常工作。所有 361 个 MCP 测试都通过了。瞬态故障导致两次发送操作，其中一次使用了相同的事务 ID。去重处理依赖于传输过程，而已经陷入困境的节点仍需修复。",
+  "[K0]Review the patch[K1] · [K2]PR revision d652edc[K3] · [K4]Replay evidence[K5]": "[K0]查看补丁[K1] · [K2]提交 d652edc[K3] · [K4]回放记录[K5]"
 }

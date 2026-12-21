@@ -10,7 +10,7 @@
 <link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
-<script defer="" src="/analytics/readers.js?v=3"></script>
+<script defer="" src="/analytics/readers.js?v=4"></script>
 <title>关闭设置面板时，已填好的开场白被取消了 · Teavamc</title>
 <link href="https://teavamc.github.io/zh/contributions/multica-pr-13040/" rel="canonical"/>
 <link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
@@ -36,13 +36,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/contributions/multica-pr-13040/", "name": "关闭设置面板时，已填好的开场白被取消了", "description": "我填写了所有起始字段，并迅速关闭了检查器。重新打开可能会显示不出任何有价值的信息。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/multica-pr-13040.png", "inLanguage": "zh-CN", "headline": "关闭设置面板时，已填好的开场白被取消了", "mainEntityOfPage": "https://teavamc.github.io/zh/contributions/multica-pr-13040/", "datePublished": "2026-12-18T03:39:23Z", "dateModified": "2026-12-18T03:39:23Z", "articleSection": "Multica #13040"}</script>
 <link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
 <script defer="" src="/wiki/markdown-it.min.js"></script>
-<script defer="" src="/wiki/reader.js?v=11"></script>
-<script defer="" src="/wiki/search.js?v=4"></script>
-<script defer="" src="/wiki/outline.js?v=3"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
 <link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
 <link href="/fonts/type.css?v=2" rel="stylesheet"/>
 <link href="/wiki/header.css?v=1" rel="stylesheet"/>
-<script src="/wiki/theme.js?v=1"></script>
+<script src="/wiki/theme.js?v=2"></script>
 <!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/contributions/multica-pr-13040/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/contributions/multica-pr-13040/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/contributions/multica-pr-13040/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
 <body data-wiki-index-label="All contributions" data-wiki-root="Home" data-wiki-title="Open Source Contributions">
 <a class="skip" href="#content">跳到正文</a>
@@ -91,18 +91,18 @@
 <p>我填写了所有起始字段，并迅速关闭了检查器。重新打开可能会显示不出任何有价值的信息。</p>
 <h2 id="before-the-fix">修复前</h2>
 <p><img alt="9 exits before the 650 ms timer. Before the change, 9 missed updates." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/multica-13040-before-760x184.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/multica-13040-before-760x184.svg"/></p>
-<p><em>图1. 在650毫秒计时器结束前有9次退出——9次更新被错过。</em></p>
+<p><em>图 1　在 650 ms 计时器结束前有 9 次退出——9 次更新被错过。</em></p>
 <h2 id="how-i-reproduced-it">复现过程</h2>
-<p>我分别用假计时器在0、300、649、651和1,000毫秒时测试了退出情况，每种情况测试了三次。然后在浏览器重新加载后查看了完整的建议。</p>
+<p>我分别用假计时器在 0、300、649、651 和 1,000 ms 时测试了退出情况，每种情况测试了三次。然后在浏览器重新加载后查看了完整的建议。</p>
 <h2 id="root-cause">根因</h2>
-<p>在发出请求之前，Unmount取消了即将进行的650毫秒自动保存操作。</p>
+<p>在发出请求之前，Unmount 取消了即将进行的 650 ms 自动保存操作。</p>
 <h2 id="after-the-fix">修复后</h2>
 <p>我在清理过程中清除了现有的回调，因此验证、相等性检查以及请求序列化仍然有效。未完成的建议仍然被排除在外。</p>
 <p><img alt="9 exits before the 650 ms timer. After the change, 0 missed updates." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/multica-13040-after-760x184.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/multica-13040-after-760x184.svg"/></p>
-<p><em>图2. 在650毫秒计时器结束前有9次退出——0次更新失败。</em></p>
+<p><em>图 2　在 650 ms 计时器结束前有 9 次退出——0 次更新失败。</em></p>
 <h2 id="verification-and-limits">验证与局限</h2>
-<p>在650毫秒以下的时间段内，原始系统完全错过了所有九个出口。该补丁在十五次测试中每次都发布了一次更新。我还在PostgreSQL中验证了完整的建议方案。</p>
-<p><a href="https://github.com/multica-ai/multica/pull/13040/files">审查补丁</a> · <a href="https://github.com/multica-ai/multica/pull/13040/commits/36123cbfff4396daf0d6c8d4c4e393dcb9603ff6">PR修订版36123cb</a></p>
+<p>在 650 ms 以下的时间段内，原始系统完全错过了所有九个出口。该补丁在十五次测试中每次都发布了一次更新。我还在 PostgreSQL 中验证了完整的建议方案。</p>
+<p><a href="https://github.com/multica-ai/multica/pull/13040/files">查看补丁</a> · <a href="https://github.com/multica-ai/multica/pull/13040/commits/36123cbfff4396daf0d6c8d4c4e393dcb9603ff6">提交 36123cb</a></p>
 </article>
 <p class="visually-hidden" id="status" role="status"></p>
 </section>

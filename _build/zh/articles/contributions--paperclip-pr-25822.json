@@ -1,12 +1,12 @@
 {
-  "I watched the sorter append a child to the ready queue and immediately search for that same child. Four thousand independent pairs cost 8,002,000 comparisons.": "我观察到分拣机将一个孩子添加到准备队列中，并立即搜索同一个孩子。四千个独立的配对需要8,002,000次比较。",
-  "[K0]Figure 1. 512 independent root and child pairs — 136,956 ID reads.[K1]": "[K0]图1. 512对独立的根节点和子节点——136,956条ID读取。[K1]",
-  "I created all roots first and then their children in the same order. Each child depended only on its own root. I counted root ID reads on a smaller 512-pair case.": "我首先创建了所有根节点，然后按照相同的顺序创建了它们的子节点。每个子节点仅依赖于其自身的根节点。在较小的512对情况下，我统计了根节点的ID读取次数。",
+  "I watched the sorter append a child to the ready queue and immediately search for that same child. Four thousand independent pairs cost 8,002,000 comparisons.": "我观察到分拣机将一个孩子添加到准备队列中，并立即搜索同一个孩子。四千个独立的配对需要 8,002,000 次比较。",
+  "[K0]Figure 1. 512 independent root and child pairs — 136,956 ID reads.[K1]": "[K0]图 1　512 对独立的根节点和子节点——136,956 条 ID 读取。[K1]",
+  "I created all roots first and then their children in the same order. Each child depended only on its own root. I counted root ID reads on a smaller 512-pair case.": "我首先创建了所有根节点，然后按照相同的顺序创建了它们的子节点。每个子节点仅依赖于其自身的根节点。在较小的 512 对情况下，我统计了根节点的 ID 读取次数。",
   "The sole successor landed at the end of the queue. Repeated searches visited the remaining roots even though the sorter already had the successor.": "唯一的继承者降落在队列的末尾。尽管分拣机已经拥有了继承者，但重复搜索仍然访问了剩余的根节点。",
-  "I returned the sole successor directly when its last blocker cleared. Branches still use the sorted queue. Creation-time ties, ID ties and the cycle fallback keep their existing rules.": "当最后一个阻塞节点清除后，我直接返回了唯一的后续节点。分支仍然使用排序队列。创建时间冲突、ID冲突以及循环 fallback 仍然遵循现有的规则。",
-  "[K0]Figure 2. 512 independent root and child pairs — 5,628 ID reads.[K1]": "[K0]图2. 512对独立的根节点和子节点——5,628个ID读取。[K1]",
+  "I returned the sole successor directly when its last blocker cleared. Branches still use the sorted queue. Creation-time ties, ID ties and the cycle fallback keep their existing rules.": "当最后一个阻塞节点清除后，我直接返回了唯一的后续节点。分支仍然使用排序队列。创建时间冲突、ID 冲突以及循环 fallback 仍然遵循现有的规则。",
+  "[K0]Figure 2. 512 independent root and child pairs — 5,628 ID reads.[K1]": "[K0]图 2　512 对独立的根节点和子节点——5,628 个 ID 读取。[K1]",
   "Review follow-up": "跟进审查",
-  "I traced a separate server CI failure to the sidebar badge assertion at line 118. My UI measurements do not establish why that assertion failed.": "我将服务器集成故障归因于第118行中的侧边栏徽章断言。我的用户界面测量未能确定该断言失败的原因。",
-  "The 512-pair counter includes graph setup and sorting. It fell from 136,956 to 5,628. The three focused UI suites went from 28 to 29 passing tests. The separate server CI check is outside this measurement.": "这个包含512对数据的计数器包括图表设置和排序功能。其数量从136,956降到了5,628。三个重点关注的用户界面套件的数量从28增加到29，并通过了测试。单独的服务器集成测试则不在本次统计范围内。",
-  "[K0]Review the patch[K1] · [K2]PR revision 2aeb455[K3]": "[K0]审查补丁[K1] · [K2]PR修订版2aeb455[K3]"
+  "I traced a separate server CI failure to the sidebar badge assertion at line 118. My UI measurements do not establish why that assertion failed.": "我将服务器集成故障归因于第 118 行中的侧边栏徽章断言。我的用户界面测量未能确定该断言失败的原因。",
+  "The 512-pair counter includes graph setup and sorting. It fell from 136,956 to 5,628. The three focused UI suites went from 28 to 29 passing tests. The separate server CI check is outside this measurement.": "这个包含 512 对数据的计数器包括图表设置和排序功能。其数量从 136,956 降到了 5,628。三个重点关注的用户界面套件的数量从 28 增加到 29，并通过了测试。单独的服务器集成测试则不在本次统计范围内。",
+  "[K0]Review the patch[K1] · [K2]PR revision 2aeb455[K3]": "[K0]查看补丁[K1] · [K2]提交 2aeb455[K3]"
 }

@@ -10,7 +10,7 @@
 <link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
-<script defer="" src="/analytics/readers.js?v=3"></script>
+<script defer="" src="/analytics/readers.js?v=4"></script>
 <title>发送一条回复，下一条草稿也被清空了 · Teavamc</title>
 <link href="https://teavamc.github.io/zh/contributions/multica-pr-13034/" rel="canonical"/>
 <link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
@@ -36,13 +36,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/contributions/multica-pr-13034/", "name": "发送一条回复，下一条草稿也被清空了", "description": "我在文档回复处理的同时开始输入后续内容。当第一个请求处理完毕后，我的新文本就消失了。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/multica-pr-13034.png", "inLanguage": "zh-CN", "headline": "发送一条回复，下一条草稿也被清空了", "mainEntityOfPage": "https://teavamc.github.io/zh/contributions/multica-pr-13034/", "datePublished": "2026-12-18T03:39:23Z", "dateModified": "2026-12-18T03:39:23Z", "articleSection": "Multica #13034"}</script>
 <link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
 <script defer="" src="/wiki/markdown-it.min.js"></script>
-<script defer="" src="/wiki/reader.js?v=11"></script>
-<script defer="" src="/wiki/search.js?v=4"></script>
-<script defer="" src="/wiki/outline.js?v=3"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
 <link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
 <link href="/fonts/type.css?v=2" rel="stylesheet"/>
 <link href="/wiki/header.css?v=1" rel="stylesheet"/>
-<script src="/wiki/theme.js?v=1"></script>
+<script src="/wiki/theme.js?v=2"></script>
 <!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/contributions/multica-pr-13034/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/contributions/multica-pr-13034/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/contributions/multica-pr-13034/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
 <body data-wiki-index-label="All contributions" data-wiki-root="Home" data-wiki-title="Open Source Contributions">
 <a class="skip" href="#content">跳到正文</a>
@@ -88,22 +88,22 @@
 <p class="eyebrow" id="context">开源贡献 / Multica / PR 13034</p>
 <article aria-busy="false" data-id="multica-PR-13034" id="article"><p><a data-page="Home" href="/zh/contributions/">全部报告</a> · <a data-page="multica" href="/zh/contributions/multica/">Multica</a></p>
 <h1 id="sending-one-reply-erased-the-next-draft">发送一条回复，下一条草稿也被清空了</h1><div class="reading-info"><a href="https://github.com/multica-ai/multica/pull/13034">PR #13034</a> · <time datetime="2026-12-18">2026年12月18日</time><span>1 分钟</span><span hidden="" id="article-views"></span></div>
-<p><strong>合并于2026-12-18</strong> · <a href="https://github.com/multica-ai/multica/commit/75e81d0dbf6c0a120e6b33621f44ec241d73b3f5">Multica合并提交75e81d0</a></p>
+<p><strong>合并于 2026-12-18</strong> · <a href="https://github.com/multica-ai/multica/commit/75e81d0dbf6c0a120e6b33621f44ec241d73b3f5">Multica 合并提交 75e81d0</a></p>
 <p>我在文档回复处理的同时开始输入后续内容。当第一个请求处理完毕后，我的新文本就消失了。</p>
 <h2 id="before-the-fix">修复前</h2>
 <p><img alt="3 successful sends with a newer draft. Before the change, 3 drafts lost." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/multica-13034-before-760x184.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/multica-13034-before-760x184.svg"/></p>
-<p><em>图1. 使用较新版本草稿进行了3次成功发送——3次尝试失败。</em></p>
+<p><em>图 1　使用较新版本草稿进行了 3 次成功发送——3 次尝试失败。</em></p>
 <h2 id="how-i-reproduced-it">复现过程</h2>
-<p>我进行了第一次POST操作，输入了第二次回复，然后将请求发送到了真实服务器。我再次尝试检查，这次使用的是相同的 composer，但请求失败了。</p>
+<p>我进行了第一次 POST 操作，输入了第二次回复，然后将请求发送到了真实服务器。我再次尝试检查，这次使用的是相同的 composer，但请求失败了。</p>
 <h2 id="root-cause">根因</h2>
 <p>在提交过程中，编辑器仍然可以编辑。其成功处理程序在响应到达时清除了所有存在的文本。</p>
 <h2 id="after-the-fix">修复后</h2>
-<p>我捕获了提交的Markdown，并且只有在其实时值仍然与那个快照匹配时，才清除了编辑器。</p>
+<p>我捕获了提交的 Markdown，并且只有在其实时值仍然与那个快照匹配时，才清除了编辑器。</p>
 <p><img alt="3 successful sends with a newer draft. After the change, 0 drafts lost." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/multica-13034-after-760x184.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/multica-13034-after-760x184.svg"/></p>
-<p><em>图表2. 3使用更新版本的草稿成功发送——0草稿丢失了。</em></p>
+<p><em>图表 2. 3 使用更新版本的草稿成功发送——0 草稿丢失了。</em></p>
 <h2 id="verification-and-limits">验证与局限</h2>
 <p>在三个受影响的基线试验中，后续版本都消失了。该补丁通过了所有九项检查，包括无需编辑即可成功发送的情况，以及包含新文本时的失败情况。</p>
-<p><a href="https://github.com/multica-ai/multica/pull/13034/files">审核补丁</a> · <a href="https://github.com/multica-ai/multica/pull/13034/commits/07231fe6651fa3781afffb22a38ead5eb902d31a">PR修订版07231fe</a></p>
+<p><a href="https://github.com/multica-ai/multica/pull/13034/files">查看补丁</a> · <a href="https://github.com/multica-ai/multica/pull/13034/commits/07231fe6651fa3781afffb22a38ead5eb902d31a">提交 07231fe</a></p>
 </article>
 <p class="visually-hidden" id="status" role="status"></p>
 </section>

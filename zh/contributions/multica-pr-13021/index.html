@@ -10,7 +10,7 @@
 <link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
-<script defer="" src="/analytics/readers.js?v=3"></script>
+<script defer="" src="/analytics/readers.js?v=4"></script>
 <title>恢复项目时，自动执行功能也被悄悄重启 · Teavamc</title>
 <link href="https://teavamc.github.io/zh/contributions/multica-pr-13021/" rel="canonical"/>
 <link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
@@ -36,13 +36,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/contributions/multica-pr-13021/", "name": "恢复项目时，自动执行功能也被悄悄重启", "description": "我在恢复项目的自动运行模式时对其进行了归档。这两个操作都成功了，之后恢复项目时无需重新启动项目，就可以创建一个议题。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/multica-pr-13021.png", "inLanguage": "zh-CN", "headline": "恢复项目时，自动执行功能也被悄悄重启", "mainEntityOfPage": "https://teavamc.github.io/zh/contributions/multica-pr-13021/", "datePublished": "2026-12-18T03:39:23Z", "dateModified": "2026-12-18T03:39:23Z", "articleSection": "Multica #13021"}</script>
 <link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
 <script defer="" src="/wiki/markdown-it.min.js"></script>
-<script defer="" src="/wiki/reader.js?v=11"></script>
-<script defer="" src="/wiki/search.js?v=4"></script>
-<script defer="" src="/wiki/outline.js?v=3"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
 <link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
 <link href="/fonts/type.css?v=2" rel="stylesheet"/>
 <link href="/wiki/header.css?v=1" rel="stylesheet"/>
-<script src="/wiki/theme.js?v=1"></script>
+<script src="/wiki/theme.js?v=2"></script>
 <!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/contributions/multica-pr-13021/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/contributions/multica-pr-13021/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/contributions/multica-pr-13021/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
 <body data-wiki-index-label="All contributions" data-wiki-root="Home" data-wiki-title="Open Source Contributions">
 <a class="skip" href="#content">跳到正文</a>
@@ -91,18 +91,18 @@
 <p>我在恢复项目的自动运行模式时对其进行了归档。这两个操作都成功了，之后恢复项目时无需重新启动项目，就可以创建一个议题。</p>
 <h2 id="before-the-fix">修复前</h2>
 <p><img alt="Resume competing with an archive that wins. Before the change, HTTP 200." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/multica-13021-before-760x184.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/multica-13021-before-760x184.svg"/></p>
-<p><em>图1. 与获胜的存档竞争——HTTP 200。</em></p>
+<p><em>图 1　与获胜的存档竞争——HTTP 200。</em></p>
 <h2 id="how-i-reproduced-it">复现过程</h2>
 <p>我在 PostgreSQL 17 上打开了归档更新，开始保存，并检查了阻塞进程 ID，然后才提交归档。</p>
 <h2 id="root-cause">根因</h2>
 <p>归档扫描程序暂停了自动化操作，而恢复操作则仍在进行中。这两种操作都没有注意到对方的改变。</p>
 <h2 id="after-the-fix">修复后</h2>
-<p>我在锁定自动模式之前，对目标项目获取了一个工作区范围的共享锁。现在，如果存档成功，将会产生一个409的故障。如果保存成功，存档可以暂停已保存的自动化操作。</p>
+<p>我先在工作区范围内对目标项目加共享锁，再锁定 Autopilot。归档先完成时，保存会返回 409。保存先完成时，归档仍可暂停刚保存的自动化任务。</p>
 <p><img alt="Resume competing with an archive that wins. After the change, HTTP 409." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/multica-13021-after-760x184.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/multica-13021-after-760x184.svg"/></p>
-<p><em>图2. 与获胜的存档竞争——HTTP 409。</em></p>
+<p><em>图 2　与获胜的存档竞争——HTTP 409。</em></p>
 <h2 id="verification-and-limits">验证与局限</h2>
-<p>在三个基准试验中，分别重新整理和重新定位那些返回了200秒的过早结果，以及返回了201的结果。每个操作进行了五次修补，最终得到了409个结果，并且没有激活任何自动化流程。</p>
-<p><a href="https://github.com/multica-ai/multica/pull/13021/files">审查补丁</a> · <a href="https://github.com/multica-ai/multica/pull/13021/commits/7a17007b493b567981d5303703a00aecf498399f">PR修订版7a17007</a></p>
+<p>在三个基准试验中，分别重新整理和重新定位那些返回了 200 秒的过早结果，以及返回了 201 的结果。每个操作进行了五次修补，最终得到了 409 个结果，并且没有激活任何自动化流程。</p>
+<p><a href="https://github.com/multica-ai/multica/pull/13021/files">查看补丁</a> · <a href="https://github.com/multica-ai/multica/pull/13021/commits/7a17007b493b567981d5303703a00aecf498399f">提交 7a17007</a></p>
 </article>
 <p class="visually-hidden" id="status" role="status"></p>
 </section>

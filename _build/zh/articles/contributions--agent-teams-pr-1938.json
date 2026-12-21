@@ -1,10 +1,10 @@
 {
   "I could get two successful progress responses for one assignment and still lose the second writer’s note from project events.": "我可以为一个任务获得两个成功的进展反馈，但仍然会失去第二个作者的项目事件笔记。",
-  "[K0]Figure 1. 20 reports with B committing between A’s reads — 20 missing notes.[K1]": "[K0]图1. 有20份报告显示B在A的读取之间进行了提交——20份报告缺少注释。[K1]",
-  "I used two MCP workspaces against the controller with in-memory storage. B committed after A pulled the task but before A read its ETag. I repeated that ordering with empty and full histories.": "我使用了两个MCP工作区来与控制器进行交互，并采用内存存储方式。在A获取任务之后，但在A读取其ETag之前，B完成了提交操作。我重复了这一顺序，同时使用了空历史和满历史的情况。",
-  "A could attach a fresh ETag to stale history. A conflict retry could also reuse a sequence number already assigned to B.": "A可以为过期的历史数据附加一个新的ETag。冲突重试还可以重新使用已经分配给B的序列号。",
-  "I appended the note to the exact version used for If-Match, rechecked ownership and status on conflicts and verified the stored entry and sequence. I bounded writes at three attempts.": "我将注释附加到与If-Match相同的版本上，重新检查了所有权和冲突情况，并验证了存储的条目和序列。我尝试了三次写入操作。",
-  "[K0]Figure 2. 20 reports with B committing between A’s reads — 0 missing notes.[K1]": "[K0]图表2. 20在A的读取过程中，B负责完成B的读取操作——0缺少注释信息。[K1]",
-  "B disappeared in all twenty trials of this ordering and none with the fix. A forced 409 gave the same result. At the 50-entry cap B kept sequence 51 and A received 52. The earlier serial control lost no notes.": "在所有的二十次排序实验中，B都在所有情况下都消失了，而使用修复方法后则没有这种情况发生。真是无奈啊。409得到了相同的结果。在……时候50- 条目上限B保持序列不变51并且A接收到了52earlier的serial control并没有丢失任何数据。",
-  "[K0]Review the patch[K1] · [K2]PR revision cc039af[K3]": "[K0]审查补丁[K1] · [K2]PR修订版cc039af[K3]"
+  "[K0]Figure 1. 20 reports with B committing between A’s reads — 20 missing notes.[K1]": "[K0]图 1　有 20 份报告显示 B 在 A 的读取之间进行了提交——20 份报告缺少注释。[K1]",
+  "I used two MCP workspaces against the controller with in-memory storage. B committed after A pulled the task but before A read its ETag. I repeated that ordering with empty and full histories.": "我使用了两个 MCP 工作区来与控制器进行交互，并采用内存存储方式。在 A 获取任务之后，但在 A 读取其 ETag 之前，B 完成了提交操作。我重复了这一顺序，同时使用了空历史和满历史的情况。",
+  "A could attach a fresh ETag to stale history. A conflict retry could also reuse a sequence number already assigned to B.": "A 可以为过期的历史数据附加一个新的 ETag。冲突重试还可以重新使用已经分配给 B 的序列号。",
+  "I appended the note to the exact version used for If-Match, rechecked ownership and status on conflicts and verified the stored entry and sequence. I bounded writes at three attempts.": "我将注释附加到与 If-Match 相同的版本上，重新检查了所有权和冲突情况，并验证了存储的条目和序列。我尝试了三次写入操作。",
+  "[K0]Figure 2. 20 reports with B committing between A’s reads — 0 missing notes.[K1]": "[K0]图表 2. 20 在 A 的读取过程中，B 负责完成 B 的读取操作——0 缺少注释信息。[K1]",
+  "B disappeared in all twenty trials of this ordering and none with the fix. A forced 409 gave the same result. At the 50-entry cap B kept sequence 51 and A received 52. The earlier serial control lost no notes.": "按这个顺序执行二十次，B 每次都消失。修复后一次也没有丢。强制返回 409 时结果相同。在容量上限为 50 条的情况下，B 保留序号 51，A 获得 52。之前的串行对照没有丢失任何备注。",
+  "[K0]Review the patch[K1] · [K2]PR revision cc039af[K3]": "[K0]查看补丁[K1] · [K2]提交 cc039af[K3]"
 }

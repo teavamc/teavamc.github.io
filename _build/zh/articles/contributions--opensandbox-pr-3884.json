@@ -1,10 +1,10 @@
 {
-  "I received HTTP 202 and a SyntaxError before the first endpoint lookup. Retrying at that point could request a second resume.": "在首次查找端点之前，我收到了HTTP 202响应和SyntaxError错误。此时重试可能会再次请求恢复。",
-  "[K0]Figure 1. 20 empty chunked HTTP 202 responses — 0 resumes returned.[K1]": "[K0]图1. 20个空的chunked HTTP 202响应——返回了0个续篇。[K1]",
-  "I served the same empty acknowledgement from Node 24 with either chunked transfer or an explicit zero length. Each group combined ten omitted lifetimes and ten 60-second lifetimes.": "节点24以同样空洞的确认信息回应，无论是分块传输还是明确指定零长度。每个组包含了十次省略的寿命和十次持续60秒的寿命。",
-  "The fetch client skipped JSON decoding for Content-Length zero but tried to parse an empty chunked body.": "获取客户端在Content-Length为零的情况下跳过了JSON解码，但尝试解析一个空的分块体。",
+  "I received HTTP 202 and a SyntaxError before the first endpoint lookup. Retrying at that point could request a second resume.": "在首次查找端点之前，我收到了 HTTP 202 响应和 SyntaxError 错误。此时重试可能会再次请求恢复。",
+  "[K0]Figure 1. 20 empty chunked HTTP 202 responses — 0 resumes returned.[K1]": "[K0]图 1　20 个空的 chunked HTTP 202 响应——返回了 0 个续篇。[K1]",
+  "I served the same empty acknowledgement from Node 24 with either chunked transfer or an explicit zero length. Each group combined ten omitted lifetimes and ten 60-second lifetimes.": "节点 24 以同样空洞的确认信息回应，无论是分块传输还是明确指定零长度。每个组包含了十次省略的寿命和十次持续 60 秒的寿命。",
+  "The fetch client skipped JSON decoding for Content-Length zero but tried to parse an empty chunked body.": "获取客户端在 Content-Length 为零的情况下跳过了 JSON 解码，但尝试解析一个空的分块体。",
   "I read the acknowledgement as text and kept the structured error path for unsuccessful responses.": "我将确认信息作为文本阅读，并保留了对于失败响应的结构化错误路径。",
-  "[K0]Figure 2. 20 empty chunked HTTP 202 responses — 20 resumes returned.[K1]": "[K0]图2. 20个空的chunked HTTP 202响应——返回了20份简历。[K1]",
-  "All twenty fixed-length controls passed on both revisions. Chunked 400s retained the API exception and code. Each invocation sent one POST. The loopback test measured client behavior only.": "所有二十个固定长度的控制台都传递了两个版本。以400秒为间隔的传输方式保留了API异常和代码。每次调用都发送一个POST请求。回环测试仅测量客户端的行为。",
-  "[K0]Review the patch[K1] · [K2]PR revision a8436ce[K3]": "[K0]审查补丁[K1] · [K2]PR修订版a8436ce[K3]"
+  "[K0]Figure 2. 20 empty chunked HTTP 202 responses — 20 resumes returned.[K1]": "[K0]图 2　20 个空的 chunked HTTP 202 响应——返回了 20 份简历。[K1]",
+  "All twenty fixed-length controls passed on both revisions. Chunked 400s retained the API exception and code. Each invocation sent one POST. The loopback test measured client behavior only.": "所有二十个固定长度的控制台都传递了两个版本。以 400 秒为间隔的传输方式保留了 API 异常和代码。每次调用都发送一个 POST 请求。回环测试仅测量客户端的行为。",
+  "[K0]Review the patch[K1] · [K2]PR revision a8436ce[K3]": "[K0]查看补丁[K1] · [K2]提交 a8436ce[K3]"
 }

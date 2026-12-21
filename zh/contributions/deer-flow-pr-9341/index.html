@@ -10,7 +10,7 @@
 <link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
-<script defer="" src="/analytics/readers.js?v=3"></script>
+<script defer="" src="/analytics/readers.js?v=4"></script>
 <title>一条旧回复让目标循环停不下来 · Teavamc</title>
 <link href="https://teavamc.github.io/zh/contributions/deer-flow-pr-9341/" rel="canonical"/>
 <link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
@@ -36,13 +36,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/contributions/deer-flow-pr-9341/", "name": "一条旧回复让目标循环停不下来", "description": "我在自动目标跟踪过程中观察到一个直接返回状态工具运行了八次。当前回合没有产生需要评估的辅助文本。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/deer-flow-pr-9341.png", "inLanguage": "zh-CN", "headline": "一条旧回复让目标循环停不下来", "mainEntityOfPage": "https://teavamc.github.io/zh/contributions/deer-flow-pr-9341/", "datePublished": "2026-12-15T21:36:01+08:00", "dateModified": "2026-12-17T15:16:43+08:00", "articleSection": "DeerFlow #9345"}</script>
 <link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
 <script defer="" src="/wiki/markdown-it.min.js"></script>
-<script defer="" src="/wiki/reader.js?v=11"></script>
-<script defer="" src="/wiki/search.js?v=4"></script>
-<script defer="" src="/wiki/outline.js?v=3"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
 <link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
 <link href="/fonts/type.css?v=2" rel="stylesheet"/>
 <link href="/wiki/header.css?v=1" rel="stylesheet"/>
-<script src="/wiki/theme.js?v=1"></script>
+<script src="/wiki/theme.js?v=2"></script>
 <!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/contributions/deer-flow-pr-9341/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/contributions/deer-flow-pr-9341/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/contributions/deer-flow-pr-9341/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
 <body data-wiki-index-label="All contributions" data-wiki-root="Home" data-wiki-title="Open Source Contributions">
 <a class="skip" href="#content">跳到正文</a>
@@ -88,23 +88,23 @@
 <p class="eyebrow" id="context">开源贡献 / DeerFlow / PR 9345</p>
 <article aria-busy="false" data-id="deer-flow-PR-9341" id="article"><p><a data-page="Home" href="/zh/contributions/">全部报告</a> · <a data-page="deer-flow" href="/zh/contributions/deer-flow/">DeerFlow</a></p>
 <h1 id="an-old-assistant-reply-kept-a-goal-loop-running">一条旧回复让目标循环停不下来</h1><div class="reading-info"><a href="https://github.com/bytedance/deer-flow/pull/9345">PR #9345</a> · <time datetime="2026-12-15">2026年12月15日</time><span>2 分钟</span><span hidden="" id="article-views"></span></div>
-<p><strong>于2026-12-15合并 </strong> · <a href="https://github.com/bytedance/deer-flow/commit/50023f34fa8472450cd80ed470105a359b9234f2">DeerFlow主程序位于 <code>50023f3</code></a></p>
+<p><strong>于 2026-12-15 合并 </strong> · <a href="https://github.com/bytedance/deer-flow/commit/50023f34fa8472450cd80ed470105a359b9234f2">DeerFlow 主程序位于 <code>50023f3</code></a></p>
 <p>我在自动目标跟踪过程中观察到一个直接返回状态工具运行了八次。当前回合没有产生需要评估的辅助文本。</p>
 <h2 id="before-the-fix">修复前</h2>
 <p>评估者仅应对当前回合的辅助回复进行处理。</p>
 <p><img alt="Auto, changing results → 8 calls. Manual follow-up → 1 call." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/deer-flow-9341-before.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/deer-flow-9341-before.svg"/></p>
-<p><em>图1. 随着工具结果的不断变化，自动跟进操作进行了八次执行。手动跟进操作则使用相同的工具进行了一次执行。</em></p>
+<p><em>图 1　随着工具结果的不断变化，自动跟进操作进行了八次执行。手动跟进操作则使用相同的工具进行了一次执行。</em></p>
 <h2 id="how-i-reproduced-it">复现过程</h2>
-<p>我以<a href="https://github.com/bytedance/deer-flow/tree/ab300b69d060f261a080ff5b38beb37123703395">父修订版本<code>ab300b69</code></a>作为基线。我使用了本地LangChain图、内存中的检查指针、脚本模型以及固定的未满足判决。我将每个续项通过<code>return_direct=True</code>工具反馈到图中。我统计了每次运行中的第一个工具调用，并比较了变化后的结果与相同结果以及手动跟进的结果。</p>
+<p>我以<a href="https://github.com/bytedance/deer-flow/tree/ab300b69d060f261a080ff5b38beb37123703395">父修订版本<code>ab300b69</code></a>作为基线。我使用了本地 LangChain 图、内存中的检查指针、脚本模型以及固定的未满足判决。我将每个续项通过<code>return_direct=True</code>工具反馈到图中。我统计了每次运行中的第一个工具调用，并比较了变化后的结果与相同结果以及手动跟进的结果。</p>
 <h2 id="root-cause">根因</h2>
 <p>工作进程在整个历史记录中搜索可见的文本。跳过隐藏的连续信息和工具交换后，发现了一个之前的助手回复。尽管当前回合以工具结束，但那个回复可能会引发另一次评估。</p>
 <h2 id="after-the-fix">修复后</h2>
 <p><img alt="Auto, changing results → 1 call. Manual follow-up → 1 call." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/deer-flow-9341-after.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/deer-flow-9341-after.svg"/></p>
-<p><em>图2。我在某个隐藏的继续操作或新的用户消息处停止了搜索，即使该消息仅包含一张图片。工作进程在无需进行进一步继续操作的情况下记录下了<code>no_durable_end_of_turn</code>。结果数量从八次减少到了一次，相同的结果也从三次减少到了一次。手动执行的结果仍然保持在一次。</em></p>
+<p><em>图 2　我在某个隐藏的继续操作或新的用户消息处停止了搜索，即使该消息仅包含一张图片。工作进程在无需进行进一步继续操作的情况下记录下了<code>no_durable_end_of_turn</code>。结果数量从八次减少到了一次，相同的结果也从三次减少到了一次。手动执行的结果仍然保持在一次。</em></p>
 <h2 id="verification-and-limits">验证与局限</h2>
-<p>我在<a href="https://github.com/bytedance/deer-flow/commit/3cd1d632c849bf426b97f6139055dbca01062239">版本的原始补丁上，于<code>3cd1d632</code></a>时间，对其进行了工作进程方面的检查。我重新提交了相同的代码到<a href="https://github.com/bytedance/deer-flow/commit/462874c2e64b64b2a924c496a703543f7555354d"><code>462874c2</code></a>，以修正GitHub的归属信息。我确认了两个提交的文件树是相同的。两者都增加了工作进程案例，在基线情况下调用了评估器，并在更改后跳过了该评估器。Lint和195个重点测试都通过了。离线后端在<code>test_unmarked_location_raises_instead_of_scanning_nothing</code>的<code>test_detector_repo_root.py</code>版本中失败了。仅这一次运行并不能确定原因。所使用的图表没有使用实时模型或HTTP网关。</p>
+<p>我在<a href="https://github.com/bytedance/deer-flow/commit/3cd1d632c849bf426b97f6139055dbca01062239">版本的原始补丁上，于<code>3cd1d632</code></a>时间，对其进行了工作进程方面的检查。我重新提交了相同的代码到<a href="https://github.com/bytedance/deer-flow/commit/462874c2e64b64b2a924c496a703543f7555354d"><code>462874c2</code></a>，以修正 GitHub 的归属信息。我确认了两个提交的文件树是相同的。两者都增加了工作进程案例，在基线情况下调用了评估器，并在更改后跳过了该评估器。Lint 和 195 个重点测试都通过了。离线后端在<code>test_unmarked_location_raises_instead_of_scanning_nothing</code>的<code>test_detector_repo_root.py</code>版本中失败了。仅这一次运行并不能确定原因。所使用的图表没有使用实时模型或 HTTP 网关。</p>
 <h2 id="review-follow-up">跟进审查</h2>
-<p><a href="https://github.com/bytedance/deer-flow/pull/9345#pullrequestreview-6353196037">Totoro-qaq再现了八比一的变化</a>工具的使用结果在不断变化。手动控制仍然保持在一次调用一次的状态，所有情况都是如此。513该审查中的重点检查已经通过。<a href="https://github.com/bytedance/deer-flow/commit/50023f34fa8472450cd80ed470105a359b9234f2">修复已经合并到了代码中。</a> on December 15, 2026.</p>
+<p><a href="https://github.com/bytedance/deer-flow/pull/9345#pullrequestreview-6353196037">Totoro-qaq 用不断变化的工具结果复现了从八次到一次的变化</a>。手动对照仍调用一次，该次评审的 513 项检查全部通过。<a href="https://github.com/bytedance/deer-flow/commit/50023f34fa8472450cd80ed470105a359b9234f2">修复已合并</a>，日期为 2026 年 12 月 15 日。</p>
 <p>这次评审中最有价值的部分是那些仍然未能通过的情况。在<code>external_wait</code>阶段，背景批次可能会触发一个目标，并在两个版本中重复使用旧的答案。我在<a href="https://github.com/bytedance/deer-flow/pull/9348">#9348</a>阶段也遵循了这一策略。</p>
 </article>
 <p class="visually-hidden" id="status" role="status"></p>

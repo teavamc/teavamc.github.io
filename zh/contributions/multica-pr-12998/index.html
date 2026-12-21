@@ -10,7 +10,7 @@
 <link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
-<script defer="" src="/analytics/readers.js?v=3"></script>
+<script defer="" src="/analytics/readers.js?v=4"></script>
 <title>加载 50 条历史 MCP 调用时重建了客户端下拉列表 · Teavamc</title>
 <link href="https://teavamc.github.io/zh/contributions/multica-pr-12998/" rel="canonical"/>
 <link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
@@ -36,13 +36,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/contributions/multica-pr-12998/", "name": "加载 50 条历史 MCP 调用时重建了客户端下拉列表", "description": "第二页的加载速度变慢了，尽管下拉菜单仍然有同样的五个选项。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/multica-pr-12998.png", "inLanguage": "zh-CN", "headline": "加载 50 条历史 MCP 调用时重建了客户端下拉列表", "mainEntityOfPage": "https://teavamc.github.io/zh/contributions/multica-pr-12998/", "datePublished": "2026-12-17T17:40:26+08:00", "dateModified": "2026-12-18T03:39:23Z", "articleSection": "Multica #12998"}</script>
 <link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
 <script defer="" src="/wiki/markdown-it.min.js"></script>
-<script defer="" src="/wiki/reader.js?v=11"></script>
-<script defer="" src="/wiki/search.js?v=4"></script>
-<script defer="" src="/wiki/outline.js?v=3"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
 <link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
 <link href="/fonts/type.css?v=2" rel="stylesheet"/>
 <link href="/wiki/header.css?v=1" rel="stylesheet"/>
-<script src="/wiki/theme.js?v=1"></script>
+<script src="/wiki/theme.js?v=2"></script>
 <!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/contributions/multica-pr-12998/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/contributions/multica-pr-12998/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/contributions/multica-pr-12998/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
 <body data-wiki-index-label="All contributions" data-wiki-root="Home" data-wiki-title="Open Source Contributions">
 <a class="skip" href="#content">跳到正文</a>
@@ -88,21 +88,21 @@
 <p class="eyebrow" id="context">开源贡献 / Multica / PR 12998</p>
 <article aria-busy="false" data-id="multica-PR-12998" id="article"><p><a data-page="Home" href="/zh/contributions/">全部报告</a> · <a data-page="multica" href="/zh/contributions/multica/">Multica</a></p>
 <h1 id="loading-50-older-mcp-calls-rebuilt-the-client-dropdown">加载 50 条历史 MCP 调用时重建了客户端下拉列表</h1><div class="reading-info"><a href="https://github.com/multica-ai/multica/pull/12998">PR #12998</a> · <time datetime="2026-12-17">2026年12月17日</time><span>1 分钟</span><span hidden="" id="article-views"></span></div>
-<p><strong>合并于2026-12-17</strong> · <a href="https://github.com/multica-ai/multica/commit/63d8b17c8dee61ed4d0f32d7e3330d167668b7bc">Multica合并提交63d8b17</a></p>
+<p><strong>合并于 2026-12-17</strong> · <a href="https://github.com/multica-ai/multica/commit/63d8b17c8dee61ed4d0f32d7e3330d167668b7bc">Multica 合并提交 63d8b17</a></p>
 <p>第二页的加载速度变慢了，尽管下拉菜单仍然有同样的五个选项。</p>
 <h2 id="before-the-fix">修复前</h2>
 <p>游标限制了日志中显示的行数。第二个查询仍在搜索整个可见的历史记录，以查找不同的客户端名称。</p>
 <p><img alt="Workspace · page two, before. 50 older calls · 2 sql queries · 40.39 ms handler median." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/multica-12998-before-760x184.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/multica-12998-before-760x184.svg"/></p>
 <h2 id="how-i-reproduced-it">复现过程</h2>
-<p>我重新尝试了使用同一个光标在页面上的移动，分别是在有和没有括号的情况下。<code>include_clients=false</code>在 PostgreSQL 上17.12. 两位用户共同分享了这段历史记录80/20在三次热身之后，我交替了对十一个测量对进行请求操作，然后最终得到了结果。中位数三个运行中的中位数。</p>
+<p>我重新尝试了使用同一个光标在页面上的移动，分别是在有和没有括号的情况下。<code>include_clients=false</code>在 PostgreSQL 上 17.12. 两位用户共同分享了这段历史记录 80/20 在三次热身之后，我交替了对十一个测量对进行请求操作，然后最终得到了结果。中位数三个运行中的中位数。</p>
 <h2 id="root-cause">根因</h2>
 <p>该端点整合了页面和过滤选项。即使浏览器已经拥有了这些选项，每次点击时仍然会请求这些选项。</p>
 <h2 id="after-the-fix">修复后</h2>
 <p>“加载更多”会保留当前的选项，并取消查找操作。通过刷新或范围更改，可以再次获取这些选项。该视图会忽略早期范围的延迟响应。现有的调用者默认仍然可以获得全部选项。</p>
 <p><img alt="Workspace · page two, after. 50 older calls · 1 sql query · 0.83 ms handler median." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/multica-12998-after-760x184.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/multica-12998-after-760x184.svg"/></p>
 <h2 id="verification-and-limits">验证与局限</h2>
-<p>在250,000行数据的情况下，个人处理器的中位数从37.82毫秒降到了1.03毫秒。工作区的结果显示如上。除了<code>clients</code>之外，每一对数据都是匹配的。我检查了所有者、管理员和成员的可视性，非成员、仅MCP令牌以及另一个工作区的情况。首页仍然提供了下拉菜单。</p>
-<p><a href="https://github.com/multica-ai/multica/pull/12998/files">审核补丁</a> · <a href="https://github.com/multica-ai/multica/pull/12998/commits/cd76d9a4ec8213a98b3a9d578c783d859ab6be08">修订版本cd76d9a</a></p>
+<p>在 250,000 行数据的情况下，个人处理器的中位数从 37.82 ms 降到了 1.03 ms。工作区的结果显示如上。除了<code>clients</code>之外，每一对数据都是匹配的。我检查了所有者、管理员和成员的可视性，非成员、仅 MCP 令牌以及另一个工作区的情况。首页仍然提供了下拉菜单。</p>
+<p><a href="https://github.com/multica-ai/multica/pull/12998/files">查看补丁</a> · <a href="https://github.com/multica-ai/multica/pull/12998/commits/cd76d9a4ec8213a98b3a9d578c783d859ab6be08">提交 cd76d9a</a></p>
 </article>
 <p class="visually-hidden" id="status" role="status"></p>
 </section>

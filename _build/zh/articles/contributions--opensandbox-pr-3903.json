@@ -1,11 +1,11 @@
 {
-  "[K0]Open for review[K1]": "[K0]接受评审[K1]",
-  "I requested a 60-second sandbox lifetime with zero seconds for readiness. Both C# entry points sent the resume POST before reporting a timeout.": "我请求一个60秒的沙箱生命周期，其中没有超时情况。两个C#入口点在报告超时之前都发送了resume POST请求。",
+  "[K0]Open for review[K1]": "[K0]等待评审[K1]",
+  "I requested a 60-second sandbox lifetime with zero seconds for readiness. Both C# entry points sent the resume POST before reporting a timeout.": "我申请了一个生命周期为 60 秒的沙箱，把等待就绪的时间设为零。两个 C# 入口都先发出恢复请求 POST，再报告超时。",
   "By the time the caller received [K0], the service could already have accepted a new lifetime. Skipping health checks still left endpoint discovery to do.": "当调用者接收到[K0]时，服务可能已经接受了新的生命周期。跳过健康检查后，端点发现的工作仍然需要完成。",
-  "[K0]Figure 1. Two invalid values across two C# entry points.[K1]": "[K0]图1. 两个C#入口点出现两个无效值。[K1]",
-  "I used a local HTTP server with .NET 10 and Java 17. I tried zero and minus one on each C# overload, excluded instance setup from the counts, then repeated with a five-second or omitted readiness timeout.": "我使用了一个本地HTTP服务器，运行.NET 10和Java 17。我在每个C#重载中尝试了零和 minus one，并将实例设置排除在外，然后重复了五次秒或省略的准备超时。",
+  "[K0]Figure 1. Two invalid values across two C# entry points.[K1]": "[K0]图 1　两个 C#入口点出现两个无效值。[K1]",
+  "I used a local HTTP server with .NET 10 and Java 17. I tried zero and minus one on each C# overload, excluded instance setup from the counts, then repeated with a five-second or omitted readiness timeout.": "我使用了一个本地 HTTP 服务器，运行.NET 10 和 Java 17。我在每个 C#重载中尝试了零和 minus one，并将实例设置排除在外，然后重复了五次秒或省略的准备超时。",
   "Readiness validation happened after dispatch. The lifetime sent to the server was valid, but the client already knew it could not use the requested readiness budget.": "在发送请求之后进行了准备度验证。发送到服务器的生命周期是有效的，但客户端已经知道无法使用所请求的准备度预算。",
-  "I moved rejection to both [K0] entry points. Invalid calls now return [K1] before transport. A positive readiness budget still starts after acceptance. The JVM code already rejected the inputs, so I added a shared entry-point test there.": "我将拒绝处理操作移到了两个[K0]入口点。无效的调用现在会在传输之前返回[K1]。积极的准备预算仍然在接受之后开始。JVM代码已经拒绝了输入，所以我在这里添加了一个共享的入口点测试。",
-  "The four new cases failed on [K0]. All 19 readiness tests passed on [K1]. Java sent zero invalid requests on both versions. Each valid call still sent one POST and two endpoint GETs. I did not test a live restore.": "这四个新案例在[K0]时失败了。所有19个准备性测试都在[K1]时通过了。Java在两个版本上都没有发送过无效的请求。每个有效的调用仍然会发送一个POST请求和两个端点GET请求。我没有测试实时恢复功能。",
-  "[K0]Review the patch[K1] · [K2]PR revision 50cd5cd[K3]": "[K0]审查补丁[K1] · [K2]PR修订版50cd5cd[K3]"
+  "I moved rejection to both [K0] entry points. Invalid calls now return [K1] before transport. A positive readiness budget still starts after acceptance. The JVM code already rejected the inputs, so I added a shared entry-point test there.": "我将拒绝处理操作移到了两个[K0]入口点。无效的调用现在会在传输之前返回[K1]。积极的准备预算仍然在接受之后开始。JVM 代码已经拒绝了输入，所以我在这里添加了一个共享的入口点测试。",
+  "The four new cases failed on [K0]. All 19 readiness tests passed on [K1]. Java sent zero invalid requests on both versions. Each valid call still sent one POST and two endpoint GETs. I did not test a live restore.": "这四个新案例在[K0]时失败了。所有 19 个准备性测试都在[K1]时通过了。Java 在两个版本上都没有发送过无效的请求。每个有效的调用仍然会发送一个 POST 请求和两个端点 GET 请求。我没有测试实时恢复功能。",
+  "[K0]Review the patch[K1] · [K2]PR revision 50cd5cd[K3]": "[K0]查看补丁[K1] · [K2]提交 50cd5cd[K3]"
 }

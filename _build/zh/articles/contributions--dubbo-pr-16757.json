@@ -1,10 +1,10 @@
 {
   "My first read was still pending after six timeout intervals. A second read through the same proxy succeeded.": "经过六次超时后，我的第一次读取仍然处于等待状态。再次通过同一个代理进行读取时，操作成功了。",
-  "[K0]Figure 1. 12 first reads with two offline peers — 0 reached provider.[K1]": "[K0]图1. 12个与两个离线对等体进行通信的情况——其中0个对等体成功连接到提供方。[K1]",
-  "I warmed one provider and used three direct addresses with two offline, two forks, no retries and a 200 ms timeout. I ran three fresh JVM pairs for each combination of Dubbo or Triple and JDK 17 or 21.": "我预热了一个提供者，使用了三个直接地址，其中两个处于离线状态，两个是分支节点，没有重试机制，超时时间为200毫秒。对于每种Dubbo或Triple与JDK 17或21的组合，我分别运行了三个新的JVM对。",
+  "[K0]Figure 1. 12 first reads with two offline peers — 0 reached provider.[K1]": "[K0]图 1　12 个与两个离线对等体进行通信的情况——其中 0 个对等体成功连接到提供方。[K1]",
+  "I warmed one provider and used three direct addresses with two offline, two forks, no retries and a 200 ms timeout. I ran three fresh JVM pairs for each combination of Dubbo or Triple and JDK 17 or 21.": "我先预热一个服务提供者，配置三个直连地址，其中两个离线，并行分支数为二，禁止重试，超时设为 200 ms。Dubbo 和 Triple 分别搭配 JDK 17、21，每种组合都启动三对全新的 JVM。",
   "Reselection could return a peer already in the chosen set. The loop made no progress and never reached dispatch, where the timeout would apply.": "重新选择可能会返回一个已经存在于所选集合中的对等体。该循环没有取得任何进展，也从未到达调度点，而超时会在调度点发生。",
   "On a duplicate I tried the remaining eligible peers once with the configured selector. If none could be added I dispatched the current set. Selecting every provider keeps its old path.": "在复制过程中，我尝试使用配置好的选择器来重新分配剩余的可用节点。如果没有节点可以分配，我就会使用当前的节点集。选择每个提供者时，会保留其原有的路径。",
-  "[K0]Figure 2. 12 first reads with two offline peers — 12 reached provider.[K1]": "[K0]图表/图片2. 12首先与两个离线对等节点进行通信——12已到达提供方。[K1]",
-  "All twelve first reads were pending after 1,278 to 1,368 ms on fef716f3 with zero provider calls. All twelve returned in 23 to 80 ms with one call each on 1525648b. Second reads succeeded on both. These are local timings.": "在fef716f3上，前十二次读取操作分别需要1,278到1,368毫秒，且未调用任何提供者。所有十二次读取操作都在23到80毫秒内完成，其中1525648b调用了一次。两次读取操作都成功了。这些是本地时间。",
-  "[K0]Review the patch[K1] · [K2]PR revision c6c67a7[K3]": "[K0]审查补丁[K1] · [K2]PR修订版c6c67a7[K3]"
+  "[K0]Figure 2. 12 first reads with two offline peers — 12 reached provider.[K1]": "[K0]图表/图片 2. 12 首先与两个离线对等节点进行通信——12 已到达提供方。[K1]",
+  "All twelve first reads were pending after 1,278 to 1,368 ms on fef716f3 with zero provider calls. All twelve returned in 23 to 80 ms with one call each on 1525648b. Second reads succeeded on both. These are local timings.": "在 fef716f3 上，前十二次读取操作分别需要 1,278 到 1,368 ms，且未调用任何提供者。所有十二次读取操作都在 23 到 80 ms 内完成，其中 1525648b 调用了一次。两次读取操作都成功了。这些是本地时间。",
+  "[K0]Review the patch[K1] · [K2]PR revision c6c67a7[K3]": "[K0]查看补丁[K1] · [K2]提交 c6c67a7[K3]"
 }

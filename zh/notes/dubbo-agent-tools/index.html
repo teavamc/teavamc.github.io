@@ -10,7 +10,7 @@
 <link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
-<script defer="" src="/analytics/readers.js?v=3"></script>
+<script defer="" src="/analytics/readers.js?v=4"></script>
 <title>从 LocalMCP 到 Dubbo，本地工具能调用远程服务吗？ · Teavamc</title>
 <link href="https://teavamc.github.io/zh/notes/dubbo-agent-tools/" rel="canonical"/>
 <link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
@@ -36,13 +36,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/notes/dubbo-agent-tools/", "name": "从 LocalMCP 到 Dubbo，本地工具能调用远程服务吗？", "description": "我在老牌 RPC 框架里寻找智能体的踪迹，读到 Dubbo 的 MCP 插件时，认出了自己做过的东西。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/dubbo-agent-tools.png", "inLanguage": "zh-CN", "headline": "从 LocalMCP 到 Dubbo，本地工具能调用远程服务吗？", "mainEntityOfPage": "https://teavamc.github.io/zh/notes/dubbo-agent-tools/", "datePublished": "2026-12-16T14:42:11+08:00", "dateModified": "2026-12-16T14:42:11+08:00", "articleSection": "Agent Infra"}</script>
 <link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
 <script defer="" src="/wiki/markdown-it.min.js"></script>
-<script defer="" src="/wiki/reader.js?v=11"></script>
-<script defer="" src="/wiki/search.js?v=4"></script>
-<script defer="" src="/wiki/outline.js?v=3"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
 <link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
 <link href="/fonts/type.css?v=2" rel="stylesheet"/>
 <link href="/wiki/header.css?v=1" rel="stylesheet"/>
-<script src="/wiki/theme.js?v=1"></script>
+<script src="/wiki/theme.js?v=2"></script>
 <!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/notes/dubbo-agent-tools/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/notes/dubbo-agent-tools/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/notes/dubbo-agent-tools/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
 <body data-wiki-index-label="All notes" data-wiki-root="Research-Notes" data-wiki-title="Research Notes">
 <a class="skip" href="#content">跳到正文</a>
@@ -87,27 +87,27 @@
 <section aria-label="文章正文" class="pane" id="content" tabindex="-1">
 <p class="eyebrow" id="context">研究笔记 / 智能体基础设施</p>
 <article aria-busy="false" data-id="dubbo-agent-tools" id="article"><h1 id="from-localmcp-to-dubbo-can-a-local-tool-call-a-remote-service">从 LocalMCP 到 Dubbo，本地工具能调用远程服务吗？</h1><div class="reading-info"><time datetime="2026-12-16">2026年12月16日</time><span>14 分钟</span><span hidden="" id="article-views"></span></div>
-<p>我在一个旧的RPC框架中寻找智能体的迹象。在阅读Dubbo的MCP插件时，我意识到自己之前已经构建过类似的东西。</p>
-<p>在<a data-page="agent-infra-localmcp" href="/zh/notes/localmcp-java-reflection-spring-ai/">LocalMCP</a>中，我从一个模型中获取了一个函数调用，并在Spring bean上调用了一个方法。Dubbo将工具调用视为一个RPC方法。我的第一反应是在我的本地执行器旁边添加一个Dubbo执行器。</p>
+<p>我在一个旧的 RPC 框架中寻找智能体的迹象。在阅读 Dubbo 的 MCP 插件时，我意识到自己之前已经构建过类似的东西。</p>
+<p>在<a data-page="agent-infra-localmcp" href="/zh/notes/localmcp-java-reflection-spring-ai/">LocalMCP</a>中，我从一个模型中获取了一个函数调用，并在 Spring bean 上调用了一个方法。Dubbo 将工具调用视为一个 RPC 方法。我的第一反应是在我的本地执行器旁边添加一个 Dubbo 执行器。</p>
 <p>于是我想知道，如果 Spring Bean <strong>已经是一个 Dubbo 消费代理</strong>，会发生什么情况。</p>
-<p>我尝试了一下。我的Java进程值是690711。得到的答案是690676。</p>
+<p>我尝试了一下。我的 Java 进程值是 690711。得到的答案是 690676。</p>
 <p><img alt="A reflective call on a Spring-injected proxy reaches another JVM. The concrete provider method rejects the same receiver." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-agent-receiver-760x476.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/dubbo-agent-receiver-760x476.svg"/></p>
-<p><em>图1. 提供者在其回复中包含了其进程ID。消费者可以知道方法体运行的位置。</em></p>
+<p><em>图 1　提供者在其回复中包含了其进程 ID。消费者可以知道方法体运行的位置。</em></p>
 <p>那个小后缀改变了我想询问关于企业级人工智能的问题。</p>
 <blockquote>
 <p>我们如何以最小的改动使现有的企业软件具备智能体功能？</p>
 </blockquote>
 <p>对我来说，“最小”具有非常实际的意义。当库存服务发生变化时，有多少团队需要再次描述相同的方法？参数映射有多少份副本可能会出错？我可以删除哪些集成部分，同时仍然能够知道是谁调用了服务以及发生了什么？</p>
 <h2 id="the-experiment-i-wanted-before-drawing-another-box">在绘制另一个盒子之前，我想要进行的实验</h2>
-<p>我从旧设计的最基础部分开始。我的直接执行器使用Java <code>Method</code>语言编写，它接收由Spring框架提供的对象以及从模型请求中解码出的参数。那么，这一最后步骤能否在进程边界之间保持不变呢？</p>
-<p>我在第一个JVM中创建了一个Dubbo提供者。我给它的库存方法安排了一个故意无趣的任务。使用提供者的进程ID来标识SKU。在第二个JVM中，我使用直接URL创建了一个有类型的Dubbo引用，将其代理注册为Spring Bean，并让Spring将其注入到构造函数中。</p>
+<p>我从旧设计的最基础部分开始。我的直接执行器使用 Java <code>Method</code>语言编写，它接收由 Spring 框架提供的对象以及从模型请求中解码出的参数。那么，这一最后步骤能否在进程边界之间保持不变呢？</p>
+<p>我在第一个 JVM 中创建了一个 Dubbo 提供者。我给它的库存方法安排了一个故意无趣的任务。使用提供者的进程 ID 来标识 SKU。在第二个 JVM 中，我使用直接 URL 创建了一个有类型的 Dubbo 引用，将其代理注册为 Spring Bean，并让 Spring 将其注入到构造函数中。</p>
 <pre><code class="language-java">Method method = InventoryService.class.getMethod("queryStock", String.class);
 String reply = (String) method.invoke(inventory, "sku");
 </code></pre>
 <p>通话成功了。我保留了接收器和通话内容，只修改了获取方法的位置。</p>
 <pre><code class="language-java">Provider.class.getMethod("queryStock", String.class).invoke(inventory, "sku");
 </code></pre>
-<p>Java拒绝了接收者，使用的是<code>IllegalArgumentException</code>。代理实现了服务接口。它不是我具体的提供程序类的实例。匹配的方法名称和参数列表不足。</p>
+<p>Java 拒绝了接收者，使用的是<code>IllegalArgumentException</code>。代理实现了服务接口。它不是我具体的提供程序类的实例。匹配的方法名称和参数列表不足。</p>
 <p>然后，我尝试了一个对我的扫描仪更重要的小实验。我在接口方法上添加了一个运行时可见的标记，并在两个地方寻找它。</p>
 <div aria-label="Table" class="table-wrap" role="region" tabindex="0"><table>
 <thead>
@@ -135,35 +135,35 @@ String reply = (String) method.invoke(inventory, "sku");
 </tr>
 </tbody>
 </table></div>
-<p>我使用了JDK 8、Spring Context 5.3.31和Dubbo 3.3.6。<a href="https://github.com/teavamc/engineering-notes/tree/c695c7c13a89395722dc035e7fff5a8b12ff8552/experiments/dubbo-localmcp">双进程探针和重放指令</a>包含了标记和负控制。该代理路径适用于一个早于下面讨论的Dubbo MCP集成的版本。</p>
-<p>我使用了替代注释和直接的Java调用。我没有运行内部的LocalMCP扫描器、Spring AI、模型或MCP服务器。不同的代理生成器可能会暴露不同的元数据。结果为我提供了一个可工作的执行路径和一个特定的发现测试，以便将其带回LocalMCP。</p>
+<p>我使用了 JDK 8、Spring Context 5.3.31 和 Dubbo 3.3.6。<a href="https://github.com/teavamc/engineering-notes/tree/c695c7c13a89395722dc035e7fff5a8b12ff8552/experiments/dubbo-localmcp">双进程探针和重放指令</a>包含了标记和负控制。该代理路径适用于一个早于下面讨论的 Dubbo MCP 集成的版本。</p>
+<p>我使用了替代注释和直接的 Java 调用。我没有运行内部的 LocalMCP 扫描器、Spring AI、模型或 MCP 服务器。不同的代理生成器可能会暴露不同的元数据。结果为我提供了一个可工作的执行路径和一个特定的发现测试，以便将其带回 LocalMCP。</p>
 <h2 id="the-two-halves-of-a-tool">工具的兩部分</h2>
-<p>我在阅读Dubbo时记下的简写非常简洁。</p>
+<p>我在阅读 Dubbo 时记下的简写非常简洁。</p>
 <pre><code class="language-text">LocalMCP    Function calling → local method
 Dubbo MCP   Function calling → RPC method
 </code></pre>
 <p>它隐藏了有趣的部分。一种方法可以是局部的于调度器，而其效果则是远程的。我现在将工具定义及其执行绑定分开处理。</p>
 <p><img alt="A selected tool can dispatch through Method.invoke on a bean or through GenericService.$invoke on a Dubbo reference." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-agent-dispatch-760x462.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/dubbo-agent-dispatch-760x462.svg"/></p>
-<p><em>图2. 该模型提供了所需的操作和参数。应用程序拥有目标绑定。</em></p>
+<p><em>图 2　该模型提供了所需的操作和参数。应用程序拥有目标绑定。</em></p>
 <p>在我的本地路径上，中心线看起来是这样的。</p>
 <pre><code class="language-java">Object result = method.invoke(bean, args);
 </code></pre>
-<p>在Dubbo MCP中的<a href="https://github.com/apache/dubbo/blob/28953c476b905f175ccd25b633a00b0a0091207c/dubbo-plugin/dubbo-mcp/src/main/java/org/apache/dubbo/mcp/tool/DubboMcpGenericCaller.java#L119">通用调用者</a>最终会到达这里。</p>
+<p>在 Dubbo MCP 中的<a href="https://github.com/apache/dubbo/blob/28953c476b905f175ccd25b633a00b0a0091207c/dubbo-plugin/dubbo-mcp/src/main/java/org/apache/dubbo/mcp/tool/DubboMcpGenericCaller.java#L119">通用调用者</a>最终会到达这里。</p>
 <pre><code class="language-java">return genericService.$invoke(methodName, invokeParameterTypes, invokeArgs);
 </code></pre>
-<p>第二次调用在适配器动态解析方法时非常有用。第一次调用已经能够使用带类型的Dubbo引用进行通信。这两种方式都是与RPC提供者进行通信的方法。我会根据应用程序在绑定工具时了解的信息来选择合适的方案。</p>
-<h3 id="three-moments-in-localmcp">LocalMCP中的三个关键时刻</h3>
-<p>我最初为SOFAAI构建LocalMCP，这是一个基于Spring AI的内部框架。智能体可以在Spring应用程序持续运行的同时处理请求。我借鉴了MCP中的“服务器”和“工具”这两个词。在直接路径上，我使用了进程内注册表。每次调用时都没有进行MCP握手。</p>
+<p>第二次调用在适配器动态解析方法时非常有用。第一次调用已经能够使用带类型的 Dubbo 引用进行通信。这两种方式都是与 RPC 提供者进行通信的方法。我会根据应用程序在绑定工具时了解的信息来选择合适的方案。</p>
+<h3 id="three-moments-in-localmcp">LocalMCP 中的三个关键时刻</h3>
+<p>我最初为 SOFAAI 构建 LocalMCP，这是一个基于 Spring AI 的内部框架。智能体可以在 Spring 应用程序持续运行的同时处理请求。我借鉴了 MCP 中的“服务器”和“工具”这两个词。在直接路径上，我使用了进程内注册表。每次调用时都没有进行 MCP 握手。</p>
 <p>回到<a data-page="agent-infra-localmcp" href="/zh/notes/localmcp-java-reflection-spring-ai/">最初的设计</a>上，我会在三个不同的时间检查代理。</p>
 <p>在<strong>启动时，</strong>会查找<code>LocalMcpScanner</code>中的<code>@LocalMcp</code>和<code>@LocalMcpTool</code>。注册表使用完全限定的类名称作为<code>serverCode</code>。我会查找稳定服务接口或显式注册的适配器中的预期声明。生成的代理类名称将不适合作为持久性标识。我的标记实验表明，仅扫描运行时方法可能会遗漏某些情况。</p>
-<p><strong>对于每个请求</strong>, <code>AgentCapabilityCatalog.loadLocal</code>选择可用的工具。<code>LocalMcpCallbackLoader</code>绑定了一个Spring AI<a href="https://docs.spring.io/spring-ai/reference/api/tools.html">工具回调函数</a>. 其<code>getToolDefinition()</code>即使接收方发生变化，也能描述出稳定的操作结果。我会确认，即使调用者在进程之外执行代码时，仍然能够看到预期的工具。</p>
-<p>对于每次调用<strong>，</strong>会确定调用者和执行策略。<code>call(input, toolContext)</code>负责处理这些任务。本地线程上下文在JVM边界处停止。我会检查提供者实际接收到的身份信息，以及调用链是否将决策与RPC关联起来。我会将注入的对象保留在调用路径中，以便其拦截器仍然能够运行。</p>
+<p><strong>对于每个请求</strong>, <code>AgentCapabilityCatalog.loadLocal</code>选择可用的工具。<code>LocalMcpCallbackLoader</code>绑定了一个 Spring AI<a href="https://docs.spring.io/spring-ai/reference/api/tools.html">工具回调函数</a>. 其<code>getToolDefinition()</code>即使接收方发生变化，也能描述出稳定的操作结果。我会确认，即使调用者在进程之外执行代码时，仍然能够看到预期的工具。</p>
+<p>对于每次调用<strong>，</strong>会确定调用者和执行策略。<code>call(input, toolContext)</code>负责处理这些任务。本地线程上下文在 JVM 边界处停止。我会检查提供者实际接收到的身份信息，以及调用链是否将决策与 RPC 关联起来。我会将注入的对象保留在调用路径中，以便其拦截器仍然能够运行。</p>
 <p>这是我在添加执行器之前首先会考虑的地方。我能否找到正确的声明，将其绑定到代理，并保留现有的回调函数？</p>
 <h2 id="what-i-mean-by-less-work">我的意思是减少工作量</h2>
 <p>想象一下，需要重复进行一次库存查询维护工作。一个服务团队在数据传输对象中添加了一个字段。而其他人则必须找到工具包装器，更新其模式，修改其映射关系，并发布适配器。第一次实施可能成本较低。但第二次编辑让我意识到，我需要维护的是什么。</p>
 <p><img alt="A handwritten wrapper repeats a method definition and mapping. An adapter can derive both from a selected declaration." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-agent-cost-760x500.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/dubbo-agent-cost-760x500.svg"/></p>
-<p><em>图3. 一项服务的两种可能设计方案。我会测量接口变更后需要独立维护的定义数量。</em></p>
-<p>这是我为Java应用程序准备的初始资源清单。最后一列是我将花费所节省的工程时间的地方。</p>
+<p><em>图 3　一项服务的两种可能设计方案。我会测量接口变更后需要独立维护的定义数量。</em></p>
+<p>这是我为 Java 应用程序准备的初始资源清单。最后一列是我将花费所节省的工程时间的地方。</p>
 <div aria-label="Table" class="table-wrap" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -174,17 +174,17 @@ Dubbo MCP   Function calling → RPC method
 </thead>
 <tbody>
 <tr>
-<td>Java接口和方法</td>
+<td>Java 接口和方法</td>
 <td>候选工具定义</td>
 <td>稳定的公开名称和目的</td>
 </tr>
 <tr>
-<td>参数和DTOs</td>
+<td>参数和 DTOs</td>
 <td>输入和输出模式</td>
 <td>必填字段、单位、枚举含义</td>
 </tr>
 <tr>
-<td>注释与文档</td>
+<td>注解与文档</td>
 <td>描述与示例</td>
 <td>元数据在构建和代理过程中是否保留下来</td>
 </tr>
@@ -194,13 +194,13 @@ Dubbo MCP   Function calling → RPC method
 <td>该方法可以调用，且建议信息保持不变。</td>
 </tr>
 <tr>
-<td>Dubbo注册中心</td>
+<td>Dubbo 注册中心</td>
 <td>提供者发现</td>
 <td>正确的服务组与版本</td>
 </tr>
 <tr>
 <td>类型化消费者或通用引用</td>
-<td>RPC执行</td>
+<td>RPC 执行</td>
 <td>截止时间、重试负责人和副作用</td>
 </tr>
 <tr>
@@ -215,27 +215,27 @@ Dubbo MCP   Function calling → RPC method
 </tr>
 </tbody>
 </table></div>
-<p>在文档行中存在一个陷阱。Python文档字符串在运行时是可用的。普通的Java反射无法从编译后的接口中提取JavaDoc。如果我希望在模式中看到这些描述，我需要注释、生成的元数据或独立的描述来源。</p>
+<p>在文档行中存在一个陷阱。Python 文档字符串在运行时是可用的。普通的 Java 反射无法从编译后的接口中提取 JavaDoc。如果我希望在模式中看到这些描述，我需要注释、生成的元数据或独立的描述来源。</p>
 <h2 id="three-routes-i-would-actually-consider">我确实会考虑三条路线。</h2>
-<p>函数调用描述了模型如何请求一个操作。MCP为客户端和服务器提供了一个共享的协议，以便发现和调用工具。RPC将请求传输到服务。我可以在一个请求中使用所有三种方式，或者省略不需要的部署层。</p>
+<p>函数调用描述了模型如何请求一个操作。MCP 为客户端和服务器提供了一个共享的协议，以便发现和调用工具。RPC 将请求传输到服务。我可以在一个请求中使用所有三种方式，或者省略不需要的部署层。</p>
 <p><img alt="The same agent runtime can bind a local method, a typed RPC consumer or an MCP client connected to a Dubbo-backed server." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-agent-routes-760x513.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/dubbo-agent-routes-760x513.svg"/></p>
-<p><em>图4. 前两列可以共享完全相同的反射调度器。区别在于它们接收的对象不同。</em></p>
-<p><strong>本地方法。</strong>如果逻辑已经存在于应用程序中，我可以将该请求与一些Spring方法绑定。智能体可以在请求结束时消失。而Bean则保持活跃状态。</p>
-<p><strong>直接RPC。</strong>如果应用程序已经在使用Dubbo服务，我会先尝试使用注入的引用。在我的实验中，不需要独立的MCP部署。直接引用意味着运行时负责选择正确的接口并携带调用上下文。</p>
-<p><strong>MCP由RPC支持。</strong>当另一个执行框架需要在进程边界之间进行发现时，该协议就获得了其地位。我在将一些页面迁移到Codex CLI时就已经遇到过这个问题。我的网关暴露了<code>list</code>、<code>discover</code>、<code>describe</code>和<code>invoke</code>。外部客户端可以访问本地功能。仅显示<code>invoke</code>的调用链仍然让我想知道是哪种业务方法被调用了。</p>
-<h3 id="what-dubbo-ships">Dubbo提供的功能</h3>
-<p><a href="https://github.com/apache/dubbo/releases/tag/3.3.7">3.3.7版本</a>中列出了<a href="https://github.com/apache/dubbo/pull/15406">MCP集成</a>和<a href="https://github.com/apache/dubbo/pull/15763">SSE端点修复</a>。<a href="https://github.com/apache/dubbo/issues/15332">原始提案</a>描述了将服务作为工具进行暴露的做法。<a href="https://github.com/apache/dubbo/blob/28953c476b905f175ccd25b633a00b0a0091207c/dubbo-demo/dubbo-demo-mcp-server/src/main/java/org/apache/dubbo/mcp/server/demo/demo/HelloService.java">Java演示</a>通过<code>@McpTool</code>标记了某些方法。</p>
+<p><em>图 4　前两列可以共享完全相同的反射调度器。区别在于它们接收的对象不同。</em></p>
+<p><strong>本地方法。</strong>如果逻辑已经存在于应用程序中，我可以将该请求与一些 Spring 方法绑定。智能体可以在请求结束时消失。而 Bean 则保持活跃状态。</p>
+<p><strong>直接 RPC。</strong>如果应用程序已经在使用 Dubbo 服务，我会先尝试使用注入的引用。在我的实验中，不需要独立的 MCP 部署。直接引用意味着运行时负责选择正确的接口并携带调用上下文。</p>
+<p><strong>MCP 由 RPC 支持。</strong>当另一个执行框架需要在进程边界之间进行发现时，该协议就获得了其地位。我在将一些页面迁移到 Codex CLI 时就已经遇到过这个问题。我的网关暴露了<code>list</code>、<code>discover</code>、<code>describe</code>和<code>invoke</code>。外部客户端可以访问本地功能。仅显示<code>invoke</code>的调用链仍然让我想知道是哪种业务方法被调用了。</p>
+<h3 id="what-dubbo-ships">Dubbo 提供的功能</h3>
+<p><a href="https://github.com/apache/dubbo/releases/tag/3.3.7">3.3.7 版本</a>中列出了<a href="https://github.com/apache/dubbo/pull/15406">MCP 集成</a>和<a href="https://github.com/apache/dubbo/pull/15763">SSE 端点修复</a>。<a href="https://github.com/apache/dubbo/issues/15332">原始提案</a>描述了将服务作为工具进行暴露的做法。<a href="https://github.com/apache/dubbo/blob/28953c476b905f175ccd25b633a00b0a0091207c/dubbo-demo/dubbo-demo-mcp-server/src/main/java/org/apache/dubbo/mcp/server/demo/demo/HelloService.java">Java 演示</a>通过<code>@McpTool</code>标记了某些方法。</p>
 <p><img alt="Service export and protocol requests meet at the Dubbo tool registry. Unexport removes tool names and invocation reaches a generic RPC caller." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-agent-plugin-760x506.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/dubbo-agent-plugin-760x506.svg"/></p>
-<p><em>图5。我在28953c4处追踪了Java插件。注册路径和调用路径回答了不同的问题。</em></p>
+<p><em>图 5　我在 28953c4 处追踪了 Java 插件。注册路径和调用路径回答了不同的问题。</em></p>
 <p>我发现……<a href="https://github.com/apache/dubbo/blob/28953c476b905f175ccd25b633a00b0a0091207c/dubbo-plugin/dubbo-mcp/src/main/java/org/apache/dubbo/mcp/core/McpServiceExportListener.java">导出监听器</a>特别有趣的是在之后<a data-page="dubbo-exporter-lifetime" href="/zh/notes/dubbo-exporter-lifetime/">致力于延长出口产品的使用寿命</a>。这个翻译是正确的，不需要额外的解释，所有的括号标记和数值都保留了下来：<a href="https://github.com/apache/dubbo/blob/28953c476b905f175ccd25b633a00b0a0091207c/dubbo-plugin/dubbo-mcp/src/main/java/org/apache/dubbo/mcp/tool/DubboServiceToolRegistry.java#L139-L168">工具注册表</a>在服务不再被导出时，会移除工具的名称。在移除工具名称之前，客户端可能已经计划好了某个调用操作。那么，当新版本出现后，客户端仍然会提交旧的参数吗？这是我希望继续进行的生命周期相关实验。</p>
-<h3 id="the-python-route-makes-the-idea-especially-clear">Python语言使得这个想法尤为清晰。</h3>
-<p>Dubbo的<a href="https://github.com/apache/dubbo-website/blob/master/content/en/overview/mannual/python-sdk/integrations/ai-agents.md">Python SDK指南针对AI智能体</a>，使用了库存示例。服务方法提供了一个名称、一个类型化的仓库参数以及一个说明什么属于低库存的docstring。Python智能体可以直接绑定消费方法。</p>
+<h3 id="the-python-route-makes-the-idea-especially-clear">Python 语言使得这个想法尤为清晰。</h3>
+<p>Dubbo 的<a href="https://github.com/apache/dubbo-website/blob/master/content/en/overview/mannual/python-sdk/integrations/ai-agents.md">Python SDK 指南针对 AI 智能体</a>，使用了库存示例。服务方法提供了一个名称、一个类型化的仓库参数以及一个说明什么属于低库存的 docstring。Python 智能体可以直接绑定消费方法。</p>
 <p><img alt="A Python agent chooses low_stock, calls the consumer, reaches a provider and interprets either a reply or RpcError." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-agent-consumer-760x504.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/dubbo-agent-consumer-760x504.svg"/></p>
-<p><em>图6. 该服务可以用其他语言编写。提交给Python框架的可调用对象仍然是一个Python方法。</em></p>
-<p>该指南涵盖了Pydantic AI、OpenAI Agents SDK和LangChain。我特别喜欢它进一步讨论了<code>RpcError</code>和人工确认。向模型返回预期失败结果、停止运行以及请求人工批准写入都是智能体方面的决策。RPC客户端无法从返回类型中推断出这些决策。</p>
-<p>有两个相邻的项目我需要区分开来。<a href="https://github.com/apache/dubbo-website/blob/master/content/en/overview/reference/pixiu/ai/mcp.md">Pixiu的MCP网关</a>以工具的形式提供HTTP API。<a href="https://github.com/apache/dubbo-ai/blob/main/java/README.md">Dubbo AI的Java示例</a>使用了<code>@DubboAiService</code>和快照依赖项来实现AI服务。我在这里的问题是关于如何让现有的业务服务可以被智能体调用。我可以使用上述的消费者和插件路径来研究这个问题。</p>
-<h2 id="would-i-still-build-a-dubbo-executor">我还会继续构建Dubbo执行器吗？</h2>
-<p>有时候，如果消费者已经有一个已类型化的代理，我的首选就是尝试使用现有的绑定方式。如果运行时只知道服务、组、版本和参数类型，那么一个通用执行器可能值得保留。如果是由其他应用程序负责发现的，我会考虑使用MCP客户端。</p>
+<p><em>图 6　该服务可以用其他语言编写。提交给 Python 框架的可调用对象仍然是一个 Python 方法。</em></p>
+<p>该指南涵盖了 Pydantic AI、OpenAI Agents SDK 和 LangChain。我特别喜欢它进一步讨论了<code>RpcError</code>和人工确认。向模型返回预期失败结果、停止运行以及请求人工批准写入都是智能体方面的决策。RPC 客户端无法从返回类型中推断出这些决策。</p>
+<p>有两个相邻的项目我需要区分开来。<a href="https://github.com/apache/dubbo-website/blob/master/content/en/overview/reference/pixiu/ai/mcp.md">Pixiu 的 MCP 网关</a>以工具的形式提供 HTTP API。<a href="https://github.com/apache/dubbo-ai/blob/main/java/README.md">Dubbo AI 的 Java 示例</a>使用了<code>@DubboAiService</code>和快照依赖项来实现 AI 服务。我在这里的问题是关于如何让现有的业务服务可以被智能体调用。我可以使用上述的消费者和插件路径来研究这个问题。</p>
+<h2 id="would-i-still-build-a-dubbo-executor">我还会继续构建 Dubbo 执行器吗？</h2>
+<p>有时候，如果消费者已经有一个已类型化的代理，我的首选就是尝试使用现有的绑定方式。如果运行时只知道服务、组、版本和参数类型，那么一个通用执行器可能值得保留。如果是由其他应用程序负责发现的，我会考虑使用 MCP 客户端。</p>
 <p>我在实验之前绘制的设计仍然有用途。我会将路线作为已批准绑定的属性。我会将模型的参数与那个选择分开。</p>
 <pre><code class="language-java">interface ToolExecutor {
     ToolResult execute(
@@ -246,16 +246,16 @@ Dubbo MCP   Function calling → RPC method
 }
 </code></pre>
 <p><img alt="A dispatcher routes an approved binding to a local bean, Dubbo generic call, MCP client or HTTP API and returns evidence." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-agent-executors-760x498.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/dubbo-agent-executors-760x498.svg"/></p>
-<p><em>图7. 设计草图。左侧的第一个框已经包含了我测试过的Dubbo代理代码。</em></p>
+<p><em>图 7　设计草图。左侧的第一个框已经包含了我测试过的 Dubbo 代理代码。</em></p>
 <p>我只会介绍<code>LocalMethodExecutor</code>、<code>DubboRpcExecutor</code>、<code>McpToolExecutor</code>或<code>HttpToolExecutor</code>，因为我需要特定的绑定要求。本地查找失败的情况应该被保留下来。尝试远程目标可能会改变执行操作的主体以及影响的数据。</p>
-<p>我关心的迁移测试其实很简单。将库存方法移出JVM。我能否不干预提示、技能和任务计划呢？我会比较同一调用者所看到的工具定义、提供者接收到的参数以及结果的含义。然后我会断开与提供者的连接。最后这一检查时，抽象处理就变得复杂了。</p>
+<p>我关心的迁移测试其实很简单。将库存方法移出 JVM。我能否不干预提示、技能和任务计划呢？我会比较同一调用者所看到的工具定义、提供者接收到的参数以及结果的含义。然后我会断开与提供者的连接。最后这一检查时，抽象处理就变得复杂了。</p>
 <h2 id="one-order-two-very-different-observations">一个订单，两个截然不同的观察结果</h2>
 <p>假设有一个<code>createOrder(CreateOrderRequest request)</code>的情况。提供者下达了订单，但回复在返回途中就消失了。消费者也超时了。</p>
 <p><img alt="The provider commits an order before the reply is lost. The agent receives a timeout and must check the outcome before retrying." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-agent-timeout-760x530.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/dubbo-agent-timeout-760x530.svg"/></p>
-<p><em>图8. 关于丢失回复的设想实验。我在代理测试中并未提交任何订单。</em></p>
+<p><em>图 8　关于丢失回复的设想实验。我在代理测试中并未提交任何订单。</em></p>
 <p>“消费者超时了”这一观察非常准确。“订单从未被创建”则是一个更强烈的断言。如果我的适配器将前者转化为后者，一个勤勉的智能体可能会做出完全错误的举动。它可能会更加努力地尝试。</p>
-<p>我还想知道谁已经重试了。假设Dubbo有一个重试策略，而智能体也有自己的循环。一个模型决策就可以代表对提供者的多次尝试。如果智能体使用一个新的业务标识符发出另一个调用，那么原始请求的调用链可能是我注意到重复的唯一地方。</p>
-<p>我将以这些针对<strong>业务操作</strong>的成果为起点。这是我的适配器的提案，与Dubbo的线格式独立。</p>
+<p>我还想知道谁已经重试了。假设 Dubbo 有一个重试策略，而智能体也有自己的循环。一个模型决策就可以代表对提供者的多次尝试。如果智能体使用一个新的业务标识符发出另一个调用，那么原始请求的调用链可能是我注意到重复的唯一地方。</p>
+<p>我将以这些针对<strong>业务操作</strong>的成果为起点。这是我的适配器的提案，与 Dubbo 的线格式独立。</p>
 <div aria-label="Table" class="table-wrap" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -287,35 +287,35 @@ Dubbo MCP   Function calling → RPC method
 </tr>
 <tr>
 <td><code>CANCELLED</code></td>
-<td>取消确认及其影响</td>
+<td>如何确认取消及其影响</td>
 <td>协调已完成的所有工作</td>
 </tr>
 </tbody>
 </table></div>
-<p>超时在业务结果仍不确定时，对于传输尝试来说可能是最终的结果。取消等待对于已经做出承诺的提供者来说也说明不了太多问题。在写入操作中，我希望有一个稳定的操作ID，一个明确的检查位置，以及一个能够明确说明重复操作的提供者。如果这些保证不可获得，我就会停止操作并请求审查。</p>
+<p>超时在业务结果仍不确定时，对于传输尝试来说可能是最终的结果。取消等待对于已经做出承诺的提供者来说也说明不了太多问题。在写入操作中，我希望有一个稳定的操作 ID，一个明确的检查位置，以及一个能够明确说明重复操作的提供者。如果这些保证不可获得，我就会停止操作并请求审查。</p>
 <h3 id="one-boolean-can-change-the-next-turn">一个布尔值可以改变下一个回合</h3>
-<p>我关注适配器的最后几行代码，是有具体原因的。在[Dubbo]的通用工具处理程序<a href="https://github.com/apache/dubbo/blob/28953c476b905f175ccd25b633a00b0a0091207c/dubbo-plugin/dubbo-mcp/src/main/java/org/apache/dubbo/mcp/tool/DubboServiceToolRegistry.java#L287-L311">中，位于28953c4</a>处，正常返回会构建<code>CallToolResult(resultJson, true)</code>。异常分支则传递<code>false</code>。第二个参数就是<code>isError</code>。</p>
+<p>我关注适配器的最后几行代码，是有具体原因的。在[Dubbo]的通用工具处理程序<a href="https://github.com/apache/dubbo/blob/28953c476b905f175ccd25b633a00b0a0091207c/dubbo-plugin/dubbo-mcp/src/main/java/org/apache/dubbo/mcp/tool/DubboServiceToolRegistry.java#L287-L311">中，位于 28953c4</a>处，正常返回会构建<code>CallToolResult(resultJson, true)</code>。异常分支则传递<code>false</code>。第二个参数就是<code>isError</code>。</p>
 <p><img alt="A normal RPC return carries isError true and an exception carries false in the inspected revision. A client might retry or continue incorrectly." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-agent-flag-760x446.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/dubbo-agent-flag-760x446.svg"/></p>
-<p><em>图9。前两行来自原始资料。最后一行取决于客户的政策。</em></p>
+<p><em>图 9　前两行来自原始资料。最后一行取决于客户的政策。</em></p>
 <p><a href="https://github.com/apache/dubbo/issues/16722">Issue #16722</a>和<a href="https://github.com/apache/dubbo/pull/16723">PR #16723</a>已经涵盖了反转标志的处理。我阅读了代码和提出的修正方案。我没有复制出重复的指令，也没有实现端到端智能体的重试机制。对我来说，这个简单的例子就足够了。工具的结果是对下一个决策的输入，而仅检查返回文本的测试可能会遗漏矛盾的信号。</p>
 <p>即使是一个完全准确的<code>isError</code>也无法告诉我，在丢失响应之后是否存在订单。这需要来自业务系统的证据。</p>
 <h2 id="which-methods-deserve-to-become-tools">哪些方法值得成为工具？</h2>
 <p>如果我能将一千种方法转化为一千种工具，我仍然需要决定智能体应该看到哪些工具。请考虑那个一直困扰我的例子。</p>
 <pre><code class="language-java">void updateStatus(Long id, Integer status);
 </code></pre>
-<p>反射可以给我两种类型的信息。即使参数名称很完善，我仍然需要了解ID所代表的含义、每种状态的含义、哪些转换是合法的，以及当转换成功时会发生什么其他事情。我还想知道谁可能会请求它，是否必须有人进行确认，以及重复请求会产生什么效果。</p>
+<p>反射可以给我两种类型的信息。即使参数名称很完善，我仍然需要了解 ID 所代表的含义、每种状态的含义、哪些转换是合法的，以及当转换成功时会发生什么其他事情。我还想知道谁可能会请求它，是否必须有人进行确认，以及重复请求会产生什么效果。</p>
 <p><img alt="Five review questions cover task fit, meaning, constraints, execution binding and proof of completion." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-agent-selection-760x540.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/dubbo-agent-selection-760x540.svg"/></p>
-<p><em>图10。该方法是一个候选方案。只有在能够解释其有效用途并验证结果之后，我才会将其投入使用。</em></p>
+<p><em>图 10　该方法是一个候选方案。只有在能够解释其有效用途并验证结果之后，我才会将其投入使用。</em></p>
 <p>这就是我愿意编写小型业务适配器的地方。我希望避免为每个数据传输对象维护第二个副本。我很乐意花时间确保这一操作明确无误。这两种选择都服务于同一个目标。</p>
 <p><strong>重用相同的调用机制。明确说明该调用的含义。</strong></p>
 <h2 id="the-line-back-to-the-agent-loop">返回智能体所在的循环线</h2>
-<p>我过去认为，将Java方法转化为微服务的过程，主要是为了实现复用。Spring负责管理对象，而Dubbo则允许其他进程调用这些对象。但是，一旦调用者变成了一个独立的模型，我就需要解释何时选择它。而一旦调用者能够自行继续运行，我就需要解释何时停止调用它。</p>
+<p>我过去认为，将 Java 方法转化为微服务的过程，主要是为了实现复用。Spring 负责管理对象，而 Dubbo 则允许其他进程调用这些对象。但是，一旦调用者变成了一个独立的模型，我就需要解释何时选择它。而一旦调用者能够自行继续运行，我就需要解释何时停止调用它。</p>
 <p><img alt="A Java method gains object management, remote invocation, service governance, a tool description and eventually a role in an agent workflow." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-agent-layers-760x506.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/dubbo-agent-layers-760x506.svg"/></p>
-<p><em>图11. 我分离职责的方式。应用程序只能采用所需的层。</em></p>
+<p><em>图 11　我分离职责的方式。应用程序只能采用所需的层。</em></p>
 <p>我与<a data-page="agent-loop-evidence" href="/zh/notes/agent-loop-evidence/">代理循环</a>以及<a data-page="hermes-skill-evidence" href="/zh/notes/hermes-skill-evidence/">技能评估</a>工作的联系非常紧密。假设一个代理在超时后重新尝试执行任务，并且在下一轮中看到了一个有效的指令。那么它应该学习什么呢？这次重试可能促成了这个指令的产生；最初的调用也可能起到了作用；或许只需进行一次查找即可解决问题。</p>
 <p>如果我只记录最后一次成功的响应，我就可以教会智能体进行重试操作，同时会失去能够告诉我是否需要进行重试的证据。</p>
 <p><img alt="A proposed agent loop takes a goal through tool execution and a Dubbo provider, then checks business evidence before evaluating and retaining a lesson." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-agent-evidence-760x541.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/dubbo-agent-evidence-760x541.svg"/></p>
-<p><em>图12. 一种受Hermes、DeerFlow和Dubbo启发的架构。我已在这份说明中测试了代理边界。完整的循环仍是一个需要评估的设计。</em></p>
+<p><em>图 12　一种受 Hermes、DeerFlow 和 Dubbo 启发的架构。我已在这份说明中测试了代理边界。完整的循环仍是一个需要评估的设计。</em></p>
 <p>我会从六个问题中选择六个问题来研究代码。</p>
 <ol>
 <li><strong>工具生命周期。</strong> 如果在客户端持有旧工具列表时，我重新导出和再导出服务，那么哪个提供者和模式会收到下一次调用？</li>

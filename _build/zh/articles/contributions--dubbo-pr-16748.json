@@ -1,10 +1,10 @@
 {
-  "I could call the provider over RPC, but the Java SDK stopped inside [K0] before it could list a tool.": "我可以通过RPC调用该提供商，但是Java SDK在能够列出工具之前就停止了运行，停留在[K0]阶段。",
-  "[K0]Figure 1. An accepted notification sent an event the client could not parse.[K1]": "[K0]图1. 一封被接受的通知触发了一个客户端无法解析的事件。[K1]",
-  "I ran SDK 0.11.2 with the default client and with [K0] on JDK 17 and 21. I captured the second POST, which carries [K1].": "我使用默认客户端运行了SDK 0.11.2，并在JDK 17和21环境下使用了[K0]。我捕获了第二个POST请求，其中包含了[K1]。",
-  "The provider selected 202 and then wrote an event. Triple returned HTTP 200 with a 43-byte SSE body. The SDK tried to parse the acceptance message as JSON-RPC.": "提供者选择了202，然后编写了一个事件。Triple返回了HTTP 200状态码，并附带了43字节的SSE主体。SDK尝试将接受消息解析为JSON-RPC格式。",
+  "I could call the provider over RPC, but the Java SDK stopped inside [K0] before it could list a tool.": "我可以通过 RPC 调用该提供商，但是 Java SDK 在能够列出工具之前就停止了运行，停留在[K0]阶段。",
+  "[K0]Figure 1. An accepted notification sent an event the client could not parse.[K1]": "[K0]图 1　一封被接受的通知触发了一个客户端无法解析的事件。[K1]",
+  "I ran SDK 0.11.2 with the default client and with [K0] on JDK 17 and 21. I captured the second POST, which carries [K1].": "我使用默认客户端运行了 SDK 0.11.2，并在 JDK 17 和 21 环境下使用了[K0]。我捕获了第二个 POST 请求，其中包含了[K1]。",
+  "The provider selected 202 and then wrote an event. Triple returned HTTP 200 with a 43-byte SSE body. The SDK tried to parse the acceptance message as JSON-RPC.": "提供者选择了 202，然后编写了一个事件。Triple 返回了 HTTP 200 状态码，并附带了 43 字节的 SSE 主体。SDK 尝试将接受消息解析为 JSON-RPC 格式。",
   "I returned an empty 202 through Triple’s [K0] and cleared the event-stream content type. Leaving that header on an empty response caused the client to wait until timeout.": "我通过 Triple 的 [K0] 返回了一个空的 202 响应，并清除了事件流的内容类型。保留该头部导致的空响应使得客户端一直等待到超时。",
-  "[K0]Figure 2. All four clients listed both tools and received found-42.[K1]": "[K0]图2. 所有四个客户都列出了工具，并获得了found-42的结果。[K1]",
-  "Both JDKs went from 91 to 93 passing MCP tests. I checked notification responses over HTTP/1.1 and HTTP/2, establishing the session over HTTP/1.1 to isolate [K0]the header issue[K1].": "两个JDK的MCP测试分数分别从91上升到93。我通过HTTP/1.1和HTTP/2检查了通知响应，并通过HTTP/1.1建立会话来隔离[K0]中的头部问题[K1]。",
-  "[K0]Review the patch[K1] · [K2]Revision c38038b[K3] · [K4]Read the investigation[K5]": "[K0]审核补丁[K1] · [K2]修订版本c38038b[K3] · [K4]阅读调查报告[K5]"
+  "[K0]Figure 2. All four clients listed both tools and received found-42.[K1]": "[K0]图 2　所有四个客户都列出了工具，并获得了 found-42 的结果。[K1]",
+  "Both JDKs went from 91 to 93 passing MCP tests. I checked notification responses over HTTP/1.1 and HTTP/2, establishing the session over HTTP/1.1 to isolate [K0]the header issue[K1].": "两个 JDK 的 MCP 测试分数分别从 91 上升到 93。我通过 HTTP/1.1 和 HTTP/2 检查了通知响应，并通过 HTTP/1.1 建立会话来隔离[K0]中的头部问题[K1]。",
+  "[K0]Review the patch[K1] · [K2]Revision c38038b[K3] · [K4]Read the investigation[K5]": "[K0]审核补丁[K1] · [K2]修订版本 c38038b[K3] · [K4]阅读调查报告[K5]"
 }

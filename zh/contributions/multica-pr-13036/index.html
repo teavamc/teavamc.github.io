@@ -10,7 +10,7 @@
 <link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
-<script defer="" src="/analytics/readers.js?v=3"></script>
+<script defer="" src="/analytics/readers.js?v=4"></script>
 <title>撤销指令修改后，系统却保存了已放弃的文本 · Teavamc</title>
 <link href="https://teavamc.github.io/zh/contributions/multica-pr-13036/" rel="canonical"/>
 <link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
@@ -36,13 +36,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/contributions/multica-pr-13036/", "name": "撤销指令修改后，系统却保存了已放弃的文本", "description": "我重新打开了智能体构建器的草稿，发现刚才修改的措辞又变回了原来的样子。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/multica-pr-13036.png", "inLanguage": "zh-CN", "headline": "撤销指令修改后，系统却保存了已放弃的文本", "mainEntityOfPage": "https://teavamc.github.io/zh/contributions/multica-pr-13036/", "datePublished": "2026-12-18T03:39:23Z", "dateModified": "2026-12-18T03:39:23Z", "articleSection": "Multica #13036"}</script>
 <link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
 <script defer="" src="/wiki/markdown-it.min.js"></script>
-<script defer="" src="/wiki/reader.js?v=11"></script>
-<script defer="" src="/wiki/search.js?v=4"></script>
-<script defer="" src="/wiki/outline.js?v=3"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
 <link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
 <link href="/fonts/type.css?v=2" rel="stylesheet"/>
 <link href="/wiki/header.css?v=1" rel="stylesheet"/>
-<script src="/wiki/theme.js?v=1"></script>
+<script src="/wiki/theme.js?v=2"></script>
 <!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/contributions/multica-pr-13036/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/contributions/multica-pr-13036/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/contributions/multica-pr-13036/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
 <body data-wiki-index-label="All contributions" data-wiki-root="Home" data-wiki-title="Open Source Contributions">
 <a class="skip" href="#content">跳到正文</a>
@@ -88,22 +88,22 @@
 <p class="eyebrow" id="context">开源贡献 / Multica / PR 13036</p>
 <article aria-busy="false" data-id="multica-PR-13036" id="article"><p><a data-page="Home" href="/zh/contributions/">全部报告</a> · <a data-page="multica" href="/zh/contributions/multica/">Multica</a></p>
 <h1 id="undoing-an-instruction-edit-saved-the-discarded-text">撤销指令修改后，系统却保存了已放弃的文本</h1><div class="reading-info"><a href="https://github.com/multica-ai/multica/pull/13036">PR #13036</a> · <time datetime="2026-12-18">2026年12月18日</time><span>1 分钟</span><span hidden="" id="article-views"></span></div>
-<p><strong>合并于2026-12-18</strong> · <a href="https://github.com/multica-ai/multica/commit/43537eb8bba38b78020bf7b16a5116a8af698a91">Multica合并提交43537eb</a></p>
+<p><strong>合并于 2026-12-18</strong> · <a href="https://github.com/multica-ai/multica/commit/43537eb8bba38b78020bf7b16a5116a8af698a91">Multica 合并提交 43537eb</a></p>
 <p>我重新打开了智能体构建器的草稿，发现刚才修改的措辞又变回了原来的样子。</p>
 <h2 id="before-the-fix">修复前</h2>
 <p><img alt="6 edits reverted before leaving. Before the change, 6 stale writes." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/multica-13036-before-760x184.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/multica-13036-before-760x184.svg"/></p>
-<p><em>图1. 在离开之前恢复的6次编辑操作——6次陈旧写入。</em></p>
+<p><em>图 1　在离开之前恢复的 6 次编辑操作——6 次陈旧写入。</em></p>
 <h2 id="how-i-reproduced-it">复现过程</h2>
-<p>我将“Approved”改为“Discarded”，并在800毫秒内恢复了“Approved”状态。我离开了编辑器，重新打开了草稿。即使在撤销失败后等待1.6秒也没有保护作用。</p>
+<p>我将“Approved”改为“Discarded”，并在 800 ms 内恢复了“Approved”状态。我离开了编辑器，重新打开了草稿。即使在撤销失败后等待 1.6 秒也没有保护作用。</p>
 <h2 id="root-cause">根因</h2>
 <p>匹配保存的版本会停止下一次保存，但会留下一个较旧的待处理快照，可供卸载处理程序使用。</p>
 <h2 id="after-the-fix">修复后</h2>
 <p>当当前草稿与保存的版本匹配时，我清除了那个快照。普通的未保存的编辑在退出时仍然有需要清除的内容。</p>
 <p><img alt="6 edits reverted before leaving. After the change, 0 stale writes." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/multica-13036-after-760x184.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/multica-13036-after-760x184.svg"/></p>
-<p><em>图2. 在离开之前恢复6次编辑操作——0次陈旧写入。</em></p>
+<p><em>图 2　在离开之前恢复 6 次编辑操作——0 次陈旧写入。</em></p>
 <h2 id="verification-and-limits">验证与局限</h2>
 <p>所有六次撤销尝试都在主文档上写入了陈旧文本。在修改之后，没有一次尝试成功。我还检查了普通编辑和未修改的草稿。</p>
-<p><a href="https://github.com/multica-ai/multica/pull/13036/files">审查补丁</a> · <a href="https://github.com/multica-ai/multica/pull/13036/commits/e6b4bd03ade88eca71a52a61f311ff03de3d4523">PR修订版本e6b4bd0</a></p>
+<p><a href="https://github.com/multica-ai/multica/pull/13036/files">查看补丁</a> · <a href="https://github.com/multica-ai/multica/pull/13036/commits/e6b4bd03ade88eca71a52a61f311ff03de3d4523">提交 e6b4bd0</a></p>
 </article>
 <p class="visually-hidden" id="status" role="status"></p>
 </section>

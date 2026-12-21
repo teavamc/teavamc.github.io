@@ -10,14 +10,14 @@
 <link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
-<script defer="" src="/analytics/readers.js?v=3"></script>
+<script defer="" src="/analytics/readers.js?v=4"></script>
 <title>Kotlin 重试超过了唤醒截止时间 · Teavamc</title>
 <link href="https://teavamc.github.io/zh/contributions/opensandbox-pr-3880/" rel="canonical"/>
 <link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
-<meta content="我让唤醒周期持续了1.5秒，但两秒后仍然收到了第三个GET请求。" name="description"/>
+<meta content="我让唤醒周期持续了 1.5 秒，但两秒后仍然收到了第三个 GET 请求。" name="description"/>
 <meta content="Teavamc" name="author"/>
 <meta content="Kotlin 重试超过了唤醒截止时间 · Teavamc" property="og:title"/>
-<meta content="我让唤醒周期持续了1.5秒，但两秒后仍然收到了第三个GET请求。" property="og:description"/>
+<meta content="我让唤醒周期持续了 1.5 秒，但两秒后仍然收到了第三个 GET 请求。" property="og:description"/>
 <meta content="article" property="og:type"/>
 <meta content="Teavamc · 工程笔记" property="og:site_name"/>
 <meta content="https://teavamc.github.io/zh/contributions/opensandbox-pr-3880/" property="og:url"/>
@@ -28,21 +28,21 @@
 <meta content="Kotlin 重试超过了唤醒截止时间 · Teavamc" property="og:image:alt"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Kotlin 重试超过了唤醒截止时间 · Teavamc" name="twitter:title"/>
-<meta content="我让唤醒周期持续了1.5秒，但两秒后仍然收到了第三个GET请求。" name="twitter:description"/>
+<meta content="我让唤醒周期持续了 1.5 秒，但两秒后仍然收到了第三个 GET 请求。" name="twitter:description"/>
 <meta content="https://teavamc.github.io/social/opensandbox-pr-3880.png" name="twitter:image"/>
 <meta content="Kotlin 重试超过了唤醒截止时间 · Teavamc" name="twitter:image:alt"/>
 <meta content="2026-12-18T03:39:23Z" property="article:published_time"/>
 <meta content="2026-12-18T03:39:23Z" property="article:modified_time"/>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/contributions/opensandbox-pr-3880/", "name": "Kotlin 重试超过了唤醒截止时间", "description": "我让唤醒周期持续了1.5秒，但两秒后仍然收到了第三个GET请求。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/opensandbox-pr-3880.png", "inLanguage": "zh-CN", "headline": "Kotlin 重试超过了唤醒截止时间", "mainEntityOfPage": "https://teavamc.github.io/zh/contributions/opensandbox-pr-3880/", "datePublished": "2026-12-18T03:39:23Z", "dateModified": "2026-12-18T03:39:23Z", "articleSection": "OpenSandbox #3880"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/contributions/opensandbox-pr-3880/", "name": "Kotlin 重试超过了唤醒截止时间", "description": "我让唤醒周期持续了 1.5 秒，但两秒后仍然收到了第三个 GET 请求。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/opensandbox-pr-3880.png", "inLanguage": "zh-CN", "headline": "Kotlin 重试超过了唤醒截止时间", "mainEntityOfPage": "https://teavamc.github.io/zh/contributions/opensandbox-pr-3880/", "datePublished": "2026-12-18T03:39:23Z", "dateModified": "2026-12-18T03:39:23Z", "articleSection": "OpenSandbox #3880"}</script>
 <link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
 <script defer="" src="/wiki/markdown-it.min.js"></script>
-<script defer="" src="/wiki/reader.js?v=11"></script>
-<script defer="" src="/wiki/search.js?v=4"></script>
-<script defer="" src="/wiki/outline.js?v=3"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
 <link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
 <link href="/fonts/type.css?v=2" rel="stylesheet"/>
 <link href="/wiki/header.css?v=1" rel="stylesheet"/>
-<script src="/wiki/theme.js?v=1"></script>
+<script src="/wiki/theme.js?v=2"></script>
 <!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/contributions/opensandbox-pr-3880/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/contributions/opensandbox-pr-3880/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/contributions/opensandbox-pr-3880/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
 <body data-wiki-index-label="All contributions" data-wiki-root="Home" data-wiki-title="Open Source Contributions">
 <a class="skip" href="#content">跳到正文</a>
@@ -88,21 +88,21 @@
 <p class="eyebrow" id="context">开源贡献 / OpenSandbox / PR 3880</p>
 <article aria-busy="false" data-id="opensandbox-PR-3880" id="article"><p><a data-page="Home" href="/zh/contributions/">全部报告</a> · <a data-page="opensandbox" href="/zh/contributions/opensandbox/">OpenSandbox</a></p>
 <h1 id="a-kotlin-retry-outlived-its-wake-deadline">Kotlin 重试超过了唤醒截止时间</h1><div class="reading-info"><a href="https://github.com/opensandbox-group/OpenSandbox/pull/3880">PR #3880</a> · <time datetime="2026-12-18">2026年12月18日</time><span>1 分钟</span><span hidden="" id="article-views"></span></div>
-<p>我让唤醒周期持续了1.5秒，但两秒后仍然收到了第三个GET请求。</p>
+<p>我让唤醒周期持续了 1.5 秒，但两秒后仍然收到了第三个 GET 请求。</p>
 <h2 id="before-the-fix">修复前</h2>
 <p><img alt="10 wake cycles with two one-second delays. Before the change, 10 third requests." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/opensandbox-3880-before-760x184.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/opensandbox-3880-before-760x184.svg"/></p>
-<p><em>图1：10个唤醒周期，每个周期之间有两次一秒的延迟——共10个请求。</em></p>
+<p><em>图 1：10 个唤醒周期，每个周期之间有两次一秒的延迟——共 10 个请求。</em></p>
 <h2 id="how-i-reproduced-it">复现过程</h2>
-<p>我返回了一个标记为503的异常状态，随后是普通的502或429状态。每个状态都标明了一秒的延迟。我在回环环境中重复测试了每个状态五次，并使用了真实的OkHttp库进行等待。</p>
+<p>我返回了一个标记为 503 的异常状态，随后是普通的 502 或 429 状态。每个状态都标明了一秒的延迟。我在回环环境中重复测试了每个状态五次，并使用了真实的 OkHttp 库进行等待。</p>
 <h2 id="root-cause">根因</h2>
-<p>第二次响应将拦截器送回了通用截止时间。后来，200个请求隐藏了额外的等待时间。</p>
+<p>第二次响应将拦截器送回了通用截止时间。后来，200 个请求隐藏了额外的等待时间。</p>
 <h2 id="after-the-fix">修复后</h2>
-<p>我保持唤醒预算处于激活状态，以进行常规的重试操作，并在出发前再次检查时钟。如果等待耗尽了预算，调用者将保留可读的响应或原始的I/O失败信息。</p>
+<p>我保持唤醒预算处于激活状态，以进行常规的重试操作，并在出发前再次检查时钟。如果等待耗尽了预算，调用者将保留可读的响应或原始的 I/O 失败信息。</p>
 <p><img alt="10 wake cycles with two one-second delays. After the change, 0 third requests." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/opensandbox-3880-after-760x184.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/opensandbox-3880-after-760x184.svg"/></p>
-<p><em>图表/图片2. 10具有两个一秒延迟的唤醒周期——0第三个请求。</em></p>
+<p><em>图表/图片 2. 10 具有两个一秒延迟的唤醒周期——0 第三个请求。</em></p>
 <h2 id="verification-and-limits">验证与局限</h2>
-<p>所有十个原始的第三次请求都在2,017到2,055毫秒之间到达。在更改之后，没有新的请求到达。这71个通过重试测试的项目包括完全匹配、仅差一毫秒以及调度器延迟。</p>
-<p><a href="https://github.com/opensandbox-group/OpenSandbox/pull/3880/files">审查补丁</a> · <a href="https://github.com/opensandbox-group/OpenSandbox/pull/3880/commits/b320afe03a9bf542d26d4f715235b6a646a522b0">PR修订版b320afe</a></p>
+<p>所有十个原始的第三次请求都在 2,017 到 2,055 ms 之间到达。在更改之后，没有新的请求到达。这 71 个通过重试测试的项目包括完全匹配、仅差一毫秒以及调度器延迟。</p>
+<p><a href="https://github.com/opensandbox-group/OpenSandbox/pull/3880/files">查看补丁</a> · <a href="https://github.com/opensandbox-group/OpenSandbox/pull/3880/commits/b320afe03a9bf542d26d4f715235b6a646a522b0">提交 b320afe</a></p>
 </article>
 <p class="visually-hidden" id="status" role="status"></p>
 </section>

@@ -10,7 +10,7 @@
 <link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
-<script defer="" src="/analytics/readers.js?v=3"></script>
+<script defer="" src="/analytics/readers.js?v=4"></script>
 <title>优雅停机时，待删除的沙箱被提前丢弃 · Teavamc</title>
 <link href="https://teavamc.github.io/zh/contributions/opensandbox-pr-3881/" rel="canonical"/>
 <link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
@@ -36,13 +36,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/contributions/opensandbox-pr-3881/", "name": "优雅停机时，待删除的沙箱被提前丢弃", "description": "我发现一个在关闭后从闲置商店中缺失的实时沙箱已经报告完成。管理员从未收到删除通知。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/opensandbox-pr-3881.png", "inLanguage": "zh-CN", "headline": "优雅停机时，待删除的沙箱被提前丢弃", "mainEntityOfPage": "https://teavamc.github.io/zh/contributions/opensandbox-pr-3881/", "datePublished": "2026-12-18T03:39:23Z", "dateModified": "2026-12-18T03:39:23Z", "articleSection": "OpenSandbox #3881"}</script>
 <link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
 <script defer="" src="/wiki/markdown-it.min.js"></script>
-<script defer="" src="/wiki/reader.js?v=11"></script>
-<script defer="" src="/wiki/search.js?v=4"></script>
-<script defer="" src="/wiki/outline.js?v=3"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
 <link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
 <link href="/fonts/type.css?v=2" rel="stylesheet"/>
 <link href="/wiki/header.css?v=1" rel="stylesheet"/>
-<script src="/wiki/theme.js?v=1"></script>
+<script src="/wiki/theme.js?v=2"></script>
 <!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/contributions/opensandbox-pr-3881/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/contributions/opensandbox-pr-3881/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/contributions/opensandbox-pr-3881/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
 <body data-wiki-index-label="All contributions" data-wiki-root="Home" data-wiki-title="Open Source Contributions">
 <a class="skip" href="#content">跳到正文</a>
@@ -91,18 +91,18 @@
 <p>我发现一个在关闭后从闲置商店中缺失的实时沙箱已经报告完成。管理员从未收到删除通知。</p>
 <h2 id="before-the-fix">修复前</h2>
 <p><img alt="10 graceful drains during a pending reap. Before the change, 10 missed deletes." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/opensandbox-3881-before-760x184.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/opensandbox-3881-before-760x184.svg"/></p>
-<p><em>图1. 在即将到来的收割期间，有10次优雅的排水过程——10次未执行的删除操作。</em></p>
+<p><em>图 1　回收尚未完成时触发 10 次优雅排空，漏掉了 10 次删除。</em></p>
 <h2 id="how-i-reproduced-it">复现过程</h2>
-<p>在还剩30秒时，我获取了ID，然后暂停了JavaScript存储过程，因为至少需要60秒。我保留了一个有效的ID，开始关闭进程，并释放了待处理的结果。</p>
+<p>在还剩 30 秒时，我获取了 ID，然后暂停了 JavaScript 存储过程，因为至少需要 60 秒。我保留了一个有效的 ID，开始关闭进程，并释放了待处理的结果。</p>
 <h2 id="root-cause">根因</h2>
-<p>在生命周期进入DRAINING阶段之前，商店已经移除了那个短命的ID。在返回时进行的RUNNING检查会丢弃该结果。</p>
+<p>在生命周期进入 DRAINING 阶段之前，商店已经移除了那个短命的 ID。在返回时进行的 RUNNING 检查会丢弃该结果。</p>
 <h2 id="after-the-fix">修复后</h2>
 <p>我让同一代程序在优雅的卸载过程中完成那些删除操作。下一个生命周期检查仍然会阻止新的缩小或预热操作，而强制关闭则可以使程序终止运行。</p>
 <p><img alt="10 graceful drains during a pending reap. After the change, 0 missed deletes." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/opensandbox-3881-after-760x184.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/opensandbox-3881-after-760x184.svg"/></p>
-<p><em>图2. 在即将到来的收割期间，有10次优雅的排水过程——0次删除失败。</em></p>
+<p><em>图 2　回收尚未完成时触发 10 次优雅排空，漏掉了 0 次删除。</em></p>
 <h2 id="verification-and-limits">验证与局限</h2>
-<p>十次原始运行未能完成删除操作。所有经过修补的运行仅删除了收获的ID，保留了健康的ID，并且没有产生替代项。普通的阻塞收缩删除操作同时使用了两种版本。</p>
-<p><a href="https://github.com/opensandbox-group/OpenSandbox/pull/3881/files">审查补丁</a> · <a href="https://github.com/opensandbox-group/OpenSandbox/pull/3881/commits/4c101bf67844093583cd56715feca7f6f306091b">PR修订版4c101bf</a></p>
+<p>十次原始运行未能完成删除操作。所有经过修补的运行仅删除了收获的 ID，保留了健康的 ID，并且没有产生替代项。普通的阻塞收缩删除操作同时使用了两种版本。</p>
+<p><a href="https://github.com/opensandbox-group/OpenSandbox/pull/3881/files">查看补丁</a> · <a href="https://github.com/opensandbox-group/OpenSandbox/pull/3881/commits/4c101bf67844093583cd56715feca7f6f306091b">提交 4c101bf</a></p>
 </article>
 <p class="visually-hidden" id="status" role="status"></p>
 </section>

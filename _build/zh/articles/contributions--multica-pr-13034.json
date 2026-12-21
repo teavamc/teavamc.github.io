@@ -1,11 +1,11 @@
 {
-  "[K0]Merged on 2026-12-18[K1] · [K2]Multica merge commit 75e81d0[K3]": "[K0]合并于2026-12-18[K1] · [K2]Multica合并提交75e81d0[K3]",
+  "[K0]Merged on 2026-12-18[K1] · [K2]Multica merge commit 75e81d0[K3]": "[K0]合并于 2026-12-18[K1] · [K2]Multica 合并提交 75e81d0[K3]",
   "I started typing a follow-up while a document reply was in flight. My new text vanished when the first request finished.": "我在文档回复处理的同时开始输入后续内容。当第一个请求处理完毕后，我的新文本就消失了。",
-  "[K0]Figure 1. 3 successful sends with a newer draft — 3 drafts lost.[K1]": "[K0]图1. 使用较新版本草稿进行了3次成功发送——3次尝试失败。[K1]",
-  "I held the first POST, typed a second reply, then released the request to the real server. I repeated the check with an unchanged composer and with a failed request.": "我进行了第一次POST操作，输入了第二次回复，然后将请求发送到了真实服务器。我再次尝试检查，这次使用的是相同的 composer，但请求失败了。",
+  "[K0]Figure 1. 3 successful sends with a newer draft — 3 drafts lost.[K1]": "[K0]图 1　使用较新版本草稿进行了 3 次成功发送——3 次尝试失败。[K1]",
+  "I held the first POST, typed a second reply, then released the request to the real server. I repeated the check with an unchanged composer and with a failed request.": "我进行了第一次 POST 操作，输入了第二次回复，然后将请求发送到了真实服务器。我再次尝试检查，这次使用的是相同的 composer，但请求失败了。",
   "The editor remained editable during submission. Its success handler cleared whatever text was present when the response arrived.": "在提交过程中，编辑器仍然可以编辑。其成功处理程序在响应到达时清除了所有存在的文本。",
-  "I captured the submitted Markdown and cleared the composer only when its live value still matched that snapshot.": "我捕获了提交的Markdown，并且只有在其实时值仍然与那个快照匹配时，才清除了编辑器。",
-  "[K0]Figure 2. 3 successful sends with a newer draft — 0 drafts lost.[K1]": "[K0]图表2. 3使用更新版本的草稿成功发送——0草稿丢失了。[K1]",
+  "I captured the submitted Markdown and cleared the composer only when its live value still matched that snapshot.": "我捕获了提交的 Markdown，并且只有在其实时值仍然与那个快照匹配时，才清除了编辑器。",
+  "[K0]Figure 2. 3 successful sends with a newer draft — 0 drafts lost.[K1]": "[K0]图表 2. 3 使用更新版本的草稿成功发送——0 草稿丢失了。[K1]",
   "The follow-up disappeared in all three affected baseline trials. The patch passed all nine checks, including successful sends without edits and failures with newer text.": "在三个受影响的基线试验中，后续版本都消失了。该补丁通过了所有九项检查，包括无需编辑即可成功发送的情况，以及包含新文本时的失败情况。",
-  "[K0]Review the patch[K1] · [K2]PR revision 07231fe[K3]": "[K0]审核补丁[K1] · [K2]PR修订版07231fe[K3]"
+  "[K0]Review the patch[K1] · [K2]PR revision 07231fe[K3]": "[K0]查看补丁[K1] · [K2]提交 07231fe[K3]"
 }

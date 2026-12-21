@@ -10,7 +10,7 @@
 <link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
-<script defer="" src="/analytics/readers.js?v=3"></script>
+<script defer="" src="/analytics/readers.js?v=4"></script>
 <title>预订被拒绝，却用掉了查询天气的调用额度 · Teavamc</title>
 <link href="https://teavamc.github.io/zh/contributions/spring-ai-pr-7627/" rel="canonical"/>
 <link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
@@ -36,13 +36,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/contributions/spring-ai-pr-7627/", "name": "预订被拒绝，却用掉了查询天气的调用额度", "description": "我拒绝了航班预订，并允许进行天气查询。由于只有一个调用选项，查询只有在两个决策同时生效时才能正常工作。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/spring-ai-pr-7627.png", "inLanguage": "zh-CN", "headline": "预订被拒绝，却用掉了查询天气的调用额度", "mainEntityOfPage": "https://teavamc.github.io/zh/contributions/spring-ai-pr-7627/", "datePublished": "2026-12-15T21:36:01+08:00", "dateModified": "2026-12-16T17:01:07+08:00", "articleSection": "Spring AI #7627"}</script>
 <link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
 <script defer="" src="/wiki/markdown-it.min.js"></script>
-<script defer="" src="/wiki/reader.js?v=11"></script>
-<script defer="" src="/wiki/search.js?v=4"></script>
-<script defer="" src="/wiki/outline.js?v=3"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
 <link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
 <link href="/fonts/type.css?v=2" rel="stylesheet"/>
 <link href="/wiki/header.css?v=1" rel="stylesheet"/>
-<script src="/wiki/theme.js?v=1"></script>
+<script src="/wiki/theme.js?v=2"></script>
 <!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/contributions/spring-ai-pr-7627/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/contributions/spring-ai-pr-7627/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/contributions/spring-ai-pr-7627/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
 <body data-wiki-index-label="All contributions" data-wiki-root="Home" data-wiki-title="Open Source Contributions">
 <a class="skip" href="#content">跳到正文</a>
@@ -92,16 +92,16 @@
 <h2 id="before-the-fix">修复前</h2>
 <p>将拒绝操作提前到同一轮中，会使执行预算保持不变。</p>
 <p><img alt="Split across rounds → Limit exceeded. Same batch → Executed once." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/spring-ai-7627-before.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/spring-ai-7627-before.svg"/></p>
-<p><em>图1. 该预订任务从未运行。将请求分配到不同的轮次仍然会阻塞天气查询任务，该任务在同一批次中只运行了一次。</em></p>
+<p><em>图 1　该预订任务从未运行。将请求分配到不同的轮次仍然会阻塞天气查询任务，该任务在同一批次中只运行了一次。</em></p>
 <h2 id="how-i-reproduced-it">复现过程</h2>
 <p>我以<a href="https://github.com/spring-projects/spring-ai/tree/c63573860c4d3037d5aee531af98da07ff6c7af0">版本<code>c6357386</code></a>作为基准。我设置了<code>maxTotalToolCalls(1)</code>，并统计了回调调用次数。我将两个决策都放在同一批次中执行，然后将其分配到同一轮次的两次操作中。在两种情况下，预订回调都没有被调用。在几轮操作中，查找操作产生了<code>ToolCallLimitExceededException</code>的结果。</p>
 <h2 id="root-cause">根因</h2>
-<p>The manager skipped the denied callback before incrementing its counters. The next round rebuilt the count from every tool response in history. The denial message alone took the remaining budget from one to zero.</p>
+<p>管理器在计数前跳过了被拒绝的回调。下一轮根据历史记录中的所有工具响应重新计数时，仅一条拒绝消息就把剩余配额从一次减到了零。</p>
 <h2 id="after-the-fix">修复后</h2>
 <p><img alt="Split across rounds → Executed once. Same batch → Executed once." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/spring-ai-7627-after.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/spring-ai-7627-after.svg"/></p>
-<p><em>图2。我在消息元数据中记录了被拒绝的响应位置，并在重新计算总计数和工具计数时跳过了这些位置。现在，查找操作在任一分组中只需进行一次，即使没有调用ID也是如此。</em></p>
+<p><em>图 2　我在消息元数据中记录了被拒绝的响应位置，并在重新计算总计数和工具计数时跳过了这些位置。现在，查找操作在任一分组中只需进行一次，即使没有调用 ID 也是如此。</em></p>
 <h2 id="verification-and-limits">验证与局限</h2>
-<p>我进行了比较<a href="https://github.com/spring-projects/spring-ai/commit/37fbf3cba72335924e6652b1a0558dbf37389acd">该补丁位于<code>37fbf3cb</code></a>在补丁发布之前，有三次回归尝试失败了。所有尝试都未能成功。54在完成后，管理员的测试将通过。JDK17以……方式构建<code>./mvnw -pl spring-ai-client-chat -am clean package</code>通过2,163已经测试完毕，未跳过任何步骤10. 重新播放的历史记录必须保留元数据以及响应顺序信息。</p>
+<p>我把<a href="https://github.com/spring-projects/spring-ai/commit/37fbf3cba72335924e6652b1a0558dbf37389acd">补丁 <code>37fbf3cb</code></a> 与父提交对比。三个回归测试在改动前失败。改后管理器的 54 项测试全部通过。使用 <code>./mvnw -pl spring-ai-client-chat -am clean package</code> 的 JDK 17 构建通过 2,163 项、跳过 10 项。回放历史时必须保留元数据和响应顺序。</p>
 </article>
 <p class="visually-hidden" id="status" role="status"></p>
 </section>

@@ -10,7 +10,7 @@
 <link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
-<script defer="" src="/analytics/readers.js?v=3"></script>
+<script defer="" src="/analytics/readers.js?v=4"></script>
 <title>保存响应关闭了编辑器，覆盖了更新的指令 · Teavamc</title>
 <link href="https://teavamc.github.io/zh/contributions/multica-pr-13037/" rel="canonical"/>
 <link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
@@ -36,13 +36,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/contributions/multica-pr-13037/", "name": "保存响应关闭了编辑器，覆盖了更新的指令", "description": "在保存智能体指令后，我继续输入代码。响应在我能保存第二次修订之前就关闭了编辑器。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/multica-pr-13037.png", "inLanguage": "zh-CN", "headline": "保存响应关闭了编辑器，覆盖了更新的指令", "mainEntityOfPage": "https://teavamc.github.io/zh/contributions/multica-pr-13037/", "datePublished": "2026-12-18T03:39:23Z", "dateModified": "2026-12-18T03:39:23Z", "articleSection": "Multica #13037"}</script>
 <link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
 <script defer="" src="/wiki/markdown-it.min.js"></script>
-<script defer="" src="/wiki/reader.js?v=11"></script>
-<script defer="" src="/wiki/search.js?v=4"></script>
-<script defer="" src="/wiki/outline.js?v=3"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
 <link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
 <link href="/fonts/type.css?v=2" rel="stylesheet"/>
 <link href="/wiki/header.css?v=1" rel="stylesheet"/>
-<script src="/wiki/theme.js?v=1"></script>
+<script src="/wiki/theme.js?v=2"></script>
 <!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/contributions/multica-pr-13037/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/contributions/multica-pr-13037/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/contributions/multica-pr-13037/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
 <body data-wiki-index-label="All contributions" data-wiki-root="Home" data-wiki-title="Open Source Contributions">
 <a class="skip" href="#content">跳到正文</a>
@@ -91,18 +91,18 @@
 <p>在保存智能体指令后，我继续输入代码。响应在我能保存第二次修订之前就关闭了编辑器。</p>
 <h2 id="before-the-fix">修复前</h2>
 <p><img alt="3 saves with a newer revision. Before the change, 0 revisions retained." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/multica-13037-before-760x184.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/multica-13037-before-760x184.svg"/></p>
-<p><em>图1. 使用更新版本的软件进行了3次保存操作——保留了0个版本信息。</em></p>
+<p><em>图 1　使用更新版本的软件进行了 3 次保存操作——保留了 0 个版本信息。</em></p>
 <h2 id="how-i-reproduced-it">复现过程</h2>
-<p>我在Playwright中暂停了PUT操作，输入了第二个版本，并释放了第一个保存。我还让一个保存操作在没有进一步编辑的情况下完成。</p>
+<p>我在 Playwright 中暂停了 PUT 操作，输入了第二个版本，并释放了第一个保存。我还让一个保存操作在没有进一步编辑的情况下完成。</p>
 <h2 id="root-cause">根因</h2>
-<p>Success在无需将提交的指令与当前值进行比较的情况下就关闭了编辑器。</p>
+<p>Success 在无需将提交的指令与当前值进行比较的情况下就关闭了编辑器。</p>
 <h2 id="after-the-fix">修复后</h2>
 <p>我让完成检查在实时编辑器中运行。如果用户修改了文本，即使恢复到了原始值，它仍然可以再次用于保存。</p>
 <p><img alt="3 saves with a newer revision. After the change, 3 revisions retained." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/multica-13037-after-760x184.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/multica-13037-after-760x184.svg"/></p>
-<p><em>图表2. 3使用更新版本的版本进行保存——3保留了这些修订内容。</em></p>
+<p><em>图表 2. 3 使用更新版本的版本进行保存——3 保留了这些修订内容。</em></p>
 <h2 id="verification-and-limits">验证与局限</h2>
-<p>原始编辑丢失了所有三次修订版本。修订后的编辑保留了所有版本，并且在PostgreSQL中分别保存了第二次保存的版本。未更改的控制选项仍然正常关闭。</p>
-<p><a href="https://github.com/multica-ai/multica/pull/13037/files">审查补丁</a> · <a href="https://github.com/multica-ai/multica/pull/13037/commits/d61b408ac0042bb94580e7a00f7eabbbe5826660">PR修订版d61b408</a></p>
+<p>原始编辑丢失了所有三次修订版本。修订后的编辑保留了所有版本，并且在 PostgreSQL 中分别保存了第二次保存的版本。未更改的控制选项仍然正常关闭。</p>
+<p><a href="https://github.com/multica-ai/multica/pull/13037/files">查看补丁</a> · <a href="https://github.com/multica-ai/multica/pull/13037/commits/d61b408ac0042bb94580e7a00f7eabbbe5826660">提交 d61b408</a></p>
 </article>
 <p class="visually-hidden" id="status" role="status"></p>
 </section>

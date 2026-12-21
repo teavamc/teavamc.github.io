@@ -10,7 +10,7 @@
 <link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
-<script defer="" src="/analytics/readers.js?v=3"></script>
+<script defer="" src="/analytics/readers.js?v=4"></script>
 <title>快照已提交，状态却停在 Creating · Teavamc</title>
 <link href="https://teavamc.github.io/zh/contributions/opensandbox-pr-3728/" rel="canonical"/>
 <link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
@@ -36,13 +36,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/contributions/opensandbox-pr-3728/", "name": "快照已提交，状态却停在 Creating", "description": "我在检查我之前修复补丁的极限时发现了这个问题。这次我让服务继续运行。工作进程已经完成，运行时能够找到镜像，但目录仍然提示我等待。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/opensandbox-pr-3728.png", "inLanguage": "zh-CN", "headline": "快照已提交，状态却停在 Creating", "mainEntityOfPage": "https://teavamc.github.io/zh/contributions/opensandbox-pr-3728/", "datePublished": "2026-12-15T09:59:49+08:00", "dateModified": "2026-12-16T17:01:07+08:00", "articleSection": "OpenSandbox #3728"}</script>
 <link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
 <script defer="" src="/wiki/markdown-it.min.js"></script>
-<script defer="" src="/wiki/reader.js?v=11"></script>
-<script defer="" src="/wiki/search.js?v=4"></script>
-<script defer="" src="/wiki/outline.js?v=3"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
 <link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
 <link href="/fonts/type.css?v=2" rel="stylesheet"/>
 <link href="/wiki/header.css?v=1" rel="stylesheet"/>
-<script src="/wiki/theme.js?v=1"></script>
+<script src="/wiki/theme.js?v=2"></script>
 <!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/contributions/opensandbox-pr-3728/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/contributions/opensandbox-pr-3728/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/contributions/opensandbox-pr-3728/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
 <body data-wiki-index-label="All contributions" data-wiki-root="Home" data-wiki-title="Open Source Contributions">
 <a class="skip" href="#content">跳到正文</a>
@@ -88,19 +88,19 @@
 <p class="eyebrow" id="context">开源贡献 / OpenSandbox / PR 3728</p>
 <article aria-busy="false" data-id="opensandbox-PR-3728" id="article"><p><a data-page="Home" href="/zh/contributions/">全部报告</a> · <a data-page="opensandbox" href="/zh/contributions/opensandbox/">OpenSandbox</a></p>
 <h1 id="a-committed-snapshot-that-stayed-in-creating">快照已提交，状态却停在 Creating</h1><div class="reading-info"><a href="https://github.com/opensandbox-group/OpenSandbox/pull/3728">PR #3728</a> · <time datetime="2026-12-15">2026年12月15日</time><span>2 分钟</span><span hidden="" id="article-views"></span></div>
-<p><strong>合并于2026-12-16</strong> · <a href="https://github.com/opensandbox-group/OpenSandbox/commit/7d75aec758d479beaaeefb17f9c44656ab513182">OpenSandbox主程序位于<code>7d75aec</code></a></p>
+<p><strong>合并于 2026-12-16</strong> · <a href="https://github.com/opensandbox-group/OpenSandbox/commit/7d75aec758d479beaaeefb17f9c44656ab513182">OpenSandbox 主程序位于<code>7d75aec</code></a></p>
 <p>我在检查<a href="https://github.com/opensandbox-group/OpenSandbox/pull/3726">我之前修复补丁</a>的极限时发现了这个问题。这次我让服务继续运行。工作进程已经完成，运行时能够找到镜像，但目录仍然提示我等待。</p>
 <h2 id="before-the-fix">修复前</h2>
-<p>工作进程生成了镜像，但未能保存结果。服务将其从正在运行的进程列表中移除。读取操作因Docker没有状态监视而跳过。三个详细读取操作和一个列表读取操作均返回了<code>Creating</code>结果。删除操作在服务层引发了HTTP 409错误。重新启动服务后，启动扫描能够找到该镜像。</p>
+<p>工作进程生成了镜像，但未能保存结果。服务将其从正在运行的进程列表中移除。读取操作因 Docker 没有状态监视而跳过。三个详细读取操作和一个列表读取操作均返回了<code>Creating</code>结果。删除操作在服务层引发了 HTTP 409 错误。重新启动服务后，启动扫描能够找到该镜像。</p>
 <p><img alt="The worker finishes once. A locked database prevents the catalog update. A read used to return Creating and now saves the worker result." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/3728.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/3728.svg"/></p>
-<p><em>图1. 我通过工作进程完成操作，并在第一次读取之前释放了写入锁。</em></p>
+<p><em>图 1　我通过工作进程完成操作，并在第一次读取之前释放了写入锁。</em></p>
 <h2 id="how-i-reproduced-it">复现过程</h2>
-<p>我使用了Docker快照适配器，结合模拟的Docker客户端、真实的工作进程池和真实的SQLite文件。我暂停了模拟的提交操作，通过<code>BEGIN IMMEDIATE</code>获取了第二个连接的写入锁，然后释放了提交操作。我保持这个锁直到工作进程耗尽了SQLite默认的5,000毫秒忙锁超时时间，从而完成任务。在查询服务之前，我释放了锁。未锁定的控制权立即到达了<code>Ready</code>。</p>
+<p>我使用了 Docker 快照适配器，结合模拟的 Docker 客户端、真实的工作进程池和真实的 SQLite 文件。我暂停了模拟的提交操作，通过<code>BEGIN IMMEDIATE</code>获取了第二个连接的写入锁，然后释放了提交操作。我保持这个锁直到工作进程耗尽了 SQLite 默认的 5,000 ms 忙锁超时时间，从而完成任务。在查询服务之前，我释放了锁。未锁定的控制权立即到达了<code>Ready</code>。</p>
 <h2 id="after-the-fix">修复后</h2>
 <p>我保留那些提交失败的工作进程的结果。在行仍处于<code>Creating</code>状态时，可以通过有条件的更新来保存待处理的结果。如果其他写入者已经改变了状态，我会使用已保存的胜利结果。我不会再次调用图像提交操作。</p>
 <p>在同一锁实验中，所有三个详细读数以及列表在锁解除后都返回了<code>Ready</code>。我分别测试了直接删除操作，同时还测试了运行时失败的情况以及与之竞争的更新操作。</p>
 <h2 id="verification-and-limits">验证与局限</h2>
-<p>在五个回归案例中，基准测试失败了，但经过我的修复后通过了。我在Windows系统上使用Python 3.12运行了快照套件。我进行了241次测试，有22次未通过。我没有运行实时的Docker守护进程。待定的结果属于服务进程。这些结果在进程写入失败的情况下仍然保留，现有的启动恢复路径仍然可以处理重启。缓冲区最多可以存储1,024个条目。溢出功能会将最旧的条目延迟到启动恢复时使用。</p>
+<p>在五个回归案例中，基准测试失败了，但经过我的修复后通过了。我在 Windows 系统上使用 Python 3.12 运行了快照套件。我进行了 241 次测试，有 22 次未通过。我没有运行实时的 Docker 守护进程。待定的结果属于服务进程。这些结果在进程写入失败的情况下仍然保留，现有的启动恢复路径仍然可以处理重启。缓冲区最多可以存储 1,024 个条目。溢出功能会将最旧的条目延迟到启动恢复时使用。</p>
 <p><a href="https://github.com/opensandbox-group/OpenSandbox/commit/139b4c6e662e5fc58e04d4776ff5c083dcc39b9e">基线 139b4c6</a> · <a href="https://github.com/teavamc/OpenSandbox/commit/caf9aa3df284cefdd110969b831353da1eba89eb">测试版，版本号 caf9aa3</a> · <a href="https://github.com/opensandbox-group/OpenSandbox/pull/3728">Discussion on PR #3728</a></p>
 </article>
 <p class="visually-hidden" id="status" role="status"></p>

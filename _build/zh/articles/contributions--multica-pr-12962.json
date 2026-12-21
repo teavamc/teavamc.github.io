@@ -1,11 +1,11 @@
 {
-  "[K0]Merged on 2026-12-17[K1] · [K2]Multica main at [K3][K4]": "[K0]于2026-12-17合并 [K1] · [K2]在[K3]进行多任务处理 [K4]",
-  "An unrelated private project could slow a sync page even when I could read every comment on it. The request held one of 16 catch-up slots while it waited.": "一个无关的私人项目可能会减慢同步页面的速度，即使我可以阅读该页面上的所有评论。在等待期间，该请求占用了一个包含16个补时 slot 中的其中一个。",
-  "[K0]Figure 1. The caller with access to every project made zero reads.[K1]": "[K0]图1. 拥有每个项目访问权限的调用者，未进行任何读取操作。[K1]",
-  "I replayed 500 visible comments through [K0] on PostgreSQL 17.12. I varied the number of distinct issues from one to 500 and counted project reads.": "我重玩了一次500可见的评论[K0]在 PostgreSQL 上17.12. I varied the number of distinct issues from one to 500并且统计了项目的阅读量。",
+  "[K0]Merged on 2026-12-17[K1] · [K2]Multica main at [K3][K4]": "[K0]于 2026-12-17 合并 [K1] · [K2]在[K3]进行多任务处理 [K4]",
+  "An unrelated private project could slow a sync page even when I could read every comment on it. The request held one of 16 catch-up slots while it waited.": "一个无关的私人项目可能会减慢同步页面的速度，即使我可以阅读该页面上的所有评论。在等待期间，该请求占用了一个包含 16 个补时 slot 中的其中一个。",
+  "[K0]Figure 1. The caller with access to every project made zero reads.[K1]": "[K0]图 1　拥有每个项目访问权限的调用者，未进行任何读取操作。[K1]",
+  "I replayed 500 visible comments through [K0] on PostgreSQL 17.12. I varied the number of distinct issues from one to 500 and counted project reads.": "我在 PostgreSQL 17.12 上通过 [K0] 回放了 500 条可见评论，把涉及的不同议题数从一个逐步增加到 500 个，并统计项目读取次数。",
   "When the caller lacked access to any project, the server resolved the project separately for each issue before checking visibility.": "当调用者无法访问任何项目时，服务器会为每个议题分别解析该项目，然后再检查其可见性。",
-  "I batched the distinct IDs with [K0] and kept the visibility check. An empty comment set or full project access still skips the read.": "我将不同的ID与[K0]一起批量处理，并保留了可见性检查。空的注释集或完整的项目访问仍然会跳过读取过程。",
-  "[K0]Figure 2. The full-access control still made zero reads.[K1]": "[K0]图2. 完全访问控制仍然没有产生任何读取操作。[K1]",
-  "The regression went from three reads to one and checked live and deleted IDs, a projectless issue, an empty page and a failed lookup. All 94 selected tests passed. Seven-run medians include decoding. For one issue the time increased from 6.69 to 7.12 ms.": "回归情况从三次读取减少到了一次，同时成功检查并删除了一些ID。这是一个与项目无关的问题，页面为空，查找也失败了。所有。94选定的测试已经通过。七次运行的中值包含了解码功能。对于某个问题而言，处理时间从……延长了。6.69到7.12女士",
-  "[K0]Review the patch[K1] · [K2]Revision 4f63101[K3]": "[K0]审核补丁[K1] · [K2]修订版4f63101[K3]"
+  "I batched the distinct IDs with [K0] and kept the visibility check. An empty comment set or full project access still skips the read.": "我将不同的 ID 与[K0]一起批量处理，并保留了可见性检查。空的注释集或完整的项目访问仍然会跳过读取过程。",
+  "[K0]Figure 2. The full-access control still made zero reads.[K1]": "[K0]图 2　完全访问控制仍然没有产生任何读取操作。[K1]",
+  "The regression went from three reads to one and checked live and deleted IDs, a projectless issue, an empty page and a failed lookup. All 94 selected tests passed. Seven-run medians include decoding. For one issue the time increased from 6.69 to 7.12 ms.": "回归测试中的读取次数从三次降到一次，覆盖有效 ID、已删除 ID、没有项目的议题、空页和查询失败。94 个选定测试全部通过。七次运行的耗时中位数包含解码成本。只有一个议题时，耗时从 6.69 ms 增加到 7.12 ms。",
+  "[K0]Review the patch[K1] · [K2]Revision 4f63101[K3]": "[K0]查看补丁[K1] · [K2]提交 4f63101[K3]"
 }

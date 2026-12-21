@@ -1,11 +1,11 @@
 {
-  "[K0]Open for review[K1]": "[K0]接受评审[K1]",
-  "I measured a sixteen-second poll with a ten-second history budget. Six seconds were spent on two reads after the round had already expired.": "我测量了一个十六秒的投票时间，历史记录预算为十秒。在投票时间结束后，有六秒的时间用于两次读取。",
+  "[K0]Open for review[K1]": "[K0]等待评审[K1]",
+  "I measured a sixteen-second poll with a ten-second history budget. Six seconds were spent on two reads after the round had already expired.": "历史读取的时间预算是十秒，我却测到一次长达十六秒的轮询。该轮已经超时后，又有两次读取花了六秒。",
   "Both raw and QwenPaw polling reloaded state after the timeout handler had just checked worker identity. Each final read took three seconds in the reproduction.": "在超时处理程序刚刚检查工作进程身份之后，原始 polling 和 QwenPaw polling 都重新加载了状态。在复制过程中，每次最终读取都需要三秒钟。",
-  "[K0]Figure 1. Raw poll median with three-second reads.[K1]": "[K0]图1. 以三秒为间隔读取的原始投票中位数。[K1]",
-  "I scripted two six-second fetches in separate rooms, leaving about four seconds for the second fetch. I added a live item during the final read and timed three trials per case with simulated I/O and real clocks.": "我在两个独立的房间内分别执行了两次六秒的读取操作，为第二次读取预留了大约四秒的时间。在最后一次读取过程中，我添加了一个实时项目，并对每个案例进行了三次试验，使用模拟的I/O和真实的时钟进行计时。",
+  "[K0]Figure 1. Raw poll median with three-second reads.[K1]": "[K0]图 1　每次读取耗时三秒时，原始路径的轮询耗时中位数。[K1]",
+  "I scripted two six-second fetches in separate rooms, leaving about four seconds for the second fetch. I added a live item during the final read and timed three trials per case with simulated I/O and real clocks.": "我在两个独立的房间内分别执行了两次六秒的读取操作，为第二次读取预留了大约四秒的时间。在最后一次读取过程中，我添加了一个实时项目，并对每个案例进行了三次试验，使用模拟的 I/O 和真实的时钟进行计时。",
   "The failure handler needed fresh state to check worker identity. Both callers then discarded its verified snapshot and paid to fetch it again.": "失败处理程序需要新的状态来检查工作进程的身份。两个调用者随后丢弃了已验证的快照，并请求重新获取它。",
   "I proposed passing the verified snapshot back when the round has expired. One read remains. Both paths saw the pending work and kept the page committed by the first room.": "我建议当轮次结束时，将已验证的快照传递回去。还剩一个读取操作。两条路径都看到了待处理的工作，并将页面在第一个房间时保持提交状态。",
-  "Median raw polling fell from 16.006 to 13.010 seconds and QwenPaw from 16.022 to 13.022. Immediate reads kept both near ten seconds. A one-second second page still yielded two commits. All 177 tests passed, including replacement and unavailable-state cases.": "中位数原始投票时间从16.006秒降至13.010秒，QwenPaw的中位数也从16.022秒降至13.022秒。即时读取的结果都接近十秒。一个一秒的第二页面仍然产生了两次提交。所有177次测试都通过了，包括替换情况和不可用状态的情况。",
-  "[K0]Review the patch[K1] · [K2]PR revision 657a8e8[K3] · [K4]Replay evidence[K5]": "[K0]审核补丁[K1] · [K2]PR修订版657a8e8[K3] · [K4]重放证据[K5]"
+  "Median raw polling fell from 16.006 to 13.010 seconds and QwenPaw from 16.022 to 13.022. Immediate reads kept both near ten seconds. A one-second second page still yielded two commits. All 177 tests passed, including replacement and unavailable-state cases.": "原始路径的轮询耗时中位数从 16.006 秒降到 13.010 秒，QwenPaw 从 16.022 秒降到 13.022 秒。读取立即返回时，两者都接近十秒。第二页耗时一秒时仍能提交两次。全部 177 个测试通过，覆盖了状态替换和状态不可用的情况。",
+  "[K0]Review the patch[K1] · [K2]PR revision 657a8e8[K3] · [K4]Replay evidence[K5]": "[K0]查看补丁[K1] · [K2]提交 657a8e8[K3] · [K4]回放记录[K5]"
 }

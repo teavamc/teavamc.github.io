@@ -1,10 +1,10 @@
 {
-  "I could put a task on November 1 and get a chart that said No tasks. The fourteen bars skipped its date.": "I could put a task on November 1然后你会得到一个图表，上面显示“无任务”。那十四条条形图所对应的日期都被省略了。",
-  "[K0]Figure 1. Los Angeles window ending November 5 UTC — November 1 skipped.[K1]": "[K0]图表1. Los Angeles window ending November 5UTC — 十一月1跳过。[K1]",
-  "I fixed the Los Angeles clock at 2026-11-05T00:30Z and placed a task at noon UTC on November 1. I also checked the spring transition at 2026-03-12T23:30Z.": "我已经修复了洛杉矶的时钟问题。2026-11-05T00:30Z and placed a task at noon UTC on November 1. 我还检查了弹簧过渡的情况。2026-03-12T23:30Z.",
-  "Stepping through local calendar days while producing UTC keys could skip November 1 or duplicate March 8. The run chart collapsed a repeated key into thirteen days.": "Stepping through local calendar days while producing UTC keys could skip November 1或者复制三月的数据8该运行图将重复的关键点划分成了十三天。",
-  "I read the clock once per window and used UTC arithmetic for all fourteen keys. Task and run aggregation still use the server’s grouping and existing label formatting.": "我每个窗口都读取一次时钟，并对所有十四个键使用UTC算术。任务和运行的聚合仍然使用服务器的分组和现有的标签格式。",
-  "[K0]Figure 2. Los Angeles window ending November 5 UTC — November 1 included.[K1]": "[K0]图表2. Los Angeles window ending November 5UTC — 十一月1包含在内。[K1]",
-  "The focused chart and dashboard suites went from eight to eleven passing tests out of eleven. The change preserves UTC grouping. Whether the product should display local days is a separate decision.": "The focused chart and dashboard suites went from eight to eleven passing tests out of eleven. The change preserves UTC grouping. Whether the product should display local days is a separate decision.",
-  "[K0]Review the patch[K1] · [K2]PR revision 962702e[K3]": "[K0]审查补丁[K1] · [K2]PR修订版962702e[K3]"
+  "I could put a task on November 1 and get a chart that said No tasks. The fourteen bars skipped its date.": "I could put a task on November 1 然后你会得到一个图表，上面显示“无任务”。那十四条条形图所对应的日期都被省略了。",
+  "[K0]Figure 1. Los Angeles window ending November 5 UTC — November 1 skipped.[K1]": "[K0]图 1　洛杉矶时区下，以 UTC 11 月 5 日结束的窗口漏掉了 11 月 1 日。[K1]",
+  "I fixed the Los Angeles clock at 2026-11-05T00:30Z and placed a task at noon UTC on November 1. I also checked the spring transition at 2026-03-12T23:30Z.": "我把洛杉矶时区的时钟固定在 2026-11-05T00:30Z，并在 UTC 11 月 1 日中午放入一项任务。还在 2026-03-12T23:30Z 检查了春季的夏令时切换。",
+  "Stepping through local calendar days while producing UTC keys could skip November 1 or duplicate March 8. The run chart collapsed a repeated key into thirteen days.": "按本地日历逐日推进、再生成 UTC 键，可能跳过 11 月 1 日，或重复生成 3 月 8 日的键。运行图表把重复键合并后只剩十三天。",
+  "I read the clock once per window and used UTC arithmetic for all fourteen keys. Task and run aggregation still use the server’s grouping and existing label formatting.": "我每个窗口都读取一次时钟，并对所有十四个键使用 UTC 算术。任务和运行的聚合仍然使用服务器的分组和现有的标签格式。",
+  "[K0]Figure 2. Los Angeles window ending November 5 UTC — November 1 included.[K1]": "[K0]图 2　洛杉矶时区下，以 UTC 11 月 5 日结束的窗口已包含 11 月 1 日。[K1]",
+  "The focused chart and dashboard suites went from eight to eleven passing tests out of eleven. The change preserves UTC grouping. Whether the product should display local days is a separate decision.": "图表和仪表盘相关测试共十一项，通过数从八项增至十一项。改动保留了按 UTC 分组的方式。产品是否应该按本地日期展示，仍需单独决定。",
+  "[K0]Review the patch[K1] · [K2]PR revision 962702e[K3]": "[K0]查看补丁[K1] · [K2]提交 962702e[K3]"
 }

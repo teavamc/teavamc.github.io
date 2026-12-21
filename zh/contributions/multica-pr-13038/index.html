@@ -10,7 +10,7 @@
 <link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
-<script defer="" src="/analytics/readers.js?v=3"></script>
+<script defer="" src="/analytics/readers.js?v=4"></script>
 <title>创建项目时清空了提交后输入的修改 · Teavamc</title>
 <link href="https://teavamc.github.io/zh/contributions/multica-pr-13038/" rel="canonical"/>
 <link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
@@ -36,13 +36,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/contributions/multica-pr-13038/", "name": "创建项目时清空了提交后输入的修改", "description": "在创建项目表单时，我可以继续输入内容。成功的响应会清除下一个草稿中的最新标题。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/multica-pr-13038.png", "inLanguage": "zh-CN", "headline": "创建项目时清空了提交后输入的修改", "mainEntityOfPage": "https://teavamc.github.io/zh/contributions/multica-pr-13038/", "datePublished": "2026-12-18T03:39:23Z", "dateModified": "2026-12-18T03:39:23Z", "articleSection": "Multica #13038"}</script>
 <link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
 <script defer="" src="/wiki/markdown-it.min.js"></script>
-<script defer="" src="/wiki/reader.js?v=11"></script>
-<script defer="" src="/wiki/search.js?v=4"></script>
-<script defer="" src="/wiki/outline.js?v=3"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
 <link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
 <link href="/fonts/type.css?v=2" rel="stylesheet"/>
 <link href="/wiki/header.css?v=1" rel="stylesheet"/>
-<script src="/wiki/theme.js?v=1"></script>
+<script src="/wiki/theme.js?v=2"></script>
 <!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/contributions/multica-pr-13038/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/contributions/multica-pr-13038/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/contributions/multica-pr-13038/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
 <body data-wiki-index-label="All contributions" data-wiki-root="Home" data-wiki-title="Open Source Contributions">
 <a class="skip" href="#content">跳到正文</a>
@@ -91,18 +91,18 @@
 <p>在创建项目表单时，我可以继续输入内容。成功的响应会清除下一个草稿中的最新标题。</p>
 <h2 id="before-the-fix">修复前</h2>
 <p><img alt="3 successful creates with a later title. Before the change, 0 titles restored." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/multica-13038-before-760x184.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/multica-13038-before-760x184.svg"/></p>
-<p><em>图1. 3个成功的创建操作，后续有标题——0个标题已恢复。</em></p>
+<p><em>图 1　3 个成功的创建操作，后续有标题——0 个标题已恢复。</em></p>
 <h2 id="how-i-reproduced-it">复现过程</h2>
-<p>我在Playwright中进行了POST操作，修改了标题并发布了结果。我检查了PostgreSQL中创建的行，然后重新打开了本地草稿。</p>
+<p>我在 Playwright 中进行了 POST 操作，修改了标题并发布了结果。我检查了 PostgreSQL 中创建的行，然后重新打开了本地草稿。</p>
 <h2 id="root-cause">根因</h2>
 <p>无条件重置使得当前草案在两者存在差异后仍然与提交的形式完全相同。</p>
 <h2 id="after-the-fix">修复后</h2>
 <p>我在提交之前先清理了描述，并在再次比较了实时草稿之后才将其清除。未更改的草稿仍然可以清除。</p>
 <p><img alt="3 successful creates with a later title. After the change, 3 titles restored." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/multica-13038-after-760x184.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/multica-13038-after-760x184.svg"/></p>
-<p><em>图表/图片2. 3“successful”这个词的后续标题是——3标题已恢复。</em></p>
+<p><em>图表/图片 2. 3“successful”这个词的后续标题是——3 标题已恢复。</em></p>
 <h2 id="verification-and-limits">验证与局限</h2>
-<p>两个版本都返回了201作为提交项目的响应。在三次比赛中，Main最终失去了冠军头衔。所有三个修订后的草案都重新获得了冠军头衔。受影响的套件通过了十二项测试。</p>
-<p><a href="https://github.com/multica-ai/multica/pull/13038/files">审查补丁</a> · <a href="https://github.com/multica-ai/multica/pull/13038/commits/2215182571fdad7b18c0a2e66abeb4394011f69e">PR修订版2215182</a></p>
+<p>两个版本都返回了 201 作为提交项目的响应。在三次比赛中，Main 最终失去了冠军头衔。所有三个修订后的草案都重新获得了冠军头衔。受影响的套件通过了十二项测试。</p>
+<p><a href="https://github.com/multica-ai/multica/pull/13038/files">查看补丁</a> · <a href="https://github.com/multica-ai/multica/pull/13038/commits/2215182571fdad7b18c0a2e66abeb4394011f69e">提交 2215182</a></p>
 </article>
 <p class="visually-hidden" id="status" role="status"></p>
 </section>

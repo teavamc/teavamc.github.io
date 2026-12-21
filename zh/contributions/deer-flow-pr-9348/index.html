@@ -10,7 +10,7 @@
 <link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
-<script defer="" src="/analytics/readers.js?v=3"></script>
+<script defer="" src="/analytics/readers.js?v=4"></script>
 <title>批次已经完成，为什么又调用了两次状态工具？ · Teavamc</title>
 <link href="https://teavamc.github.io/zh/contributions/deer-flow-pr-9348/" rel="canonical"/>
 <link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
@@ -36,13 +36,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/contributions/deer-flow-pr-9348/", "name": "批次已经完成，为什么又调用了两次状态工具？", "description": "我原本期望在批次完成时进行一次状态检查。该工具运行了两次。当我检查评估器的输入时，唯一的非空助手回复是finished:source。它是在等待之前产生的。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/deer-flow-pr-9348.png", "inLanguage": "zh-CN", "headline": "批次已经完成，为什么又调用了两次状态工具？", "mainEntityOfPage": "https://teavamc.github.io/zh/contributions/deer-flow-pr-9348/", "datePublished": "2026-12-15T22:59:49+08:00", "dateModified": "2026-12-16T20:35:39+08:00", "articleSection": "DeerFlow #9348"}</script>
 <link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
 <script defer="" src="/wiki/markdown-it.min.js"></script>
-<script defer="" src="/wiki/reader.js?v=11"></script>
-<script defer="" src="/wiki/search.js?v=4"></script>
-<script defer="" src="/wiki/outline.js?v=3"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
 <link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
 <link href="/fonts/type.css?v=2" rel="stylesheet"/>
 <link href="/wiki/header.css?v=1" rel="stylesheet"/>
-<script src="/wiki/theme.js?v=1"></script>
+<script src="/wiki/theme.js?v=2"></script>
 <!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/contributions/deer-flow-pr-9348/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/contributions/deer-flow-pr-9348/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/contributions/deer-flow-pr-9348/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
 <body data-wiki-index-label="All contributions" data-wiki-root="Home" data-wiki-title="Open Source Contributions">
 <a class="skip" href="#content">跳到正文</a>
@@ -91,9 +91,9 @@
 <p>我原本期望在批次完成时进行一次状态检查。该工具运行了两次。当我检查评估器的输入时，唯一的非空助手回复是<code>finished:source</code>。它是在等待之前产生的。</p>
 <h2 id="before-the-fix">修复前</h2>
 <p><img alt="The tool-only wake spent both allowances. A fresh reply used one." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/deer-flow-9348-before.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/deer-flow-9348-before.svg"/></p>
-<p><em>图1. 有两条延续路径可供选择，批次唤醒使用了其中一条。评估旧的回复花费了另一条路径的时间。新的回复控制在一轮内完成。</em></p>
+<p><em>图 1　有两条延续路径可供选择，批次唤醒使用了其中一条。评估旧的回复花费了另一条路径的时间。新的回复控制在一轮内完成。</em></p>
 <h2 id="how-i-reproduced-it">复现过程</h2>
-<p><a href="https://github.com/bytedance/deer-flow/pull/9345#pullrequestreview-6353196037">Totoro-qaq在审核期间标记了这条路径</a>。我以<a href="https://github.com/bytedance/deer-flow/commit/50023f34fa8472450cd80ed470105a359b9234f2">the merge of #9345</a>作为基准。</p>
+<p><a href="https://github.com/bytedance/deer-flow/pull/9345#pullrequestreview-6353196037">Totoro-qaq 在审核期间标记了这条路径</a>。我以<a href="https://github.com/bytedance/deer-flow/commit/50023f34fa8472450cd80ed470105a359b9234f2">the merge of #9345</a>作为基准。</p>
 <ol>
 <li>保存一个源回复，将目标阻塞设置为<code>external_wait</code>，并为该目标提供两个延续。</li>
 <li>完成批次处理，并通过网关发送后续操作。让图表以工具结果结束，不要有辅助文本。</li>
@@ -103,16 +103,16 @@
 <p>工作进程向后搜索当前回合的辅助回复。普通的目标延续已经标记了搜索应停止的位置。隐藏的批次消息没有标记。工作进程跨越了等待阶段，找到了源回复，并调用了评估器。我预先设定的未满足的判决使得工作进程再次进行回合。</p>
 <h2 id="after-the-fix">修复后</h2>
 <p><img alt="The tool-only wake now stops after one allowance. A fresh reply still uses one." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/deer-flow-9348-after.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/deer-flow-9348-after.svg"/></p>
-<p><em>图2。仅包含工具的路径在还剩一个许可时停止。新的回应控制仍然能够到达目标。</em></p>
+<p><em>图 2　仅包含工具的路径在还剩一个许可时停止。新的回应控制仍然能够到达目标。</em></p>
 <p>我只在批次唤醒等待目标时设置<code>deerflow_goal_continuation</code>。现在，工作进程记录<code>no_durable_end_of_turn</code>以用于仅工具的案例。普通的批次后续操作保持其现有的元数据。</p>
 <h2 id="verification-and-limits">验证与局限</h2>
-<p>在<a href="https://github.com/bytedance/deer-flow/commit/159701abcc38583a8bc8220c8fe5a1fd30540e0e">版本之前，这两种新方案都存在问题；而在</a>版本之后，它们在SQLite和PostgreSQL环境下则能够正常运行。在重点测试的后端环境中，共有281项检查被通过，只有一项检查被跳过。在最终提交时，我又重新执行了六项检查，其中包括两次使用直接返回方式的本地测试。这次测试结果表明Ruff方案是可行的。</p>
+<p>在<a href="https://github.com/bytedance/deer-flow/commit/159701abcc38583a8bc8220c8fe5a1fd30540e0e">版本之前，这两种新方案都存在问题；而在</a>版本之后，它们在 SQLite 和 PostgreSQL 环境下则能够正常运行。在重点测试的后端环境中，共有 281 项检查被通过，只有一项检查被跳过。在最终提交时，我又重新执行了六项检查，其中包括两次使用直接返回方式的本地测试。这次测试结果表明 Ruff 方案是可行的。</p>
 <p>我使用了一种脚本化的模型和评估器。第二次调用取决于未达成的裁决和可用的预算。这些计数描述了受控的复制过程，而不是生产失败率。</p>
 <h2 id="independent-verification">独立验证</h2>
-<p><a href="https://github.com/bytedance/deer-flow/pull/9348#pullrequestreview-6353796343">Totoro-qaq使用脚本模型和评估器对</a>中的SQLite和PostgreSQL 17.11进行了测试。该工具只运行了一次，而不是两次；评估器从未遇到过旧的回复，而唤醒过程只使用了一次连续执行。</p>
+<p><a href="https://github.com/bytedance/deer-flow/pull/9348#pullrequestreview-6353796343">Totoro-qaq 使用脚本模型和评估器对</a>中的 SQLite 和 PostgreSQL 17.11 进行了测试。该工具只运行了一次，而不是两次；评估器从未遇到过旧的回复，而唤醒过程只使用了一次连续执行。</p>
 <p>重放检查对我来说很重要，因为它测试了工具可能以不同方式运行两次的情况。重放事件后，结果仍然相同。这两种检查共同涵盖了接受一次运行的决定以及运行后继续运行的决策。</p>
 <h2 id="review-follow-up">跟进审查</h2>
-<p>在真实的ReAct循环中，工具结果之后可能会跟随一个空消息或仅用于思考的助手消息。在buguoshixc提出这个问题后，我在SQLite和PostgreSQL上复现了这两种情况。在<a href="https://github.com/bytedance/deer-flow/commit/382f34dc2dce3f8fde0a048865fa0bcbe29bc6d5">382f34d</a>中，我们搜索到工具结果一直延续到最新的目标转换边界。仅仅有一个出色的调用是不够的。这两种回归情况都保留了<code>external_wait</code>，因此第二个批次可以醒来并完成目标。</p>
+<p>在真实的 ReAct 循环中，工具结果之后可能会跟随一个空消息或仅用于思考的助手消息。在 buguoshixc 提出这个问题后，我在 SQLite 和 PostgreSQL 上复现了这两种情况。在<a href="https://github.com/bytedance/deer-flow/commit/382f34dc2dce3f8fde0a048865fa0bcbe29bc6d5">382f34d</a>中，我们搜索到工具结果一直延续到最新的目标转换边界。仅仅有一个出色的调用是不够的。这两种回归情况都保留了<code>external_wait</code>，因此第二个批次可以醒来并完成目标。</p>
 </article>
 <p class="visually-hidden" id="status" role="status"></p>
 </section>

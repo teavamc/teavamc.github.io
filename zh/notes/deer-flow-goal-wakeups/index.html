@@ -10,7 +10,7 @@
 <link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
-<script defer="" src="/analytics/readers.js?v=3"></script>
+<script defer="" src="/analytics/readers.js?v=4"></script>
 <title>一次唤醒，DeerFlow 为什么调用了两次同一个工具？ · Teavamc</title>
 <link href="https://teavamc.github.io/zh/notes/deer-flow-goal-wakeups/" rel="canonical"/>
 <link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
@@ -36,13 +36,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/notes/deer-flow-goal-wakeups/", "name": "一次唤醒，DeerFlow 为什么调用了两次同一个工具？", "description": "后台批次结束后，智能体连续查询了两次状态，耗尽了等待目标仅剩的两轮机会。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/deer-flow-goal-wakeups.png", "inLanguage": "zh-CN", "headline": "一次唤醒，DeerFlow 为什么调用了两次同一个工具？", "mainEntityOfPage": "https://teavamc.github.io/zh/notes/deer-flow-goal-wakeups/", "datePublished": "2026-12-15T23:00:58+08:00", "dateModified": "2026-12-15T23:41:36+08:00", "articleSection": "Agent Infra"}</script>
 <link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
 <script defer="" src="/wiki/markdown-it.min.js"></script>
-<script defer="" src="/wiki/reader.js?v=11"></script>
-<script defer="" src="/wiki/search.js?v=4"></script>
-<script defer="" src="/wiki/outline.js?v=3"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
 <link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
 <link href="/fonts/type.css?v=2" rel="stylesheet"/>
 <link href="/wiki/header.css?v=1" rel="stylesheet"/>
-<script src="/wiki/theme.js?v=1"></script>
+<script src="/wiki/theme.js?v=2"></script>
 <!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/notes/deer-flow-goal-wakeups/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/notes/deer-flow-goal-wakeups/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/notes/deer-flow-goal-wakeups/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
 <body data-wiki-index-label="All notes" data-wiki-root="Research-Notes" data-wiki-title="Research Notes">
 <a class="skip" href="#content">跳到正文</a>
@@ -87,27 +87,27 @@
 <section aria-label="文章正文" class="pane" id="content" tabindex="-1">
 <p class="eyebrow" id="context">研究笔记 / 智能体基础设施</p>
 <article aria-busy="false" data-id="deer-flow-goal-wakeups" id="article"><h1 id="why-deerflow-ran-the-same-tool-twice-after-one-wake-up">一次唤醒，DeerFlow 为什么调用了两次同一个工具？</h1><div class="reading-info"><time datetime="2026-12-15">2026年12月15日</time><span>6 分钟</span><span hidden="" id="article-views"></span></div>
-<p>我又等待了两个回合。一个后台批次完成之后，智能体检查了它的状态，工具直接返回了。然后智能体再次检查了状态。两个回合都过去了。</p>
+<p>我给一个正在等待的目标追加了两轮。后台批次完成后，智能体查询了它的状态，工具直接返回。随后智能体又查了一次状态。两轮就这样用完了。</p>
 <p>线索是评估器输入中的一个两个单词的字符串。<code>finished:source</code>。我将其作为助手的回复标注在测试图表中。<strong>之前</strong>批次处理完成。它仍然是唯一一个非空的辅助回复。<strong>之后</strong>工具已经运行了。</p>
 <p>我一直在统计工作进程醒来的频率。我需要查看工作进程当前正在读取哪一部分内容。</p>
 <h2 id="one-wake-up-two-decisions">一次唤醒，两个决定</h2>
-<p>在DeerFlow中，目标可以通过阻塞器<code>external_wait</code>暂停。一个原生批次可以携带用户已经请求的后续操作。当批次完成时，网关会检查原始线程和目标是否仍然匹配，源运行是否成功，以及目标是否仍在等待结果。然后，它可以允许进行后续运行。</p>
+<p>在 DeerFlow 中，目标可以通过阻塞器<code>external_wait</code>暂停。一个原生批次可以携带用户已经请求的后续操作。当批次完成时，网关会检查原始线程和目标是否仍然匹配，源运行是否成功，以及目标是否仍在等待结果。然后，它可以允许进行后续运行。</p>
 <p>我通过两个独立的决策来遵循那个流程。</p>
 <ol>
-<li><strong>目标能否唤醒？</strong> <a href="https://github.com/bytedance/deer-flow/blob/50023f34fa8472450cd80ed470105a359b9234f2/backend/packages/harness/deerflow/runtime/goal.py#L644-L665">唤醒函数</a>递增<code>continuation_count</code>并存储<code>last_batch_wakeup_run_id</code>。如果它再次遇到相同的已认可运行ID，则无需重复充电目标即可返回。</li>
+<li><strong>目标能否唤醒？</strong> <a href="https://github.com/bytedance/deer-flow/blob/50023f34fa8472450cd80ed470105a359b9234f2/backend/packages/harness/deerflow/runtime/goal.py#L644-L665">唤醒函数</a>递增<code>continuation_count</code>并存储<code>last_batch_wakeup_run_id</code>。如果它再次遇到相同的已认可运行 ID，则无需重复充电目标即可返回。</li>
 <li><strong>智能体是否应该再次转弯？</strong>在图表完成之后，<a href="https://github.com/bytedance/deer-flow/blob/50023f34fa8472450cd80ed470105a359b9234f2/backend/packages/harness/deerflow/runtime/runs/worker.py#L3058-L3076">工作进程会检查保存的消息</a>。如果它发现了一个已完成的助手回复，评估器可以决定需要更多的工作。</li>
 </ol>
-<p>第一个决策花费了一个配额，完全符合预期。第二个决策则使用了另一个配额，因为我的脚本评估器给出了不符合要求的裁决。运行ID检查已经完成了它的任务。第二个决策则是一个新的决策。</p>
+<p>第一个决策花费了一个配额，完全符合预期。第二个决策则使用了另一个配额，因为我的脚本评估器给出了不符合要求的裁决。运行 ID 检查已经完成了它的任务。第二个决策则是一个新的决策。</p>
 <h2 id="the-reply-was-durable-was-it-current">回复是持久的。它是最新的吗？</h2>
 <p>工作进程需要一个检查点 ID，并且没有待处理的写入操作。这些检查确保保存的状态是可用的。一个检查点仍然可以包含对之前问题的完全有效的答案。</p>
 <p>我第一次遇到这种情况是在普通的自动延续过程中。一条隐藏的信息告诉智能体继续操作。智能体使用了直接返回工具，但没有产生新的辅助文本。在搜索最后可见的文本时，这条隐藏的信息被发现了，最终回到了之前的辅助回复。</p>
 <p>在<a href="https://github.com/bytedance/deer-flow/pull/9345">#9345</a>中，我让工作进程在到达当前回合的开始时停止反向搜索。随着工具结果的不断变化，局部图从八次工具执行减少到了一次。手动跟进仍然保持在一次。这些计数包括第一次工具调用。</p>
-<p><a href="https://github.com/bytedance/deer-flow/pull/9345#pullrequestreview-6353196037">Totoro-qaq独立地重复了结果</a>，并报告了513次通过的重点测试。随后有观察发现，这导致了这份报告的产生。在<code>external_wait</code>之后唤醒一个目标时，仍然在两个版本中重复使用之前的回复。</p>
+<p><a href="https://github.com/bytedance/deer-flow/pull/9345#pullrequestreview-6353196037">Totoro-qaq 独立地重复了结果</a>，并报告了 513 次通过的重点测试。随后有观察发现，这导致了这份报告的产生。在<code>external_wait</code>之后唤醒一个目标时，仍然在两个版本中重复使用之前的回复。</p>
 <h2 id="the-two-hidden-messages-looked-alike">这两个隐藏的信息看起来很相似。</h2>
 <p>我比较了两个入口点产生的消息。这两个消息都隐藏在对话视图之外。只有<a href="https://github.com/bytedance/deer-flow/blob/50023f34fa8472450cd80ed470105a359b9234f2/backend/packages/harness/deerflow/runtime/goal.py#L757-L765">普通继续</a>携带了<a href="https://github.com/bytedance/deer-flow/blob/50023f34fa8472450cd80ed470105a359b9234f2/backend/packages/harness/deerflow/runtime/goal_progress.py#L35-L46">转向检查</a>能够识别的标记。</p>
 <p><img alt="The worker reads backward from the tool result. The batch marker ends the search before the old assistant reply." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/deer-flow-turn-search-760x376.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/deer-flow-turn-search-760x376.svg"/></p>
-<p><em>图1. 按时间顺序从上到下读取检查点。实线箭头表示反向搜索路径。虚线段展示了较旧的路径如何到达源回复。</em></p>
-<p>The Gateway已经知道后续操作是否会引发进球。在<a href="https://github.com/bytedance/deer-flow/pull/9348">#9348</a>中，我在<a href="https://github.com/bytedance/deer-flow/blob/159701abcc38583a8bc8220c8fe5a1fd30540e0e/backend/app/subagent_batches/continuation.py#L106-L115">时刻使用了这一判断，而消息的构建则发生在</a>时刻。</p>
+<p><em>图 1　按时间顺序从上到下读取检查点。实线箭头表示反向搜索路径。虚线段展示了较旧的路径如何到达源回复。</em></p>
+<p>The Gateway 已经知道后续操作是否会引发进球。在<a href="https://github.com/bytedance/deer-flow/pull/9348">#9348</a>中，我在<a href="https://github.com/bytedance/deer-flow/blob/159701abcc38583a8bc8220c8fe5a1fd30540e0e/backend/app/subagent_batches/continuation.py#L106-L115">时刻使用了这一判断，而消息的构建则发生在</a>时刻。</p>
 <pre><code class="language-python">if goal_wakeup is not None:
     metadata["deerflow_goal_continuation"] = True
 </code></pre>
@@ -144,19 +144,19 @@
 </tr>
 </tbody>
 </table></div>
-<p>中间的一行解释了为什么仅计算调用次数会产生误导。第一次陈旧评估已经授权了第二次转向。那次转向使用了普通的继续流程，因此#9345阻止了下一次评估。到那时，两种许可都已用尽。</p>
-<p>我也尝试在修订版本#9345之前添加该标记。但两种数据库情况下的测试仍然失败了。消息生产者必须识别新的转折点，而工作进程必须遵守这个界限。</p>
+<p>中间的一行解释了为什么仅计算调用次数会产生误导。第一次陈旧评估已经授权了第二次转向。那次转向使用了普通的继续流程，因此#9345 阻止了下一次评估。到那时，两种许可都已用尽。</p>
+<p>我也尝试在修订版本#9345 之前添加该标记。但两种数据库情况下的测试仍然失败了。消息生产者必须识别新的转折点，而工作进程必须遵守这个界限。</p>
 <p>作为正控制，我让智能体撰写了一个新的助手回复，并给出了满意的裁决。目标在花费了一个允许度的情况下实现了 <code>achieved</code>。重新播放相同的调度并没有增加额外的回合。这些都是具有局部模型存根的控制结果。它们告诉我哪个分支被执行了，而不是一个实时模型会如何选择这个分支。</p>
-<p><a href="https://github.com/bytedance/deer-flow/pull/9348#pullrequestreview-6353796343">Totoro-qaq重复了仅使用工具的情况</a>适用于 SQLite 和 PostgreSQL 数据库17.11该工具运行了一次，评估者没有发现任何过期的回复，唤醒过程也只花费了一次时间。重新执行该事件后，结果仍然相同。最后一次检查让我们回到了第一个问题：工人能够识别到重复的唤醒行为，但仍然需要单独检查哪一次唤醒行为对应了具体的回复。</p>
+<p><a href="https://github.com/bytedance/deer-flow/pull/9348#pullrequestreview-6353796343">Totoro-qaq 在 SQLite 和 PostgreSQL 17.11 上复测了仅调用工具的场景</a>。工具只执行一次，评估器没有读到旧回复，唤醒消耗了一次配额。回放该事件返回同一次运行。这又回到了最初的问题。即使工作进程能认出重复唤醒，仍得单独判断回复属于哪一轮。</p>
 <h2 id="a-second-question-about-time">第二个关于时间的疑问</h2>
 <p>对<a href="https://github.com/bytedance/deer-flow/pull/9346">#9346</a>的单独审查提出了一个相关问题。如果我重新尝试一个失败的先决条件，工作进程是否应该决定其依赖项是否运行过快？</p>
-<p>在A失败且B等待A的情况下，立即重试可以使得A在工作进程记录到B的失败之前就重置。如果A成功，B就可以运行了。等待轮询首先会让B失败。<a href="https://github.com/bytedance/deer-flow/commit/1bc37bd1ccfcda0979b876401c533656cbd7295d">合并的修复方案</a>在A耗尽重试次数时，将两次失败都记录在一个事务中。</p>
-<p><a href="https://github.com/bytedance/deer-flow/pull/9346#pullrequestreview-6353185323">Totoro-qaq指出了一个极限情况：</a>。一个干净的数据库可能会错过这种情况。较旧的网关可能已经保存了某个处于暂停状态的批次处理，其中A任务失败了，而B任务则处于待处理状态。新的事务无法改变过去的情况。</p>
+<p>在 A 失败且 B 等待 A 的情况下，立即重试可以使得 A 在工作进程记录到 B 的失败之前就重置。如果 A 成功，B 就可以运行了。等待轮询首先会让 B 失败。<a href="https://github.com/bytedance/deer-flow/commit/1bc37bd1ccfcda0979b876401c533656cbd7295d">合并的修复方案</a>在 A 耗尽重试次数时，将两次失败都记录在一个事务中。</p>
+<p><a href="https://github.com/bytedance/deer-flow/pull/9346#pullrequestreview-6353185323">Totoro-qaq 指出了一个极限情况：</a>。一个干净的数据库可能会错过这种情况。较旧的网关可能已经保存了某个处于暂停状态的批次处理，其中 A 任务失败了，而 B 任务则处于待处理状态。新的事务无法改变过去的情况。</p>
 <p><img alt="Retrying A first can release B. Resuming first and waiting for B to fail keeps B stopped when A succeeds." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/deer-flow-retry-order-760x356.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/deer-flow-retry-order-760x356.svg"/></p>
-<p><em>图2. 两条路径都从相同的存储状态开始。关键事件是工作进程在A被重置之前记录到B的失败。单独点击恢复并不能改变这一顺序。</em></p>
-<p>我模拟了存储状态，并检查了两个数据库上的两个订单。如果B必须保持停止状态，<a href="https://github.com/bytedance/deer-flow/commit/3cf09b79311d269806e66174c7d0621c27f5aac1">恢复说明</a>建议继续操作，而A则保持失败状态，等待直到B明显失败，然后重试A。<strong>恢复可以开始独立的工作。</strong>在采取这一步骤之前，我会检查还有什么准备工作已经完成。</p>
+<p><em>图 2　两条路径都从相同的存储状态开始。关键事件是工作进程在 A 被重置之前记录到 B 的失败。单独点击恢复并不能改变这一顺序。</em></p>
+<p>我模拟了存储状态，并检查了两个数据库上的两个订单。如果 B 必须保持停止状态，<a href="https://github.com/bytedance/deer-flow/commit/3cf09b79311d269806e66174c7d0621c27f5aac1">恢复说明</a>建议继续操作，而 A 则保持失败状态，等待直到 B 明显失败，然后重试 A。<strong>恢复可以开始独立的工作。</strong>在采取这一步骤之前，我会检查还有什么准备工作已经完成。</p>
 <h2 id="how-i-would-test-the-next-continuation">我将如何测试下一个延续</h2>
-<p>我现在在之前的助手回复中插入一个可识别的字符串，并保持新工具的结果不同。然后，我记录运行ID、图表前后连续的计数、工具调用次数以及传递给评估器的助手文本。最后，我用一个全新的答案重复运行。</p>
+<p>我现在在之前的助手回复中插入一个可识别的字符串，并保持新工具的结果不同。然后，我记录运行 ID、图表前后连续的计数、工具调用次数以及传递给评估器的助手文本。最后，我用一个全新的答案重复运行。</p>
 <p>最后一个控制点非常重要。一个从不评估任何内容的工作进程可以通过仅工具的测试。但它也无法识别完成目标的全新答案。</p>
 <p>对于精确的回归测试情况，请参阅<a href="https://github.com/bytedance/deer-flow/blob/159701abcc38583a8bc8220c8fe5a1fd30540e0e/backend/tests/test_batch_followup_host.py#L523-L575">批次唤醒测试</a>以及<a href="https://github.com/bytedance/deer-flow/blob/03521b6e58d0372be362d5d21774a4dade107444/backend/tests/test_batch_dependencies.py#L123-L146">前提条件重试测试</a>。</p>
 <p><strong>Revision status on December 15, 2026.</strong> <a href="https://github.com/bytedance/deer-flow/pull/9345">#9345</a>以及<a href="https://github.com/bytedance/deer-flow/pull/9346">#9346</a>已经合并完成了。上述一次性调用批量唤醒的结果就是来自……<a href="https://github.com/bytedance/deer-flow/pull/9348">#9348</a>该计划仍在等待批准。</p>

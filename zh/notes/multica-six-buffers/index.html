@@ -10,7 +10,7 @@
 <link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
-<script defer="" src="/analytics/readers.js?v=3"></script>
+<script defer="" src="/analytics/readers.js?v=4"></script>
 <title>把 Multica 单条评论查询降到只访问 6 个缓冲区的乐趣 · Teavamc</title>
 <link href="https://teavamc.github.io/zh/notes/multica-six-buffers/" rel="canonical"/>
 <link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
@@ -36,13 +36,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/notes/multica-six-buffers/", "name": "把 Multica 单条评论查询降到只访问 6 个缓冲区的乐趣", "description": "单条 MCP 评论查询从访问 11,368 个缓冲区降到 6 个，整个请求为什么还是要 100 毫秒？", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/multica-six-buffers.png", "inLanguage": "zh-CN", "headline": "把 Multica 单条评论查询降到只访问 6 个缓冲区的乐趣", "mainEntityOfPage": "https://teavamc.github.io/zh/notes/multica-six-buffers/", "datePublished": "2026-12-17T17:40:26+08:00", "dateModified": "2026-12-17T17:40:26+08:00", "articleSection": "Agent Infra"}</script>
 <link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
 <script defer="" src="/wiki/markdown-it.min.js"></script>
-<script defer="" src="/wiki/reader.js?v=11"></script>
-<script defer="" src="/wiki/search.js?v=4"></script>
-<script defer="" src="/wiki/outline.js?v=3"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
 <link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
 <link href="/fonts/type.css?v=2" rel="stylesheet"/>
 <link href="/wiki/header.css?v=1" rel="stylesheet"/>
-<script src="/wiki/theme.js?v=1"></script>
+<script src="/wiki/theme.js?v=2"></script>
 <!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/notes/multica-six-buffers/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/notes/multica-six-buffers/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/notes/multica-six-buffers/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
 <body data-wiki-index-label="All notes" data-wiki-root="Research-Notes" data-wiki-title="Research Notes">
 <a class="skip" href="#content">跳到正文</a>
@@ -87,15 +87,15 @@
 <section aria-label="文章正文" class="pane" id="content" tabindex="-1">
 <p class="eyebrow" id="context">研究笔记 / 智能体基础设施</p>
 <article aria-busy="false" data-id="multica-six-buffers" id="article"><h1 id="the-joy-of-getting-one-multica-comment-down-to-six-buffers">把 Multica 单条评论查询降到只访问 6 个缓冲区的乐趣</h1><div class="reading-info"><time datetime="2026-12-17">2026年12月17日</time><span>4 分钟</span><span hidden="" id="article-views"></span></div>
-<p>工程日志 ·17十二月2026 · Beijing time (UTC+8)</p>
+<p>工程日记 · 2026 年 12 月 17 日 · 北京时间 (UTC+8)</p>
 <p>我觉得我已经找到了我最喜欢的减压方式。那就是能够停止接触的 PostgreSQL 缓冲区的数量。😂</p>
-<p>今天，我通过<strong>11,368查询了一个MCP评论，结果得到了6</strong>。然后，我再次使用相同的连接发送了整个请求，大约需要100毫秒。几乎和开始时一样。</p>
+<p>今天，我通过<strong>11,368 查询了一个 MCP 评论，结果得到了 6</strong>。然后，我再次使用相同的连接发送了整个请求，大约需要 100 ms。几乎和开始时一样。</p>
 <p>我对这六个感到满意。我还需要解释那个一百。</p>
 <h2 id="just-one-more-query">再问一个问题</h2>
-<p>下午早些时候，我一直在查看Multica的自动驾驶功能列表。屏幕上显示着五十行数据，每行对应一个状态信息。我为每一个自动驾驶功能都进行了相应的处理。5,000运行后，让PostgreSQL能够读取所有数据250,000其中有一些。</p>
+<p>那天下午早些时候，我在看 Multica 的 Autopilot 列表。屏幕上五十行，每行只显示一个小小的状态。我给每个 Autopilot 准备了 5,000 次运行，结果 PostgreSQL 把全部 250,000 条都读了一遍。</p>
 <p>已经有一个索引了。而且这个索引甚至是按降序排列的。我很喜欢这种排列方式。它回答的问题是：“哪次运行……”<strong>创建</strong>“最后一次吗？”列表问道：“是哪次运行呢？”<strong>触发了</strong>“最后吗？”</p>
-<p>我将第二个问题<a href="https://github.com/multica-ai/multica/pull/12994">赋予了它自己的索引</a>。处理中位数所需的时间从209.30毫秒减少到1.86毫秒。然后我又将索引取出来，得到的结果是183.67毫秒。</p>
-<p>最后一个数字让我几乎和1.86一样开心。我可以重新调整速度了。</p>
+<p>我将第二个问题<a href="https://github.com/multica-ai/multica/pull/12994">赋予了它自己的索引</a>。处理中位数所需的时间从 209.30 ms 减少到 1.86 ms。然后我又将索引取出来，得到的结果是 183.67 ms。</p>
+<p>最后一个数字让我几乎和 1.86 一样开心。我可以重新调整速度了。</p>
 <p>我继续查看运行列表。最吸引我注意的是，该字段在响应中的数据已经非常少。</p>
 <pre><code class="language-json">{ "trigger_payload": null }
 </code></pre>
@@ -103,20 +103,20 @@
 <p>我增加了 Webhook 的载荷大小，并将页面运行次数设置为 20 次。每次运行 240 KiB 的数据，PostgreSQL 会将 4,804 KiB 的数据序列化，生成 7,514 字节的 HTTP 响应。Go 语言会解码 JSON 数据，然后将其丢弃。<a href="https://github.com/multica-ai/multica/pull/12997"> 在列表查询中省略了该列后，</a> 使中位数从 22.37 毫秒降到了 1.08 毫秒。详细信息页面仍然可以显示完整的载荷。</p>
 <p>我特别喜欢这种漏洞。我可以让服务器工作得更加繁忙，而无需修改读取器返回的数据中的任何一个字节。</p>
 <h2 id="the-dropdown-got-me-twice">下拉菜单让我两次失望了。</h2>
-<p>在MCP日志界面上，我请求查看50条较旧的调用记录。PostgreSQL遍历了所有可见的历史记录，以查找客户端名称。这些名称我早就知道了，它们就在下拉菜单中。</p>
-<p>因此，<a href="https://github.com/multica-ai/multica/pull/12998">Load more now请求跳过在</a>补丁中的该查找操作。在一个有250,000次调用和五个客户端的合成工作空间中，第二页的加载时间从40.39毫秒缩短到了0.83毫秒。刷新操作仍然会处理新的客户端。</p>
-<p>然后，我尝试从一条评论中获取信息。我知道那个工作区，也知道那条评论的ID。只有一条匹配记录。PostgreSQL需要访问多少条历史记录呢？</p>
-<p>就在那里。11,368来自。</p>
+<p>在 MCP 日志界面上，我请求查看 50 条较旧的调用记录。PostgreSQL 遍历了所有可见的历史记录，以查找客户端名称。这些名称我早就知道了，它们就在下拉菜单中。</p>
+<p>因此，<a href="https://github.com/multica-ai/multica/pull/12998">我在补丁中让“加载更多”跳过这次查询</a>。在包含 250,000 次调用和五个客户端的模拟工作区里，第二页的耗时从 40.39 ms 降到 0.83 ms。刷新时仍然能发现新客户端。</p>
+<p>然后，我尝试从一条评论中获取信息。我知道那个工作区，也知道那条评论的 ID。只有一条匹配记录。PostgreSQL 需要访问多少条历史记录呢？</p>
+<p>11,368 就是这么来的。</p>
 <h2 id="six-buffers-two-clocks">六个缓冲区，两个时钟</h2>
-<p>I <a href="https://github.com/multica-ai/multica/pull/13000">仅对注释目标进行了索引处理</a>首先输入工作区和目标的ID，然后按两个光标键。索引操作完成后……2.52MiB for25,000评论条目。个人查询的结果如下：62.777毫秒到0.019女士，六次缓冲访问。我本可以就此结束这份日记的。</p>
-<p>不过，那100毫秒的请求仍然存在。</p>
-<p>我检查了准备好的语句计数器。在没有索引的新连接情况下，PostgreSQL使用了五个自定义计划，然后是六个通用计划。在有索引的新连接情况下，所有十一个计划都是自定义的。即使注释ID为空，且请求的是<em>每种</em>类型的调用，通用计划仍然可以工作。它不能依赖于只包含注释的索引。</p>
-<p>这就解释了为什么旧的连接无法让我获得稳定的胜利。在新的连接上，整个处理器的中位数从101.44毫秒降到了33.30毫秒。响应体逐字节匹配。</p>
+<p>我<a href="https://github.com/multica-ai/multica/pull/13000">只为指向评论的记录建了索引</a>，先放工作区和目标 ID，再放两个游标键。25,000 条评论索引项共占 2.52 MiB。那次查询从 62.777 ms 降到 0.019 ms，只访问了六次缓冲区。写到这里，我原本已经可以心满意足地收笔了。</p>
+<p>不过，那 100 ms 的请求仍然存在。</p>
+<p>我检查了准备好的语句计数器。在没有索引的新连接情况下，PostgreSQL 使用了五个自定义计划，然后是六个通用计划。在有索引的新连接情况下，所有十一个计划都是自定义的。即使注释 ID 为空，且请求的是<em>每种</em>类型的调用，通用计划仍然可以工作。它不能依赖于只包含注释的索引。</p>
+<p>这就解释了为什么旧的连接无法让我获得稳定的胜利。在新的连接上，整个处理器的中位数从 101.44 ms 降到了 33.30 ms。响应体逐字节匹配。</p>
 <p>那么，在那一页上仍然在运行的是什么呢？我的老朋友，就是那个客户端下拉菜单。</p>
-<p>这些是在本地使用 PostgreSQL 17.12 进行的实验，使用了合成数据。我统计了六次缓冲区访问，其中包括缓存命中。0.019 毫秒的时间段涵盖了 SQL 执行过程。33.30 毫秒的时间段则包括了处理器的其余操作。我希望将这三个数字放在一起，以便记住每个数字的作用。</p>
+<p>这些实验都在本地 PostgreSQL 17.12 上用合成数据完成。六次缓冲区访问包含缓存命中，0.019 ms 只算 SQL 执行，33.30 ms 则包含处理函数的其余工作。我想把三个数字放在一起，免得以后忘了每个数字究竟说明什么。</p>
 <h2 id="1730">17:30</h2>
-<p>17:30时，我打开了第四个Pull Request。GitHub给它打了<a href="https://github.com/multica-ai/multica/pull/13000">#13000</a>的评分。五十一秒后，<a href="https://github.com/multica-ai/multica/pull/12988">那个空闲的调度器补丁</a>被合并了。这个补丁在5,003次SQL调用中从无所事事的状态变为活跃状态，耗时仅一瞬间。</p>
-<p>我之前开玩笑说想成为Multica的非官方性能工程师。我的意思是发送慢查询。这就是我用来放松的方式。</p>
+<p>17:30 时，我打开了第四个 Pull Request。GitHub 给它打了<a href="https://github.com/multica-ai/multica/pull/13000">#13000</a>的评分。五十一秒后，<a href="https://github.com/multica-ai/multica/pull/12988">那个空闲的调度器补丁</a>被合并了。这个补丁在 5,003 次 SQL 调用中从无所事事的状态变为活跃状态，耗时仅一瞬间。</p>
+<p>我之前开玩笑说想成为 Multica 的非官方性能工程师。我的意思是发送慢查询。这就是我用来放松的方式。</p>
 <p>有趣的是，我已经知道接下来要查看哪个查询了。当我直接点击链接进入评论时，客户下拉菜单是隐藏的。</p>
 <p>为什么我仍然需要为此支付费用？</p>
 </article>

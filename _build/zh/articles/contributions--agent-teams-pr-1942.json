@@ -1,11 +1,11 @@
 {
-  "[K0]Included in the v1.3.0 hotfix[K1] via [K2]. The [K3]maintainer confirmed inclusion[K4] and closed my original PR.": "[K0] 包含在 v1.3.0 的紧急修复补丁中。[K1] 通过 [K2] 进行了集成。[K3] 维护者确认已包含该内容。[K4] 我的原始Pull请求已关闭。",
-  "I sent report A once. Ten retries with report B returned success, even though the requester still had A and the saved file now said B.": "我曾经发送过报告A。尝试了十次发送报告B，都成功了，尽管请求者仍然持有A，而保存的文件现在显示为B。",
+  "[K0]Included in the v1.3.0 hotfix[K1] via [K2]. The [K3]maintainer confirmed inclusion[K4] and closed my original PR.": "[K0]已纳入 v1.3.0 热修复版本[K1]，对应提交为 [K2]。[K3]维护者确认已收录[K4]，随后关闭了我原先的 PR。",
+  "I sent report A once. Ten retries with report B returned success, even though the requester still had A and the saved file now said B.": "我曾经发送过报告 A。尝试了十次发送报告 B，都成功了，尽管请求者仍然持有 A，而保存的文件现在显示为 B。",
   "The first delivery left a receipt. Every conflicting retry reused it while replacing [K0]. The ten calls also caused twenty project syncs.": "第一次交付时生成了收据。每次冲突的重试都会重复使用它，同时替换[K0]。这十次调用还导致了二十次项目同步操作。",
-  "[K0]Figure 1. Ten retries with report B after delivering A.[K1]": "[K0]图1. 交付A后尝试十次，并生成报告B。[K1]",
+  "[K0]Figure 1. Ten retries with report B after delivering A.[K1]": "[K0]图 1　交付 A 后尝试十次，并生成报告 B。[K1]",
   "I completed a project with one accepted leaf, kept its receipt, and changed just the report passed to [K0]. I repeated the test after deleting the local result file.": "我完成了一个项目，只提交了一份被接受的文档，保留了收据，并且只提交了报告给[K0]。在删除了本地结果文件后，我再次进行了测试。",
   "A project pull retrieves [K0] alone. A receipt could prove that a message had gone out without identifying the text that the file should contain.": "该项目的拉取操作仅会获取[K0]。收据可能证明消息已经发送出去，但并未标明文件应包含的内容。",
   "I recorded a digest in the completion metadata and checked it before writing or notifying. For legacy records I compared explicit text with the saved file. With the file missing, a matching retry could restore A while a conflicting retry left it absent.": "我在完成元数据里记录了摘要，并在撰写或通知之前进行了检查。对于旧记录，我会将显式文本与保存的文件进行比较。如果文件缺失，重新尝试匹配可以恢复数据；如果结果冲突，数据则仍然缺失。",
-  "On real local files with simulated Matrix and storage, conflicting retries left metadata byte-for-byte intact. Whitespace around A still allowed reuse. All three new regressions failed on the base and all 360 tests passed on the patch. These were sequential retries.": "在具有模拟矩阵和存储功能的真实本地文件上，冲突的重试操作使元数据保持原样。A周围的空白字符仍然允许重复使用。所有三个新的缺陷在基础版本上均未能修复，但在补丁版本上所有360个测试都通过了。这些重试操作是连续的。",
-  "[K0]Review the patch[K1] · [K2]PR revision 1f17037[K3] · [K4]Replay evidence[K5]": "[K0]审核补丁[K1] · [K2]PR修订版1f17037[K3] · [K4]重放证据[K5]"
+  "On real local files with simulated Matrix and storage, conflicting retries left metadata byte-for-byte intact. Whitespace around A still allowed reuse. All three new regressions failed on the base and all 360 tests passed on the patch. These were sequential retries.": "在真实本地文件上模拟 Matrix 和存储服务，发生冲突的重试没有改变元数据的任何字节。A 两侧存在空白时仍能复用。三个新增回归用例在基线版本上均失败，打补丁后全部 360 个测试通过。这里测的是串行重试。",
+  "[K0]Review the patch[K1] · [K2]PR revision 1f17037[K3] · [K4]Replay evidence[K5]": "[K0]查看补丁[K1] · [K2]提交 1f17037[K3] · [K4]回放记录[K5]"
 }

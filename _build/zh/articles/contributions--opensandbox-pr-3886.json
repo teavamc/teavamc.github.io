@@ -1,10 +1,10 @@
 {
   "I needed to distinguish fleet updates rejected before dispatch from writes that might already have succeeded.": "我需要区分在发送之前被拒绝的更新与可能已经成功的写入操作。",
-  "[K0]Figure 1. 944 admission rejections in a wave of 1,968 — No delay hint.[K1]": "[K0]图1. 在1,968次申请中，有944次申请被拒绝——没有延迟迹象。[K1]",
-  "I held admitted PATCH handlers behind a barrier in the ASGI app. At 1,024 requests none were rejected. At 1,025 exactly one was rejected.": "我在ASGI应用程序中设置了可接受的PATCH处理程序。在1,024个请求中，没有请求被拒绝。而在1,025个请求时，恰好有一个请求被拒绝了。",
+  "[K0]Figure 1. 944 admission rejections in a wave of 1,968 — No delay hint.[K1]": "[K0]图 1　在 1,968 次申请中，有 944 次申请被拒绝——没有延迟迹象。[K1]",
+  "I held admitted PATCH handlers behind a barrier in the ASGI app. At 1,024 requests none were rejected. At 1,025 exactly one was rejected.": "我在 ASGI 应用程序中设置了可接受的 PATCH 处理程序。在 1,024 个请求中，没有请求被拒绝。而在 1,025 个请求时，恰好有一个请求被拒绝了。",
   "The shared concurrency cap limited admission but gave clients no timing hint. Replaying the entire wave could repeat successful writes.": "共享的并发限制容量限制了接入，但并未向客户端提供时间提示。重新播放整个波次可能会重复成功的写入操作。",
-  "I added a one-second Retry-After hint to admission rejections only. Policy and vault traffic still share the cap. The middleware leaves downstream responses intact.": "I added a one-second Retry-After hint to admission rejections only. Policy and vault traffic still share the cap. The middleware leaves downstream responses intact.",
-  "[K0]Figure 2. 944 admission rejections in a wave of 1,968 — Retry-After: 1.[K1]": "[K0]图2. 在1,968次请求中，有944次请求被拒绝——重试原因：1。[K1]",
-  "Both versions rejected 944 of 1,968 requests under forced overlap. A separate client drained the wave and retried only rejected items once. Each update reached a handler exactly once. The header adds no capacity or automatic PATCH retry.": "在强制重叠的情况下，两个版本都拒绝了1,968个请求中的944个。另一个客户端处理了这些请求，并仅对被拒绝的项目进行了重试。每个更新都恰好被处理一次。该头部没有增加容量或自动重试功能。",
-  "[K0]Review the patch[K1] · [K2]PR revision 2b9936d[K3]": "[K0]审查补丁[K1] · [K2]PR修订版2b9936d[K3]"
+  "I added a one-second Retry-After hint to admission rejections only. Policy and vault traffic still share the cap. The middleware leaves downstream responses intact.": "我只为准入被拒的请求添加了一秒的 Retry-After 提示。策略和密钥库请求仍共用同一上限，中间件保留下游响应原样。",
+  "[K0]Figure 2. 944 admission rejections in a wave of 1,968 — Retry-After: 1.[K1]": "[K0]图 2　在 1,968 次请求中，有 944 次请求被拒绝——重试原因：1。[K1]",
+  "Both versions rejected 944 of 1,968 requests under forced overlap. A separate client drained the wave and retried only rejected items once. Each update reached a handler exactly once. The header adds no capacity or automatic PATCH retry.": "在强制重叠的情况下，两个版本都拒绝了 1,968 个请求中的 944 个。另一个客户端处理了这些请求，并仅对被拒绝的项目进行了重试。每个更新都恰好被处理一次。该头部没有增加容量或自动重试功能。",
+  "[K0]Review the patch[K1] · [K2]PR revision 2b9936d[K3]": "[K0]查看补丁[K1] · [K2]提交 2b9936d[K3]"
 }

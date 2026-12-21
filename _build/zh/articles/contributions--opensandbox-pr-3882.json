@@ -1,10 +1,10 @@
 {
-  "I interrupted the caller as the first idle take returned. The store lost both IDs and the HTTP server saw no DELETE.": "我在第一个空闲的拍摄返回时打断了来电者。商店丢失了两个ID，而HTTP服务器也没有看到DELETE操作。",
-  "[K0]Figure 1. Interrupt after taking A from a pool of two — 0 deletes, B lost.[K1]": "[K0]图1. 从两个池中选取A后发生的中断——0被删除，B丢失。[K1]",
-  "I put A and B in the idle store and used the SDK manager against a local server with retries disabled. I interrupted after taking A and inspected both the request log and the store.": "我把A和B放入闲置存储中，并使用SDK管理器在本地服务器上操作，同时禁用了重试功能。在取出A之后，我中断了操作，并查看了请求日志和存储情况。",
-  "The caller performed the kill directly. Its interrupt could stop OkHttp before dispatch, while best-effort cleanup could still take B.": "调用者直接执行了kill操作。它的中断可以在OkHttp被调度之前停止，而最佳努力的清理操作仍然可能需要时间来完成。",
-  "I joined each kill on a serial drain worker before taking another ID or closing the manager. Interruption preserves the flag and stops the drain. Ordinary kill failures can still advance.": "我在使用串行排水工作进程执行每个kill操作之前，会先获取另一个ID或关闭管理器。中断操作会保留标志，并停止排水过程。普通的kill失败仍然可以继续进行。",
-  "[K0]Figure 2. Interrupt after taking A from a pool of two — 1 delete, B idle.[K1]": "[K0]图2. 从两个池中选取A后发生中断——1删除，B处于空闲状态。[K1]",
-  "All ten original trials lost both IDs. All ten revised trials sent one DELETE for A and left B idle. The focused suite passed 64 tests. The concurrent overload was unchanged.": "所有十次原始试验都丢失了身份信息。所有十次修改后的试验都发送了一个DELETE指令给A，而B则保持闲置状态。经过优化的套件通过了64次测试。并发负载没有变化。",
-  "[K0]Review the patch[K1] · [K2]PR revision 1c144eb[K3]": "[K0]审查补丁[K1] · [K2]PR修订版1c144eb[K3]"
+  "I interrupted the caller as the first idle take returned. The store lost both IDs and the HTTP server saw no DELETE.": "我在第一个空闲的拍摄返回时打断了来电者。商店丢失了两个 ID，而 HTTP 服务器也没有看到 DELETE 操作。",
+  "[K0]Figure 1. Interrupt after taking A from a pool of two — 0 deletes, B lost.[K1]": "[K0]图 1　从两个池中选取 A 后发生的中断——0 被删除，B 丢失。[K1]",
+  "I put A and B in the idle store and used the SDK manager against a local server with retries disabled. I interrupted after taking A and inspected both the request log and the store.": "我把 A 和 B 放入闲置存储中，并使用 SDK 管理器在本地服务器上操作，同时禁用了重试功能。在取出 A 之后，我中断了操作，并查看了请求日志和存储情况。",
+  "The caller performed the kill directly. Its interrupt could stop OkHttp before dispatch, while best-effort cleanup could still take B.": "调用者直接执行了 kill 操作。它的中断可以在 OkHttp 被调度之前停止，而最佳努力的清理操作仍然可能需要时间来完成。",
+  "I joined each kill on a serial drain worker before taking another ID or closing the manager. Interruption preserves the flag and stops the drain. Ordinary kill failures can still advance.": "我让串行清理线程等当前销毁操作结束，才领取下一个 ID 或关闭管理器。中断会保留中断标记并停止清理，普通的销毁失败仍允许继续。",
+  "[K0]Figure 2. Interrupt after taking A from a pool of two — 1 delete, B idle.[K1]": "[K0]图 2　从两个池中选取 A 后发生中断——1 删除，B 处于空闲状态。[K1]",
+  "All ten original trials lost both IDs. All ten revised trials sent one DELETE for A and left B idle. The focused suite passed 64 tests. The concurrent overload was unchanged.": "所有十次原始试验都丢失了身份信息。所有十次修改后的试验都发送了一个 DELETE 指令给 A，而 B 则保持闲置状态。经过优化的套件通过了 64 次测试。并发负载没有变化。",
+  "[K0]Review the patch[K1] · [K2]PR revision 1c144eb[K3]": "[K0]查看补丁[K1] · [K2]提交 1c144eb[K3]"
 }

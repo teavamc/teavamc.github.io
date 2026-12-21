@@ -10,7 +10,7 @@
 <link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
-<script defer="" src="/analytics/readers.js?v=3"></script>
+<script defer="" src="/analytics/readers.js?v=4"></script>
 <title>智能体已被划掉，任务却仍然排给了它 · Teavamc</title>
 <link href="https://teavamc.github.io/zh/contributions/multica-pr-13014/" rel="canonical"/>
 <link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
@@ -36,13 +36,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/contributions/multica-pr-13014/", "name": "智能体已被划掉，任务却仍然排给了它", "description": "我取消了一个智能体的请求，并用另一个请求替换了它。预览和队列中同时包含了这两个请求。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/multica-pr-13014.png", "inLanguage": "zh-CN", "headline": "智能体已被划掉，任务却仍然排给了它", "mainEntityOfPage": "https://teavamc.github.io/zh/contributions/multica-pr-13014/", "datePublished": "2026-12-18T03:39:23Z", "dateModified": "2026-12-18T03:39:23Z", "articleSection": "Multica #13014"}</script>
 <link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
 <script defer="" src="/wiki/markdown-it.min.js"></script>
-<script defer="" src="/wiki/reader.js?v=11"></script>
-<script defer="" src="/wiki/search.js?v=4"></script>
-<script defer="" src="/wiki/outline.js?v=3"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
 <link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
 <link href="/fonts/type.css?v=2" rel="stylesheet"/>
 <link href="/wiki/header.css?v=1" rel="stylesheet"/>
-<script src="/wiki/theme.js?v=1"></script>
+<script src="/wiki/theme.js?v=2"></script>
 <!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/contributions/multica-pr-13014/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/contributions/multica-pr-13014/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/contributions/multica-pr-13014/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
 <body data-wiki-index-label="All contributions" data-wiki-root="Home" data-wiki-title="Open Source Contributions">
 <a class="skip" href="#content">跳到正文</a>
@@ -91,18 +91,18 @@
 <p>我取消了一个智能体的请求，并用另一个请求替换了它。预览和队列中同时包含了这两个请求。</p>
 <h2 id="before-the-fix">修复前</h2>
 <p><img alt="20 crossed-out or replaced requests. Before the change, 0 correct routes." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/multica-13014-before-760x184.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/multica-13014-before-760x184.svg"/></p>
-<p><em>图1. 20个已取消或替换的请求——0条正确的路线。</em></p>
+<p><em>图 1　20 个已取消或替换的请求——0 条正确的路线。</em></p>
 <h2 id="how-i-reproduced-it">复现过程</h2>
 <p>我对 PostgreSQL 17 进行了预览和评论处理器的测试，检查了每个智能体实际排队的任务数量。七种场景每种进行了五次运行。</p>
 <h2 id="root-cause">根因</h2>
-<p>提及提取可以将以Markdown删除线形式表示的请求视为实时请求。移除唯一的提及项也可能留下一个隐含的分配者路径。</p>
+<p>提及提取可以将以 Markdown 删除线形式表示的请求视为实时请求。移除唯一的提及项也可能留下一个隐含的分配者路径。</p>
 <h2 id="after-the-fix">修复后</h2>
-<p>我在去重引用之前使用了Goldmark删除节点。一个被划掉的单一请求会抑制隐式回退，而一个有效的替换仍然有效。</p>
+<p>我在去重引用之前使用了 Goldmark 删除节点。一个被划掉的单一请求会抑制隐式回退，而一个有效的替换仍然有效。</p>
 <p><img alt="20 crossed-out or replaced requests. After the change, 20 correct routes." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/multica-13014-after-760x184.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/multica-13014-after-760x184.svg"/></p>
-<p><em>图2. 20条已被取消或替换的请求——20条正确的路线。</em></p>
+<p><em>图 2　20 条已被取消或替换的请求——20 条正确的路线。</em></p>
 <h2 id="verification-and-limits">验证与局限</h2>
-<p>在07ef625这个地址上，所有关于替换尝试都失败了，但在补丁发布后，这些尝试又都成功了。我还检查了多次的实时引用情况、单个休止符的使用情况以及正常的路由设置。</p>
-<p><a href="https://github.com/multica-ai/multica/pull/13014/files">审查补丁</a> · <a href="https://github.com/multica-ai/multica/pull/13014/commits/fd8d63953d15042f056e504956da37da0a495568">PR修订版fd8d639</a></p>
+<p>在 07ef625 这个地址上，所有关于替换尝试都失败了，但在补丁发布后，这些尝试又都成功了。我还检查了多次的实时引用情况、单个休止符的使用情况以及正常的路由设置。</p>
+<p><a href="https://github.com/multica-ai/multica/pull/13014/files">查看补丁</a> · <a href="https://github.com/multica-ai/multica/pull/13014/commits/fd8d63953d15042f056e504956da37da0a495568">提交 fd8d639</a></p>
 </article>
 <p class="visually-hidden" id="status" role="status"></p>
 </section>

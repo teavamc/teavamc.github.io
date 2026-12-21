@@ -1,11 +1,11 @@
 {
-  "[K0]Included in the v1.3.0 hotfix[K1] via [K2]. The [K3]maintainer confirmed inclusion[K4] and closed my original PR.": "[K0] 包含在 v1.3.0 的紧急修复补丁中。[K1] 通过 [K2] 进行了整合。维护者 [K3] 确认了此功能的包含情况。[K4] 已经关闭了我最初的拉取请求。",
+  "[K0]Included in the v1.3.0 hotfix[K1] via [K2]. The [K3]maintainer confirmed inclusion[K4] and closed my original PR.": "[K0]已纳入 v1.3.0 热修复版本[K1]，对应提交为 [K2]。[K3]维护者确认已收录[K4]，随后关闭了我原先的 PR。",
   "I found two answers to the same completion request. The leader saw success while the project still listed the task as [K0].": "我找到了两个针对同一完成请求的答案。在项目仍将任务列为[K0]时，负责人看到了成功的结果。",
   "A false return from the project write was ignored. An [K0] escaped instead. Repeating the same request ten times produced ten false successes and twenty main-task syncs.": "项目写入中的错误返回被忽略了。取而代之的是[K0]的返回值。重复相同的请求十次后，得到了十次虚假的成功和二十次主要任务的同步。",
-  "[K0]Figure 1. After task sync and delivery succeed.[K1]": "[K0]图1. 任务同步和交付成功之后。[K1]",
-  "I completed an accepted child and its parent through MCP, allowed task sync and notification to succeed, then failed the project write in a separate simulated store. I retried with and without the local project file.": "我通过MCP完成了对一个被接受的项目及其父项目的处理，确保了任务同步和通知能够成功执行，但在一个单独的模拟存储中失败了项目编写。我尝试了使用本地项目文件的情况，也尝试了不使用本地项目文件的情况。",
+  "[K0]Figure 1. After task sync and delivery succeed.[K1]": "[K0]图 1　任务同步和交付成功之后。[K1]",
+  "I completed an accepted child and its parent through MCP, allowed task sync and notification to succeed, then failed the project write in a separate simulated store. I retried with and without the local project file.": "我通过 MCP 完成了对一个被接受的项目及其父项目的处理，确保了任务同步和通知能够成功执行，但在一个单独的模拟存储中失败了项目编写。我尝试了使用本地项目文件的情况，也尝试了不使用本地项目文件的情况。",
   "Delivery and the project update could fail independently. Treating a saved receipt as evidence for both steps hid the one write that still needed to happen.": "交付和项目更新可能会独立失败。将保存的收据作为这两个步骤的证据，掩盖了仍然需要进行的那一步。",
-  "I returned a retryable result with [K0] true and [K1] false. A matching report and saved receipt let the retry finish just the project update. A different report still fails.": "我返回了一个可重试的结果，其中[K0]为true，[K1]为false。一份匹配的报告和保存的收据使得重试仅完成了项目的更新。另一份报告仍然失败。",
-  "The ten failed writes now produced two main syncs, one send and zero false successes. Recovery on the second attempt and a healthy first attempt both worked. All 361 MCP tests passed. Persistent write failure still needs a caller retry.": "这十次失败的写入操作现在产生了两次主要的同步操作，一次发送，零次假成功。第二次尝试中恢复了正常，第一次尝试也成功了。所有361次MCP测试都通过了。持续的写入失败仍然需要调用者进行重试。",
-  "[K0]Review the patch[K1] · [K2]PR revision beb8e31[K3] · [K4]Replay evidence[K5]": "[K0]审核补丁[K1] · [K2]PR修订版beb8e31[K3] · [K4]重放证据[K5]"
+  "I returned a retryable result with [K0] true and [K1] false. A matching report and saved receipt let the retry finish just the project update. A different report still fails.": "我返回了一个可重试的结果，其中[K0]为 true，[K1]为 false。一份匹配的报告和保存的收据使得重试仅完成了项目的更新。另一份报告仍然失败。",
+  "The ten failed writes now produced two main syncs, one send and zero false successes. Recovery on the second attempt and a healthy first attempt both worked. All 361 MCP tests passed. Persistent write failure still needs a caller retry.": "这十次失败的写入操作现在产生了两次主要的同步操作，一次发送，零次假成功。第二次尝试中恢复了正常，第一次尝试也成功了。所有 361 次 MCP 测试都通过了。持续的写入失败仍然需要调用者进行重试。",
+  "[K0]Review the patch[K1] · [K2]PR revision beb8e31[K3] · [K4]Replay evidence[K5]": "[K0]查看补丁[K1] · [K2]提交 beb8e31[K3] · [K4]回放记录[K5]"
 }

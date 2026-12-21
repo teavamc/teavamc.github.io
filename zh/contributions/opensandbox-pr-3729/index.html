@@ -10,7 +10,7 @@
 <link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
-<script defer="" src="/analytics/readers.js?v=3"></script>
+<script defer="" src="/analytics/readers.js?v=4"></script>
 <title>唤醒截止时间已过，第三个请求仍然发出 · Teavamc</title>
 <link href="https://teavamc.github.io/zh/contributions/opensandbox-pr-3729/" rel="canonical"/>
 <link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
@@ -36,13 +36,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/contributions/opensandbox-pr-3729/", "name": "唤醒截止时间已过，第三个请求仍然发出", "description": "我遵循了 Go SDK 的修复，将其应用到 Python 传输中。问题很简单：在只有 100 毫秒的时间来唤醒沙箱的情况下，Python 是否仍然会等待整整一秒来发送下一个请求？", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/opensandbox-pr-3729.png", "inLanguage": "zh-CN", "headline": "唤醒截止时间已过，第三个请求仍然发出", "mainEntityOfPage": "https://teavamc.github.io/zh/contributions/opensandbox-pr-3729/", "datePublished": "2026-12-15T09:59:49+08:00", "dateModified": "2026-12-16T17:01:07+08:00", "articleSection": "OpenSandbox #3729"}</script>
 <link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
 <script defer="" src="/wiki/markdown-it.min.js"></script>
-<script defer="" src="/wiki/reader.js?v=11"></script>
-<script defer="" src="/wiki/search.js?v=4"></script>
-<script defer="" src="/wiki/outline.js?v=3"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
 <link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
 <link href="/fonts/type.css?v=2" rel="stylesheet"/>
 <link href="/wiki/header.css?v=1" rel="stylesheet"/>
-<script src="/wiki/theme.js?v=1"></script>
+<script src="/wiki/theme.js?v=2"></script>
 <!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/contributions/opensandbox-pr-3729/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/contributions/opensandbox-pr-3729/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/contributions/opensandbox-pr-3729/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
 <body data-wiki-index-label="All contributions" data-wiki-root="Home" data-wiki-title="Open Source Contributions">
 <a class="skip" href="#content">跳到正文</a>
@@ -88,14 +88,14 @@
 <p class="eyebrow" id="context">开源贡献 / OpenSandbox / PR 3729</p>
 <article aria-busy="false" data-id="opensandbox-PR-3729" id="article"><p><a data-page="Home" href="/zh/contributions/">全部报告</a> · <a data-page="opensandbox" href="/zh/contributions/opensandbox/">OpenSandbox</a></p>
 <h1 id="a-third-request-after-the-wake-deadline">唤醒截止时间已过，第三个请求仍然发出</h1><div class="reading-info"><a href="https://github.com/opensandbox-group/OpenSandbox/pull/3729">PR #3729</a> · <time datetime="2026-12-15">2026年12月15日</time><span>3 分钟</span><span hidden="" id="article-views"></span></div>
-<p><strong>合并于2026-12-16</strong> · <a href="https://github.com/opensandbox-group/OpenSandbox/commit/946e7155cc26722335c8c89d7016237e70166ac6">OpenSandbox主程序位于<code>946e715</code></a></p>
+<p><strong>合并于 2026-12-16</strong> · <a href="https://github.com/opensandbox-group/OpenSandbox/commit/946e7155cc26722335c8c89d7016237e70166ac6">OpenSandbox 主程序位于<code>946e715</code></a></p>
 <p>我遵循了 <a href="https://github.com/opensandbox-group/OpenSandbox/pull/2611">Go SDK 的修复</a>，将其应用到 Python 传输中。问题很简单：在只有 100 毫秒的时间来唤醒沙箱的情况下，Python 是否仍然会等待整整一秒来发送下一个请求？</p>
 <h2 id="before-the-fix">修复前</h2>
-<p>我通过SDK发送了一个GET请求。我的HTTPX测试传输方式返回了一个带有标记<code>503</code>的响应，其中还包含了<code>Retry-After: 0</code>；之后又收到了普通的<code>502</code>响应。第三个响应是一个模拟的<code>200</code>响应，通过这个响应我可以检测到额外的调度操作。这两种传输方式都成功接收到了这个响应。</p>
+<p>我通过 SDK 发送了一个 GET 请求。我的 HTTPX 测试传输方式返回了一个带有标记<code>503</code>的响应，其中还包含了<code>Retry-After: 0</code>；之后又收到了普通的<code>502</code>响应。第三个响应是一个模拟的<code>200</code>响应，通过这个响应我可以检测到额外的调度操作。这两种传输方式都成功接收到了这个响应。</p>
 <p><img alt="The configured 100 ms budget ends before all four original third requests, measured at 406, 406, 1000 and 1016 ms. The patch sends no third request." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/3729.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/3729.svg"/></p>
-<p><em>图1. 我使用单调时钟测量了调度过程中的经过时间。垂直标记了配置的截止时间。</em></p>
+<p><em>图 1　我使用单调时钟测量了调度过程中的经过时间。垂直标记了配置的截止时间。</em></p>
 <h2 id="how-i-reproduced-it">复现过程</h2>
-<p>我设置了一次通用重试，禁用了抖动，并在第二次响应中使用了400毫秒的回退策略或一秒的<code>Retry-After</code>。唤醒决策会检查预算。通用重试分支会检查通用截止时间，但会错过活跃的唤醒预算。</p>
+<p>我设置了一次通用重试，禁用了抖动，并在第二次响应中使用了 400 ms 的回退策略或一秒的<code>Retry-After</code>。唤醒决策会检查预算。通用重试分支会检查通用截止时间，但会错过活跃的唤醒预算。</p>
 <div aria-label="Table" class="table-wrap" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -108,8 +108,8 @@
 <tbody>
 <tr>
 <td>计算式退避</td>
-<td>406毫秒</td>
-<td>406毫秒</td>
+<td>406 ms</td>
+<td>406 ms</td>
 <td>无需第三次调用</td>
 </tr>
 <tr>
@@ -124,12 +124,12 @@
 <p>在关闭响应或宣布再次重试之前，我会检查下一个通用等待是否合适。如果不合适，我会返回普通响应或传递传输错误。在调度之前，我会再次检查时钟，以防调度器延迟恢复。</p>
 <p>明显的延迟反应只能证明网关没有转发该请求。报告之前的延迟错误，而实际上发生了普通的故障，可能会让调用者误以为请求已经执行了。</p>
 <h2 id="follow-up-from-review">评审后的跟进</h2>
-<p>在第一次测试中发现了一个退化现象。我重新进行了测试，这次关闭了通用重试功能，并针对两个特定的响应进行了测试。第二个响应要求等待一秒钟。这符合1.5秒的测试时间限制，但在重试循环恢复之前，我让测试时间延长到了两秒。</p>
+<p>在第一次测试中发现了一个退化现象。我重新进行了测试，这次关闭了通用重试功能，并针对两个特定的响应进行了测试。第二个响应要求等待一秒钟。这符合 1.5 秒的测试时间限制，但在重试循环恢复之前，我让测试时间延长到了两秒。</p>
 <p>第一个补丁正确地阻止了下一个请求，但引发了一个通用的<code>httpx.ReadTimeout</code>错误。捕获<code>SandboxWakeTimeoutException</code>的调用者将会错过这个错误。</p>
-<p>我现在会保留最新的标记响应，直到有一个普通的结果取代它。两个传输设备都报告了两次尝试，经过了两秒钟，并且第二个请求ID也被记录下来。如果HTTPX已经缓冲了响应体，我会保留该响应体。对于已关闭的流，我会将其设置为未设置，以避免再次读取。</p>
+<p>我现在会保留最新的标记响应，直到有一个普通的结果取代它。两个传输设备都报告了两次尝试，经过了两秒钟，并且第二个请求 ID 也被记录下来。如果 HTTPX 已经缓冲了响应体，我会保留该响应体。对于已关闭的流，我会将其设置为未设置，以避免再次读取。</p>
 <h2 id="verification-and-limits">验证与局限</h2>
 <p>在所有四个超预算案例中，同步和异步探针都停止在了<code>502</code>点。所有六个控制点仍然在短暂等待后到达了<code>200</code>点，没有唤醒标记，或者唤醒预算是无限的。我还检查了传输失败和模拟的调度延迟情况。</p>
-<p>在基线情况下，有八例新病例未能被检测到。全部144通过我的第一个补丁后，那些专注于特定问题的重试测试都成功了。不过，还有四个测试在该补丁上失败了，但在后续的修复之后，这些测试又都通过了。我处理了同步和异步调用的情况，包括使用缓冲响应和流式响应的情况。所有问题都得到了解决。164六份重试测试文件中的测试均已通过。整个Windows SDK的测试已经完成。1,354次数和13 failures that I reproduced on the original revision. Twelve required <code>/bin/sh</code>其中有一个任务还涉及到单独的连接准备截止日期。我使用了HTTPX测试响应，并没有实际运行网关。截止日期的检查是在任务发送之前进行的。即使响应流已经建立，它仍然可以持续超过那个预算期限。</p>
+<p>新增的八个用例在基线版本上全部失败。第一版补丁通过了 144 个重试相关测试。后来补充的四个测试在第一版补丁上失败，在后续修复后通过。测试覆盖同步和异步调用，以及缓冲和流式响应。六个重试测试文件中的 164 个测试全部通过。Windows SDK 全量测试有 1,354 个通过、13 个失败，失败项在原版本上均可复现。其中十二个依赖 <code>/bin/sh</code>，另一个涉及独立的连接就绪超时。我使用了 HTTPX 测试响应，没有连接真实网关。截止时间在发出请求前检查，已建立的响应流仍可能超出这个时间预算。</p>
 <p><a href="https://github.com/opensandbox-group/OpenSandbox/commit/139b4c6e662e5fc58e04d4776ff5c083dcc39b9e">基线 139b4c6</a> · <a href="https://github.com/teavamc/OpenSandbox/commit/6432ebeedd162325d27d1ecba733cac007e6a3d3">第一个补丁 6432ebe</a> · <a href="https://github.com/teavamc/OpenSandbox/commit/722fc4c1b877a0f74d5f016f086f56938398b399">后续补丁 722fc4c</a> · <a href="https://github.com/opensandbox-group/OpenSandbox/pull/3729">Discussion on PR #3729</a></p>
 </article>
 <p class="visually-hidden" id="status" role="status"></p>

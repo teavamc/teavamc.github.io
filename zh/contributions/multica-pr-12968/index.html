@@ -10,7 +10,7 @@
 <link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
-<script defer="" src="/analytics/readers.js?v=3"></script>
+<script defer="" src="/analytics/readers.js?v=4"></script>
 <title>一次批量预览把同一条父级路径遍历了 100 次 · Teavamc</title>
 <link href="https://teavamc.github.io/zh/contributions/multica-pr-12968/" rel="canonical"/>
 <link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
@@ -36,13 +36,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/contributions/multica-pr-12968/", "name": "一次批量预览把同一条父级路径遍历了 100 次", "description": "未合并即关闭。我测试了一下，发现预览效果更快了。不过，维护人员决定仍然保持与祖先节点的验证共享机制不变。#11117.", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/multica-pr-12968.png", "inLanguage": "zh-CN", "headline": "一次批量预览把同一条父级路径遍历了 100 次", "mainEntityOfPage": "https://teavamc.github.io/zh/contributions/multica-pr-12968/", "datePublished": "2026-12-17T15:14:43+08:00", "dateModified": "2026-12-17T15:14:43+08:00", "articleSection": "Multica #12968"}</script>
 <link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
 <script defer="" src="/wiki/markdown-it.min.js"></script>
-<script defer="" src="/wiki/reader.js?v=11"></script>
-<script defer="" src="/wiki/search.js?v=4"></script>
-<script defer="" src="/wiki/outline.js?v=3"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
 <link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
 <link href="/fonts/type.css?v=2" rel="stylesheet"/>
 <link href="/wiki/header.css?v=1" rel="stylesheet"/>
-<script src="/wiki/theme.js?v=1"></script>
+<script src="/wiki/theme.js?v=2"></script>
 <!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/contributions/multica-pr-12968/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/contributions/multica-pr-12968/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/contributions/multica-pr-12968/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
 <body data-wiki-index-label="All contributions" data-wiki-root="Home" data-wiki-title="Open Source Contributions">
 <a class="skip" href="#content">跳到正文</a>
@@ -91,18 +91,18 @@
 <p><strong>未合并即关闭。</strong>我测试了一下，发现预览效果更快了。不过，维护人员决定仍然保持与祖先节点的验证共享机制不变。<a href="https://github.com/multica-ai/multica/pull/11117">#11117</a>.</p>
 <h2 id="before-the-fix">修复前</h2>
 <p><img alt="Before the patch, Preview of 100 issues under one parent at depth ten. Parent queries — 1,100. Median handler time — 79.8 ms." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/multica-12968-before-760x230.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/multica-12968-before-760x230.svg"/></p>
-<p><em>图1. 在预览期间，每个孩子支付的是相同的路径费用。</em></p>
+<p><em>图 1　在预览期间，每个孩子支付的是相同的路径费用。</em></p>
 <h2 id="how-i-reproduced-it">复现过程</h2>
 <p>我在 PostgreSQL 17 上对一个深度为 100 个议题的父级结构进行了预览测试，使用的是 <code>2f2a8fe</code>。我分别统计了父级查询和子级读取，并记录了七次处理器的运行时间。</p>
 <h2 id="root-cause">根因</h2>
 <p>每个孩子重新加载了父进程，并重复执行了相同的十行操作。深度限制还允许在第十二层循环的进程逃脱检查。</p>
 <h2 id="after-the-fix">修复后</h2>
-<p>我的提议是使用递归联合来处理祖先ID，并在链接重复时停止。该路径仅用于预览。在深度为五的十个活跃操作中，仍然只有十条新的路径，而父级查询的数量则减少到了60条。</p>
+<p>我的提议是使用递归联合来处理祖先 ID，并在链接重复时停止。该路径仅用于预览。在深度为五的十个活跃操作中，仍然只有十条新的路径，而父级查询的数量则减少到了 60 条。</p>
 <p><img alt="After the patch, Preview of 100 issues under one parent at depth ten. Parent queries — 1. Proposed branch only — 9.2 ms median." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/multica-12968-after-760x230.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/multica-12968-after-760x230.svg"/></p>
-<p><em>图2。预览结果只有一个读取结果。实时操作保持独立检查。</em></p>
+<p><em>图 2　预览结果只有一个读取结果。实时操作保持独立检查。</em></p>
 <h2 id="verification-and-limits">验证与局限</h2>
-<p>我检查了深层循环、存在的循环、隐藏的以及外部的根节点、重复项、自根节点以及清除根节点的情况。同时进行的更改还涉及锁定机制。基线预览在不到100毫秒的时间内就完成了，维护人员拒绝了额外的仅预览路径。这些测量数据描述了我的分支。</p>
-<p><a href="https://github.com/multica-ai/multica/pull/12968/files">审核补丁</a> · <a href="https://github.com/multica-ai/multica/pull/12968/commits/6f6377fcaef12906803bd5771a1b23e3baa9c139">修订版6f6377f</a></p>
+<p>我检查了深层循环、存在的循环、隐藏的以及外部的根节点、重复项、自根节点以及清除根节点的情况。同时进行的更改还涉及锁定机制。基线预览在不到 100 ms 的时间内就完成了，维护人员拒绝了额外的仅预览路径。这些测量数据描述了我的分支。</p>
+<p><a href="https://github.com/multica-ai/multica/pull/12968/files">查看补丁</a> · <a href="https://github.com/multica-ai/multica/pull/12968/commits/6f6377fcaef12906803bd5771a1b23e3baa9c139">提交 6f6377f</a></p>
 </article>
 <p class="visually-hidden" id="status" role="status"></p>
 </section>

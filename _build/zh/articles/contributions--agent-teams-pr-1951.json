@@ -1,11 +1,11 @@
 {
-  "[K0]Open for review[K1]": "[K0]接受评审[K1]",
-  "I had an accepted item ready to return. It waited behind fifty failing Matrix PUTs even though the Controller had already replied.": "我有一件已提交的物品需要归还。尽管控制器已经回复了，但它仍然在五十次失败的Matrix PUT操作中等待归还。",
-  "The two 50-row runs returned in 5,010.48 and 5,014.30 ms. With ten rows the wait was about a second. The delay tracked the backlog.": "两者50- 行中返回的运行次数5,010.48以及5,014.30有十行数据的情况下，等待时间大约为一秒。这种延迟是随着数据量的增加而增加的。",
-  "[K0]Figure 1. First return with 50 failing read receipts.[K1]": "[K0]图1. 第一次返回时，有50条未收到回执的消息。[K1]",
+  "[K0]Open for review[K1]": "[K0]等待评审[K1]",
+  "I had an accepted item ready to return. It waited behind fifty failing Matrix PUTs even though the Controller had already replied.": "我有一件已提交的物品需要归还。尽管控制器已经回复了，但它仍然在五十次失败的 Matrix PUT 操作中等待归还。",
+  "The two 50-row runs returned in 5,010.48 and 5,014.30 ms. With ten rows the wait was about a second. The delay tracked the backlog.": "两者 50- 行中返回的运行次数 5,010.48 以及 5,014.30 有十行数据的情况下，等待时间大约为一秒。这种延迟是随着数据量的增加而增加的。",
+  "[K0]Figure 1. First return with 50 failing read receipts.[K1]": "[K0]图 1　第一次返回时，有 50 条未收到回执的消息。[K1]",
   "I populated a real SQLite outbox, stubbed an immediate Controller reply and made each PUT fail after 100 ms. I waited for the drain to finish between the two runs at each backlog size.": "我创建了一个真实的 SQLite 输出框，立即模拟了控制器响应，并在 100 毫秒后使每个 PUT 操作都失败。我在每个积压任务大小的情况下，等待处理过程完成。",
-  "[K0] waited for the entire read-receipt drain. The time required to contact Matrix became part of returning work that was already accepted.": "[K0] 等待了整个读取-接收过程。与Matrix进行联系所需的时间，成为了已经接受的工作返回过程的一部分。",
-  "I kept enqueue synchronous, shared one drain per process and outbox path, and gave a new drain a 50 ms join. Another commit can request a further pass. Unconfirmed rows survive process exit.": "我保持同步的入队操作，每个进程共享一个输出通道，并为新的输出通道分配了50毫秒的加入时间。另一个提交可以请求进一步的传递。未确认的行会在进程退出后仍然存在。",
-  "Returns took 50.86 and 51.09 ms with fifty rows. The first drain still took 5,010.81 ms. Recovery reused the fifty transaction paths and left an unrelated received row alone. All 261 tests passed. SQLite and scheduling can extend the join time.": "返回时间50.86以及51.09有五十行信息的MS。第一个排水口仍然在运行。5,010.81Ms. Recovery重新利用了这五十条交易路径，而那些无关的数据行则被遗留下了。全部261测试通过。SQLite和调度功能能够延长连接时间。",
-  "[K0]Review the patch[K1] · [K2]PR revision 4b4b026[K3] · [K4]Replay evidence[K5]": "[K0]审核补丁[K1] · [K2]PR修订版4b4b026[K3] · [K4]重放证据[K5]"
+  "[K0] waited for the entire read-receipt drain. The time required to contact Matrix became part of returning work that was already accepted.": "[K0] 等待了整个读取-接收过程。与 Matrix 进行联系所需的时间，成为了已经接受的工作返回过程的一部分。",
+  "I kept enqueue synchronous, shared one drain per process and outbox path, and gave a new drain a 50 ms join. Another commit can request a further pass. Unconfirmed rows survive process exit.": "我保持同步的入队操作，每个进程共享一个输出通道，并为新的输出通道分配了 50 ms 的加入时间。另一个提交可以请求进一步的传递。未确认的行会在进程退出后仍然存在。",
+  "Returns took 50.86 and 51.09 ms with fifty rows. The first drain still took 5,010.81 ms. Recovery reused the fifty transaction paths and left an unrelated received row alone. All 261 tests passed. SQLite and scheduling can extend the join time.": "有五十行待处理时，两次返回分别耗时 50.86 和 51.09 ms。第一次排空队列仍花了 5,010.81 ms。恢复时复用了五十条事务路径，未触碰无关的已接收记录。全部 261 个测试通过。SQLite 和调度仍可能延长等待时间。",
+  "[K0]Review the patch[K1] · [K2]PR revision 4b4b026[K3] · [K4]Replay evidence[K5]": "[K0]查看补丁[K1] · [K2]提交 4b4b026[K3] · [K4]回放记录[K5]"
 }

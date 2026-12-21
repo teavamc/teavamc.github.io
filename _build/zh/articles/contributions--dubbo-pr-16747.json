@@ -1,10 +1,10 @@
 {
-  "I could still look up order 42 through Dubbo RPC. An MCP client lost the same lookup as soon as I added a counting method.": "我仍然可以通过Dubbo RPC查询第42个订单。当我添加了一个计数方法后，一个MCP客户端也失去了查询功能。",
-  "[K0]Figure 1. The provider remained reachable through RPC after discovery lost the lookup.[K1]": "[K0]图1. 在发现过程中丢失查找后，提供者仍可通过RPC进行连接。[K1]",
+  "I could still look up order 42 through Dubbo RPC. An MCP client lost the same lookup as soon as I added a counting method.": "我仍然可以通过 Dubbo RPC 查询第 42 个订单。当我添加了一个计数方法后，一个 MCP 客户端也失去了查询功能。",
+  "[K0]Figure 1. The provider remained reachable through RPC after discovery lost the lookup.[K1]": "[K0]图 1　在发现过程中丢失查找后，提供者仍可通过 RPC 进行连接。[K1]",
   "I exported a child interface with an inherited lookup annotated as [K0]. I compared the tool list and provider call count before and after declaring [K1] on the child.": "我导出了一个带有继承的查找功能的子接口，该功能被标记为[K0]。在在子接口上声明[K1]之前和之后，我比较了工具列表和提供者调用次数。",
-  "OpenAPI had exposed the lookup under its method name. Registering the declared tool disabled that fallback. The registry only inspected methods declared on the child, so both lookup names disappeared.": "OpenAPI在其方法名称下暴露了查找功能。注册声明的工具使得该回退机制失效。注册表仅检查在子节点上声明的方法，因此两种查找名称都消失了。",
-  "I kept declared tools first and passed explicitly annotated inherited methods through the existing filter. When no declared tool registers, OpenAPI can still supply its aliases.": "我首先声明了工具，并通过现有的过滤器显式传递了被继承的方法。当没有声明工具时，OpenAPI仍然可以提供其别名。",
-  "[K0]Figure 2. The inherited MCP tool reached the provider once for the same ID.[K1]": "[K0]图2. 继承的MCP工具曾为同一ID与提供者进行交互。[K1]",
-  "A blanket switch to [K0] exposed an unannotated helper and passed only 92 of 94 tests on JDK 17. The selective patch took both JDK 17 and 21 from 91 to 94 passing tests. My 16 HTTP scenarios ran before and after in 32 fresh JVMs. I checked payloads separately from [K1]the error flag[K2].": "全面转向[K0]暴露了一个未注释的辅助函数，仅传递了该函数而已92关于94在JDK上的测试17. 这个选择性补丁同时影响了JDK。17以及21从91到94正在通过测试。我的16在HTTP场景中，先后进行了相应的测试。32全新的JVM。我已经将有效载荷进行了单独的检查。[K1]错误标志[K2].",
-  "[K0]Review the patch[K1] · [K2]Revision d9d617b[K3]": "[K0]回顾补丁[K1] · [K2]修订版本d9d617b[K3]"
+  "OpenAPI had exposed the lookup under its method name. Registering the declared tool disabled that fallback. The registry only inspected methods declared on the child, so both lookup names disappeared.": "OpenAPI 在其方法名称下暴露了查找功能。注册声明的工具使得该回退机制失效。注册表仅检查在子节点上声明的方法，因此两种查找名称都消失了。",
+  "I kept declared tools first and passed explicitly annotated inherited methods through the existing filter. When no declared tool registers, OpenAPI can still supply its aliases.": "我首先声明了工具，并通过现有的过滤器显式传递了被继承的方法。当没有声明工具时，OpenAPI 仍然可以提供其别名。",
+  "[K0]Figure 2. The inherited MCP tool reached the provider once for the same ID.[K1]": "[K0]图 2　继承的 MCP 工具曾为同一 ID 与提供者进行交互。[K1]",
+  "A blanket switch to [K0] exposed an unannotated helper and passed only 92 of 94 tests on JDK 17. The selective patch took both JDK 17 and 21 from 91 to 94 passing tests. My 16 HTTP scenarios ran before and after in 32 fresh JVMs. I checked payloads separately from [K1]the error flag[K2].": "全部改用 [K0] 会暴露一个未加注解的辅助方法，JDK 17 的 94 个测试只通过了 92 个。改用选择性补丁后，JDK 17 和 21 的通过数均从 91 增至 94。16 个 HTTP 场景在改动前后共用了 32 个全新 JVM。响应内容和[K1]错误标记[K2]分别核对。",
+  "[K0]Review the patch[K1] · [K2]Revision d9d617b[K3]": "[K0]查看补丁[K1] · [K2]提交 d9d617b[K3]"
 }

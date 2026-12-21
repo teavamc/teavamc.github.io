@@ -1,10 +1,10 @@
 {
-  "I moved a due schedule forward by 90 minutes after planning. The old occurrence still dispatched.": "经过规划后，我将截止时间向前推进了90分钟。旧的系统仍然在运行。",
-  "[K0]Figure 1. First dispatch after a 90-minute postponement — Old slot dispatched.[K1]": "[K0]图1. 在90分钟的延迟后进行的首次调度——旧插槽被调度了。[K1]",
+  "I moved a due schedule forward by 90 minutes after planning. The old occurrence still dispatched.": "经过规划后，我将截止时间向前推进了 90 分钟。旧的系统仍然在运行。",
+  "[K0]Figure 1. First dispatch after a 90-minute postponement — Old slot dispatched.[K1]": "[K0]图 1　在 90 分钟的延迟后进行的首次调度——旧插槽被调度了。[K1]",
   "I planned a 10:00 UTC occurrence on PostgreSQL 17, changed the trigger before handling and counted persisted runs. I also tested a timezone change that kept the same instant.": "我在 PostgreSQL 17 上计划了一个在 10:00 UTC 发生的事件，在处理之前修改了触发器，并统计了持续运行的次数。我还测试了保持相同时间的时区变更。",
   "The handler reloaded the trigger but a cached slot could survive a rule change. Disabling the trigger already prevented dispatch.": "处理程序重新加载了触发器，但缓存的槽位可能在规则变更后仍然存在。禁用该触发器已经阻止了调度。",
   "I rechecked the exact planned instant against the current cron and timezone before first dispatch. An obsolete slot finishes with [K0]. Retries of admitted work keep their existing path.": "在首次调度之前，我再次核对了计划中的确切时间，与当前的 cron 和时间区进行了对比。一个过期的时段以 [K0] 结束。被接受的工作将继续按照现有的流程进行。",
-  "[K0]Figure 2. First dispatch after a 90-minute postponement — Old slot skipped.[K1]": "[K0]图2. 在90分钟的延迟后进行的首次调度——旧时间段被跳过。[K1]",
+  "[K0]Figure 2. First dispatch after a 90-minute postponement — Old slot skipped.[K1]": "[K0]图 2　在 90 分钟的延迟后进行的首次调度——旧时间段被跳过。[K1]",
   "Both invalidated cases failed in all three baseline repetitions. All four scenarios passed five times each after the patch. The reviewer independently reproduced the failures with the old handler.": "这两种无效案例在三次基准测试中都未能通过。在补丁发布后，所有四种场景都分别通过了五次测试。评审人员使用旧的处理器独立复现了这些失败情况。",
-  "[K0]Review the patch[K1] · [K2]PR revision 73eaeac[K3]": "[K0]审查补丁[K1] · [K2]PR修订版73eaeac[K3]"
+  "[K0]Review the patch[K1] · [K2]PR revision 73eaeac[K3]": "[K0]查看补丁[K1] · [K2]提交 73eaeac[K3]"
 }

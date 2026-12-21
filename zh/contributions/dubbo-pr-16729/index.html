@@ -10,7 +10,7 @@
 <link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
-<script defer="" src="/analytics/readers.js?v=3"></script>
+<script defer="" src="/analytics/readers.js?v=4"></script>
 <title>Dubbo 服务已下线，工具名却还在 · Teavamc</title>
 <link href="https://teavamc.github.io/zh/contributions/dubbo-pr-16729/" rel="canonical"/>
 <link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
@@ -36,13 +36,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/contributions/dubbo-pr-16729/", "name": "Dubbo 服务已下线，工具名却还在", "description": "我可以列出一个工具，即使其提供者在一段时间后不再提供该工具。更有用的症状是，当我再次尝试注册该工具时，它的旧名称仍然被占用。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/dubbo-pr-16729.png", "inLanguage": "zh-CN", "headline": "Dubbo 服务已下线，工具名却还在", "mainEntityOfPage": "https://teavamc.github.io/zh/contributions/dubbo-pr-16729/", "datePublished": "2026-12-16T17:01:07+08:00", "dateModified": "2026-12-16T20:35:39+08:00", "articleSection": "Apache Dubbo #16729"}</script>
 <link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
 <script defer="" src="/wiki/markdown-it.min.js"></script>
-<script defer="" src="/wiki/reader.js?v=11"></script>
-<script defer="" src="/wiki/search.js?v=4"></script>
-<script defer="" src="/wiki/outline.js?v=3"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
 <link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
 <link href="/fonts/type.css?v=2" rel="stylesheet"/>
 <link href="/wiki/header.css?v=1" rel="stylesheet"/>
-<script src="/wiki/theme.js?v=1"></script>
+<script src="/wiki/theme.js?v=2"></script>
 <!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/contributions/dubbo-pr-16729/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/contributions/dubbo-pr-16729/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/contributions/dubbo-pr-16729/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
 <body data-wiki-index-label="All contributions" data-wiki-root="Home" data-wiki-title="Open Source Contributions">
 <a class="skip" href="#content">跳到正文</a>
@@ -91,19 +91,19 @@
 <p>我可以列出一个工具，即使其提供者在一段时间后不再提供该工具。更有用的症状是，当我再次尝试注册该工具时，它的旧名称仍然被占用。</p>
 <h2 id="before-the-fix">修复前</h2>
 <p><img alt="Both paths start with the same service. Only the registry has a record of tools discovered at startup." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-16729-760x340.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/dubbo-16729-760x340.svg"/></p>
-<p><em>图1. 两条路径都从相同的服务开始。只有注册表记录了启动时发现的工具。</em></p>
+<p><em>图 1　两条路径都从相同的服务开始。只有注册表记录了启动时发现的工具。</em></p>
 <h2 id="how-i-reproduced-it">复现过程</h2>
-<p>我从一个在MCP扫描工具时已经存在的服务开始。我检查了工具列表，将服务导出，并尝试重用其名称。我使用动态导出的服务重复了相同的测试过程。仅测试第二种方法的话，就会掩盖这个错误。</p>
+<p>我从一个在 MCP 扫描工具时已经存在的服务开始。我检查了工具列表，将服务导出，并尝试重用其名称。我使用动态导出的服务重复了相同的测试过程。仅测试第二种方法的话，就会掩盖这个错误。</p>
 <h2 id="root-cause">根因</h2>
 <p>创业发现工具直接注册在<code>DubboServiceToolRegistry</code>上。导出监听器根据它自己接收到的回调信息，进行第二次记录。在导出结束后，它利用这些记录来决定是否需要删除某些内容。因此，对于监听器和注册表来说，缺少一个回调信息可能意味着两种不同的情况。</p>
 <h2 id="after-the-fix">修复后</h2>
 <p>我删除了重复的记账记录。监听器解析注册表，并将服务密钥传递给<code>unregisterServiceByKey</code>。提供者模型入口点委托执行相同的操作。这样，在创建该组件的组件中，服务与其工具名称之间的关联得以保持。</p>
 <h2 id="verification-and-limits">验证与局限</h2>
-<p>原始实现的回归测试失败了，但经过修改后通过了。我使用<code>DubboBootstrap</code>对启动发现、动态注册、未导出和名称复用进行了检查。所有90个MCP模块测试在本地都通过了。名称复用是最后的检查步骤，因为仅工具从列表中消失并不能说明其注册是否真正释放了。</p>
-<p><a href="https://github.com/apache/dubbo/pull/16729/files">审查补丁</a> · <a href="https://github.com/apache/dubbo/pull/16729/commits/49af5409fc79ae8ed2d7c221ba4b27c438b199e1">修订版49af5409</a></p>
+<p>原始实现的回归测试失败了，但经过修改后通过了。我使用<code>DubboBootstrap</code>对启动发现、动态注册、未导出和名称复用进行了检查。所有 90 个 MCP 模块测试在本地都通过了。名称复用是最后的检查步骤，因为仅工具从列表中消失并不能说明其注册是否真正释放了。</p>
+<p><a href="https://github.com/apache/dubbo/pull/16729/files">查看补丁</a> · <a href="https://github.com/apache/dubbo/pull/16729/commits/49af5409fc79ae8ed2d7c221ba4b27c438b199e1">提交 49af5409</a></p>
 <h2 id="review-follow-up">跟进审查</h2>
-<p>EarthChen 复制了缺失的调用语句。<code>mcpServer.removeTool("testTool")</code>在……上<code>d10128c</code>并且已经验证了一切。90在已审核的修订版本上进行了MCP测试。我澄清一下，即使在监听器丢失了重复的记录后，注册表仍然能够记录到工具的成功移除过程。</p>
-<p><strong>相关研究</strong> · <a href="https://teavamc.github.io/notes/dubbo-earthchen-diary/">十七秒内获得五项Dubbo批准，还有两项发布，我差点错过了</a></p>
+<p>EarthChen 复现了漏调 <code>mcpServer.removeTool("testTool")</code> 的问题，所用版本为 <code>d10128c</code>，并在评审版本上验证了全部 90 个 MCP 测试。我补充说明，移除监听器的重复记录后，注册中心仍会打印工具移除成功的日志。</p>
+<p><strong>相关研究</strong> · <a href="https://teavamc.github.io/notes/dubbo-earthchen-diary/">十七秒内获得五项 Dubbo 批准，还有两项发布，我差点错过了</a></p>
 </article>
 <p class="visually-hidden" id="status" role="status"></p>
 </section>

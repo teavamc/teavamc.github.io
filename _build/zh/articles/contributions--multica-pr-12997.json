@@ -1,10 +1,10 @@
 {
-  "[K0]Open for review on 2026-12-17.[K1]": "[K0]于2026-12-17开放审查。[K1]",
+  "[K0]Open for review on 2026-12-17.[K1]": "[K0]截至 2026-12-17，PR 仍在评审中。[K1]",
   "The run list returned [K0]. I could still make it slower by sending a larger webhook body.": "返回的运行列表为[K0]。我可以通过发送更长的 Webhook 体来进一步降低速度。",
-  "For a 20-row page with 240 KiB per run, PostgreSQL serialized 4,804 KiB. The HTTP response was 7,514 bytes.": "在一个有20行、每行240 KiB的页面上，PostgreSQL将4,804 KiB的数据序列化为字符串。HTTP响应的大小为7,514字节。",
+  "For a 20-row page with 240 KiB per run, PostgreSQL serialized 4,804 KiB. The HTTP response was 7,514 bytes.": "在一个有 20 行、每行 240 KiB 的页面上，PostgreSQL 将 4,804 KiB 的数据序列化为字符串。HTTP 响应的大小为 7,514 字节。",
   "I seeded 100 runs with synthetic JSON on PostgreSQL 17.12. Each of three rounds had three warmups and eleven measured handler calls per version. I checked response hashes and compared [K0] with [K1].": "我在 PostgreSQL 17.12 上使用了 100 次合成 JSON 数据进行了测试。每轮测试包含三次热身阶段，每个版本有十一次测量处理程序调用。我检查了响应哈希值，并将 [K0] 与 [K1] 进行了比较。",
   "The list selected the entire row. The slim response builder called the full decoder and then threw away the parsed payload.": "该列表选中了整行数据。精简的响应构建器调用了完整的解码器，然后丢弃了解析后的载荷。",
-  "I selected the fields the list actually returns. Details still load the original webhook. The 20-row median fell from 22.37 ms to 1.08 ms. With no body it went from 1.60 ms to 1.10 ms.": "我选择了列表实际返回的字段。详细信息仍然通过原始的 Webhook 加载。20 行的中位数从 22.37 毫秒降到了 1.08 毫秒。在没有数据的情况下，中位数从 1.60 毫秒降到了 1.10 毫秒。",
-  "At 100 rows with 240 KiB each, median handler time fell from 98.49 ms to 1.74 ms. Response hashes matched. I checked the database columns, list JSON and detail payload. All 312 selected tests passed with PostgreSQL and Redis. The allocation figures are per request, distinct from bytes serialized by PostgreSQL.": "在100行数据的情况下，每行240 KiB，中位数处理时间从98.49毫秒降至1.74毫秒。响应哈希值匹配。我检查了数据库列、列表JSON和详细载荷。所有312个选定的测试在PostgreSQL和Redis上均通过。内存分配数据是按请求计算的，与PostgreSQL序列化后的字节数不同。",
-  "[K0]Review the patch[K1] · [K2]Revision 53211ff[K3]": "[K0]审核补丁[K1] · [K2]修订版 53211ff[K3]"
+  "I selected the fields the list actually returns. Details still load the original webhook. The 20-row median fell from 22.37 ms to 1.08 ms. With no body it went from 1.60 ms to 1.10 ms.": "我只查询列表实际返回的字段，详情页仍加载原始 Webhook。20 行的耗时中位数从 22.37 ms 降至 1.08 ms。没有请求体时，从 1.60 ms 降至 1.10 ms。",
+  "At 100 rows with 240 KiB each, median handler time fell from 98.49 ms to 1.74 ms. Response hashes matched. I checked the database columns, list JSON and detail payload. All 312 selected tests passed with PostgreSQL and Redis. The allocation figures are per request, distinct from bytes serialized by PostgreSQL.": "在 100 行数据的情况下，每行 240 KiB，中位数处理时间从 98.49 ms 降至 1.74 ms。响应哈希值匹配。我检查了数据库列、列表 JSON 和详细载荷。所有 312 个选定的测试在 PostgreSQL 和 Redis 上均通过。内存分配数据是按请求计算的，与 PostgreSQL 序列化后的字节数不同。",
+  "[K0]Review the patch[K1] · [K2]Revision 53211ff[K3]": "[K0]查看补丁[K1] · [K2]提交 53211ff[K3]"
 }

@@ -10,7 +10,7 @@
 <link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
-<script defer="" src="/analytics/readers.js?v=3"></script>
+<script defer="" src="/analytics/readers.js?v=4"></script>
 <title>并行读取陷入空转，RPC 超时计时还没开始 · Teavamc</title>
 <link href="https://teavamc.github.io/zh/contributions/dubbo-pr-16757/" rel="canonical"/>
 <link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
@@ -36,13 +36,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/contributions/dubbo-pr-16757/", "name": "并行读取陷入空转，RPC 超时计时还没开始", "description": "经过六次超时后，我的第一次读取仍然处于等待状态。再次通过同一个代理进行读取时，操作成功了。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/dubbo-pr-16757.png", "inLanguage": "zh-CN", "headline": "并行读取陷入空转，RPC 超时计时还没开始", "mainEntityOfPage": "https://teavamc.github.io/zh/contributions/dubbo-pr-16757/", "datePublished": "2026-12-18T03:39:23Z", "dateModified": "2026-12-18T03:39:23Z", "articleSection": "Apache Dubbo #16757"}</script>
 <link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
 <script defer="" src="/wiki/markdown-it.min.js"></script>
-<script defer="" src="/wiki/reader.js?v=11"></script>
-<script defer="" src="/wiki/search.js?v=4"></script>
-<script defer="" src="/wiki/outline.js?v=3"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
 <link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
 <link href="/fonts/type.css?v=2" rel="stylesheet"/>
 <link href="/wiki/header.css?v=1" rel="stylesheet"/>
-<script src="/wiki/theme.js?v=1"></script>
+<script src="/wiki/theme.js?v=2"></script>
 <!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/contributions/dubbo-pr-16757/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/contributions/dubbo-pr-16757/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/contributions/dubbo-pr-16757/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
 <body data-wiki-index-label="All contributions" data-wiki-root="Home" data-wiki-title="Open Source Contributions">
 <a class="skip" href="#content">跳到正文</a>
@@ -91,18 +91,18 @@
 <p>经过六次超时后，我的第一次读取仍然处于等待状态。再次通过同一个代理进行读取时，操作成功了。</p>
 <h2 id="before-the-fix">修复前</h2>
 <p><img alt="12 first reads with two offline peers. Before the change, 0 reached provider." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-16757-before-760x184.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/dubbo-16757-before-760x184.svg"/></p>
-<p><em>图1. 12个与两个离线对等体进行通信的情况——其中0个对等体成功连接到提供方。</em></p>
+<p><em>图 1　12 个与两个离线对等体进行通信的情况——其中 0 个对等体成功连接到提供方。</em></p>
 <h2 id="how-i-reproduced-it">复现过程</h2>
-<p>我预热了一个提供者，使用了三个直接地址，其中两个处于离线状态，两个是分支节点，没有重试机制，超时时间为200毫秒。对于每种Dubbo或Triple与JDK 17或21的组合，我分别运行了三个新的JVM对。</p>
+<p>我先预热一个服务提供者，配置三个直连地址，其中两个离线，并行分支数为二，禁止重试，超时设为 200 ms。Dubbo 和 Triple 分别搭配 JDK 17、21，每种组合都启动三对全新的 JVM。</p>
 <h2 id="root-cause">根因</h2>
 <p>重新选择可能会返回一个已经存在于所选集合中的对等体。该循环没有取得任何进展，也从未到达调度点，而超时会在调度点发生。</p>
 <h2 id="after-the-fix">修复后</h2>
 <p>在复制过程中，我尝试使用配置好的选择器来重新分配剩余的可用节点。如果没有节点可以分配，我就会使用当前的节点集。选择每个提供者时，会保留其原有的路径。</p>
 <p><img alt="12 first reads with two offline peers. After the change, 12 reached provider." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-16757-after-760x184.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/dubbo-16757-after-760x184.svg"/></p>
-<p><em>图表/图片2. 12首先与两个离线对等节点进行通信——12已到达提供方。</em></p>
+<p><em>图表/图片 2. 12 首先与两个离线对等节点进行通信——12 已到达提供方。</em></p>
 <h2 id="verification-and-limits">验证与局限</h2>
-<p>在fef716f3上，前十二次读取操作分别需要1,278到1,368毫秒，且未调用任何提供者。所有十二次读取操作都在23到80毫秒内完成，其中1525648b调用了一次。两次读取操作都成功了。这些是本地时间。</p>
-<p><a href="https://github.com/apache/dubbo/pull/16757/files">审查补丁</a> · <a href="https://github.com/apache/dubbo/pull/16757/commits/c6c67a713b5bd332368cf1e66bd481a20d67ef09">PR修订版c6c67a7</a></p>
+<p>在 fef716f3 上，前十二次读取操作分别需要 1,278 到 1,368 ms，且未调用任何提供者。所有十二次读取操作都在 23 到 80 ms 内完成，其中 1525648b 调用了一次。两次读取操作都成功了。这些是本地时间。</p>
+<p><a href="https://github.com/apache/dubbo/pull/16757/files">查看补丁</a> · <a href="https://github.com/apache/dubbo/pull/16757/commits/c6c67a713b5bd332368cf1e66bd481a20d67ef09">提交 c6c67a7</a></p>
 </article>
 <p class="visually-hidden" id="status" role="status"></p>
 </section>

@@ -10,7 +10,7 @@
 <link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
-<script defer="" src="/analytics/readers.js?v=3"></script>
+<script defer="" src="/analytics/readers.js?v=4"></script>
 <title>重新分配任务时，Bob 收到通知，计划里却还是 Alice · Teavamc</title>
 <link href="https://teavamc.github.io/zh/contributions/agent-teams-pr-1937/" rel="canonical"/>
 <link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
@@ -36,13 +36,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/contributions/agent-teams-pr-1937/", "name": "重新分配任务时，Bob 收到通知，计划里却还是 Alice", "description": "我将爱丽丝的任务重新分配给了鲍勃。在重试之后，项目计划仍然将爱丽丝留在了原来的位置，鲍勃收到了这条消息。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/agent-teams-pr-1937.png", "inLanguage": "zh-CN", "headline": "重新分配任务时，Bob 收到通知，计划里却还是 Alice", "mainEntityOfPage": "https://teavamc.github.io/zh/contributions/agent-teams-pr-1937/", "datePublished": "2026-12-18T03:39:23Z", "dateModified": "2026-12-18T03:39:23Z", "articleSection": "AgentTeams #1937"}</script>
 <link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
 <script defer="" src="/wiki/markdown-it.min.js"></script>
-<script defer="" src="/wiki/reader.js?v=11"></script>
-<script defer="" src="/wiki/search.js?v=4"></script>
-<script defer="" src="/wiki/outline.js?v=3"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
 <link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
 <link href="/fonts/type.css?v=2" rel="stylesheet"/>
 <link href="/wiki/header.css?v=1" rel="stylesheet"/>
-<script src="/wiki/theme.js?v=1"></script>
+<script src="/wiki/theme.js?v=2"></script>
 <!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/contributions/agent-teams-pr-1937/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/contributions/agent-teams-pr-1937/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/contributions/agent-teams-pr-1937/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
 <body data-wiki-index-label="All contributions" data-wiki-root="Home" data-wiki-title="Open Source Contributions">
 <a class="skip" href="#content">跳到正文</a>
@@ -91,18 +91,18 @@
 <p>我将爱丽丝的任务重新分配给了鲍勃。在重试之后，项目计划仍然将爱丽丝留在了原来的位置，鲍勃收到了这条消息。</p>
 <h2 id="before-the-fix">修复前</h2>
 <p><img alt="10 retries after a failed project PUT. Before the change, 0 plans repaired." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/agent-teams-1937-before-760x184.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/agent-teams-1937-before-760x184.svg"/></p>
-<p><em>图1. 项目PUT失败后的10次重试——0个计划被修复。</em></p>
+<p><em>图 1　项目 PUT 失败后的 10 次重试——0 个计划被修复。</em></p>
 <h2 id="how-i-reproduced-it">复现过程</h2>
-<p>我在第一个PUT项目中得了503分，于是在一个新的工作区重新尝试，并且将计划与任务接收分开进行了检查。</p>
+<p>我在第一个 PUT 项目中得了 503 分，于是在一个新的工作区重新尝试，并且将计划与任务接收分开进行了检查。</p>
 <h2 id="root-cause">根因</h2>
 <p>重试机制将现有的交付确认作为证据，证明项目更新也已经完成。这些操作可以独立失败。</p>
 <h2 id="after-the-fix">修复后</h2>
 <p>我保留了原始计划字段，使失败的计划更新可以重试，并在修复前重新检查了接收和计划。重用交付避免了重新编写任务。</p>
 <p><img alt="10 retries after a failed project PUT. After the change, 10 plans repaired." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/agent-teams-1937-after-760x184.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/agent-teams-1937-after-760x184.svg"/></p>
-<p><em>图2. 项目PUT失败后的10次重试——10个计划被修复。</em></p>
+<p><em>图 2　项目 PUT 失败后的 10 次重试——10 个计划被修复。</em></p>
 <h2 id="verification-and-limits">验证与局限</h2>
 <p>所有十次原始重试任务都分配给了艾丽斯。所有十次修改后的重试任务都修复了鲍勃的计划，每次尝试只发送一条消息。健康的存储状况保持了一致。遗留的收据缺乏此次修复所需的信息。</p>
-<p><a href="https://github.com/agentscope-ai/AgentTeams/pull/1937/files">审核补丁</a> · <a href="https://github.com/agentscope-ai/AgentTeams/pull/1937/commits/b4aca629fda9f31a8bef8d8fd7d42e509e1922cb">PR修订版b4aca62</a></p>
+<p><a href="https://github.com/agentscope-ai/AgentTeams/pull/1937/files">查看补丁</a> · <a href="https://github.com/agentscope-ai/AgentTeams/pull/1937/commits/b4aca629fda9f31a8bef8d8fd7d42e509e1922cb">提交 b4aca62</a></p>
 </article>
 <p class="visually-hidden" id="status" role="status"></p>
 </section>

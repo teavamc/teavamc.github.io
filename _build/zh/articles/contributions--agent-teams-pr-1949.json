@@ -1,11 +1,11 @@
 {
-  "[K0]Included in the v1.3.0 hotfix[K1] via [K2]. The [K3]maintainer confirmed inclusion[K4] and closed my original PR.": "[K0] 包含在 v1.3.0 的紧急修复补丁中。[K1] 通过 [K2] 进行了引入。[K3] 维护者确认了此功能的包含情况。[K4] 已经关闭了我最初的拉取请求。",
-  "I paused leader A, let B deliver its report, then resumed A. The requester received B, the summary agreed with B, and [K0] contained A.": "我暂停了领导者A的工作，让B提交报告，然后继续由A来继续工作。请求者收到了B的报告，摘要与B的一致，而[K0]包含了A的内容。",
+  "[K0]Included in the v1.3.0 hotfix[K1] via [K2]. The [K3]maintainer confirmed inclusion[K4] and closed my original PR.": "[K0]已纳入 v1.3.0 热修复版本[K1]，对应提交为 [K2]。[K3]维护者确认已收录[K4]，随后关闭了我原先的 PR。",
+  "I paused leader A, let B deliver its report, then resumed A. The requester received B, the summary agreed with B, and [K0] contained A.": "我暂停了领导者 A 的工作，让 B 提交报告，然后继续由 A 来继续工作。请求者收到了 B 的报告，摘要与 B 的一致，而[K0]包含了 A 的内容。",
   "The stored file disagreed with the winner for all ten report lengths. Each race involved four uploads. Even a cancellation that won first still allowed one upload.": "存储的文件与所有十种报告长度的结果都不一致。每场比赛都涉及四次上传。即使取消了一个获胜的比赛，仍然有一个上传机会。",
-  "[K0]Figure 1. Leader B completes before A resumes.[K1]": "[K0]图1. 在A继续之前，Leader B已完成。[K1]",
-  "I stopped A just after its version read and completed B in a separate workspace. I compared the stored file, summary and notice through MCP with filesync dry runs and simulated conditional storage.": "我在A的版本读取完成后立即停止了它，同时在另一个工作区完成了B。我通过MCP比较了存储的文件、摘要和通知，并进行了文件同步运行和模拟条件存储。",
+  "[K0]Figure 1. Leader B completes before A resumes.[K1]": "[K0]图 1　在 A 继续之前，Leader B 已完成。[K1]",
+  "I stopped A just after its version read and completed B in a separate workspace. I compared the stored file, summary and notice through MCP with filesync dry runs and simulated conditional storage.": "我在 A 的版本读取完成后立即停止了它，同时在另一个工作区完成了 B。我通过 MCP 比较了存储的文件、摘要和通知，并进行了文件同步运行和模拟条件存储。",
   "The directory upload preceded the metadata version check. Rejecting the stale transition could protect the summary but could no longer undo the upload.": "目录上传先于元数据版本检查进行。拒绝这个过期的转换可以保护摘要，但无法再撤销上传操作。",
   "I reserved the summary during the submitted transition. Only a matching report uploads before completion, and receipt writes skip cached files. That left one upload per race and none when cancellation won first.": "我在提交的过渡过程中保留了摘要。只有在完成之前才上传一份匹配的报告，而接收操作会跳过缓存文件。这样，每场比赛只进行一次上传，而在取消时则没有上传。",
-  "A changed retry after an interrupted upload failed while the original recovered. Four consecutive failures sent no notice. The patched MCP suite passed 361 tests. The metadata and file writes remain separate operations.": "在上传中断且失败的情况下，重新尝试后情况有所改善。连续四次失败并未收到通知。经过修补的MCP套件通过了361次测试。元数据和文件写入仍然是分开进行的操作。",
-  "[K0]Review the patch[K1] · [K2]PR revision c5fbf35[K3] · [K4]Replay evidence[K5]": "[K0]审核补丁[K1] · [K2]PR修订版c5fbf35[K3] · [K4]重放证据[K5]"
+  "A changed retry after an interrupted upload failed while the original recovered. Four consecutive failures sent no notice. The patched MCP suite passed 361 tests. The metadata and file writes remain separate operations.": "在上传中断且失败的情况下，重新尝试后情况有所改善。连续四次失败并未收到通知。经过修补的 MCP 套件通过了 361 次测试。元数据和文件写入仍然是分开进行的操作。",
+  "[K0]Review the patch[K1] · [K2]PR revision c5fbf35[K3] · [K4]Replay evidence[K5]": "[K0]查看补丁[K1] · [K2]提交 c5fbf35[K3] · [K4]回放记录[K5]"
 }

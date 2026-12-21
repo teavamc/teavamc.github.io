@@ -10,7 +10,7 @@
 <link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
-<script defer="" src="/analytics/readers.js?v=3"></script>
+<script defer="" src="/analytics/readers.js?v=4"></script>
 <title>CLI 能显示的沙箱状态，为什么不能用来筛选？ · Teavamc</title>
 <link href="https://teavamc.github.io/zh/contributions/opensandbox-pr-3752/" rel="canonical"/>
 <link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
@@ -36,13 +36,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/contributions/opensandbox-pr-3752/", "name": "CLI 能显示的沙箱状态，为什么不能用来筛选？", "description": "我将Resuming从osb sandbox list的输出中复制到了同一命令的--state选项中。命令行界面拒绝了该操作。最有用的线索是请求计数。服务器没有收到任何响应。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/opensandbox-pr-3752.png", "inLanguage": "zh-CN", "headline": "CLI 能显示的沙箱状态，为什么不能用来筛选？", "mainEntityOfPage": "https://teavamc.github.io/zh/contributions/opensandbox-pr-3752/", "datePublished": "2026-12-15T07:51:22Z", "dateModified": "2026-12-16T17:01:07+08:00", "articleSection": "OpenSandbox #3752"}</script>
 <link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
 <script defer="" src="/wiki/markdown-it.min.js"></script>
-<script defer="" src="/wiki/reader.js?v=11"></script>
-<script defer="" src="/wiki/search.js?v=4"></script>
-<script defer="" src="/wiki/outline.js?v=3"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
 <link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
 <link href="/fonts/type.css?v=2" rel="stylesheet"/>
 <link href="/wiki/header.css?v=1" rel="stylesheet"/>
-<script src="/wiki/theme.js?v=1"></script>
+<script src="/wiki/theme.js?v=2"></script>
 <!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/contributions/opensandbox-pr-3752/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/contributions/opensandbox-pr-3752/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/contributions/opensandbox-pr-3752/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
 <body data-wiki-index-label="All contributions" data-wiki-root="Home" data-wiki-title="Open Source Contributions">
 <a class="skip" href="#content">跳到正文</a>
@@ -91,8 +91,8 @@
 <p>我将<code>Resuming</code>从<code>osb sandbox list</code>的输出中复制到了同一命令的<code>--state</code>选项中。命令行界面拒绝了该操作。最有用的线索是请求计数。服务器没有收到任何响应。</p>
 <h2 id="before-the-fix">修复前</h2>
 <p><img alt="No filter — Both records returned; Paused — One request, one match; Resuming — Rejected locally, no request; Both states — Rejected locally, no request" data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/opensandbox-3752-before.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/opensandbox-3752-before.svg"/></p>
-<p><em>图1. CLI显示“恢复”状态，但会拒绝包含它的两个过滤器。单独暂停时，会到达本地HTTP接口。</em></p>
-<p>我使用了两个固定的记录，这样在请求之间完成沙箱操作的结果就不会影响最终的结果。通过使用<a href="https://github.com/opensandbox-group/OpenSandbox/tree/d2aed6c8a29e182efeabfc6228e81cb74eeb4472">基线CLI和Python SDK</a>，我观察到了以下行为。</p>
+<p><em>图 1　CLI 显示“恢复”状态，但会拒绝包含它的两个过滤器。单独暂停时，会到达本地 HTTP 接口。</em></p>
+<p>我使用了两个固定的记录，这样在请求之间完成沙箱操作的结果就不会影响最终的结果。通过使用<a href="https://github.com/opensandbox-group/OpenSandbox/tree/d2aed6c8a29e182efeabfc6228e81cb74eeb4472">基线 CLI 和 Python SDK</a>，我观察到了以下行为。</p>
 <div aria-label="Table" class="table-wrap" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -115,34 +115,34 @@
 <tr>
 <td><code>--state Resuming</code></td>
 <td>无</td>
-<td>退出1，无效状态</td>
+<td>退出 1，无效状态</td>
 </tr>
 <tr>
 <td><code>--state paused --state resuming</code></td>
 <td>无</td>
-<td>退出1，无效状态</td>
+<td>退出 1，无效状态</td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="how-i-reproduced-it">复现过程</h2>
-<p>我将CLI指向了一个本地HTTP接口，该接口记录请求并返回匹配的沙箱记录。这些命令还再现了与配置好的生命周期服务之间的验证差异。该服务不需要一个正在恢复的沙箱来触发原始错误。</p>
+<p>我将 CLI 指向了一个本地 HTTP 接口，该接口记录请求并返回匹配的沙箱记录。这些命令还再现了与配置好的生命周期服务之间的验证差异。该服务不需要一个正在恢复的沙箱来触发原始错误。</p>
 <pre><code class="language-sh">osb sandbox list -o json
 osb sandbox list --state paused -o json
 osb sandbox list --state Resuming -o json
 osb sandbox list --state paused --state resuming -o json
 </code></pre>
-<p>作为测试，我将<code>SandboxFilter(states=["Resuming"])</code>直接传递给了Python SDK管理器。它发送了<code>state=Resuming</code>，并返回了相应的记录。我还检查了服务器的<code>matches_filter</code>辅助功能，其中有一个恢复记录。它接受了<code>Resuming</code>和<code>resuming</code>，并拒绝了<code>Paused</code>。</p>
+<p>作为测试，我将<code>SandboxFilter(states=["Resuming"])</code>直接传递给了 Python SDK 管理器。它发送了<code>state=Resuming</code>，并返回了相应的记录。我还检查了服务器的<code>matches_filter</code>辅助功能，其中有一个恢复记录。它接受了<code>Resuming</code>和<code>resuming</code>，并拒绝了<code>Paused</code>。</p>
 <h2 id="root-cause">根因</h2>
-<p><a href="https://github.com/opensandbox-group/OpenSandbox/blob/d2aed6c8a29e182efeabfc6228e81cb74eeb4472/specs/sandbox-lifecycle.yml#L2117-L2135">生命周期规范</a>描述了从暂停到恢复再到运行的过渡过程。SDK可以从响应中读取状态字符串。作为输入，<a href="https://github.com/opensandbox-group/OpenSandbox/blob/d2aed6c8a29e182efeabfc6228e81cb74eeb4472/cli/src/opensandbox_cli/commands/sandbox.py#L62-L81">CLI</a>从Python SDK的<code>SandboxState.values()</code>中构建其接受的拼写列表。该列表中省略了“恢复”这一项。</p>
+<p><a href="https://github.com/opensandbox-group/OpenSandbox/blob/d2aed6c8a29e182efeabfc6228e81cb74eeb4472/specs/sandbox-lifecycle.yml#L2117-L2135">生命周期规范</a>描述了从暂停到恢复再到运行的过渡过程。SDK 可以从响应中读取状态字符串。作为输入，<a href="https://github.com/opensandbox-group/OpenSandbox/blob/d2aed6c8a29e182efeabfc6228e81cb74eeb4472/cli/src/opensandbox_cli/commands/sandbox.py#L62-L81">CLI</a>从 Python SDK 的<code>SandboxState.values()</code>中构建其接受的拼写列表。该列表中省略了“恢复”这一项。</p>
 <h2 id="after-the-fix">修复后</h2>
 <p><img alt="No filter — Both records returned; Paused — One request, one match; Resuming — One request, one match; Both states — One request, two matches" data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/opensandbox-3752-after.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/opensandbox-3752-after.svg"/></p>
-<p><em>图2。现在两个过滤器都到达了同一个固定装置。一个包含两个状态参数的单一请求会返回两条记录，而仅使用“Paused”选项时仍然只返回一条记录。</em></p>
-<p><a href="https://github.com/opensandbox-group/OpenSandbox/pull/3752/commits/d2289730a40592362a34679aab11762fcfd47e50">该补丁</a>将<code>SandboxState.RESUMING</code>添加到手写SDK模型中。现有的CLI代码现在将<code>ReSuMiNg</code>转换为<code>Resuming</code>。结合这两个过滤器后，产生了一个请求，并返回了两条记录。</p>
+<p><em>图 2　现在两个过滤器都到达了同一个固定装置。一个包含两个状态参数的单一请求会返回两条记录，而仅使用“Paused”选项时仍然只返回一条记录。</em></p>
+<p><a href="https://github.com/opensandbox-group/OpenSandbox/pull/3752/commits/d2289730a40592362a34679aab11762fcfd47e50">该补丁</a>将<code>SandboxState.RESUMING</code>添加到手写 SDK 模型中。现有的 CLI 代码现在将<code>ReSuMiNg</code>转换为<code>Resuming</code>。结合这两个过滤器后，产生了一个请求，并返回了两条记录。</p>
 <pre><code class="language-http">GET /v1/sandboxes?state=Paused&amp;state=Resuming
 </code></pre>
-<p>未知状态在本地仍然失败，退出代码为1。CLI需要包含新常数的SDK版本来修复此问题。</p>
+<p>未知状态在本地仍然失败，退出代码为 1。CLI 需要包含新常数的 SDK 版本来修复此问题。</p>
 <h2 id="verification-and-limits">验证与局限</h2>
-<p>在变更之前，SDK模型测试和扩展的CLI测试都失败了。之后，所有1,363个Python SDK测试和300个CLI测试都通过了。Ruff、Pyright以及SDK构建都通过了。我使用真实的CLI进程和本地HTTP工具对请求路径进行了验证。我没有运行Kubernetes的暂停和恢复循环。在我发布这份报告时，这个Pull Request仍然是开放的。</p>
+<p>在变更之前，SDK 模型测试和扩展的 CLI 测试都失败了。之后，所有 1,363 个 Python SDK 测试和 300 个 CLI 测试都通过了。Ruff、Pyright 以及 SDK 构建都通过了。我使用真实的 CLI 进程和本地 HTTP 工具对请求路径进行了验证。我没有运行 Kubernetes 的暂停和恢复循环。在我发布这份报告时，这个 Pull Request 仍然是开放的。</p>
 </article>
 <p class="visually-hidden" id="status" role="status"></p>
 </section>

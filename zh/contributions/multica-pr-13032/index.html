@@ -10,7 +10,7 @@
 <link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
-<script defer="" src="/analytics/readers.js?v=3"></script>
+<script defer="" src="/analytics/readers.js?v=4"></script>
 <title>粘贴操作手册后保存，写入的却是空值 · Teavamc</title>
 <link href="https://teavamc.github.io/zh/contributions/multica-pr-13032/" rel="canonical"/>
 <link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
@@ -36,13 +36,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/contributions/multica-pr-13032/", "name": "粘贴操作手册后保存，写入的却是空值", "description": "我清理了现有的运行手册，粘贴了替换内容，然后立即点击了保存。请求成功了，但下一个运行手册中没有指令。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/multica-pr-13032.png", "inLanguage": "zh-CN", "headline": "粘贴操作手册后保存，写入的却是空值", "mainEntityOfPage": "https://teavamc.github.io/zh/contributions/multica-pr-13032/", "datePublished": "2026-12-18T03:39:23Z", "dateModified": "2026-12-18T03:39:23Z", "articleSection": "Multica #13032"}</script>
 <link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
 <script defer="" src="/wiki/markdown-it.min.js"></script>
-<script defer="" src="/wiki/reader.js?v=11"></script>
-<script defer="" src="/wiki/search.js?v=4"></script>
-<script defer="" src="/wiki/outline.js?v=3"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
 <link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
 <link href="/fonts/type.css?v=2" rel="stylesheet"/>
 <link href="/wiki/header.css?v=1" rel="stylesheet"/>
-<script src="/wiki/theme.js?v=1"></script>
+<script src="/wiki/theme.js?v=2"></script>
 <!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/contributions/multica-pr-13032/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/contributions/multica-pr-13032/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/contributions/multica-pr-13032/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
 <body data-wiki-index-label="All contributions" data-wiki-root="Home" data-wiki-title="Open Source Contributions">
 <a class="skip" href="#content">跳到正文</a>
@@ -88,22 +88,22 @@
 <p class="eyebrow" id="context">开源贡献 / Multica / PR 13032</p>
 <article aria-busy="false" data-id="multica-PR-13032" id="article"><p><a data-page="Home" href="/zh/contributions/">全部报告</a> · <a data-page="multica" href="/zh/contributions/multica/">Multica</a></p>
 <h1 id="saving-a-pasted-runbook-stored-an-empty-value">粘贴操作手册后保存，写入的却是空值</h1><div class="reading-info"><a href="https://github.com/multica-ai/multica/pull/13032">PR #13032</a> · <time datetime="2026-12-18">2026年12月18日</time><span>1 分钟</span><span hidden="" id="article-views"></span></div>
-<p><strong>合并于2026-12-18</strong> · <a href="https://github.com/multica-ai/multica/commit/456431be5d603acd23afc3d20d5b4f7cd1575584">Multica合并提交456431b</a></p>
+<p><strong>合并于 2026-12-18</strong> · <a href="https://github.com/multica-ai/multica/commit/456431be5d603acd23afc3d20d5b4f7cd1575584">Multica 合并提交 456431b</a></p>
 <p>我清理了现有的运行手册，粘贴了替换内容，然后立即点击了保存。请求成功了，但下一个运行手册中没有指令。</p>
 <h2 id="before-the-fix">修复前</h2>
 <p><img alt="18 runbook saves with varied timing. Before the change, 15 incorrect saves." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/multica-13032-before-760x184.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/multica-13032-before-760x184.svg"/></p>
-<p><em>图1. 18份运行手册的保存结果，保存时间各不相同——其中15次保存结果不正确。</em></p>
+<p><em>图 1　18 份运行手册的保存结果，保存时间各不相同——其中 15 次保存结果不正确。</em></p>
 <h2 id="how-i-reproduced-it">复现过程</h2>
-<p>我调整了与真实Tiptap编辑器中的替换时间。在Chromium中，我检查了响应以及Go服务器所写入的行。</p>
+<p>我调整了与真实 Tiptap 编辑器中的替换时间。在 Chromium 中，我检查了响应以及 Go 服务器所写入的行。</p>
 <h2 id="root-cause">根因</h2>
-<p>在编辑器仍在倒计时其300毫秒的延迟期间，Save可以读取空的React值。</p>
+<p>在编辑器仍在倒计时其 300 ms 的延迟期间，Save 可以读取空的 React 值。</p>
 <h2 id="after-the-fix">修复后</h2>
-<p>在验证计划之前，我先清除了待处理的Markdown。创建和编辑使用的是相同的快照，重试操作也会保留该值。</p>
+<p>在验证计划之前，我先清除了待处理的 Markdown。创建和编辑使用的是相同的快照，重试操作也会保留该值。</p>
 <p><img alt="18 runbook saves with varied timing. After the change, 0 incorrect saves." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/multica-13032-after-760x184.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/multica-13032-after-760x184.svg"/></p>
-<p><em>图2. 18种不同时机下的运行手册保存结果——0次保存失败。</em></p>
+<p><em>图 2　18 种不同时机下的运行手册保存结果——0 次保存失败。</em></p>
 <h2 id="verification-and-limits">验证与局限</h2>
-<p>六种方案各进行了三次运行。主提交的文本有15次出现过时或缺失的情况。修复后，全部18种方案都通过了测试。浏览器基准测试在PostgreSQL中返回了HTTP 200状态码，且参数值为NULL。</p>
-<p><a href="https://github.com/multica-ai/multica/pull/13032/files">审查补丁</a> · <a href="https://github.com/multica-ai/multica/pull/13032/commits/c19c64137d37dd11a943e4e081f5d4faf3e2a280">PR修订版c19c641</a></p>
+<p>六种方案各进行了三次运行。主提交的文本有 15 次出现过时或缺失的情况。修复后，全部 18 种方案都通过了测试。浏览器基准测试在 PostgreSQL 中返回了 HTTP 200 状态码，且参数值为 NULL。</p>
+<p><a href="https://github.com/multica-ai/multica/pull/13032/files">查看补丁</a> · <a href="https://github.com/multica-ai/multica/pull/13032/commits/c19c64137d37dd11a943e4e081f5d4faf3e2a280">提交 c19c641</a></p>
 </article>
 <p class="visually-hidden" id="status" role="status"></p>
 </section>

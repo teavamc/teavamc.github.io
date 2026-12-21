@@ -10,7 +10,7 @@
 <link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
-<script defer="" src="/analytics/readers.js?v=3"></script>
+<script defer="" src="/analytics/readers.js?v=4"></script>
 <title>任务分配已取消，系统却仍发出了完成事件 · Teavamc</title>
 <link href="https://teavamc.github.io/zh/contributions/agent-teams-pr-1936/" rel="canonical"/>
 <link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
@@ -36,13 +36,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/contributions/agent-teams-pr-1936/", "name": "任务分配已取消，系统却仍发出了完成事件", "description": "我看到一个工作进程在控制器已经取消项目任务后报告了成功。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/agent-teams-pr-1936.png", "inLanguage": "zh-CN", "headline": "任务分配已取消，系统却仍发出了完成事件", "mainEntityOfPage": "https://teavamc.github.io/zh/contributions/agent-teams-pr-1936/", "datePublished": "2026-12-18T03:39:23Z", "dateModified": "2026-12-18T03:39:23Z", "articleSection": "AgentTeams #1936"}</script>
 <link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
 <script defer="" src="/wiki/markdown-it.min.js"></script>
-<script defer="" src="/wiki/reader.js?v=11"></script>
-<script defer="" src="/wiki/search.js?v=4"></script>
-<script defer="" src="/wiki/outline.js?v=3"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
 <link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
 <link href="/fonts/type.css?v=2" rel="stylesheet"/>
 <link href="/wiki/header.css?v=1" rel="stylesheet"/>
-<script src="/wiki/theme.js?v=1"></script>
+<script src="/wiki/theme.js?v=2"></script>
 <!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/contributions/agent-teams-pr-1936/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/contributions/agent-teams-pr-1936/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/contributions/agent-teams-pr-1936/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
 <body data-wiki-index-label="All contributions" data-wiki-root="Home" data-wiki-title="Open Source Contributions">
 <a class="skip" href="#content">跳到正文</a>
@@ -91,18 +91,18 @@
 <p>我看到一个工作进程在控制器已经取消项目任务后报告了成功。</p>
 <h2 id="before-the-fix">修复前</h2>
 <p><img alt="4 cancellation schedules repeated 10 times. Before the change, 40 false completions." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/agent-teams-1936-before-760x184.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/agent-teams-1936-before-760x184.svg"/></p>
-<p><em>图1. 4个取消计划重复执行10次——40次错误完成。</em></p>
+<p><em>图 1　4 个取消计划重复执行 10 次——40 次错误完成。</em></p>
 <h2 id="how-i-reproduced-it">复现过程</h2>
-<p>我提交了SUCCESS，并将取消操作转移到了任务读取和条件写入周围的四个边界上。在两个调度中，只有项目记录发生了变化。</p>
+<p>我提交了 SUCCESS，并将取消操作转移到了任务读取和条件写入周围的四个边界上。在两个调度中，只有项目记录发生了变化。</p>
 <h2 id="root-cause">根因</h2>
 <p>控制器首先编写项目。成功的任务同步可能会忽略这一决策，或者合并取消操作，但仍然会显示完成状态。</p>
 <h2 id="after-the-fix">修复后</h2>
 <p>我在编写前后检查了项目，包括重放和最终冲突。观察到的取消操作会阻止转换，并抑制完成过程。</p>
 <p><img alt="4 cancellation schedules repeated 10 times. After the change, 0 false completions." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/agent-teams-1936-after-760x184.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/agent-teams-1936-after-760x184.svg"/></p>
-<p><em>图表/图片2. 4取消计划重复执行10次数 —0错误的完成方式。</em></p>
+<p><em>图表/图片 2. 4 取消计划重复执行 10 次数 —0 错误的完成方式。</em></p>
 <h2 id="verification-and-limits">验证与局限</h2>
 <p>所有四十次基线尝试都错误地完成了。该补丁在所有四十次尝试中都产生了`illegal_transition`错误。普通的提交和无关的冲突仍然完成了。最后检查之后，还有两个额外的项目读取操作留下了竞争，而早些时候的写入操作仍然处于提交状态。</p>
-<p><a href="https://github.com/agentscope-ai/AgentTeams/pull/1936/files">审查补丁</a> · <a href="https://github.com/agentscope-ai/AgentTeams/pull/1936/commits/3986271f044d6c272bed287ec068ff431467d9fe">PR修订版3986271</a></p>
+<p><a href="https://github.com/agentscope-ai/AgentTeams/pull/1936/files">查看补丁</a> · <a href="https://github.com/agentscope-ai/AgentTeams/pull/1936/commits/3986271f044d6c272bed287ec068ff431467d9fe">提交 3986271</a></p>
 </article>
 <p class="visually-hidden" id="status" role="status"></p>
 </section>

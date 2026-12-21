@@ -1,10 +1,10 @@
 {
-  "I could filter on the literal Resuming but could not name the same state through the SDK after a resume acknowledgement.": "我可以通过“字面意义上的恢复”来过滤，但在通过SDK收到恢复确认后，无法为相同的状态命名。",
-  "[K0]Figure 1. Mixed Paused and Resuming filter using constants — Missing symbol.[K1]": "[K0]图1. 使用常数的混合暂停和恢复过滤器——缺少符号。[K1]",
-  "I built a mixed PAUSED and RESUMING filter on 1.3.1 and 8607ae763. Kotlin reported an unresolved reference and Java reported a missing symbol.": "我在1.3.1和8607ae763版本上构建了一个混合的暂停和继续过滤器。Kotlin报告了一个未解决的引用问题，而Java则报告了一个缺失的符号。",
+  "I could filter on the literal Resuming but could not name the same state through the SDK after a resume acknowledgement.": "我可以通过“字面意义上的恢复”来过滤，但在通过 SDK 收到恢复确认后，无法为相同的状态命名。",
+  "[K0]Figure 1. Mixed Paused and Resuming filter using constants — Missing symbol.[K1]": "[K0]图 1　使用常数的混合暂停和恢复过滤器——缺少符号。[K1]",
+  "I built a mixed PAUSED and RESUMING filter on 1.3.1 and 8607ae763. Kotlin reported an unresolved reference and Java reported a missing symbol.": "我在 1.3.1 和 8607ae763 版本上构建了一个混合的暂停和继续过滤器。Kotlin 报告了一个未解决的引用问题，而 Java 则报告了一个缺失的符号。",
   "The filter accepts strings. The public constants and lifecycle documentation skipped the intermediate state even though the server accepted it.": "该过滤器接受字符串。公共常量和生命周期文档跳过了中间状态，尽管服务器接受了中间状态。",
-  "I exposed SandboxState.RESUMING and aligned the lifecycle documentation. The generated client and readiness checks stayed unchanged.": "我已公开了SandboxState.RESUMING，并调整了生命周期文档。生成的客户端和准备性检查保持不变。",
-  "[K0]Figure 2. Mixed Paused and Resuming filter using constants — Compiles.[K1]": "[K0]图2. 使用常数的混合暂停和恢复过滤器——已编译。[K1]",
-  "The new adapter test exercises repeated state parameters and the response. With JDK 17 and 21 a local fixture verified six filter cases, including case variations and unknown values. Existing string requests stayed identical.": "新的适配器测试通过重复的状态参数和响应来测试功能。在JDK 17和21中，一个本地夹具验证了六种过滤情况，包括各种变体和未知的值。现有的字符串请求保持不变。",
-  "[K0]Review the patch[K1] · [K2]PR revision 759b8e6[K3]": "[K0]审查补丁[K1] · [K2]PR修订版759b8e6[K3]"
+  "I exposed SandboxState.RESUMING and aligned the lifecycle documentation. The generated client and readiness checks stayed unchanged.": "我已公开了 SandboxState.RESUMING，并调整了生命周期文档。生成的客户端和准备性检查保持不变。",
+  "[K0]Figure 2. Mixed Paused and Resuming filter using constants — Compiles.[K1]": "[K0]图 2　使用常数的混合暂停和恢复过滤器——已编译。[K1]",
+  "The new adapter test exercises repeated state parameters and the response. With JDK 17 and 21 a local fixture verified six filter cases, including case variations and unknown values. Existing string requests stayed identical.": "新的适配器测试通过重复的状态参数和响应来测试功能。在 JDK 17 和 21 中，一个本地夹具验证了六种过滤情况，包括各种变体和未知的值。现有的字符串请求保持不变。",
+  "[K0]Review the patch[K1] · [K2]PR revision 759b8e6[K3]": "[K0]查看补丁[K1] · [K2]提交 759b8e6[K3]"
 }

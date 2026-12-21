@@ -10,14 +10,14 @@
 <link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
-<script defer="" src="/analytics/readers.js?v=3"></script>
+<script defer="" src="/analytics/readers.js?v=4"></script>
 <title>一次 Matrix 超时让最后一次状态读取重复执行 · Teavamc</title>
 <link href="https://teavamc.github.io/zh/contributions/agent-teams-pr-1946/" rel="canonical"/>
 <link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
-<meta content="我测量了一个十六秒的投票时间，历史记录预算为十秒。在投票时间结束后，有六秒的时间用于两次读取。" name="description"/>
+<meta content="历史读取的时间预算是十秒，我却测到一次长达十六秒的轮询。该轮已经超时后，又有两次读取花了六秒。" name="description"/>
 <meta content="Teavamc" name="author"/>
 <meta content="一次 Matrix 超时让最后一次状态读取重复执行 · Teavamc" property="og:title"/>
-<meta content="我测量了一个十六秒的投票时间，历史记录预算为十秒。在投票时间结束后，有六秒的时间用于两次读取。" property="og:description"/>
+<meta content="历史读取的时间预算是十秒，我却测到一次长达十六秒的轮询。该轮已经超时后，又有两次读取花了六秒。" property="og:description"/>
 <meta content="article" property="og:type"/>
 <meta content="Teavamc · 工程笔记" property="og:site_name"/>
 <meta content="https://teavamc.github.io/zh/contributions/agent-teams-pr-1946/" property="og:url"/>
@@ -28,21 +28,21 @@
 <meta content="一次 Matrix 超时让最后一次状态读取重复执行 · Teavamc" property="og:image:alt"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="一次 Matrix 超时让最后一次状态读取重复执行 · Teavamc" name="twitter:title"/>
-<meta content="我测量了一个十六秒的投票时间，历史记录预算为十秒。在投票时间结束后，有六秒的时间用于两次读取。" name="twitter:description"/>
+<meta content="历史读取的时间预算是十秒，我却测到一次长达十六秒的轮询。该轮已经超时后，又有两次读取花了六秒。" name="twitter:description"/>
 <meta content="https://teavamc.github.io/social/agent-teams-pr-1946.png" name="twitter:image"/>
 <meta content="一次 Matrix 超时让最后一次状态读取重复执行 · Teavamc" name="twitter:image:alt"/>
 <meta content="2026-12-20T10:17:35Z" property="article:published_time"/>
 <meta content="2026-12-20T10:17:35Z" property="article:modified_time"/>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/contributions/agent-teams-pr-1946/", "name": "一次 Matrix 超时让最后一次状态读取重复执行", "description": "我测量了一个十六秒的投票时间，历史记录预算为十秒。在投票时间结束后，有六秒的时间用于两次读取。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/agent-teams-pr-1946.png", "inLanguage": "zh-CN", "headline": "一次 Matrix 超时让最后一次状态读取重复执行", "mainEntityOfPage": "https://teavamc.github.io/zh/contributions/agent-teams-pr-1946/", "datePublished": "2026-12-20T10:17:35Z", "dateModified": "2026-12-20T10:17:35Z", "articleSection": "AgentTeams #1946"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/contributions/agent-teams-pr-1946/", "name": "一次 Matrix 超时让最后一次状态读取重复执行", "description": "历史读取的时间预算是十秒，我却测到一次长达十六秒的轮询。该轮已经超时后，又有两次读取花了六秒。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/agent-teams-pr-1946.png", "inLanguage": "zh-CN", "headline": "一次 Matrix 超时让最后一次状态读取重复执行", "mainEntityOfPage": "https://teavamc.github.io/zh/contributions/agent-teams-pr-1946/", "datePublished": "2026-12-20T10:17:35Z", "dateModified": "2026-12-20T10:17:35Z", "articleSection": "AgentTeams #1946"}</script>
 <link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
 <script defer="" src="/wiki/markdown-it.min.js"></script>
-<script defer="" src="/wiki/reader.js?v=11"></script>
-<script defer="" src="/wiki/search.js?v=4"></script>
-<script defer="" src="/wiki/outline.js?v=3"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
 <link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
 <link href="/fonts/type.css?v=2" rel="stylesheet"/>
 <link href="/wiki/header.css?v=1" rel="stylesheet"/>
-<script src="/wiki/theme.js?v=1"></script>
+<script src="/wiki/theme.js?v=2"></script>
 <!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/contributions/agent-teams-pr-1946/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/contributions/agent-teams-pr-1946/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/contributions/agent-teams-pr-1946/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
 <body data-wiki-index-label="All contributions" data-wiki-root="Home" data-wiki-title="Open Source Contributions">
 <a class="skip" href="#content">跳到正文</a>
@@ -88,21 +88,21 @@
 <p class="eyebrow" id="context">开源贡献 / AgentTeams / PR 1946</p>
 <article aria-busy="false" data-id="agent-teams-PR-1946" id="article"><p><a data-page="Home" href="/zh/contributions/">全部报告</a> · <a data-page="agent-teams" href="/zh/contributions/agent-teams/">AgentTeams</a></p>
 <h1 id="a-matrix-timeout-paid-for-the-last-state-read-twice">一次 Matrix 超时让最后一次状态读取重复执行</h1><div class="reading-info"><a href="https://github.com/agentscope-ai/AgentTeams/pull/1946">PR #1946</a> · <time datetime="2026-12-20">2026年12月20日</time><span>2 分钟</span><span hidden="" id="article-views"></span></div>
-<p><strong>接受评审</strong></p>
-<p>我测量了一个十六秒的投票时间，历史记录预算为十秒。在投票时间结束后，有六秒的时间用于两次读取。</p>
+<p><strong>等待评审</strong></p>
+<p>历史读取的时间预算是十秒，我却测到一次长达十六秒的轮询。该轮已经超时后，又有两次读取花了六秒。</p>
 <h2 id="before-the-fix">修复前</h2>
 <p>在超时处理程序刚刚检查工作进程身份之后，原始 polling 和 QwenPaw polling 都重新加载了状态。在复制过程中，每次最终读取都需要三秒钟。</p>
 <p><img alt="Verify worker, then read again — 16.006 s · 2 reads. Reuse the verified snapshot — 13.010 s · 1 read." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/agent-teams-1946-comparison-800x204.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/agent-teams-1946-comparison-800x204.svg"/></p>
-<p><em>图1. 以三秒为间隔读取的原始投票中位数。</em></p>
+<p><em>图 1　每次读取耗时三秒时，原始路径的轮询耗时中位数。</em></p>
 <h2 id="how-i-reproduced-it">复现过程</h2>
-<p>我在两个独立的房间内分别执行了两次六秒的读取操作，为第二次读取预留了大约四秒的时间。在最后一次读取过程中，我添加了一个实时项目，并对每个案例进行了三次试验，使用模拟的I/O和真实的时钟进行计时。</p>
+<p>我在两个独立的房间内分别执行了两次六秒的读取操作，为第二次读取预留了大约四秒的时间。在最后一次读取过程中，我添加了一个实时项目，并对每个案例进行了三次试验，使用模拟的 I/O 和真实的时钟进行计时。</p>
 <h2 id="root-cause">根因</h2>
 <p>失败处理程序需要新的状态来检查工作进程的身份。两个调用者随后丢弃了已验证的快照，并请求重新获取它。</p>
 <h2 id="after-the-fix">修复后</h2>
 <p>我建议当轮次结束时，将已验证的快照传递回去。还剩一个读取操作。两条路径都看到了待处理的工作，并将页面在第一个房间时保持提交状态。</p>
 <h2 id="verification-and-limits">验证与局限</h2>
-<p>中位数原始投票时间从16.006秒降至13.010秒，QwenPaw的中位数也从16.022秒降至13.022秒。即时读取的结果都接近十秒。一个一秒的第二页面仍然产生了两次提交。所有177次测试都通过了，包括替换情况和不可用状态的情况。</p>
-<p><a href="https://github.com/agentscope-ai/AgentTeams/pull/1946/files">审核补丁</a> · <a href="https://github.com/agentscope-ai/AgentTeams/pull/1946/commits/657a8e88baece2a17a4a051a399e8ca8079fafd6">PR修订版657a8e8</a> · <a href="https://github.com/teavamc/AgentTeams/tree/a2ddb5b5fc2bc7573ea2c1397e906aff7c55bbad/evidence/deadline">重放证据</a></p>
+<p>原始路径的轮询耗时中位数从 16.006 秒降到 13.010 秒，QwenPaw 从 16.022 秒降到 13.022 秒。读取立即返回时，两者都接近十秒。第二页耗时一秒时仍能提交两次。全部 177 个测试通过，覆盖了状态替换和状态不可用的情况。</p>
+<p><a href="https://github.com/agentscope-ai/AgentTeams/pull/1946/files">查看补丁</a> · <a href="https://github.com/agentscope-ai/AgentTeams/pull/1946/commits/657a8e88baece2a17a4a051a399e8ca8079fafd6">提交 657a8e8</a> · <a href="https://github.com/teavamc/AgentTeams/tree/a2ddb5b5fc2bc7573ea2c1397e906aff7c55bbad/evidence/deadline">回放记录</a></p>
 </article>
 <p class="visually-hidden" id="status" role="status"></p>
 </section>

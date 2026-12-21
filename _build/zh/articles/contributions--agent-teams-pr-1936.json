@@ -1,10 +1,10 @@
 {
   "I saw a worker report success after the controller had already cancelled the project task.": "我看到一个工作进程在控制器已经取消项目任务后报告了成功。",
-  "[K0]Figure 1. 4 cancellation schedules repeated 10 times — 40 false completions.[K1]": "[K0]图1. 4个取消计划重复执行10次——40次错误完成。[K1]",
-  "I submitted SUCCESS and moved cancellation across four boundaries around the task read and conditional write. In two schedules only the project record had changed.": "我提交了SUCCESS，并将取消操作转移到了任务读取和条件写入周围的四个边界上。在两个调度中，只有项目记录发生了变化。",
+  "[K0]Figure 1. 4 cancellation schedules repeated 10 times — 40 false completions.[K1]": "[K0]图 1　4 个取消计划重复执行 10 次——40 次错误完成。[K1]",
+  "I submitted SUCCESS and moved cancellation across four boundaries around the task read and conditional write. In two schedules only the project record had changed.": "我提交了 SUCCESS，并将取消操作转移到了任务读取和条件写入周围的四个边界上。在两个调度中，只有项目记录发生了变化。",
   "The controller writes the project first. A successful task sync could miss that decision or merge the cancellation and still signal completion.": "控制器首先编写项目。成功的任务同步可能会忽略这一决策，或者合并取消操作，但仍然会显示完成状态。",
   "I checked the project before and after the write, including replay and final conflicts. Observed cancellation rejects the transition and suppresses completion.": "我在编写前后检查了项目，包括重放和最终冲突。观察到的取消操作会阻止转换，并抑制完成过程。",
-  "[K0]Figure 2. 4 cancellation schedules repeated 10 times — 0 false completions.[K1]": "[K0]图表/图片2. 4取消计划重复执行10次数 —0错误的完成方式。[K1]",
+  "[K0]Figure 2. 4 cancellation schedules repeated 10 times — 0 false completions.[K1]": "[K0]图表/图片 2. 4 取消计划重复执行 10 次数 —0 错误的完成方式。[K1]",
   "All forty baseline attempts falsely completed. The patch returned illegal_transition in all forty. Ordinary submissions and an unrelated conflict still completed. Two extra project reads leave a race after the last check, and earlier writes remain committed.": "所有四十次基线尝试都错误地完成了。该补丁在所有四十次尝试中都产生了`illegal_transition`错误。普通的提交和无关的冲突仍然完成了。最后检查之后，还有两个额外的项目读取操作留下了竞争，而早些时候的写入操作仍然处于提交状态。",
-  "[K0]Review the patch[K1] · [K2]PR revision 3986271[K3]": "[K0]审查补丁[K1] · [K2]PR修订版3986271[K3]"
+  "[K0]Review the patch[K1] · [K2]PR revision 3986271[K3]": "[K0]查看补丁[K1] · [K2]提交 3986271[K3]"
 }

@@ -1,10 +1,10 @@
 {
   "I filled in both starter fields and closed the inspector quickly. Reopening could show neither value.": "我填写了所有起始字段，并迅速关闭了检查器。重新打开可能会显示不出任何有价值的信息。",
-  "[K0]Figure 1. 9 exits before the 650 ms timer — 9 missed updates.[K1]": "[K0]图1. 在650毫秒计时器结束前有9次退出——9次更新被错过。[K1]",
-  "I tested exits at 0, 300, 649, 651 and 1,000 ms three times each with fake timers, then checked a complete suggestion after a browser reload.": "我分别用假计时器在0、300、649、651和1,000毫秒时测试了退出情况，每种情况测试了三次。然后在浏览器重新加载后查看了完整的建议。",
-  "Unmount cancelled the pending 650 ms autosave before it issued a request.": "在发出请求之前，Unmount取消了即将进行的650毫秒自动保存操作。",
+  "[K0]Figure 1. 9 exits before the 650 ms timer — 9 missed updates.[K1]": "[K0]图 1　在 650 ms 计时器结束前有 9 次退出——9 次更新被错过。[K1]",
+  "I tested exits at 0, 300, 649, 651 and 1,000 ms three times each with fake timers, then checked a complete suggestion after a browser reload.": "我分别用假计时器在 0、300、649、651 和 1,000 ms 时测试了退出情况，每种情况测试了三次。然后在浏览器重新加载后查看了完整的建议。",
+  "Unmount cancelled the pending 650 ms autosave before it issued a request.": "在发出请求之前，Unmount 取消了即将进行的 650 ms 自动保存操作。",
   "I flushed the existing callback during cleanup so validation, equality checks and request serialization still apply. Incomplete suggestions remain excluded.": "我在清理过程中清除了现有的回调，因此验证、相等性检查以及请求序列化仍然有效。未完成的建议仍然被排除在外。",
-  "[K0]Figure 2. 9 exits before the 650 ms timer — 0 missed updates.[K1]": "[K0]图2. 在650毫秒计时器结束前有9次退出——0次更新失败。[K1]",
-  "The original missed all nine exits below 650 ms. The patch issued one update in each of the fifteen trials. I also verified the complete suggestion in PostgreSQL.": "在650毫秒以下的时间段内，原始系统完全错过了所有九个出口。该补丁在十五次测试中每次都发布了一次更新。我还在PostgreSQL中验证了完整的建议方案。",
-  "[K0]Review the patch[K1] · [K2]PR revision 36123cb[K3]": "[K0]审查补丁[K1] · [K2]PR修订版36123cb[K3]"
+  "[K0]Figure 2. 9 exits before the 650 ms timer — 0 missed updates.[K1]": "[K0]图 2　在 650 ms 计时器结束前有 9 次退出——0 次更新失败。[K1]",
+  "The original missed all nine exits below 650 ms. The patch issued one update in each of the fifteen trials. I also verified the complete suggestion in PostgreSQL.": "在 650 ms 以下的时间段内，原始系统完全错过了所有九个出口。该补丁在十五次测试中每次都发布了一次更新。我还在 PostgreSQL 中验证了完整的建议方案。",
+  "[K0]Review the patch[K1] · [K2]PR revision 36123cb[K3]": "[K0]查看补丁[K1] · [K2]提交 36123cb[K3]"
 }

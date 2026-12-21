@@ -1,10 +1,10 @@
 {
-  "I returned an error from a scheduler handler and found the execution still marked RUNNING.": "我从调度器处理程序收到了一个错误，但发现执行状态仍然是RUNNING。",
-  "[K0]Figure 1. 27 scheduler error writes — 15 still running.[K1]": "[K0]图1. 27个调度器错误写入——仍有15个在运行。[K1]",
+  "I returned an error from a scheduler handler and found the execution still marked RUNNING.": "我从调度器处理程序收到了一个错误，但发现执行状态仍然是 RUNNING。",
+  "[K0]Figure 1. 27 scheduler error writes — 15 still running.[K1]": "[K0]图 1　27 个调度器错误写入——仍有 15 个在运行。[K1]",
   "I exercised Manager.RunOnce against PostgreSQL 17.12 with nine inputs, three times each, including a multibyte character crossing the 4,000-byte boundary.": "我使用 Manager.RunOnce 对 PostgreSQL 17.12 进行了测试，测试输入共有九个，每个输入都进行了三次测试，其中包括一个跨越 4,000 字节边界的多字节字符。",
-  "A raw byte cut produced invalid text. SQLSTATE 22021 rejected the whole update, including the finish time and retry schedule.": "生成的原始字节切割文本无效。SQLSTATE 22021导致整个更新被拒绝，包括完成时间和重试计划。",
+  "A raw byte cut produced invalid text. SQLSTATE 22021 rejected the whole update, including the finish time and retry schedule.": "生成的原始字节切割文本无效。SQLSTATE 22021 导致整个更新被拒绝，包括完成时间和重试计划。",
   "I reused the PostgreSQL text sanitizer and truncated at a UTF-8 boundary within the original byte budget. The lease and retry policy stayed unchanged.": "我重新使用了 PostgreSQL 的文本净化工具，并在原始字节预算内以 UTF-8 边界进行截断处理。租约和重试策略保持不变。",
-  "[K0]Figure 2. 27 scheduler error writes — 0 still running.[K1]": "[K0]图2. 27调度器错误写入——0仍处于运行状态。[K1]",
-  "Nine split-character trials and six malformed or NUL trials stayed RUNNING on main. All 27 patched trials persisted FAILED with the expected message, finish time and retry.": "九次包含分割字符的尝试和六次格式错误或NUL尝试仍然保持运行。所有27次经过修补的尝试都以失败告终，并显示了预期的消息、完成时间和重试选项。",
-  "[K0]Review the patch[K1] · [K2]PR revision b85d557[K3]": "[K0]审查补丁[K1] · [K2]PR修订版b85d557[K3]"
+  "[K0]Figure 2. 27 scheduler error writes — 0 still running.[K1]": "[K0]图 2　27 调度器错误写入——0 仍处于运行状态。[K1]",
+  "Nine split-character trials and six malformed or NUL trials stayed RUNNING on main. All 27 patched trials persisted FAILED with the expected message, finish time and retry.": "九次包含分割字符的尝试和六次格式错误或 NUL 尝试仍然保持运行。所有 27 次经过修补的尝试都以失败告终，并显示了预期的消息、完成时间和重试选项。",
+  "[K0]Review the patch[K1] · [K2]PR revision b85d557[K3]": "[K0]查看补丁[K1] · [K2]提交 b85d557[K3]"
 }

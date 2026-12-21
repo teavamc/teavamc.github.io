@@ -10,7 +10,7 @@
 <link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
-<script defer="" src="/analytics/readers.js?v=3"></script>
+<script defer="" src="/analytics/readers.js?v=4"></script>
 <title>添加请求标签，为什么抹掉了工具的错误标记和图片？ · Teavamc</title>
 <link href="https://teavamc.github.io/zh/contributions/spring-ai-pr-7624/" rel="canonical"/>
 <link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
@@ -36,13 +36,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/contributions/spring-ai-pr-7624/", "name": "添加请求标签，为什么抹掉了工具的错误标记和图片？", "description": "我在聊天请求中添加了一个标签，并查看了传达到模型的工具结果。文本仍然显示为failed，但错误标志已变为false，诊断图像也消失了。两个请求都使用了相同的模拟工具结果。这一变化是在复制请求时发生的。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/spring-ai-pr-7624.png", "inLanguage": "zh-CN", "headline": "添加请求标签，为什么抹掉了工具的错误标记和图片？", "mainEntityOfPage": "https://teavamc.github.io/zh/contributions/spring-ai-pr-7624/", "datePublished": "2026-12-15T09:08:55Z", "dateModified": "2026-12-16T17:01:07+08:00", "articleSection": "Spring AI #7624"}</script>
 <link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
 <script defer="" src="/wiki/markdown-it.min.js"></script>
-<script defer="" src="/wiki/reader.js?v=11"></script>
-<script defer="" src="/wiki/search.js?v=4"></script>
-<script defer="" src="/wiki/outline.js?v=3"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
 <link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
 <link href="/fonts/type.css?v=2" rel="stylesheet"/>
 <link href="/wiki/header.css?v=1" rel="stylesheet"/>
-<script src="/wiki/theme.js?v=1"></script>
+<script src="/wiki/theme.js?v=2"></script>
 <!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/contributions/spring-ai-pr-7624/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/contributions/spring-ai-pr-7624/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/contributions/spring-ai-pr-7624/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
 <body data-wiki-index-label="All contributions" data-wiki-root="Home" data-wiki-title="Open Source Contributions">
 <a class="skip" href="#content">跳到正文</a>
@@ -91,9 +91,9 @@
 <p>我在聊天请求中添加了一个标签，并查看了传达到模型的工具结果。文本仍然显示为<code>failed</code>，但错误标志已变为<code>false</code>，诊断图像也消失了。两个请求都使用了相同的模拟工具结果。这一变化是在复制请求时发生的。</p>
 <h2 id="before-the-fix">修复前</h2>
 <p><img alt="Both paths start with text and an image. Only the tagged request loses the image and clears the error flag." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/spring-ai-7624-before.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/spring-ai-7624-before.svg"/></p>
-<p><em>图1. 模型模板在直接路径上收到了两部分内容。在顾问的帮助下，它只收到了文本和已清除的错误标志。</em></p>
+<p><em>图 1　模型模板在直接路径上收到了两部分内容。在顾问的帮助下，它只收到了文本和已清除的错误标志。</em></p>
 <h2 id="how-i-reproduced-it">复现过程</h2>
-<p>在……上<a href="https://github.com/spring-projects/spring-ai/tree/c63573860c4d3037d5aee531af98da07ff6c7af0">基准线</a>我构建了一个……<code>ToolResultPart</code>包含文本、图片URI的情况，<code>isError=true</code>一个提供器负载以及一个属性。我将其包裹在……里面。<code>ToolResponseMessage</code>并且让相同的提示通过了真实的环境。<code>ChatClient</code>两次。一个本地模型模板检查了最后的工具结果。</p>
+<p>在……上<a href="https://github.com/spring-projects/spring-ai/tree/c63573860c4d3037d5aee531af98da07ff6c7af0">基准线</a>我构建了一个……<code>ToolResultPart</code>包含文本、图片 URI 的情况，<code>isError=true</code>一个提供器负载以及一个属性。我将其包裹在……里面。<code>ToolResponseMessage</code>并且让相同的提示通过了真实的环境。<code>ChatClient</code>两次。一个本地模型模板检查了最后的工具结果。</p>
 <p>我直接发送了第一个请求。在第二次传递时，一个呼叫顾问在转发请求之前添加了一个上下文条目。</p>
 <pre><code class="language-java">return chain.nextCall(request.mutate().context("tag", "demo").build());
 </code></pre>
@@ -105,10 +105,10 @@
 </code></pre>
 <h2 id="after-the-fix">修复后</h2>
 <p><img alt="Both the direct request and the tagged request preserve the two parts, the error flag, payload and attributes." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/spring-ai-7624-after.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/spring-ai-7624-after.svg"/></p>
-<p><em>图2。使用<a href="https://github.com/spring-projects/spring-ai/pull/7624/commits/a8f6a034a633658eb955d19ba10d63f13e349a48">中的补丁</a>，添加标签后保留了整个结果。直接路径保持不变。</em></p>
+<p><em>图 2　使用<a href="https://github.com/spring-projects/spring-ai/pull/7624/commits/a8f6a034a633658eb955d19ba10d63f13e349a48">中的补丁</a>，添加标签后保留了整个结果。直接路径保持不变。</em></p>
 <h2 id="verification-and-limits">验证与局限</h2>
-<p>两项新的回归测试在基线上均失败了。通过补丁后，受影响的两个测试类中的全部42项测试都通过了。我还检查了四条路径中的六种输入形状，涵盖了提示和请求的重写与变异。所有24种组合都通过了测试，包括旧式文本、空响应数据、空结果、仅媒体内容、单独的文本片段以及有序的混合部分。</p>
-<p>我在JDK 17上运行了<code>./mvnw -pl spring-ai-client-chat -am clean package</code>。本次构建通过率达到了2,159次测试，其中10次测试被跳过。 stub测试测量了到达模型边界的情况。我没有调用任何实时提供者，也没有测试模型对结果的解释方式。</p>
+<p>两项新的回归测试在基线上均失败了。通过补丁后，受影响的两个测试类中的全部 42 项测试都通过了。我还检查了四条路径中的六种输入形状，涵盖了提示和请求的重写与变异。所有 24 种组合都通过了测试，包括旧式文本、空响应数据、空结果、仅媒体内容、单独的文本片段以及有序的混合部分。</p>
+<p>我在 JDK 17 上运行了<code>./mvnw -pl spring-ai-client-chat -am clean package</code>。本次构建通过率达到了 2,159 次测试，其中 10 次测试被跳过。 stub 测试测量了到达模型边界的情况。我没有调用任何实时提供者，也没有测试模型对结果的解释方式。</p>
 </article>
 <p class="visually-hidden" id="status" role="status"></p>
 </section>

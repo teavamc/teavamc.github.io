@@ -10,7 +10,7 @@
 <link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
-<script defer="" src="/analytics/readers.js?v=3"></script>
+<script defer="" src="/analytics/readers.js?v=4"></script>
 <title>工作进程还没领到任务，5 分钟的租约就到期了 · Teavamc</title>
 <link href="https://teavamc.github.io/zh/contributions/multica-pr-12987/" rel="canonical"/>
 <link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
@@ -36,13 +36,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/contributions/multica-pr-12987/", "name": "工作进程还没领到任务，5 分钟的租约就到期了", "description": "我使用了两个处理程序来启动相同的定时运行。在允许一次尝试的情况下，我还发现有一个处理程序留下了失败的执行记录，但成功完成了任务。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/multica-pr-12987.png", "inLanguage": "zh-CN", "headline": "工作进程还没领到任务，5 分钟的租约就到期了", "mainEntityOfPage": "https://teavamc.github.io/zh/contributions/multica-pr-12987/", "datePublished": "2026-12-17T17:40:26+08:00", "dateModified": "2026-12-17T17:40:26+08:00", "articleSection": "Multica #12987"}</script>
 <link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
 <script defer="" src="/wiki/markdown-it.min.js"></script>
-<script defer="" src="/wiki/reader.js?v=11"></script>
-<script defer="" src="/wiki/search.js?v=4"></script>
-<script defer="" src="/wiki/outline.js?v=3"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
 <link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
 <link href="/fonts/type.css?v=2" rel="stylesheet"/>
 <link href="/wiki/header.css?v=1" rel="stylesheet"/>
-<script src="/wiki/theme.js?v=1"></script>
+<script src="/wiki/theme.js?v=2"></script>
 <!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/contributions/multica-pr-12987/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/contributions/multica-pr-12987/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/contributions/multica-pr-12987/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
 <body data-wiki-index-label="All contributions" data-wiki-root="Home" data-wiki-title="Open Source Contributions">
 <a class="skip" href="#content">跳到正文</a>
@@ -88,10 +88,10 @@
 <p class="eyebrow" id="context">开源贡献 / Multica / PR 12987</p>
 <article aria-busy="false" data-id="multica-PR-12987" id="article"><p><a data-page="Home" href="/zh/contributions/">全部报告</a> · <a data-page="multica" href="/zh/contributions/multica/">Multica</a></p>
 <h1 id="a-five-minute-lease-expired-before-the-worker-claimed-the-job">工作进程还没领到任务，5 分钟的租约就到期了</h1><div class="reading-info"><a href="https://github.com/multica-ai/multica/pull/12987">PR #12987</a> · <time datetime="2026-12-17">2026年12月17日</time><span>1 分钟</span><span hidden="" id="article-views"></span></div>
-<p><strong>于2026-12-17开放审核。</strong></p>
+<p><strong>截至 2026-12-17，PR 仍在评审中。</strong></p>
 <p>我使用了两个处理程序来启动相同的定时运行。在允许一次尝试的情况下，我还发现有一个处理程序留下了失败的执行记录，但成功完成了任务。</p>
 <h2 id="before-the-fix">修复前</h2>
-<p>在模拟时钟的10:00时，启动了一个调度器。六分钟后，一个请求获得了10:05的到期时间。第二个运行器可以立即将该请求视为无效。</p>
+<p>在模拟时钟的 10:00 时，启动了一个调度器。六分钟后，一个请求获得了 10:05 的到期时间。第二个运行器可以立即将该请求视为无效。</p>
 <p><img alt="Lease clock, before. 10:00 Tick begins · 10:05 Lease expires · 10:06 Worker claims." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/multica-12987-before-760x184.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/multica-12987-before-760x184.svg"/></p>
 <h2 id="how-i-reproduced-it">复现过程</h2>
 <p>在 PostgreSQL 17 中，我比较了立即请求与模拟的六分钟延迟请求，使用了两个调度器和一个五分钟的租约。我再次使用一次尝试的限制，对延迟请求进行了测试。对照组只运行了一次。</p>
@@ -101,8 +101,8 @@
 <p>我使用 PostgreSQL <code>statement_timestamp()</code> 进行插入和回收操作。规划和重试资格仍然使用计时钟。在延迟情况下，第二个运行器现在可以看到一个有效的租约，无需额外的时钟查询。</p>
 <p><img alt="Lease clock, after. 10:00 Tick begins · 10:06 Worker claims · 10:11 Lease expires." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/multica-12987-after-760x184.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/multica-12987-after-760x184.svg"/></p>
 <h2 id="verification-and-limits">验证与局限</h2>
-<p>在竞争检测器的条件下，所有31个调度器测试都通过了。我统计了调度器的调用次数。我没有确定下游去重操作是否能防止出现重复议题。时钟时间展示了模拟的偏移情况。</p>
-<p><a href="https://github.com/multica-ai/multica/pull/12987/files">审查补丁</a> · <a href="https://github.com/multica-ai/multica/pull/12987/commits/18220a78e196bd9ed9470647f262c0bc27403dcb">修订版18220a7</a></p>
+<p>在竞争检测器的条件下，所有 31 个调度器测试都通过了。我统计了调度器的调用次数。我没有确定下游去重操作是否能防止出现重复议题。时钟时间展示了模拟的偏移情况。</p>
+<p><a href="https://github.com/multica-ai/multica/pull/12987/files">查看补丁</a> · <a href="https://github.com/multica-ai/multica/pull/12987/commits/18220a78e196bd9ed9470647f262c0bc27403dcb">提交 18220a7</a></p>
 </article>
 <p class="visually-hidden" id="status" role="status"></p>
 </section>

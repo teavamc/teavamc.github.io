@@ -1,10 +1,10 @@
 {
   "I could receive a resume acknowledgement and still wait hundreds of milliseconds to discover the endpoint for my first command.": "我收到了简历确认消息，但仍然要等待数百毫秒才能发现第一个命令的端点。",
-  "[K0]Figure 1. 10 endpoint GETs while the only worker is busy — 0 within 200 ms.[K1]": "[K0]图1. 当唯一的工作进程忙碌时，有10个端点请求GET操作——在200毫秒内为0。[K1]",
-  "I compared a single Uvicorn process on Python 3.10 with synthetic backends. I held the only worker token in a blocking backend and timed Fast Sandbox GETs before releasing it.": "我将一个在Python 3.10环境下运行的Uvicorn进程与合成后端进行了比较。我在阻塞后端中持有唯一的工作进程令牌，并在释放令牌之前测量了Fast Sandbox的GET请求执行时间。",
-  "The synchronous route put both the handler and response validation on AnyIO workers. In three separate bursts of 512 requests, all 1,536 lookups took under a millisecond inside the handler yet waited at least 100 ms for dispatch.": "同步路由将处理与响应验证都施加在AnyIO worker上。在三次分别发送512个请求的尝试中，所有1,536次查找都在处理阶段在毫秒内完成，但在调度阶段至少等待了100毫秒。",
+  "[K0]Figure 1. 10 endpoint GETs while the only worker is busy — 0 within 200 ms.[K1]": "[K0]图 1　唯一的工作进程忙碌时，10 次端点 GET 请求中，在 200 ms 内完成的有 0 次。[K1]",
+  "I compared a single Uvicorn process on Python 3.10 with synthetic backends. I held the only worker token in a blocking backend and timed Fast Sandbox GETs before releasing it.": "我将一个在 Python 3.10 环境下运行的 Uvicorn 进程与合成后端进行了比较。我在阻塞后端中持有唯一的工作进程令牌，并在释放令牌之前测量了 Fast Sandbox 的 GET 请求执行时间。",
+  "The synchronous route put both the handler and response validation on AnyIO workers. In three separate bursts of 512 requests, all 1,536 lookups took under a millisecond inside the handler yet waited at least 100 ms for dispatch.": "同步路由将处理与响应验证都施加在 AnyIO worker 上。在三次分别发送 512 个请求的尝试中，所有 1,536 次查找都在处理阶段在毫秒内完成，但在调度阶段至少等待了 100 ms。",
   "I selected the backend on the async route and built Fast Sandbox endpoints inline. Docker and ordinary Kubernetes lookups stayed on workers.": "我选择了异步路由上的后端，并内联构建了 Fast Sandbox 端点。Docker 和普通的 Kubernetes 查询仍然留在工作进程中。",
-  "[K0]Figure 2. 10 endpoint GETs while the only worker is busy — 10 within 200 ms.[K1]": "[K0]图表2. 10当唯一的工作者处于忙碌状态时，会触发端点请求——10在……范围内200女士[K1]",
-  "With one occupied worker, zero of ten requests met the 200 ms threshold before the change and all ten met it afterwards. Every request eventually returned 200. These are controlled loopback measurements.": "有一个工作进程在运行，在变更之前，有零个请求达到了200毫秒的阈值，而在变更之后，所有十个请求都达到了该阈值。每个请求最终返回了200的结果。这些都是受控制的回环测试。",
-  "[K0]Review the patch[K1] · [K2]PR revision b04ea64[K3]": "[K0]审查补丁[K1] · [K2]PR修订版b04ea64[K3]"
+  "[K0]Figure 2. 10 endpoint GETs while the only worker is busy — 10 within 200 ms.[K1]": "[K0]图 2　唯一的工作进程忙碌时，10 次端点 GET 请求中，在 200 ms 内完成的有 10 次。[K1]",
+  "With one occupied worker, zero of ten requests met the 200 ms threshold before the change and all ten met it afterwards. Every request eventually returned 200. These are controlled loopback measurements.": "唯一的工作进程被占用时，改动前十次请求中没有一次能在 200 ms 内完成，改动后十次全部达标。每次请求最终都返回了 200。这些数据来自受控的本机回环实验。",
+  "[K0]Review the patch[K1] · [K2]PR revision b04ea64[K3]": "[K0]查看补丁[K1] · [K2]提交 b04ea64[K3]"
 }

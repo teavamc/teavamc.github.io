@@ -10,7 +10,7 @@
 <link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
-<script defer="" src="/analytics/readers.js?v=3"></script>
+<script defer="" src="/analytics/readers.js?v=4"></script>
 <title>一个值为 null 的 webhook 字段让每次列表请求多分配 49 MiB · Teavamc</title>
 <link href="https://teavamc.github.io/zh/contributions/multica-pr-12997/" rel="canonical"/>
 <link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
@@ -36,13 +36,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/contributions/multica-pr-12997/", "name": "一个值为 null 的 webhook 字段让每次列表请求多分配 49 MiB", "description": "返回的运行列表为trigger_payload: null。我可以通过发送更长的 Webhook 体来进一步降低速度。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/multica-pr-12997.png", "inLanguage": "zh-CN", "headline": "一个值为 null 的 webhook 字段让每次列表请求多分配 49 MiB", "mainEntityOfPage": "https://teavamc.github.io/zh/contributions/multica-pr-12997/", "datePublished": "2026-12-17T17:40:26+08:00", "dateModified": "2026-12-17T17:40:26+08:00", "articleSection": "Multica #12997"}</script>
 <link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
 <script defer="" src="/wiki/markdown-it.min.js"></script>
-<script defer="" src="/wiki/reader.js?v=11"></script>
-<script defer="" src="/wiki/search.js?v=4"></script>
-<script defer="" src="/wiki/outline.js?v=3"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
 <link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
 <link href="/fonts/type.css?v=2" rel="stylesheet"/>
 <link href="/wiki/header.css?v=1" rel="stylesheet"/>
-<script src="/wiki/theme.js?v=1"></script>
+<script src="/wiki/theme.js?v=2"></script>
 <!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/contributions/multica-pr-12997/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/contributions/multica-pr-12997/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/contributions/multica-pr-12997/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
 <body data-wiki-index-label="All contributions" data-wiki-root="Home" data-wiki-title="Open Source Contributions">
 <a class="skip" href="#content">跳到正文</a>
@@ -88,21 +88,21 @@
 <p class="eyebrow" id="context">开源贡献 / Multica / PR 12997</p>
 <article aria-busy="false" data-id="multica-PR-12997" id="article"><p><a data-page="Home" href="/zh/contributions/">全部报告</a> · <a data-page="multica" href="/zh/contributions/multica/">Multica</a></p>
 <h1 id="a-null-webhook-field-cost-49-mib-per-run-list-request">一个值为 null 的 webhook 字段让每次列表请求多分配 49 MiB</h1><div class="reading-info"><a href="https://github.com/multica-ai/multica/pull/12997">PR #12997</a> · <time datetime="2026-12-17">2026年12月17日</time><span>1 分钟</span><span hidden="" id="article-views"></span></div>
-<p><strong>于2026-12-17开放审查。</strong></p>
+<p><strong>截至 2026-12-17，PR 仍在评审中。</strong></p>
 <p>返回的运行列表为<code>trigger_payload: null</code>。我可以通过发送更长的 Webhook 体来进一步降低速度。</p>
 <h2 id="before-the-fix">修复前</h2>
-<p>在一个有20行、每行240 KiB的页面上，PostgreSQL将4,804 KiB的数据序列化为字符串。HTTP响应的大小为7,514字节。</p>
+<p>在一个有 20 行、每行 240 KiB 的页面上，PostgreSQL 将 4,804 KiB 的数据序列化为字符串。HTTP 响应的大小为 7,514 字节。</p>
 <p><img alt="100 runs · 240 KiB each, before. 24,019 KiB db serialization · ~49 MiB go allocations · 98.49 ms handler median." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/multica-12997-before-760x184.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/multica-12997-before-760x184.svg"/></p>
 <h2 id="how-i-reproduced-it">复现过程</h2>
 <p>我在 PostgreSQL 17.12 上使用了 100 次合成 JSON 数据进行了测试。每轮测试包含三次热身阶段，每个版本有十一次测量处理程序调用。我检查了响应哈希值，并将 <code>EXPLAIN ANALYZE</code> 与 <code>SERIALIZE BINARY</code> 进行了比较。</p>
 <h2 id="root-cause">根因</h2>
 <p>该列表选中了整行数据。精简的响应构建器调用了完整的解码器，然后丢弃了解析后的载荷。</p>
 <h2 id="after-the-fix">修复后</h2>
-<p>我选择了列表实际返回的字段。详细信息仍然通过原始的 Webhook 加载。20 行的中位数从 22.37 毫秒降到了 1.08 毫秒。在没有数据的情况下，中位数从 1.60 毫秒降到了 1.10 毫秒。</p>
+<p>我只查询列表实际返回的字段，详情页仍加载原始 Webhook。20 行的耗时中位数从 22.37 ms 降至 1.08 ms。没有请求体时，从 1.60 ms 降至 1.10 ms。</p>
 <p><img alt="100 runs · 240 KiB each, after. 15 KiB db serialization · 317 KiB go allocations · 1.74 ms handler median." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/multica-12997-after-760x184.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/multica-12997-after-760x184.svg"/></p>
 <h2 id="verification-and-limits">验证与局限</h2>
-<p>在100行数据的情况下，每行240 KiB，中位数处理时间从98.49毫秒降至1.74毫秒。响应哈希值匹配。我检查了数据库列、列表JSON和详细载荷。所有312个选定的测试在PostgreSQL和Redis上均通过。内存分配数据是按请求计算的，与PostgreSQL序列化后的字节数不同。</p>
-<p><a href="https://github.com/multica-ai/multica/pull/12997/files">审核补丁</a> · <a href="https://github.com/multica-ai/multica/pull/12997/commits/53211ff78ab2aafa86d9427d038dc91925f2e751">修订版 53211ff</a></p>
+<p>在 100 行数据的情况下，每行 240 KiB，中位数处理时间从 98.49 ms 降至 1.74 ms。响应哈希值匹配。我检查了数据库列、列表 JSON 和详细载荷。所有 312 个选定的测试在 PostgreSQL 和 Redis 上均通过。内存分配数据是按请求计算的，与 PostgreSQL 序列化后的字节数不同。</p>
+<p><a href="https://github.com/multica-ai/multica/pull/12997/files">查看补丁</a> · <a href="https://github.com/multica-ai/multica/pull/12997/commits/53211ff78ab2aafa86d9427d038dc91925f2e751">提交 53211ff</a></p>
 </article>
 <p class="visually-hidden" id="status" role="status"></p>
 </section>

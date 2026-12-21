@@ -1,10 +1,10 @@
 {
   "[K0]Closed without merge.[K1] I measured a faster preview, but the maintainers chose to keep ancestor validation shared with [K2].": "[K0]未合并即关闭。[K1]我测试了一下，发现预览效果更快了。不过，维护人员决定仍然保持与祖先节点的验证共享机制不变。[K2].",
-  "[K0]Figure 1. Each child paid for the same path during preview.[K1]": "[K0]图1. 在预览期间，每个孩子支付的是相同的路径费用。[K1]",
+  "[K0]Figure 1. Each child paid for the same path during preview.[K1]": "[K0]图 1　在预览期间，每个孩子支付的是相同的路径费用。[K1]",
   "I previewed moving 100 issues under one parent ten levels deep on PostgreSQL 17 against [K0]. I counted parent queries separately from child reads and timed seven handler runs.": "我在 PostgreSQL 17 上对一个深度为 100 个议题的父级结构进行了预览测试，使用的是 [K0]。我分别统计了父级查询和子级读取，并记录了七次处理器的运行时间。",
   "Every child reloaded the parent and walked the same ten rows. The depth cap also let a cycle at depth twelve escape the check.": "每个孩子重新加载了父进程，并重复执行了相同的十行操作。深度限制还允许在第十二层循环的进程逃脱检查。",
-  "My proposal read ancestor IDs with a recursive union that stops on repeated links. It shared that path only for preview. Ten live moves at depth five still read ten fresh paths, down from 60 parent queries.": "我的提议是使用递归联合来处理祖先ID，并在链接重复时停止。该路径仅用于预览。在深度为五的十个活跃操作中，仍然只有十条新的路径，而父级查询的数量则减少到了60条。",
-  "[K0]Figure 2. The preview shared one read. Live moves kept independent checks.[K1]": "[K0]图2。预览结果只有一个读取结果。实时操作保持独立检查。[K1]",
-  "I checked deep cycles, existing loops, hidden and foreign parents, duplicates, self-parenting and clearing the parent. The competing change also addressed concurrent moves with locking. The baseline preview already finished in under 100 ms, and the maintainers declined the extra preview-only path. These measurements describe my branch.": "我检查了深层循环、存在的循环、隐藏的以及外部的根节点、重复项、自根节点以及清除根节点的情况。同时进行的更改还涉及锁定机制。基线预览在不到100毫秒的时间内就完成了，维护人员拒绝了额外的仅预览路径。这些测量数据描述了我的分支。",
-  "[K0]Review the patch[K1] · [K2]Revision 6f6377f[K3]": "[K0]审核补丁[K1] · [K2]修订版6f6377f[K3]"
+  "My proposal read ancestor IDs with a recursive union that stops on repeated links. It shared that path only for preview. Ten live moves at depth five still read ten fresh paths, down from 60 parent queries.": "我的提议是使用递归联合来处理祖先 ID，并在链接重复时停止。该路径仅用于预览。在深度为五的十个活跃操作中，仍然只有十条新的路径，而父级查询的数量则减少到了 60 条。",
+  "[K0]Figure 2. The preview shared one read. Live moves kept independent checks.[K1]": "[K0]图 2　预览结果只有一个读取结果。实时操作保持独立检查。[K1]",
+  "I checked deep cycles, existing loops, hidden and foreign parents, duplicates, self-parenting and clearing the parent. The competing change also addressed concurrent moves with locking. The baseline preview already finished in under 100 ms, and the maintainers declined the extra preview-only path. These measurements describe my branch.": "我检查了深层循环、存在的循环、隐藏的以及外部的根节点、重复项、自根节点以及清除根节点的情况。同时进行的更改还涉及锁定机制。基线预览在不到 100 ms 的时间内就完成了，维护人员拒绝了额外的仅预览路径。这些测量数据描述了我的分支。",
+  "[K0]Review the patch[K1] · [K2]Revision 6f6377f[K3]": "[K0]查看补丁[K1] · [K2]提交 6f6377f[K3]"
 }

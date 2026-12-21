@@ -10,7 +10,7 @@
 <link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
-<script defer="" src="/analytics/readers.js?v=3"></script>
+<script defer="" src="/analytics/readers.js?v=4"></script>
 <title>Dubbo 注册了两次服务，为什么有三份 Exporter 引用？ · Teavamc</title>
 <link href="https://teavamc.github.io/zh/notes/dubbo-exporter-lifetime/" rel="canonical"/>
 <link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
@@ -36,13 +36,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/notes/dubbo-exporter-lifetime/", "name": "Dubbo 注册了两次服务，为什么有三份 Exporter 引用？", "description": "一次暴露、两次注册。销毁注册协议后，测试为什么在最后一行失败了？", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/dubbo-exporter-lifetime.png", "inLanguage": "zh-CN", "headline": "Dubbo 注册了两次服务，为什么有三份 Exporter 引用？", "mainEntityOfPage": "https://teavamc.github.io/zh/notes/dubbo-exporter-lifetime/", "datePublished": "2026-12-16T10:16:50+08:00", "dateModified": "2026-12-16T10:16:50+08:00", "articleSection": "Distributed Systems"}</script>
 <link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
 <script defer="" src="/wiki/markdown-it.min.js"></script>
-<script defer="" src="/wiki/reader.js?v=11"></script>
-<script defer="" src="/wiki/search.js?v=4"></script>
-<script defer="" src="/wiki/outline.js?v=3"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
 <link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
 <link href="/fonts/type.css?v=2" rel="stylesheet"/>
 <link href="/wiki/header.css?v=1" rel="stylesheet"/>
-<script src="/wiki/theme.js?v=1"></script>
+<script src="/wiki/theme.js?v=2"></script>
 <!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/notes/dubbo-exporter-lifetime/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/notes/dubbo-exporter-lifetime/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/notes/dubbo-exporter-lifetime/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
 <body data-wiki-index-label="All notes" data-wiki-root="Research-Notes" data-wiki-title="Research Notes">
 <a class="skip" href="#content">跳到正文</a>
@@ -87,71 +87,71 @@
 <section aria-label="文章正文" class="pane" id="content" tabindex="-1">
 <p class="eyebrow" id="context">研究笔记 / 分布式系统</p>
 <article aria-busy="false" data-id="dubbo-exporter-lifetime" id="article"><h1 id="why-two-dubbo-registrations-held-three-exporter-references">Dubbo 注册了两次服务，为什么有三份 Exporter 引用？</h1><div class="reading-info"><time datetime="2026-12-16">2026年12月16日</time><span>10 分钟</span><span hidden="" id="article-views"></span></div>
-<p>我可以让Dubbo仅导出一次服务，将其注册到两个注册表中，销毁注册表协议，并在该测试的最后一行失败。</p>
+<p>我让 Dubbo 只导出一次服务，向两个注册中心注册，再销毁注册协议。结果，下面这个测试在最后一行失败了。</p>
 <pre><code class="language-java">verify(protocol).export(any());
 registry.destroy();
 verify(local).unexport();
 </code></pre>
-<p>Mockito记录了<strong>零</strong>次对本地出口器的<code>unexport()</code>的调用。第一次验证已经通过。我只需要清理一个本地资源，而且我知道该询问哪个对象。</p>
-<p>令人惊讶的是，我只需要进行很少的修改就能让故障消失。我可以保留Dubbo修订版本、测试字节码以及两个工作进程，同时从JDK 8切换到JDK 17。</p>
-<p>我是通过<a href="https://github.com/apache/dubbo/issues/16713">Dubbo #16713</a>这个注册回滚问题了解到这一点的。当<a href="https://github.com/apache/dubbo/pull/16714#issuecomment-7743107838">Raman要求我在JDK 8</a>上重新运行他的更改时，我们发现有两种方式可以破坏同一个对象的生命周期。一种情况是，导出器永远无法获得其最后一次发布；另一种情况是，导出器虽然获得了最后一次发布，但Dubbo仍然将其传递给下一个调用者。</p>
+<p>Mockito 记录了<strong>零</strong>次对本地出口器的<code>unexport()</code>的调用。第一次验证已经通过。我只需要清理一个本地资源，而且我知道该询问哪个对象。</p>
+<p>令人惊讶的是，我只需要进行很少的修改就能让故障消失。我可以保留 Dubbo 修订版本、测试字节码以及两个工作进程，同时从 JDK 8 切换到 JDK 17。</p>
+<p>我是通过<a href="https://github.com/apache/dubbo/issues/16713">Dubbo #16713</a>这个注册回滚问题了解到这一点的。当<a href="https://github.com/apache/dubbo/pull/16714#issuecomment-7743107838">Raman 要求我在 JDK 8</a>上重新运行他的更改时，我们发现有两种方式可以破坏同一个对象的生命周期。一种情况是，导出器永远无法获得其最后一次发布；另一种情况是，导出器虽然获得了最后一次发布，但 Dubbo 仍然将其传递给下一个调用者。</p>
 <h2 id="the-first-useful-witness-was-a-listener">第一个有用的见证者是一个听众</h2>
-<p>我从一个提供商URL和两个注册表URL开始。我把这些注册表称为A和B。A注册成功了。我让B抛出<code>register()</code>异常。捕获这个异常并不能告诉我们关于A发生了什么的具体信息。</p>
+<p>我从一个提供商 URL 和两个注册表 URL 开始。我把这些注册表称为 A 和 B。A 注册成功了。我让 B 抛出<code>register()</code>异常。捕获这个异常并不能告诉我们关于 A 发生了什么的具体信息。</p>
 <p>需要区分三个不同的范围。</p>
 <div aria-label="Table" class="table-wrap" role="region" tabindex="0"><table>
 <thead>
 <tr>
 <th>状态</th>
 <th>识别它的要素</th>
-<th>在B的失败之后，什么应该能够存活下来</th>
+<th>在 B 的失败之后，什么应该能够存活下来</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>共享本地导出器</td>
-<td>提供者URL密钥</td>
-<td>A的实时导出工具</td>
+<td>提供者 URL 密钥</td>
+<td>A 的实时导出工具</td>
 </tr>
 <tr>
 <td><code>bounds</code>中的注册包装器</td>
 <td>提供者与注册中心 URL 键</td>
-<td>A的包装器</td>
+<td>A 的包装器</td>
 </tr>
 <tr>
 <td>服务监听器状态</td>
 <td>服务密钥</td>
-<td>状态A的回调仍然使用</td>
+<td>状态 A 的回调仍然使用</td>
 </tr>
 </tbody>
 </table></div>
-<p>检查B是否从注册表中消失，可以避免过于激进的回滚操作。我需要在B运行之前，利用A在<strong>之前获得的</strong>。</p>
-<p>我成功捕获了实际对象。<code>NotifyListener</code>传递给A的<code>subscribe()</code>同时发送了一个覆盖规则。<code>timeout=3210</code>并统计了调用次数<code>reExport()</code>然后，我失败了B测试，但依然向同一个听众传达了相同的规则。第一次的传达完全由我掌控。如果没有这次的传达，那么在回滚之后没有任何反馈，那就意味着我可能构建了一个错误的规则，或者没有正确连接了相关设备。</p>
-<p>在……上<a href="https://github.com/apache/dubbo/blob/8e04375cb4631c4d18e6995943dc7bbef658ff46/dubbo-registry/dubbo-registry-api/src/main/java/org/apache/dubbo/registry/integration/RegistryProtocol.java">之前的实现方式</a>第二次交付已经完成。<code>doOverrideIfNecessary()</code>并且遇到了一个空指针问题。B的回滚操作删除了A仍然需要的一些服务级状态信息。<a href="https://github.com/apache/dubbo/pull/16714#issuecomment-7719829059">我报告了回调失败的情况。</a>，以及<a href="https://github.com/apache/dubbo/pull/16714#issuecomment-7724836835">拉曼对监听器清理过程进行了修改</a>在……时候<code>84bbf632</code>回调的次数从一次变成了两次。当地出口商一直存活到A将其释放为止。</p>
-<p>这给了我一个有用的断言。当A处于运行状态时，我希望没有调用<code>local.unexport()</code>。一旦最后一位所有者离开，我希望只有一次调用。第一个断言用于检测取走过多的情况，第二个断言用于检测留下过多的情况。</p>
+<p>检查 B 是否从注册表中消失，可以避免过于激进的回滚操作。我需要在 B 运行之前，利用 A 在<strong>之前获得的</strong>。</p>
+<p>我成功捕获了实际对象。<code>NotifyListener</code>传递给 A 的<code>subscribe()</code>同时发送了一个覆盖规则。<code>timeout=3210</code>并统计了调用次数<code>reExport()</code>然后，我失败了 B 测试，但依然向同一个听众传达了相同的规则。第一次的传达完全由我掌控。如果没有这次的传达，那么在回滚之后没有任何反馈，那就意味着我可能构建了一个错误的规则，或者没有正确连接了相关设备。</p>
+<p>在……上<a href="https://github.com/apache/dubbo/blob/8e04375cb4631c4d18e6995943dc7bbef658ff46/dubbo-registry/dubbo-registry-api/src/main/java/org/apache/dubbo/registry/integration/RegistryProtocol.java">之前的实现方式</a>第二次交付已经完成。<code>doOverrideIfNecessary()</code>并且遇到了一个空指针问题。B 的回滚操作删除了 A 仍然需要的一些服务级状态信息。<a href="https://github.com/apache/dubbo/pull/16714#issuecomment-7719829059">我报告了回调失败的情况。</a>，以及<a href="https://github.com/apache/dubbo/pull/16714#issuecomment-7724836835">拉曼对监听器清理过程进行了修改</a>在……时候<code>84bbf632</code>回调的次数从一次变成了两次。当地出口商一直存活到 A 将其释放为止。</p>
+<p>这给了我一个有用的断言。当 A 处于运行状态时，我希望没有调用<code>local.unexport()</code>。一旦最后一位所有者离开，我希望只有一次调用。第一个断言用于检测取走过多的情况，第二个断言用于检测留下过多的情况。</p>
 <h2 id="two-callers-can-lose-different-things">两位通话者可能会失去不同的东西。</h2>
-<p>在接下来的测试中，我保留了A，同时完全移除了例外情况。两位操作员都试图将物品导出到<strong>中的同一个B</strong>位置。这一点非常重要。给每位操作员不同的注册表URL，这样他们就能拥有各自的包装物和参考信息。</p>
+<p>在接下来的测试中，我保留了 A，同时完全移除了例外情况。两位操作员都试图将物品导出到<strong>中的同一个 B</strong>位置。这一点非常重要。给每位操作员不同的注册表 URL，这样他们就能拥有各自的包装物和参考信息。</p>
 <p>我将 <code>bounds</code> 中的内部映射替换为一个小型的 <code>ConcurrentHashMap</code> 子类。其重写的 <code>get()</code> 会保存实际查找的结果。如果结果为 null，工作进程会在两方屏障处等待，然后返回保存的值。</p>
-<p>屏障的位置承担了大部分工作。在<code>registry.export(b)</code>之前的屏障会让第一个线程在第二个线程查询B之前完成操作。而在插入屏障之后，屏障的生效会太晚。此时，两个线程都已经读取到了空槽位。即使其中一个线程立即完成了剩余的操作，另一个线程仍然会返回它未能找到的槽位。</p>
-<p>在JDK 8中，<a href="https://github.com/apache/dubbo/blob/84bbf6326909e79ee7b757500612301b48325397/dubbo-common/src/main/java/org/apache/dubbo/common/utils/ConcurrentHashMapUtils.java#L32-L59">Dubbo的映射辅助工具</a>遵循读取、构建和<code>putIfAbsent</code>序列化的过程。每个工作进程都可以构建一个候选对象。在<a href="https://github.com/apache/dubbo/blob/84bbf6326909e79ee7b757500612301b48325397/dubbo-registry/dubbo-registry-api/src/main/java/org/apache/dubbo/registry/integration/RegistryProtocol.java">版本的RegistryProtocol</a>中，构建包装器会增加共享导出器的计数。</p>
+<p>屏障的位置承担了大部分工作。在<code>registry.export(b)</code>之前的屏障会让第一个线程在第二个线程查询 B 之前完成操作。而在插入屏障之后，屏障的生效会太晚。此时，两个线程都已经读取到了空槽位。即使其中一个线程立即完成了剩余的操作，另一个线程仍然会返回它未能找到的槽位。</p>
+<p>在 JDK 8 中，<a href="https://github.com/apache/dubbo/blob/84bbf6326909e79ee7b757500612301b48325397/dubbo-common/src/main/java/org/apache/dubbo/common/utils/ConcurrentHashMapUtils.java#L32-L59">Dubbo 的映射辅助工具</a>遵循读取、构建和<code>putIfAbsent</code>序列化的过程。每个工作进程都可以构建一个候选对象。在<a href="https://github.com/apache/dubbo/blob/84bbf6326909e79ee7b757500612301b48325397/dubbo-registry/dubbo-registry-api/src/main/java/org/apache/dubbo/registry/integration/RegistryProtocol.java">版本的 RegistryProtocol</a>中，构建包装器会增加共享导出器的计数。</p>
 <p>地图只选出一名获胜者。那么，落选者的增量将会如何处理呢？</p>
 <p><img alt="The count starts at one for A and rises to three for two candidates for B. Releasing the losing candidate lets the final two releases reach zero." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-discarded-reference-760x450.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/dubbo-discarded-reference-760x450.svg"/></p>
-<p><em>图1。我根据JDK 8的代码路径得出了这些计数。测试观察到了协议边界处的效果。虚线路径在最终没有调用代理的unexport方法。</em></p>
-<p>在丢失的线程上清除<code>acquired</code>对于回滚来说是有意义的。这可以防止该线程在以后破坏成功的注册。但是清除一个指针永远无法撤销已经发生的增量。映射保留了A和一个B。销毁两者可以偿还三个引用中的两个。未来的映射遍历无法找到被丢弃的候选者来偿还第三个引用。</p>
+<p><em>图 1　我根据 JDK 8 的代码路径得出了这些计数。测试观察到了协议边界处的效果。虚线路径在最终没有调用代理的 unexport 方法。</em></p>
+<p>在丢失的线程上清除<code>acquired</code>对于回滚来说是有意义的。这可以防止该线程在以后破坏成功的注册。但是清除一个指针永远无法撤销已经发生的增量。映射保留了 A 和一个 B。销毁两者可以偿还三个引用中的两个。未来的映射遍历无法找到被丢弃的候选者来偿还第三个引用。</p>
 <p>将这一解释转化为断言存在一个微妙陷阱。在两位候选人都在飞行期间，计数三个是完全合理的。我预计，在临时获取和待发布的设备数量确定之后，引用数量将等于已安装设备的数量，即<strong>减去</strong>。等待两个未来情况的发生，然后销毁注册表，这种做法可以让我观察到该规则的效果，而无需读取任何私有的计数器。</p>
-<p><a href="https://github.com/apache/dubbo/pull/16714#issuecomment-7725169903">当我发布这两个时间表</a>时，我在之前的补丁中也遇到了同样的问题。保留A的监听器并没有给我提供关于B的重复尝试的任何证据。</p>
-<h2 id="why-nine-green-tests-on-jdk-17-left-a-question-open">为什么JDK 17中的九个绿色测试留下了一个问题未解决</h2>
-<p>在JDK 17中，辅助功能委托给映射的原生实现<code>computeIfAbsent()</code>。在我的fixture中，重写的<code>get()</code>不再强制运行两个映射函数。那里出现绿色结果仍然表明，观察到的注册操作最终会释放其出口器。但这并不能告诉我代码是如何处理被丢弃的候选者的。</p>
-<p>拉曼<a href="https://github.com/apache/dubbo/commit/bf3ab0ac7305b685faddf0cee41194957efcf4f0">改变了失败路径</a>，使得在清除获取对象之前能够释放被丢弃的包装器。他的九次测试在JDK 17环境下都成功通过了。他特意请求运行在JDK 8环境下，因为那样就可以让失败路径得到执行。<a href="https://github.com/apache/dubbo/pull/16714#issuecomment-7743765026">我的重新运行确认了修复效果</a>。</p>
-<p>这改变了我处理JDK矩阵的方式。在这里，运行时版本会选择在Dubbo中使用的算法。如果我把17当作8的更现代的替代品，那么在修复之前和之后，我仍然可以得到相同的绿色结果。</p>
+<p><a href="https://github.com/apache/dubbo/pull/16714#issuecomment-7725169903">当我发布这两个时间表</a>时，我在之前的补丁中也遇到了同样的问题。保留 A 的监听器并没有给我提供关于 B 的重复尝试的任何证据。</p>
+<h2 id="why-nine-green-tests-on-jdk-17-left-a-question-open">为什么 JDK 17 中的九个绿色测试留下了一个问题未解决</h2>
+<p>在 JDK 17 中，辅助功能委托给映射的原生实现<code>computeIfAbsent()</code>。在我的 fixture 中，重写的<code>get()</code>不再强制运行两个映射函数。那里出现绿色结果仍然表明，观察到的注册操作最终会释放其出口器。但这并不能告诉我代码是如何处理被丢弃的候选者的。</p>
+<p>拉曼<a href="https://github.com/apache/dubbo/commit/bf3ab0ac7305b685faddf0cee41194957efcf4f0">改变了失败路径</a>，使得在清除获取对象之前能够释放被丢弃的包装器。他的九次测试在 JDK 17 环境下都成功通过了。他特意请求运行在 JDK 8 环境下，因为那样就可以让失败路径得到执行。<a href="https://github.com/apache/dubbo/pull/16714#issuecomment-7743765026">我的重新运行确认了修复效果</a>。</p>
+<p>这改变了我处理 JDK 矩阵的方式。在这里，运行时版本会选择在 Dubbo 中使用的算法。如果我把 17 当作 8 的更现代的替代品，那么在修复之前和之后，我仍然可以得到相同的绿色结果。</p>
 <h2 id="the-last-release-has-two-moments">最后一个版本有两个特点</h2>
-<p>然后，我从实验中取出了重复的注册信息。A是唯一的拥有者。我让它的最后一次释放到达底层协议的<code>unexport()</code>位置，并用一个锁机制将其阻止在那里。直到代理人发出清理开始的信号后，我才允许B进行注册。</p>
+<p>然后，我从实验中取出了重复的注册信息。A 是唯一的拥有者。我让它的最后一次释放到达底层协议的<code>unexport()</code>位置，并用一个锁机制将其阻止在那里。直到代理人发出清理开始的信号后，我才允许 B 进行注册。</p>
 <p>在<a href="https://github.com/apache/dubbo/blob/bf3ab0ac7305b685faddf0cee41194957efcf4f0/dubbo-registry/dubbo-registry-api/src/main/java/org/apache/dubbo/registry/integration/ReferenceCountExporter.java">bf3ab0ac</a>时，计数器已经归零，但工厂的移除发生在代理清理之后的一个<code>finally</code>时间段内。从代理的角度来看，出口程序正在关闭；而从工厂的角度来看，它仍然处于可用状态。</p>
 <p><img alt="With eviction after cleanup B finds the old exporter. With eviction before cleanup B creates a replacement while the old delegate is paused." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-retiring-exporter-760x452.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/dubbo-retiring-exporter-760x452.svg"/></p>
-<p><em>图2。高亮显示的行是两次运行中的相同请求。总数包括A的原始出口。我在第一个代理仍被阻塞时统计了调用模拟协议的次数。</em></p>
-<p>我配置了协议模拟器，使其依次返回两个不同的出口器。我期望在释放锁定时，对<code>protocol.export()</code>进行第二次调用。Mockito总共只观察到了一次调用。这一观察结果解释了为什么在第一次实验中平衡每个增量仍然存在问题。</p>
-<p>我还想了解，在A暂停的情况下，B是否能够<strong>完成</strong>任务。我释放了B，并在替换过程中进行了清理操作，然后在一个<code>finally</code>块中打开了A的锁，并加入了工作进程。在旧委托的清理过程中持有共享锁会使这种排序变得不可能。超时机制可以防止测试无限期地等待。这个锁机制决定了执行的顺序。</p>
+<p><em>图 2　高亮显示的行是两次运行中的相同请求。总数包括 A 的原始出口。我在第一个代理仍被阻塞时统计了调用模拟协议的次数。</em></p>
+<p>我配置了协议模拟器，使其依次返回两个不同的出口器。我期望在释放锁定时，对<code>protocol.export()</code>进行第二次调用。Mockito 总共只观察到了一次调用。这一观察结果解释了为什么在第一次实验中平衡每个增量仍然存在问题。</p>
+<p>我还想了解，在 A 暂停的情况下，B 是否能够<strong>完成</strong>任务。我释放了 B，并在替换过程中进行了清理操作，然后在一个<code>finally</code>块中打开了 A 的锁，并加入了工作进程。在旧委托的清理过程中持有共享锁会使这种排序变得不可能。超时机制可以防止测试无限期地等待。这个锁机制决定了执行的顺序。</p>
 <h3 id="moving-eviction-earlier-still-leaves-a-stale-reader">更早的移动驱逐仍然会让读者感到不适</h3>
-<p>考虑在查找出口程序与增加其计数之间的时间间隔。当释放线程时，读取器可能已经将旧的Java对象存储在局部变量中。删除映射条目无法撤销该局部变量。一旦有替代项占用该键，再次检查该键是否存在同样具有危险性。</p>
+<p>考虑在查找出口程序与增加其计数之间的时间间隔。当释放线程时，读取器可能已经将旧的 Java 对象存储在局部变量中。删除映射条目无法撤销该局部变量。一旦有替代项占用该键，再次检查该键是否存在同样具有危险性。</p>
 <p>在<a href="https://github.com/apache/dubbo/blob/88fcdab7f7cec2b8ccc6789c9852b0ec544e4a35/dubbo-registry/dubbo-registry-api/src/main/java/org/apache/dubbo/registry/integration/ExporterFactory.java">我提出的获取循环</a>中，我最关心的是身份比较部分。</p>
 <pre><code class="language-java">synchronized (exporter) {
     Holder&lt;ReferenceCountExporter&lt;?&gt;&gt; current = exporters.get(providerKey);
@@ -165,15 +165,15 @@ verify(local).unexport();
 <p>这为这两个操作提供了一个可辩护的顺序。如果读者先递增，那么并发释放就无法达到最终状态。如果退休操作获胜，即使另一个出口者已经取走了关键对象，读者也无法获得旧的对象。</p>
 <p>在<a href="https://github.com/apache/dubbo/blob/88fcdab7f7cec2b8ccc6789c9852b0ec544e4a35/dubbo-registry/dubbo-registry-api/src/main/java/org/apache/dubbo/registry/integration/RegistryProtocol.java">RegistryProtocol</a>中有单独的决策。我在更新注册表映射之前保留一个引用，以便协议导出可以在注册表映射更新之外运行。只有新安装的包装器才会保留该引用。如果现有的包装器获胜，调用者会将其临时引用返回到<code>finally</code>中。我可以独立于工厂关于哪个实例可以安全获取的决策来审查该决策。</p>
 <h2 id="replaying-the-same-three-tests-six-ways">以六种不同方式重新执行相同的三个测试</h2>
-<p>在这份说明中，我重新编译了<a href="https://github.com/teavamc/engineering-notes/blob/5c81da4176787c4bfa0a7a8172da7c391ecbbed9/experiments/dubbo/RegistryExportRollbackTest.java">one three-test fixture</a>，使用的是Zulu 8u514。我把这些类放在每个版本的测试类路径的最前面，并且为每个测试用例使用JUnit Platform Console 1.14.4，并在不同的JVM中运行。第二次运行使用的是Zulu 17.0.21.1。每个单元格在三次重复测试中都有通过的情况，总共进行了54次测试。</p>
+<p>在这份说明中，我重新编译了<a href="https://github.com/teavamc/engineering-notes/blob/5c81da4176787c4bfa0a7a8172da7c391ecbbed9/experiments/dubbo/RegistryExportRollbackTest.java">one three-test fixture</a>，使用的是 Zulu 8u514。我把这些类放在每个版本的测试类路径的最前面，并且为每个测试用例使用 JUnit Platform Console 1.14.4，并在不同的 JVM 中运行。第二次运行使用的是 Zulu 17.0.21.1。每个单元格在三次重复测试中都有通过的情况，总共进行了 54 次测试。</p>
 <div aria-label="Table" class="table-wrap" role="region" tabindex="0"><table>
 <thead>
 <tr>
 <th>修订</th>
 <th>JDK</th>
-<th>A的回调</th>
-<th>两个B调用</th>
-<th>退役A</th>
+<th>A 的回调</th>
+<th>两个 B 调用</th>
+<th>退役 A</th>
 </tr>
 </thead>
 <tbody>
@@ -221,19 +221,19 @@ verify(local).unexport();
 </tr>
 </tbody>
 </table></div>
-<p>首先阅读JDK 8的那几行代码。中间的修订版本只改变了其中一个结果。然后，在同一修订版本下，分别阅读两个运行环境的情况。这两种情况都会导致“退休”失败。这就是为什么我同意Raman的观点，将“退休”的更改保留在<a href="https://github.com/apache/dubbo/pull/16716">#16716</a>中，作为与<a href="https://github.com/apache/dubbo/pull/16714">#16714</a>分开的后续处理。这些是正在审查的两个提案的快照。最后那几行代码独立地测试了我的分支。</p>
-<p>要使用Maven生成这些计划，请为每个版本使用一次性的检出。将链接的文件复制到<code>dubbo-registry/dubbo-registry-api/src/test/java/org/apache/dubbo/registry/integration/</code>中，只替换该检出中我的分支上的较长测试类。为每个JDK设置<code>JAVA_HOME</code>和<code>PATH</code>，并从仓库根目录运行。</p>
+<p>首先阅读 JDK 8 的那几行代码。中间的修订版本只改变了其中一个结果。然后，在同一修订版本下，分别阅读两个运行环境的情况。这两种情况都会导致“退休”失败。这就是为什么我同意 Raman 的观点，将“退休”的更改保留在<a href="https://github.com/apache/dubbo/pull/16716">#16716</a>中，作为与<a href="https://github.com/apache/dubbo/pull/16714">#16714</a>分开的后续处理。这些是正在审查的两个提案的快照。最后那几行代码独立地测试了我的分支。</p>
+<p>要使用 Maven 生成这些计划，请为每个版本使用一次性的检出。将链接的文件复制到<code>dubbo-registry/dubbo-registry-api/src/test/java/org/apache/dubbo/registry/integration/</code>中，只替换该检出中我的分支上的较长测试类。为每个 JDK 设置<code>JAVA_HOME</code>和<code>PATH</code>，并从仓库根目录运行。</p>
 <pre><code class="language-sh">./mvnw -pl dubbo-registry/dubbo-registry-api -am \
   -Dtest=RegistryExportRollbackTest \
   -Dsurefire.failIfNoSpecifiedTests=false -Pskip-spotless test
 </code></pre>
-<p>Maven重新编译了fixture。对于表格，我重新使用了同一个编译后的类来保存另一个常量变量。如果要将测试适配到新的实现，请先检查map辅助类。这个屏障是故意与它拦截的查找过程耦合在一起的。</p>
+<p>Maven 重新编译了 fixture。对于表格，我重新使用了同一个编译后的类来保存另一个常量变量。如果要将测试适配到新的实现，请先检查 map 辅助类。这个屏障是故意与它拦截的查找过程耦合在一起的。</p>
 <h2 id="what-i-learned-from-the-remaining-red-check">我从剩下的红色检查中学到了什么</h2>
 <p><a href="https://github.com/apache/dubbo/blob/88fcdab7f7cec2b8ccc6789c9852b0ec544e4a35/dubbo-registry/dubbo-registry-api/src/test/java/org/apache/dubbo/registry/integration/RegistryExportRollbackTest.java#L139-L357">测试类越长</a>也涵盖了在生产者失败后的等待调用者、与驱逐相关的查找竞争，以及在另一次注册回滚过程中安装的监听器。所有 eleven 种情况在本地两个 JDK 上均通过。模拟的委托函数决定了 Dubbo 选择并释放的对象。它们无法确定真实的传输是否在之前的套接字关闭时绑定相同的端口。</p>
-<p>在A <a href="https://github.com/apache/dubbo/actions/runs/49603578210/job/152800393438">red JDK 17 CI作业</a>中，出现了一个不同的问题。注册表测试通过了，但在第141行出现了<code>XdsDualProtocolTest</code>错误。在等待目录清空后，测试预期会看到空指针错误，但实际上却看到了<code>IllegalStateException</code>。我想知道这个现象是否需要我的修复。</p>
-<p>我在上游父模块和合并模块上使用了相同的XDS测试，使用的是JDK 17和JaCoCo 0.8.15版本。在每次修订版本中共享一个JVM的情况下，进行了八次测试，结果显示在父模块上测试失败一次，在合并模块上测试失败两次。每次都使用新的进程进行测试，结果显示在父模块上测试失败零次，在合并模块上测试失败一次。我排除了在初始化阶段因并发操作导致测试超时的情况。</p>
+<p>在 A <a href="https://github.com/apache/dubbo/actions/runs/49603578210/job/152800393438">red JDK 17 CI 作业</a>中，出现了一个不同的问题。注册表测试通过了，但在第 141 行出现了<code>XdsDualProtocolTest</code>错误。在等待目录清空后，测试预期会看到空指针错误，但实际上却看到了<code>IllegalStateException</code>。我想知道这个现象是否需要我的修复。</p>
+<p>我在上游父模块和合并模块上使用了相同的 XDS 测试，使用的是 JDK 17 和 JaCoCo 0.8.15 版本。在每次修订版本中共享一个 JVM 的情况下，进行了八次测试，结果显示在父模块上测试失败一次，在合并模块上测试失败两次。每次都使用新的进程进行测试，结果显示在父模块上测试失败零次，在合并模块上测试失败一次。我排除了在初始化阶段因并发操作导致测试超时的情况。</p>
 <p><a href="https://github.com/apache/dubbo/pull/16716#issuecomment-7756513314">我能为这个结果辩护。</a>范围很窄。上游的父节点已经出现了同样的断言错误。那些小样本无法告诉我，我的修改是否会影响其频率，或者究竟是什么导致了这个问题。</p>
-<p>我希望从这次评审中保留这一区别。对于XDS，我可以证明即使没有我的修改，故障也是可能发生的。对于导出者，我可以在某个特定点停止执行，改变一个所有权决策，并预测Mockito接下来会调用哪个方法。下次我评审共享资源缓存时，我会从那些使这种预测成为可能的问题开始。</p>
+<p>我希望从这次评审中保留这一区别。对于 XDS，我可以证明即使没有我的修改，故障也是可能发生的。对于导出者，我可以在某个特定点停止执行，改变一个所有权决策，并预测 Mockito 接下来会调用哪个方法。下次我评审共享资源缓存时，我会从那些使这种预测成为可能的问题开始。</p>
 <p><strong>是谁归还了那些从未进入地图的候选者获得的参考信息？而资源在何时变得无法再次获取呢？</strong></p>
 </article>
 <p class="visually-hidden" id="status" role="status"></p>

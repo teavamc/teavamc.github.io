@@ -10,7 +10,7 @@
 <link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
-<script defer="" src="/analytics/readers.js?v=3"></script>
+<script defer="" src="/analytics/readers.js?v=4"></script>
 <title>数据库锁如何让就绪的快照被判为失败 · Teavamc</title>
 <link href="https://teavamc.github.io/zh/contributions/opensandbox-pr-3726/" rel="canonical"/>
 <link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
@@ -36,13 +36,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/contributions/opensandbox-pr-3726/", "name": "数据库锁如何让就绪的快照被判为失败", "description": "我找到了一种让 OpenSandbox 丢失可用快照的方法。运行时报告说图像已经准备好了。SQLite 短暂地拒绝了写入操作。当锁被清除后，服务保存了错误的结果，即使重新启动，快照仍然被标记为失败。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/opensandbox-pr-3726.png", "inLanguage": "zh-CN", "headline": "数据库锁如何让就绪的快照被判为失败", "mainEntityOfPage": "https://teavamc.github.io/zh/contributions/opensandbox-pr-3726/", "datePublished": "2026-12-15T09:32:31+08:00", "dateModified": "2026-12-16T17:01:07+08:00", "articleSection": "OpenSandbox #3726"}</script>
 <link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
 <script defer="" src="/wiki/markdown-it.min.js"></script>
-<script defer="" src="/wiki/reader.js?v=11"></script>
-<script defer="" src="/wiki/search.js?v=4"></script>
-<script defer="" src="/wiki/outline.js?v=3"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
 <link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
 <link href="/fonts/type.css?v=2" rel="stylesheet"/>
 <link href="/wiki/header.css?v=1" rel="stylesheet"/>
-<script src="/wiki/theme.js?v=1"></script>
+<script src="/wiki/theme.js?v=2"></script>
 <!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/contributions/opensandbox-pr-3726/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/contributions/opensandbox-pr-3726/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/contributions/opensandbox-pr-3726/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
 <body data-wiki-index-label="All contributions" data-wiki-root="Home" data-wiki-title="Open Source Contributions">
 <a class="skip" href="#content">跳到正文</a>
@@ -88,12 +88,12 @@
 <p class="eyebrow" id="context">开源贡献 / OpenSandbox / PR 3726</p>
 <article aria-busy="false" data-id="opensandbox-PR-3726" id="article"><p><a data-page="Home" href="/zh/contributions/">全部报告</a> · <a data-page="opensandbox" href="/zh/contributions/opensandbox/">OpenSandbox</a></p>
 <h1 id="when-a-database-lock-turns-a-ready-snapshot-into-a-failed-one">数据库锁如何让就绪的快照被判为失败</h1><div class="reading-info"><a href="https://github.com/opensandbox-group/OpenSandbox/pull/3726">PR #3726</a> · <time datetime="2026-12-15">2026年12月15日</time><span>4 分钟</span><span hidden="" id="article-views"></span></div>
-<p><strong>合并于2026-12-15</strong> · <a href="https://github.com/opensandbox-group/OpenSandbox/commit/10daf76c68c7655af08bbac5f97d3817604a364d">OpenSandbox主程序位于<code>10daf76</code></a></p>
+<p><strong>合并于 2026-12-15</strong> · <a href="https://github.com/opensandbox-group/OpenSandbox/commit/10daf76c68c7655af08bbac5f97d3817604a364d">OpenSandbox 主程序位于<code>10daf76</code></a></p>
 <p>我找到了一种让 OpenSandbox 丢失可用快照的方法。运行时报告说图像已经准备好了。SQLite 短暂地拒绝了写入操作。当锁被清除后，服务保存了错误的结果，即使重新启动，快照仍然被标记为失败。</p>
 <h2 id="before-the-fix">修复前</h2>
 <p>一次成功的快照可能会在一次失败的数据库写入后从恢复中消失。目录显示了一个终端错误，因此未来的扫描没有理由再次检查该快照。</p>
 <p><img alt="Before the fix, a blocked Ready write led to a successful Failed write and a skipped scan. After the fix the row stayed Creating until the next scan saved Ready." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/3726.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/3726.svg"/></p>
-<p><em>图1. 在第一次写入失败后，我立即释放了SQLite锁。两次运行之间，只有错误处理程序发生了变化。</em></p>
+<p><em>图 1　在第一次写入失败后，我立即释放了 SQLite 锁。两次运行之间，只有错误处理程序发生了变化。</em></p>
 <h2 id="the-second-write">第二次编写</h2>
 <p>我从一个关于<a href="https://github.com/opensandbox-group/OpenSandbox/blob/139b4c6e662e5fc58e04d4776ff5c083dcc39b9e/server/opensandbox_server/services/snapshot_service.py#L764-L798">恢复循环</a>的问题开始。如果服务器无法保存从运行时获取的信息，那么它对图像的了解又是什么呢？</p>
 <p>我追踪了两次对同一行的写入操作。第一次尝试保存图像引用，并将快照从<code>Creating</code>移动到<code>Ready</code>。当这次写入失败时，异常处理器再次调用了完成例程，这次使用了合成的<code>Failed</code>结果。</p>
@@ -103,7 +103,7 @@
 <div aria-label="Table" class="table-wrap" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th>我引入了故障I</th>
+<th>我引入了故障 I</th>
 <th>原始行为</th>
 <th>使用我的补丁</th>
 </tr>
@@ -131,7 +131,7 @@
 <p>我已经将回退调用<code>_complete_snapshot</code>从每行异常处理程序中移除。服务会记录异常，保留最后保存的状态，并继续处理下一行。运行时报告的失败仍然会采用正常的完成路径。</p>
 <p>我通过仅拒绝使用 SQLite 触发器对 <code>Ready</code> 进行写入操作来确认这一区别。然后我删除了该触发器，并使用新的服务实例打开同一个数据库。原始实现在 <code>Failed</code> 中同时保存了创建和发布的快照。通过我的补丁，这两个版本都恢复了它们的最终图像引用。第三个快照在运行时被明确拒绝，但在两个版本中仍然保留了其原始的 <code>commit_failed</code> 原因。</p>
 <h2 id="run-the-regression-tests">运行回归测试</h2>
-<p>我对相同的三个<a href="https://github.com/teavamc/OpenSandbox/blob/f3b5c40900c9ae2d206f0298d4b61e01fc3a78d8/server/tests/test_snapshot_service.py#L949-L1018">回归案例</a>进行了测试，分别针对原始版本和服务修复后的版本。所有案例在基准测试中都失败了，但在服务修复后通过了测试。为了在新的版本中重复比较，使用Git、Python 3.12和uv，在shell中运行这些命令。</p>
+<p>我对相同的三个<a href="https://github.com/teavamc/OpenSandbox/blob/f3b5c40900c9ae2d206f0298d4b61e01fc3a78d8/server/tests/test_snapshot_service.py#L949-L1018">回归案例</a>进行了测试，分别针对原始版本和服务修复后的版本。所有案例在基准测试中都失败了，但在服务修复后通过了测试。为了在新的版本中重复比较，使用 Git、Python 3.12 和 uv，在 shell 中运行这些命令。</p>
 <pre><code class="language-sh">git clone https://github.com/opensandbox-group/OpenSandbox.git
 cd OpenSandbox
 git fetch origin refs/pull/3726/head
@@ -148,9 +148,9 @@ uv run --frozen pytest -q tests/test_snapshot_service.py -k "$cases"
 git restore -- opensandbox_server/services/snapshot_service.py
 </code></pre>
 <h2 id="verification-and-limits">验证与局限</h2>
-<p>在Windows系统中，我使用Python 3.10和3.12版本运行了快照套件。每次运行都进行了239次执行和22次跳过操作。完整的Python 3.12服务器套件则进行了3,629次执行、36次跳过操作，并且发生了一次失败。在基准测试中也出现了Windows符号链接权限检查失败的情况。排除这一项测试后，覆盖率达到了88.15%。我没有运行实际的Docker、Kubernetes或PostgreSQL集成测试。</p>
+<p>在 Windows 系统中，我使用 Python 3.10 和 3.12 版本运行了快照套件。每次运行都进行了 239 次执行和 22 次跳过操作。完整的 Python 3.12 服务器套件则进行了 3,629 次执行、36 次跳过操作，并且发生了一次失败。在基准测试中也出现了 Windows 符号链接权限检查失败的情况。排除这一项测试后，覆盖率达到了 88.15%。我没有运行实际的 Docker、Kubernetes 或 PostgreSQL 集成测试。</p>
 <p>此补丁会留下未完成的行，以便进行下一次扫描。仅在启动时进行扫描的部署可能需要重新启动。该补丁不会修复已经标记为<code>Failed</code>的记录，也不会为正常的快照创建工作进程增加重试次数。</p>
-<p><a href="https://github.com/opensandbox-group/OpenSandbox/pull/3726/files">查看合并的更改</a> · <a href="https://github.com/opensandbox-group/OpenSandbox/pull/3726">公关讨论</a></p>
+<p><a href="https://github.com/opensandbox-group/OpenSandbox/pull/3726/files">查看已合并的改动</a> · <a href="https://github.com/opensandbox-group/OpenSandbox/pull/3726">PR 讨论</a></p>
 </article>
 <p class="visually-hidden" id="status" role="status"></p>
 </section>

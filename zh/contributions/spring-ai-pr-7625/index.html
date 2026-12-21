@@ -10,7 +10,7 @@
 <link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
-<script defer="" src="/analytics/readers.js?v=3"></script>
+<script defer="" src="/analytics/readers.js?v=4"></script>
 <title>为什么模型始终看不到工具调用次数超限的错误？ · Teavamc</title>
 <link href="https://teavamc.github.io/zh/contributions/spring-ai-pr-7625/" rel="canonical"/>
 <link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
@@ -36,13 +36,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/contributions/spring-ai-pr-7625/", "name": "为什么模型始终看不到工具调用次数超限的错误？", "description": "我请求了报价和支票。应用程序显示了quote OK，尽管支票从未被支付。完整的阻塞响应中包含了关于限制的第二种解释。该模型并未收到这种解释，而.content()仅显示了第一个结果。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/spring-ai-pr-7625.png", "inLanguage": "zh-CN", "headline": "为什么模型始终看不到工具调用次数超限的错误？", "mainEntityOfPage": "https://teavamc.github.io/zh/contributions/spring-ai-pr-7625/", "datePublished": "2026-12-15T09:31:20Z", "dateModified": "2026-12-16T17:01:07+08:00", "articleSection": "Spring AI #7625"}</script>
 <link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
 <script defer="" src="/wiki/markdown-it.min.js"></script>
-<script defer="" src="/wiki/reader.js?v=11"></script>
-<script defer="" src="/wiki/search.js?v=4"></script>
-<script defer="" src="/wiki/outline.js?v=3"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
 <link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
 <link href="/fonts/type.css?v=2" rel="stylesheet"/>
 <link href="/wiki/header.css?v=1" rel="stylesheet"/>
-<script src="/wiki/theme.js?v=1"></script>
+<script src="/wiki/theme.js?v=2"></script>
 <!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/contributions/spring-ai-pr-7625/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/contributions/spring-ai-pr-7625/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/contributions/spring-ai-pr-7625/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
 <body data-wiki-index-label="All contributions" data-wiki-root="Home" data-wiki-title="Open Source Contributions">
 <a class="skip" href="#content">跳到正文</a>
@@ -91,9 +91,9 @@
 <p>我请求了报价和支票。应用程序显示了<code>quote OK</code>，尽管支票从未被支付。完整的阻塞响应中包含了关于限制的第二种解释。该模型并未收到这种解释，而<code>.content()</code>仅显示了第一个结果。</p>
 <h2 id="before-the-fix">修复前</h2>
 <p><img alt="With direct return off, the model saw the error on call two. With it on, the loop ended after one model call." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/spring-ai-7625-before.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/spring-ai-7625-before.svg"/></p>
-<p><em>图1。我只修改了报价工具的直接返回标志。两次运行都只执行了一次报价，并跳过了检查步骤。只有控制流程让模型进行了第二次迭代。</em></p>
+<p><em>图 1　我只修改了报价工具的直接返回标志。两次运行都只执行了一次报价，并跳过了检查步骤。只有控制流程让模型进行了第二次迭代。</em></p>
 <h2 id="how-i-reproduced-it">复现过程</h2>
-<p>我使用了真正的Spring AI <code>ChatClient</code>工具，该工具的本地模型存根位于<a href="https://github.com/spring-projects/spring-ai/tree/c63573860c4d3037d5aee531af98da07ff6c7af0">阶段的上游基线</a>上。我根据这些设置配置了工具管理器。</p>
+<p>我使用了真正的 Spring AI <code>ChatClient</code>工具，该工具的本地模型存根位于<a href="https://github.com/spring-projects/spring-ai/tree/c63573860c4d3037d5aee531af98da07ff6c7af0">阶段的上游基线</a>上。我根据这些设置配置了工具管理器。</p>
 <pre><code class="language-java">.maxTotalToolCalls(1)
 .onLimitExceeded(ToolCallLimitBehavior.RETURN_ERROR_RESPONSE)
 </code></pre>
@@ -107,11 +107,11 @@
 <p>我在经理合成极限错误时设置<code>returnDirect = false</code>值。如果后续回调的权限允许，它们仍然可以运行。它们不能将批次切换回直接返回。默认的<code>THROW</code>路径保持不变。</p>
 <h2 id="after-the-fix">修复后</h2>
 <p><img alt="Both paths now invoke the model twice. It receives the quote and the limit error while the check stays skipped." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/spring-ai-7625-after.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/spring-ai-7625-after.svg"/></p>
-<p><em>图表/图片2随着<a href="https://github.com/spring-projects/spring-ai/pull/7625/commits/89a850c073ba0465437e25b1f0da17a304dda405">这个补丁</a>, the second model call receives both results. The tool execution count stays at one.</em></p>
+<p><em>图 2　应用<a href="https://github.com/spring-projects/spring-ai/pull/7625/commits/89a850c073ba0465437e25b1f0da17a304dda405">补丁</a>后，第二次模型调用收到了两条结果，工具仍只执行一次。</em></p>
 <h2 id="verification-and-limits">验证与局限</h2>
-<p>我分别独立地改变了客户端模式、总限额（一个或两个），以及每种工具的直接回报标志。其中四种情况如此操作。16在变更之前就出现了组合失败的情况。全部16之后，这两个工具都运行了，并且都请求了直接返回结果。尽管如此，这个循环仍然只需要在一次模型调用中完成即可。</p>
-<p>这两种新的回归测试涵盖了直接结果后的总限制以及后续直接结果前每个工具的单独限制。这两种测试在基准测试时均失败了。使用该补丁后，所有34项管理测试都通过了。</p>
-<p>我在JDK 17上运行了<code>./mvnw -pl spring-ai-client-chat -am clean package</code>。范围限定的构建通过了2,159次测试，其中10次测试被跳过。存根验证了错误的传递。实时模型将决定如何对此作出响应。</p>
+<p>我分别改变客户端模式、总次数上限（一次或两次）以及各工具的直接返回标记。16 种组合里有四种在改动前失败，改后 16 种全部通过。两个工具都执行且都要求直接返回时，循环依然只需一次模型调用。</p>
+<p>这两种新的回归测试涵盖了直接结果后的总限制以及后续直接结果前每个工具的单独限制。这两种测试在基准测试时均失败了。使用该补丁后，所有 34 项管理测试都通过了。</p>
+<p>我在 JDK 17 上运行了<code>./mvnw -pl spring-ai-client-chat -am clean package</code>。范围限定的构建通过了 2,159 次测试，其中 10 次测试被跳过。存根验证了错误的传递。实时模型将决定如何对此作出响应。</p>
 </article>
 <p class="visually-hidden" id="status" role="status"></p>
 </section>

@@ -10,7 +10,7 @@
 <link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
-<script defer="" src="/analytics/readers.js?v=3"></script>
+<script defer="" src="/analytics/readers.js?v=4"></script>
 <title>一次轮询决定了手动重试会重启哪些子智能体 · Teavamc</title>
 <link href="https://teavamc.github.io/zh/contributions/deer-flow-pr-9342/" rel="canonical"/>
 <link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
@@ -36,13 +36,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/contributions/deer-flow-pr-9342/", "name": "一次轮询决定了手动重试会重启哪些子智能体", "description": "我只重新尝试了失败的先决条件。如果在下一个工作进程轮询之前就进行了尝试，那么两个下游智能体可能会同时运行。等待轮询使得两者都停止了运行。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/deer-flow-pr-9342.png", "inLanguage": "zh-CN", "headline": "一次轮询决定了手动重试会重启哪些子智能体", "mainEntityOfPage": "https://teavamc.github.io/zh/contributions/deer-flow-pr-9342/", "datePublished": "2026-12-15T21:36:01+08:00", "dateModified": "2026-12-17T15:16:43+08:00", "articleSection": "DeerFlow #9346"}</script>
 <link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
 <script defer="" src="/wiki/markdown-it.min.js"></script>
-<script defer="" src="/wiki/reader.js?v=11"></script>
-<script defer="" src="/wiki/search.js?v=4"></script>
-<script defer="" src="/wiki/outline.js?v=3"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
 <link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
 <link href="/fonts/type.css?v=2" rel="stylesheet"/>
 <link href="/wiki/header.css?v=1" rel="stylesheet"/>
-<script src="/wiki/theme.js?v=1"></script>
+<script src="/wiki/theme.js?v=2"></script>
 <!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/contributions/deer-flow-pr-9342/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/contributions/deer-flow-pr-9342/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/contributions/deer-flow-pr-9342/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
 <body data-wiki-index-label="All contributions" data-wiki-root="Home" data-wiki-title="Open Source Contributions">
 <a class="skip" href="#content">跳到正文</a>
@@ -88,26 +88,26 @@
 <p class="eyebrow" id="context">开源贡献 / DeerFlow / PR 9346</p>
 <article aria-busy="false" data-id="deer-flow-PR-9342" id="article"><p><a data-page="Home" href="/zh/contributions/">全部报告</a> · <a data-page="deer-flow" href="/zh/contributions/deer-flow/">DeerFlow</a></p>
 <h1 id="a-worker-poll-decided-which-subagents-a-manual-retry-restarted">一次轮询决定了手动重试会重启哪些子智能体</h1><div class="reading-info"><a href="https://github.com/bytedance/deer-flow/pull/9346">PR #9346</a> · <time datetime="2026-12-15">2026年12月15日</time><span>3 分钟</span><span hidden="" id="article-views"></span></div>
-<p><strong>于2026-12-15合并 </strong> · <a href="https://github.com/bytedance/deer-flow/commit/1bc37bd1ccfcda0979b876401c533656cbd7295d">DeerFlow主站位于 <code>1bc37bd</code></a></p>
+<p><strong>于 2026-12-15 合并 </strong> · <a href="https://github.com/bytedance/deer-flow/commit/1bc37bd1ccfcda0979b876401c533656cbd7295d">DeerFlow 主站位于 <code>1bc37bd</code></a></p>
 <p>我只重新尝试了失败的先决条件。如果在下一个工作进程轮询之前就进行了尝试，那么两个下游智能体可能会同时运行。等待轮询使得两者都停止了运行。</p>
 <h2 id="before-the-fix">修复前</h2>
 <p>手动重试应该重新启动相同的项目集，而不管工作进程何时进行轮询。</p>
 <p><img alt="Retry before poll → A, B and D. Retry after poll → A only." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/deer-flow-9342-before.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/deer-flow-9342-before.svg"/></p>
-<p><em>图1. 在轮询同时执行B和D之前，重新执行A。轮询结束后，相同的请求只执行A。</em></p>
+<p><em>图 1　在轮询同时执行 B 和 D 之前，重新执行 A。轮询结束后，相同的请求只执行 A。</em></p>
 <h2 id="how-i-reproduced-it">复现过程</h2>
-<p>我以<a href="https://github.com/bytedance/deer-flow/tree/ab300b69d060f261a080ff5b38beb37123703395">这个父修订版本<code>ab300b69</code></a>作为基准。我将A与B相连，B与D相连，然后尝试了A的多次操作。最后，我单独重试A，并让它成功完成。在重试之前，我再次使用工作进程进行了同样的操作。在本地调度检查中，C独立于A运行，并且也向D提供了资源。</p>
+<p>我以<a href="https://github.com/bytedance/deer-flow/tree/ab300b69d060f261a080ff5b38beb37123703395">这个父修订版本<code>ab300b69</code></a>作为基准。我将 A 与 B 相连，B 与 D 相连，然后尝试了 A 的多次操作。最后，我单独重试 A，并让它成功完成。在重试之前，我再次使用工作进程进行了同样的操作。在本地调度检查中，C 独立于 A 运行，并且也向 D 提供了资源。</p>
 <h2 id="root-cause">根因</h2>
-<p>工作进程在后续的轮询中标记了被阻塞的后代。在此之前，B和D处于待处理状态。在该间隔期间重置A，消除了工作进程需要检测的依赖失败状态。</p>
+<p>工作进程在后续的轮询中标记了被阻塞的后代。在此之前，B 和 D 处于待处理状态。在该间隔期间重置 A，消除了工作进程需要检测的依赖失败状态。</p>
 <h2 id="after-the-fix">修复后</h2>
 <p><img alt="Retry before poll → A only. Retry after poll → A only." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/deer-flow-9342-after.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/deer-flow-9342-after.svg"/></p>
-<p><em>图2. 我将故障传播移到了记录耗尽的事务中，包括暂停期间的租约到期。现在，B和D在任一调度中都需要显式的重试操作。自动重试仍然会导致子任务等待。</em></p>
+<p><em>图 2　我将故障传播移到了记录耗尽的事务中，包括暂停期间的租约到期。现在，B 和 D 在任一调度中都需要显式的重试操作。自动重试仍然会导致子任务等待。</em></p>
 <h2 id="verification-and-limits">验证与局限</h2>
-<p>我在<a href="https://github.com/bytedance/deer-flow/commit/12b925fd28fb01889458b2cfc852ee56a8415c58">版本的原始补丁上，于<code>12b925fd</code></a>时间进行了这些检查，并针对其父级进行了测试。我重新提交了相同的代码到<a href="https://github.com/bytedance/deer-flow/commit/03521b6e58d0372be362d5d21774a4dade107444"><code>03521b6e</code></a>，以修正GitHub的归属信息。我确认了两个提交的文件树是相同的。在SQLite和PostgreSQL上，我测试了普通故障情况、耗尽的提供者重试以及暂停租约到期情况，结果在<code>test_batch_dependencies.py</code>时间都失败了。在补丁生效之前和之后，这六种情况都失败了。六组批次测试中有229次测试通过，只有一次未通过。十次本地调度检查在两次完成顺序中都通过了。Ruff也通过了测试。对于这次变更，我没有运行完整的后端测试套件。</p>
+<p>我在<a href="https://github.com/bytedance/deer-flow/commit/12b925fd28fb01889458b2cfc852ee56a8415c58">版本的原始补丁上，于<code>12b925fd</code></a>时间进行了这些检查，并针对其父级进行了测试。我重新提交了相同的代码到<a href="https://github.com/bytedance/deer-flow/commit/03521b6e58d0372be362d5d21774a4dade107444"><code>03521b6e</code></a>，以修正 GitHub 的归属信息。我确认了两个提交的文件树是相同的。在 SQLite 和 PostgreSQL 上，我测试了普通故障情况、耗尽的提供者重试以及暂停租约到期情况，结果在<code>test_batch_dependencies.py</code>时间都失败了。在补丁生效之前和之后，这六种情况都失败了。六组批次测试中有 229 次测试通过，只有一次未通过。十次本地调度检查在两次完成顺序中都通过了。Ruff 也通过了测试。对于这次变更，我没有运行完整的后端测试套件。</p>
 <h2 id="review-follow-up">跟进审查</h2>
-<p><a href="https://github.com/bytedance/deer-flow/pull/9346#pullrequestreview-6353185323">Totoro-qaq在SQLite和PostgreSQL 17.11上验证了所有六种情况</a>，并指出了由旧版本网关创建的暂停批处理中存在的一个漏洞。新的事务机制能够实时处理故障。升级后，之前存储的状态将保持不变。</p>
-<p>我模拟了一个暂停的批次，其中A已经失败，而B仍然处于待处理状态。首先重试A，然后在A成功之后启动B。为了保持B的停止状态，在A仍然失败的情况下继续运行，并等待一个工作进程标记B为失败。然后重试A。B需要自己的重试过程。<strong>恢复运行也可以独立地开始工作。</strong></p>
-<p>两个订单都在两个数据库中得到了复制。我添加了<a href="https://github.com/bytedance/deer-flow/commit/3cf09b79311d269806e66174c7d0621c27f5aac1">恢复指令</a>，并进行了28次检查，包括四个本地升级场景。<a href="https://github.com/bytedance/deer-flow/pull/9346#pullrequestreview-6353569042">审核人员批准了这一变更。</a></p>
-<p>威廉·江<a href="https://github.com/bytedance/deer-flow/commit/1bc37bd1ccfcda0979b876401c533656cbd7295d">merged #9346</a> on December 15, 2026我对比了合并后的SQL实现方案、回归测试情况。<a href="https://github.com/bytedance/deer-flow/blob/1bc37bd1ccfcda0979b876401c533656cbd7295d/backend/docs/BATCH_CONTINUATION.md#dependencies">升级说明</a>经过审核的版本。所有三个文件都匹配上了。</p>
+<p><a href="https://github.com/bytedance/deer-flow/pull/9346#pullrequestreview-6353185323">Totoro-qaq 在 SQLite 和 PostgreSQL 17.11 上验证了所有六种情况</a>，并指出了由旧版本网关创建的暂停批处理中存在的一个漏洞。新的事务机制能够实时处理故障。升级后，之前存储的状态将保持不变。</p>
+<p>我模拟了一个暂停的批次，其中 A 已经失败，而 B 仍然处于待处理状态。首先重试 A，然后在 A 成功之后启动 B。为了保持 B 的停止状态，在 A 仍然失败的情况下继续运行，并等待一个工作进程标记 B 为失败。然后重试 A。B 需要自己的重试过程。<strong>恢复运行也可以独立地开始工作。</strong></p>
+<p>两个订单都在两个数据库中得到了复制。我添加了<a href="https://github.com/bytedance/deer-flow/commit/3cf09b79311d269806e66174c7d0621c27f5aac1">恢复指令</a>，并进行了 28 次检查，包括四个本地升级场景。<a href="https://github.com/bytedance/deer-flow/pull/9346#pullrequestreview-6353569042">审核人员批准了这一变更。</a></p>
+<p>威廉·江<a href="https://github.com/bytedance/deer-flow/commit/1bc37bd1ccfcda0979b876401c533656cbd7295d">merged #9346</a> on December 15, 2026 我对比了合并后的 SQL 实现方案、回归测试情况。<a href="https://github.com/bytedance/deer-flow/blob/1bc37bd1ccfcda0979b876401c533656cbd7295d/backend/docs/BATCH_CONTINUATION.md#dependencies">升级说明</a>经过审核的版本。所有三个文件都匹配上了。</p>
 </article>
 <p class="visually-hidden" id="status" role="status"></p>
 </section>

@@ -1,10 +1,10 @@
 {
-  "I counted 521,580 formatter calls to find the next New Year’s Day noon in New York.": "我统计了521,580次格式化调用，以找出纽约下一个新年午时的时间。",
-  "[K0]Figure 1. Annual New York noon schedule — 521,580 calls.[K1]": "[K0]图1. 纽约午间时间表——521,580次通话。[K1]",
-  "I started at 2026-01-04T12:00Z and evaluated [K0] in America/New_York. I counted formatToParts calls and compared the returned instant.": "我在2026-01-04T12:00Z开始工作，并在美国/纽约地区评估了[K0]。我统计了formatToParts的调用次数，并比较了返回的实例。",
+  "I counted 521,580 formatter calls to find the next New Year’s Day noon in New York.": "我统计了 521,580 次格式化调用，以找出纽约下一个新年午时的时间。",
+  "[K0]Figure 1. Annual New York noon schedule — 521,580 calls.[K1]": "[K0]图 1　纽约午间时间表——521,580 次通话。[K1]",
+  "I started at 2026-01-04T12:00Z and evaluated [K0] in America/New_York. I counted formatToParts calls and compared the returned instant.": "我在 2026-01-04T12:00Z 开始工作，并在美国/纽约地区评估了[K0]。我统计了 formatToParts 的调用次数，并比较了返回的实例。",
   "Caching a formatter still left one invocation per candidate minute, including whole days incapable of matching the calendar fields.": "缓存格式化器在每分钟内仍会调用一次，包括无法与日历字段匹配的全天时间。",
-  "I checked the adjacent UTC dates as well as the current one before skipping a day. Candidate days still use minute matching and skipped minutes still count toward the five-year bound.": "我在跳过一天之前，先检查了相邻的UTC日期以及当前日期。候选日期仍然使用分钟匹配，而跳过的分钟仍然计入五年期限。",
-  "[K0]Figure 2. Annual New York noon schedule — 2,461 calls.[K1]": "[K0]图2. 纽约午间时间表——2,461次呼叫。[K1]",
-  "Both versions returned 2027-01-01T17:00Z. All 160 inputs across eight zones matched. A five-minute schedule kept five calls. The measured reduction applies to the date helper.": "两个版本都返回了2027-01-01T17:00Z。八个区域中的全部160个输入都匹配了。五分钟的调度安排中包含了五次调用。所测量的减少效果适用于辅助日期。",
-  "[K0]Review the patch[K1] · [K2]PR revision 6dd92f5[K3]": "[K0]审查补丁[K1] · [K2]PR修订版6dd92f5[K3]"
+  "I checked the adjacent UTC dates as well as the current one before skipping a day. Candidate days still use minute matching and skipped minutes still count toward the five-year bound.": "我在跳过一天之前，先检查了相邻的 UTC 日期以及当前日期。候选日期仍然使用分钟匹配，而跳过的分钟仍然计入五年期限。",
+  "[K0]Figure 2. Annual New York noon schedule — 2,461 calls.[K1]": "[K0]图 2　纽约午间时间表——2,461 次呼叫。[K1]",
+  "Both versions returned 2027-01-01T17:00Z. All 160 inputs across eight zones matched. A five-minute schedule kept five calls. The measured reduction applies to the date helper.": "两个版本都返回了 2027-01-01T17:00Z。八个区域中的全部 160 个输入都匹配了。五分钟的调度安排中包含了五次调用。所测量的减少效果适用于辅助日期。",
+  "[K0]Review the patch[K1] · [K2]PR revision 6dd92f5[K3]": "[K0]查看补丁[K1] · [K2]提交 6dd92f5[K3]"
 }

@@ -10,7 +10,7 @@
 <link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
-<script defer="" src="/analytics/readers.js?v=3"></script>
+<script defer="" src="/analytics/readers.js?v=4"></script>
 <title>加载 20 条会话，为什么要等 Redis 读完全部索引记录？ · Teavamc</title>
 <link href="https://teavamc.github.io/zh/contributions/agentscope-pr-4895/" rel="canonical"/>
 <link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
@@ -36,13 +36,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/contributions/agentscope-pr-4895/", "name": "加载 20 条会话，为什么要等 Redis 读完全部索引记录？", "description": "我请求了二十个会话，发现处理程序在排序之前，对每个已索引的会话都单独进行了一个 GET 请求。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/agentscope-pr-4895.png", "inLanguage": "zh-CN", "headline": "加载 20 条会话，为什么要等 Redis 读完全部索引记录？", "mainEntityOfPage": "https://teavamc.github.io/zh/contributions/agentscope-pr-4895/", "datePublished": "2026-12-18T03:39:23Z", "dateModified": "2026-12-18T03:39:23Z", "articleSection": "AgentScope #4895"}</script>
 <link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
 <script defer="" src="/wiki/markdown-it.min.js"></script>
-<script defer="" src="/wiki/reader.js?v=11"></script>
-<script defer="" src="/wiki/search.js?v=4"></script>
-<script defer="" src="/wiki/outline.js?v=3"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
 <link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
 <link href="/fonts/type.css?v=2" rel="stylesheet"/>
 <link href="/wiki/header.css?v=1" rel="stylesheet"/>
-<script src="/wiki/theme.js?v=1"></script>
+<script src="/wiki/theme.js?v=2"></script>
 <!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/contributions/agentscope-pr-4895/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/contributions/agentscope-pr-4895/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/contributions/agentscope-pr-4895/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
 <body data-wiki-index-label="All contributions" data-wiki-root="Home" data-wiki-title="Open Source Contributions">
 <a class="skip" href="#content">跳到正文</a>
@@ -91,18 +91,18 @@
 <p>我请求了二十个会话，发现处理程序在排序之前，对每个已索引的会话都单独进行了一个 GET 请求。</p>
 <h2 id="before-the-fix">修复前</h2>
 <p><img alt="256 indexed sessions and a page size of 20. Before the change, 278 redis-py sends." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/agentscope-4895-before-760x184.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/agentscope-4895-before-760x184.svg"/></p>
-<p><em>图1. 256个索引的会话，页面大小为20到278个redis-py发送操作。</em></p>
+<p><em>图 1　256 个索引的会话，页面大小为 20 到 278 个 redis-py 发送操作。</em></p>
 <h2 id="how-i-reproduced-it">复现过程</h2>
-<p>我直接通过本地Redis与list_sessions进行通信。7.2.17通过Unix套接字进行通信。在预热之后，我们交替使用两个模块来进行操作。25 calls per version with the offset fixed at zero.</p>
+<p>我通过 Unix 套接字直接调用 list_sessions，连接本地 Redis 7.2.17。预热后，两个版本交替运行，各执行两组，每组 25 次调用，偏移量始终为零。</p>
 <h2 id="root-cause">根因</h2>
 <p>可见的页面限制是在订购后生效的。原始实现为每一条需要排序的记录都支付了单独的往返传输费用。</p>
 <h2 id="after-the-fix">修复后</h2>
-<p>我一次并行执行了十六个GET请求，而无需进行事务处理。二进制ID被解码，WRONGTYPE错误仍然可见。处理程序仍然会读取完整记录。</p>
+<p>我一次并行执行了十六个 GET 请求，而无需进行事务处理。二进制 ID 被解码，WRONGTYPE 错误仍然可见。处理程序仍然会读取完整记录。</p>
 <p><img alt="256 indexed sessions and a page size of 20. After the change, 38 redis-py sends." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/agentscope-4895-after-760x184.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/agentscope-4895-after-760x184.svg"/></p>
-<p><em>图2. 256个索引的会话，页面大小为20到38个redis-py发送操作。</em></p>
+<p><em>图 2　256 个索引的会话，页面大小为 20 到 38 个 redis-py 发送操作。</em></p>
 <h2 id="verification-and-limits">验证与局限</h2>
-<p>在256次会话中，中位数从20.59毫秒降至11.05毫秒，响应哈希值也匹配了。其中一次会话的时间从0.426毫秒增加到0.451毫秒。这些是在本地处理器的测量值，不包括HTTP和远程Redis的影响。</p>
-<p><a href="https://github.com/agentscope-ai/agentscope/pull/4895/files">审查补丁</a> · <a href="https://github.com/agentscope-ai/agentscope/pull/4895/commits/128b0e47c7292d9b70eded7a2e6be968fdba3441">PR修订版128b0e4</a></p>
+<p>在 256 次会话中，中位数从 20.59 ms 降至 11.05 ms，响应哈希值也匹配了。其中一次会话的时间从 0.426 ms 增加到 0.451 ms。这些是在本地处理器的测量值，不包括 HTTP 和远程 Redis 的影响。</p>
+<p><a href="https://github.com/agentscope-ai/agentscope/pull/4895/files">查看补丁</a> · <a href="https://github.com/agentscope-ai/agentscope/pull/4895/commits/128b0e47c7292d9b70eded7a2e6be968fdba3441">提交 128b0e4</a></p>
 </article>
 <p class="visually-hidden" id="status" role="status"></p>
 </section>

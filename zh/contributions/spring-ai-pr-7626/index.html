@@ -10,7 +10,7 @@
 <link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
-<script defer="" src="/analytics/readers.js?v=3"></script>
+<script defer="" src="/analytics/readers.js?v=4"></script>
 <title>暂停的工具调用在写入记忆时丢失了参数 · Teavamc</title>
 <link href="https://teavamc.github.io/zh/contributions/spring-ai-pr-7626/" rel="canonical"/>
 <link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
@@ -36,13 +36,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/contributions/spring-ai-pr-7626/", "name": "暂停的工具调用在写入记忆时丢失了参数", "description": "调用者收到了完整的工具调用，而对话内存仅保留了基本字段。我将这一损失归因于对同一回复的第二次聚合。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/spring-ai-pr-7626.png", "inLanguage": "zh-CN", "headline": "暂停的工具调用在写入记忆时丢失了参数", "mainEntityOfPage": "https://teavamc.github.io/zh/contributions/spring-ai-pr-7626/", "datePublished": "2026-12-15T21:36:01+08:00", "dateModified": "2026-12-16T17:01:07+08:00", "articleSection": "Spring AI #7626"}</script>
 <link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
 <script defer="" src="/wiki/markdown-it.min.js"></script>
-<script defer="" src="/wiki/reader.js?v=11"></script>
-<script defer="" src="/wiki/search.js?v=4"></script>
-<script defer="" src="/wiki/outline.js?v=3"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
 <link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
 <link href="/fonts/type.css?v=2" rel="stylesheet"/>
 <link href="/wiki/header.css?v=1" rel="stylesheet"/>
-<script src="/wiki/theme.js?v=1"></script>
+<script src="/wiki/theme.js?v=2"></script>
 <!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/contributions/spring-ai-pr-7626/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/contributions/spring-ai-pr-7626/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/contributions/spring-ai-pr-7626/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
 <body data-wiki-index-label="All contributions" data-wiki-root="Home" data-wiki-title="Open Source Contributions">
 <a class="skip" href="#content">跳到正文</a>
@@ -92,16 +92,16 @@
 <h2 id="before-the-fix">修复前</h2>
 <p>保存暂停的回复应该保留调用者可以查看的所有字段。</p>
 <p><img alt="Memory after second pass → Basic fields only. Caller at pause → All fields." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/spring-ai-7626-before.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/spring-ai-7626-before.svg"/></p>
-<p><em>图1. 调用者看到了签名和自定义属性。只有基本的调用字段在第二次内存访问中仍然保留。</em></p>
+<p><em>图 1　调用者看到了签名和自定义属性。只有基本的调用字段在第二次内存访问中仍然保留。</em></p>
 <h2 id="how-i-reproduced-it">复现过程</h2>
 <p>我使用了<a href="https://github.com/spring-projects/spring-ai/tree/c63573860c4d3037d5aee531af98da07ff6c7af0">原始版本<code>c6357386</code></a>作为基准值。我在工具循环之外添加了一个内存顾问。一个存根模型返回了一个索引值。<code>book_flight</code>调用时附带标识符<code>c1</code>一个思维签名和一个自定义属性。我暂停了一下，确认了一下，然后将调用者回复中的部分内容与存储在同一对话中的内容进行了对比。</p>
 <h2 id="root-cause">根因</h2>
-<p>这次暂停使得一个完整的部件得以形成，而无需流索引。在下一次操作中，<code>MessageAggregator</code>提取了内部的<code>ToolCall</code>。它的ID、类型、名称以及参数都保留了下来，但载荷和属性属于外部的<code>ToolCallPart</code>。</p>
+<p>这次暂停使得一个完整的部件得以形成，而无需流索引。在下一次操作中，<code>MessageAggregator</code>提取了内部的<code>ToolCall</code>。它的 ID、类型、名称以及参数都保留了下来，但载荷和属性属于外部的<code>ToolCallPart</code>。</p>
 <h2 id="after-the-fix">修复后</h2>
 <p><img alt="Memory after second pass → All fields. Caller at pause → All fields." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/spring-ai-7626-after.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/spring-ai-7626-after.svg"/></p>
-<p><em>图2。我保留了完整的未索引部分，并将旧的调用函数以到达顺序进行包装。现在内存与调用者匹配。参数差异仍然不在已完成的列表中。</em></p>
+<p><em>图 2　我保留了完整的未索引部分，并将旧的调用函数以到达顺序进行包装。现在内存与调用者匹配。参数差异仍然不在已完成的列表中。</em></p>
 <h2 id="verification-and-limits">验证与局限</h2>
-<p>我进行了比较<a href="https://github.com/spring-projects/spring-ai/commit/de1d6231e27e31aded2c25c670db30a59db31d6e">该补丁位于<code>de1d6231</code></a>与其父组件一起使用。这两种回归方法在基准测试上均未能通过。全部失败。34测试中的<code>MessageAggregatorTests</code>以及<code>ToolCallingAdvisorDecisionsTests</code>在更改之后，代码已经通过测试。通过六次本地内存检查来确保阻塞和流式处理功能的正确性，同时使用了 stub 来辅助测试。具有明确范围的 Maven 构建也通过了测试。我没有对实际的服务提供者进行测试，也没有修改默认的顾问策略。</p>
+<p>我把<a href="https://github.com/spring-projects/spring-ai/commit/de1d6231e27e31aded2c25c670db30a59db31d6e">补丁 <code>de1d6231</code></a> 与父提交对比。两个回归用例在基线版本上都失败。改动后 <code>MessageAggregatorTests</code> 和 <code>ToolCallingAdvisorDecisionsTests</code> 中的 34 个测试全部通过。六项本地记忆检查通过桩覆盖了阻塞和流式调用。限定范围的 Maven 构建通过。未测试真实服务提供方，也未改动默认的 Advisor 顺序。</p>
 </article>
 <p class="visually-hidden" id="status" role="status"></p>
 </section>

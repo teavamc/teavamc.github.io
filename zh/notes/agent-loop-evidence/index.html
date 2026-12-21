@@ -10,7 +10,7 @@
 <link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
-<script defer="" src="/analytics/readers.js?v=3"></script>
+<script defer="" src="/analytics/readers.js?v=4"></script>
 <title>什么情况下应该让智能体再跑一轮？ · Teavamc</title>
 <link href="https://teavamc.github.io/zh/notes/agent-loop-evidence/" rel="canonical"/>
 <link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
@@ -36,13 +36,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/notes/agent-loop-evidence/", "name": "什么情况下应该让智能体再跑一轮？", "description": "哪些开源智能体项目会接收我的补丁，并给出有用的反馈？", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/agent-loop-evidence.png", "inLanguage": "zh-CN", "headline": "什么情况下应该让智能体再跑一轮？", "mainEntityOfPage": "https://teavamc.github.io/zh/notes/agent-loop-evidence/", "datePublished": "2026-12-16T10:35:57+08:00", "dateModified": "2026-12-16T10:35:57+08:00", "articleSection": "Agent Infra"}</script>
 <link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
 <script defer="" src="/wiki/markdown-it.min.js"></script>
-<script defer="" src="/wiki/reader.js?v=11"></script>
-<script defer="" src="/wiki/search.js?v=4"></script>
-<script defer="" src="/wiki/outline.js?v=3"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
 <link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
 <link href="/fonts/type.css?v=2" rel="stylesheet"/>
 <link href="/wiki/header.css?v=1" rel="stylesheet"/>
-<script src="/wiki/theme.js?v=1"></script>
+<script src="/wiki/theme.js?v=2"></script>
 <!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/notes/agent-loop-evidence/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/notes/agent-loop-evidence/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/notes/agent-loop-evidence/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
 <body data-wiki-index-label="All notes" data-wiki-root="Research-Notes" data-wiki-title="Research Notes">
 <a class="skip" href="#content">跳到正文</a>
@@ -92,17 +92,17 @@
 <p>我使用的表述是<strong>以战养战</strong>。我的意思是，每一份实际的工作都应该能给我一些有用的信息，以便用于接下来的工作。一个失败的测试。我忽略的一个细节。一个愿意询问一个事件之后会发生什么的意见评审员。</p>
 <p>我心中有一个特定的评论者。</p>
 <h2 id="the-difference-between-again-and-next">“again”和“next”之间的区别</h2>
-<p>在DeerFlow中，我有一个简单的测试，用于检测在后台批次完成时能够唤醒的目标。再次执行完成操作后，系统会返回原始的运行状态。很好，我可以把重复执行从我的列表中划掉。</p>
-<p>然后，<a href="https://github.com/bytedance/deer-flow/pull/9348#discussion_r4932152568">Willem询问，如果觉醒的智能体提交另一批次</a>，会发生什么情况。</p>
+<p>在 DeerFlow 中，我有一个简单的测试，用于检测在后台批次完成时能够唤醒的目标。再次执行完成操作后，系统会返回原始的运行状态。很好，我可以把重复执行从我的列表中划掉。</p>
+<p>然后，<a href="https://github.com/bytedance/deer-flow/pull/9348#discussion_r4932152568">Willem 询问，如果觉醒的智能体提交另一批次</a>，会发生什么情况。</p>
 <p>我已经发送了两次相同的事件。但我从未发送过两个不同的事件。</p>
 <p>那笔小额款项暴露了一个目标，只需一个自动的向左转向动作，而下一个完成动作则无法使用这笔款项。一个工具直接返回了，没有新的辅助答案可供评估。我之前的操作正确地将旧答案从评估器中移除了。同时，还记录了一个失败，下一个调度需要找到一个等待的位置。</p>
 <p><img alt="A DeerFlow review cycle moves from an active goal, through an unused turn and a lost-wait hypothesis, to a test with a different batch." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/agent-loops-evidence-760x532.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/agent-loops-evidence-760x532.svg"/></p>
-<p><em>图1. 当我改变第二个事件的参与者时，实验的内容也发生了变化。如果多次重复同样的测试，对我而言几乎没有任何帮助。</em></p>
-<p>在<a href="https://github.com/bytedance/deer-flow/blob/0b8bf90c090990f2b8333a2cbbbaad02628cf309/backend/tests/test_batch_followup_host.py#L523-L611">修订版测试中</a>，我重新进行了每一次操作，包括在目标达成之后的最后一次操作。每次重新测试时，都会使用相同的原始运行ID。这两批操作得到了不同的ID。图表显示，连续操作的次数恰好为<code>[1, 2]</code>。评估器在全新的答案条件下运行了一次。</p>
+<p><em>图 1　当我改变第二个事件的参与者时，实验的内容也发生了变化。如果多次重复同样的测试，对我而言几乎没有任何帮助。</em></p>
+<p>在<a href="https://github.com/bytedance/deer-flow/blob/0b8bf90c090990f2b8333a2cbbbaad02628cf309/backend/tests/test_batch_followup_host.py#L523-L611">修订版测试中</a>，我重新进行了每一次操作，包括在目标达成之后的最后一次操作。每次重新测试时，都会使用相同的原始运行 ID。这两批操作得到了不同的 ID。图表显示，连续操作的次数恰好为<code>[1, 2]</code>。评估器在全新的答案条件下运行了一次。</p>
 <p>即使在预算用尽之后重新执行，也能返回<code>dispatched</code>。在决定接纳新工作之前，已经进行了<a href="https://github.com/bytedance/deer-flow/blob/0b8bf90c090990f2b8333a2cbbbaad02628cf309/backend/app/subagent_batches/continuation.py#L54-L62">查找操作，以获取现有的运行</a>信息。我可能将状态显示在了仪表板上，该状态可能表示查找结果，也可能是新的执行操作。</p>
-<p>我分别撰写了关于<a data-page="deer-flow-second-wake" href="/zh/notes/deer-flow-second-wake/">实验及其局限性</a>的文档。我想在这里强调的是，在回顾过程中，我对“良好测试”的定义发生了快速的变化。我有了关于安全性的证据。重新执行一个完成动作并不需要额外的回合。Willem的问题增加了一个活性性的要求。另一种符合条件的完成动作仍然需要能够推动目标前进。</p>
+<p>我分别撰写了关于<a data-page="deer-flow-second-wake" href="/zh/notes/deer-flow-second-wake/">实验及其局限性</a>的文档。我想在这里强调的是，在回顾过程中，我对“良好测试”的定义发生了快速的变化。我有了关于安全性的证据。重新执行一个完成动作并不需要额外的回合。Willem 的问题增加了一个活性性的要求。另一种符合条件的完成动作仍然需要能够推动目标前进。</p>
 <h2 id="why-i-keep-thinking-about-what-comes-after-the-harness">为什么我一直思考执行框架之后的内容</h2>
-<p>在构建<a data-page="agent-infra-localmcp" href="/zh/notes/localmcp-java-reflection-spring-ai/">LocalMCP时，我使用了Spring AI</a>。在这种情况下，我可以在请求结束后直接销毁代理实例，而Spring应用程序仍然能够继续运行。我可以从现有的Bean中选择方法，将这些方法暴露给模型，并在工具运行时进行身份解析。</p>
+<p>在构建<a data-page="agent-infra-localmcp" href="/zh/notes/localmcp-java-reflection-spring-ai/">LocalMCP 时，我使用了 Spring AI</a>。在这种情况下，我可以在请求结束后直接销毁代理实例，而 Spring 应用程序仍然能够继续运行。我可以从现有的 Bean 中选择方法，将这些方法暴露给模型，并在工具运行时进行身份解析。</p>
 <p>现在我想问，当这个工作持续存在时会发生什么。如果一个新的实例继承了一次对话，为了做出合理的下一步决策，它还需要继承哪些其他要素呢？</p>
 <p>在交谈中，我将智能体循环称为“执行框架的下一世代”。我希望保留这种表述，作为我对工程关注方向的一个预测。目前许多执行框架已经包含循环结构。对我来说，改变的是我需要推理的单位，从单次调用转变为一个能在多次调用中持续存在的目标。</p>
 <p>我发现，即使一个库实现了所有四个功能，这四个问题仍然很有用。</p>
@@ -113,49 +113,49 @@
 <li><strong>运行时。</strong>如果当前工作进程消失，下一个工作进程将恢复哪些信息？</li>
 </ul>
 <p><img alt="A proposed agent loop reads durable state, chooses an action and records the outcome. A wait resumes on a matching event. Verification permits completion." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/agent-loops-action-760x494.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/agent-loops-action-760x494.svg"/></p>
-<p><em>图2. 我想要测试的策略。通过路径的循环会回到对运行的重新读取。该事件可能已经用完了它的时间。</em></p>
+<p><em>图 2　我想要测试的策略。通过路径的循环会回到对运行的重新读取。该事件可能已经用完了它的时间。</em></p>
 <p>在那张图中，最容易忽略的细节就是执行与记录之间的差距。在外部操作成功完成之前，工作进程就已经保存了其结果。在恢复时，一个空的结果字段可以告诉我工作进程成功记录了什么。但这并不能告诉我们远程系统到底做了什么。</p>
-<p>我对业务集成提出的第一个问题是，我是否可以单独恢复操作ID或查询结果。如果这两种情况都不可能，并且重复操作会带来后果，我希望循环能够显示<em>结果未知</em>并寻求帮助。重试预算告诉我还能进行多少次尝试。但它无法告诉我第二次尝试是否合法。</p>
+<p>我对业务集成提出的第一个问题是，我是否可以单独恢复操作 ID 或查询结果。如果这两种情况都不可能，并且重复操作会带来后果，我希望循环能够显示<em>结果未知</em>并寻求帮助。重试预算告诉我还能进行多少次尝试。但它无法告诉我第二次尝试是否合法。</p>
 <p>这就是我希望在智能体能够独立工作的声明背后所涉及的工程内容。给我一个调用链，其中第一个计划失败了，让我看看智能体学到了什么，并让我解释为什么它再次被允许行动。</p>
 <h2 id="three-places-where-the-next-decision-gets-difficult">接下来决策的三个难点所在</h2>
 <p>我选择了以下案例，因为每个案例都会改变我在测试中使用的代码。上述 DeerFlow 的结果是我自己工作的成果。对于下面的项目，我阅读了上游的补丁、报告和测试。我没有在本地重新测试这些案例。</p>
 <h3 id="opencode-saves-the-decision-made-before-a-tool-ran">OpenCode 在工具运行前保存决策结果</h3>
 <p>我过去常常从外部效果的角度来考虑重试一个幂等工具。<a href="https://github.com/anomalyco/opencode/pull/68173/files">OpenCode #68173</a>引入了一个有用的复杂性。插件可以在工具看到输入之前就对其进行重写。在报告的代码模式路径中，恢复一个挂起的脚本可能会让“before”钩子运行两次，从而使重试的调用具有程序原始的输入。</p>
 <p>哪个输入属于那个逻辑调用？我可能会尝试从程序中重建它。这绕过了插件已经做出的决策。</p>
-<p>该补丁保留了嵌套的调用ID以及钩子为符合条件的调用产生的工具和输入。暂停功能会保留记录。结算则会删除这些记录。这里确实存在限制。这条路径适用于没有重定向的幂等调用，而通过JSON往返传输而改变的值无法通过这种方式安全地恢复。在这种情况下，钩子可以再次运行。</p>
-<p>我打算使用的测试包含一个前钩，它能明显地改变参数。先在不暂停的情况下运行一次，然后暂停并恢复相同的程序。比较工具实际接收到的输入和两个钩子所看到的调用ID。如果只计算工具成功返回的情况，就无法发现错误。我还会包含一个无法通过序列化检查的值，这样测试就能记录出保证的边界。</p>
-<h3 id="agentscope-separates-the-lifetime-of-a-stream-from-the-lifetime-of-work">AgentScope将流的生命周期与工作生命周期分离开来。</h3>
-<p>在<a href="https://github.com/agentscope-ai/agentscope/pull/4568/files">AgentScope #4568</a>中，客户端在收到进度消息后可以关闭回复流。远程执行器继续运行。适配器已丢弃了提交和正在运行的更新中的任务ID，因此下一次尝试没有可查询的ID。贡献者报告称，在更改之前，本地A2A服务器上有两个执行器启动，之后又有一个执行器启动。</p>
+<p>该补丁保留了嵌套的调用 ID 以及钩子为符合条件的调用产生的工具和输入。暂停功能会保留记录。结算则会删除这些记录。这里确实存在限制。这条路径适用于没有重定向的幂等调用，而通过 JSON 往返传输而改变的值无法通过这种方式安全地恢复。在这种情况下，钩子可以再次运行。</p>
+<p>我打算使用的测试包含一个前钩，它能明显地改变参数。先在不暂停的情况下运行一次，然后暂停并恢复相同的程序。比较工具实际接收到的输入和两个钩子所看到的调用 ID。如果只计算工具成功返回的情况，就无法发现错误。我还会包含一个无法通过序列化检查的值，这样测试就能记录出保证的边界。</p>
+<h3 id="agentscope-separates-the-lifetime-of-a-stream-from-the-lifetime-of-work">AgentScope 将流的生命周期与工作生命周期分离开来。</h3>
+<p>在<a href="https://github.com/agentscope-ai/agentscope/pull/4568/files">AgentScope #4568</a>中，客户端在收到进度消息后可以关闭回复流。远程执行器继续运行。适配器已丢弃了提交和正在运行的更新中的任务 ID，因此下一次尝试没有可查询的 ID。贡献者报告称，在更改之前，本地 A2A 服务器上有两个执行器启动，之后又有一个执行器启动。</p>
 <p>保留标识符使得做出更好的决策成为可能。一个正在运行的任务可以阻止重复请求。等待输入的任务可以继续进行。已完成的任务可以为新的任务让路。同样的局部观察、封闭的流程，与这三种情况都是兼容的。</p>
-<p><a href="https://github.com/agentscope-ai/agentscope/pull/4307/files">另一个AgentScope补丁</a>遵循了中断后果的相反方向。一个礼貌的中断消息可以被保存到长期记忆中，作为对原始问题的回答。Mem0中间件现在会检查该路径的完成原因。该补丁有意保留了之前对达到迭代限制后的回复的处理方式。</p>
+<p><a href="https://github.com/agentscope-ai/agentscope/pull/4307/files">另一个 AgentScope 补丁</a>遵循了中断后果的相反方向。一个礼貌的中断消息可以被保存到长期记忆中，作为对原始问题的回答。Mem0 中间件现在会检查该路径的完成原因。该补丁有意保留了之前对达到迭代限制后的回复的处理方式。</p>
 <p>阅读这些变更后，我有一个问题想要在设计评审中提出。<strong>当我说“完成”时，我指的是谁的工作呢？</strong>客户可能已经听完了。远程执行者可能仍在运行。内存写入器可能没有值得保留的答案。</p>
-<h3 id="hermes-agent-makes-me-define-progress-twice">Hermes智能体让我对进展的定义进行了两次调整。</h3>
-<p><a href="https://github.com/NousResearch/hermes-agent/issues/170555">Hermes Agent #170555</a>描述了一段长时间的对话，在最后一位用户消息之后，出现了多次工具调用。在引用的日志中，记录的消息数量从291增加到309。用于总结的窗口仍然保持在<code>(5..7)</code>。压缩器估计其总结内容会比窗口内的消息数量更多，因此没有对记录内容进行压缩。</p>
+<h3 id="hermes-agent-makes-me-define-progress-twice">Hermes 智能体让我对进展的定义进行了两次调整。</h3>
+<p><a href="https://github.com/NousResearch/hermes-agent/issues/170555">Hermes Agent #170555</a>描述了一段长时间的对话，在最后一位用户消息之后，出现了多次工具调用。在引用的日志中，记录的消息数量从 291 增加到 309。用于总结的窗口仍然保持在<code>(5..7)</code>。压缩器估计其总结内容会比窗口内的消息数量更多，因此没有对记录内容进行压缩。</p>
 <p>我喜欢这个本地决策。为一份会延长提示的摘要付费显然是不划算的。我感兴趣的是下一个决策。当新的工具结果出现时，是否有任何变化使得同样的压缩尝试值得重新考虑？</p>
 <p><img alt="Of 1,376 reported starts, 832 skipped and 101 completed with less than a fifth fewer messages. Eight starts are unaccounted for by the two reported outcome totals." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/agent-loops-counts-760x466.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/agent-loops-counts-760x466.svg"/></p>
-<p><em>图表/图片3我对记者提供的累计数据的计算。这八项数据就是它们之间的差值。1,376以及所报告的数值832跳过加上536完成度。我不知道它们的结果如何。</em></p>
-<p>标题中的数字很有吸引力。在1,376个启动中，有933个要么跳过了消息，要么将消息数量减少了不到20%。这占到了67.8%。不过，如果去掉其中一个大型工具的结果，就可以节省大部分令牌，同时几乎不会改变消息数量。引用的跳过路径还明确表示没有使用摘要工具。将832乘以模型调用的价格，会产生一个假想的费用。</p>
+<p><em>图 3　这是我根据报告里的汇总数字算出来的。1,376 次启动中减去 832 次跳过和 536 次完成，还差八次。我不知道这八次的结果。</em></p>
+<p>标题中的数字很有吸引力。在 1,376 个启动中，有 933 个要么跳过了消息，要么将消息数量减少了不到 20%。这占到了 67.8%。不过，如果去掉其中一个大型工具的结果，就可以节省大部分令牌，同时几乎不会改变消息数量。引用的跳过路径还明确表示没有使用摘要工具。将 832 乘以模型调用的价格，会产生一个假想的费用。</p>
 <p>我需要两个方面的进展指标。<strong>压缩器</strong>是否为下一个请求腾出了足够的空间？<strong>智能体</strong>是否更接近其目标？智能体可以在压缩策略浪费精力的情况下完成有用的工作。压缩器可以完美地压缩文本，但会忽略智能体所需要的那个事实。</p>
 <p>对于所提出的因果关系，有必要保持谨慎。记者使用了带有本地更改的检核，并且还报告了在另一个工具结果修剪路径中出现的数据库错误。总体计数并未将每个跳过操作与同一窗口关联起来。即使完美地再现一个日志序列，其普遍性仍然无法得到确认。</p>
 <h2 id="the-experiment-i-want-to-run-next">我接下来想要进行的实验</h2>
-<p>我会从……开始。<a href="https://github.com/NousResearch/hermes-agent/blob/main/agent/context_compressor.py">赫耳墨斯压缩机</a>以及<a href="https://github.com/NousResearch/hermes-agent/blob/main/agent/conversation_compression.py">决定何时调用该函数的对话代码</a>我会记录下上游的修订版本，为测试提供一个确定的令牌估计方法，并收集符合条件的消息ID、估计的令牌成本、跳过原因以及实际的摘要生成过程的调用情况。我希望能够看到调用者和压缩器在另一个尝试的结果上存在分歧的地方。</p>
+<p>我会从……开始。<a href="https://github.com/NousResearch/hermes-agent/blob/main/agent/context_compressor.py">赫耳墨斯压缩机</a>以及<a href="https://github.com/NousResearch/hermes-agent/blob/main/agent/conversation_compression.py">决定何时调用该函数的对话代码</a>我会记录下上游的修订版本，为测试提供一个确定的令牌估计方法，并收集符合条件的消息 ID、估计的令牌成本、跳过原因以及实际的摘要生成过程的调用情况。我希望能够看到调用者和压缩器在另一个尝试的结果上存在分歧的地方。</p>
 <p>我会对同一份转录文本进行四种不同的处理。</p>
 <ol>
 <li>将工具结果附加到受保护的尾部。检查候选内容和估计的效益是否确实保持不变。</li>
 <li>移动最后一个用户边界。检查新符合条件的内容是否能使压缩变得有价值。</li>
 <li>保持消息数量不变，并改变某个符合条件的工具结果的尺寸。这是针对那些错误地将消息数量视为成本的政策的控制措施。</li>
-<li>在可用的修剪功能下运行，然后在不可用的修剪功能下运行。在将结果归因于压缩之前，记录改变翻译文本的路径。</li>
+<li>分别在启用和禁用裁剪时运行一次。先记录哪条路径改写了对话记录，再判断结果是否由压缩造成。</li>
 </ol>
 <p>最糟糕的结果可能是促使人们放弃我的第一个想法。在第三种情况下，仅由最后一位用户消息驱动的冷却机制可能会抑制有用的工作。在第一种情况下，奖励较少尝试次数的测试会让这种退化看起来像是一种成功。</p>
-<p>在提出一个补丁之前，我需要关于行为两方面的证据。对于不变的输入进行重复检查应该具有有限的成本。有意义的变更仍然必须能够通过。这是我曾在DeerFlow中学到要问的那对问题。</p>
+<p>在提出一个补丁之前，我需要关于行为两方面的证据。对于不变的输入进行重复检查应该具有有限的成本。有意义的变更仍然必须能够通过。这是我曾在 DeerFlow 中学到要问的那对问题。</p>
 <h2 id="choosing-a-community-that-can-change-my-mind">选择一个能改变我想法的地方/社区</h2>
 <p>我最初寻找的是能够接受外部贡献的项目。我仍然关心这一点。准备一个干净的复制品并通过审查来维护补丁需要时间。我也关心最终呈现出来的结果。</p>
 <p><a href="https://github.com/bytedance/deer-flow/pull/8437#issuecomment-7042242744">Totoro’s DeerFlow 的评论</a>描述了对 Ollama 回退的本地检查，以及当两次尝试都达到输出限制时发生了什么。在<a href="https://github.com/NousResearch/hermes-agent/pull/165324#issuecomment-7493640147">Hermes #165324</a>中，一位合作者解释了原始贡献者的提交是如何被保留在另一个 Pull Request 中的，并列出了受相同假设影响的其他读者。即使我从未接触过实现细节，我仍然可以从这些交流中学到一些东西。</p>
-<p>我查看了少数涉及重试、简历、中断和压缩的外部PR。在那些PR中，DeerFlow提供了最清晰的详细评审示例。<a href="https://github.com/agentscope-ai/agentscope/pull/4568">AgentScope</a>显示，外部贡献者能够更改核心恢复路径。OpenCode的快速代码模式工作很有用，尽管我检查的几处快速合并来自仓库本身的分支。这些合并并没有提供太多关于等待外部贡献者的信息。<a href="https://github.com/anomalyco/opencode/blob/dev/CONTRIBUTING.md">contribution guide</a>则要求对现有问题进行修复。</p>
-<p>在下一个实验中，我会选择Hermes，因为报告为我提供了一个可能出错的具体途径。对于OpenCode，我会先阅读并审查一个现有的变更。当我查看时，有两个提出的修复方案已经伴随着<a href="https://github.com/anomalyco/opencode/issues/70764">报告中关于草稿泄露到管道输出的失败案例</a>。第三个实现方案则需要一个真正不同的解决方案。</p>
+<p>我查看了少数涉及重试、简历、中断和压缩的外部 PR。在那些 PR 中，DeerFlow 提供了最清晰的详细评审示例。<a href="https://github.com/agentscope-ai/agentscope/pull/4568">AgentScope</a>显示，外部贡献者能够更改核心恢复路径。OpenCode 的快速代码模式工作很有用，尽管我检查的几处快速合并来自仓库本身的分支。这些合并并没有提供太多关于等待外部贡献者的信息。<a href="https://github.com/anomalyco/opencode/blob/dev/CONTRIBUTING.md">contribution guide</a>则要求对现有问题进行修复。</p>
+<p>在下一个实验中，我会选择 Hermes，因为报告为我提供了一个可能出错的具体途径。对于 OpenCode，我会先阅读并审查一个现有的变更。当我查看时，有两个提出的修复方案已经伴随着<a href="https://github.com/anomalyco/opencode/issues/70764">报告中关于草稿泄露到管道输出的失败案例</a>。第三个实现方案则需要一个真正不同的解决方案。</p>
 <h2 id="what-i-want-to-bring-back-to-work">我想带回工作的东西</h2>
 <p><img alt="Open source failures lead to isolated reproductions, review and writing, then tests of local assumptions that inform the next question." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/agent-loops-practice-760x532.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/agent-loops-practice-760x532.svg"/></p>
-<p><em>图4. 我希望如何实践“以战养战”。从商业工程回到开源的过程，存在一个可以独立复现的问题。</em></p>
+<p><em>图 4　我希望如何实践“以战养战”。从商业工程回到开源的过程，存在一个可以独立复现的问题。</em></p>
 <p>如果我从这些项目中吸取一点经验，用于下一次商业设计评审，那就是要求提供两条路径。给我一个成功的案例，以及一个在最不方便的时候中断的案例。让我找到第一个历史轨迹会分岔的决策点。然后让我看看是什么持久的事实使得这个决策成为可能。</p>
 <p>这是我希望在六个月内重新开放的清单。</p>
 <div aria-label="Table" class="table-wrap" role="region" tabindex="0"><table>
@@ -193,9 +193,9 @@
 </tbody>
 </table></div>
 <p>对于每一项调查，我希望在我的笔记中保留四个简短的条目。<strong>观察</strong>以报告人的描述记录症状。<strong>证据</strong>附加了修订、调用链和控制项。<strong>假设</strong>指出了让我放弃的解释和结果。<strong>转移</strong>指出了可以在自己的系统中测试的一个假设，以及类比的断裂点。</p>
-<p>最后一个条目是最容易跳过的一部分。OpenCode可以在特定条件下重新执行保存的输入。一个商业工具在每次尝试时可能需要新的授权决策。复制整个重放策略可以保留正确的论点，并延续已经失效的决策。我希望明确我借鉴的是哪个决策。</p>
+<p>最后一个条目是最容易跳过的一部分。OpenCode 可以在特定条件下重新执行保存的输入。一个商业工具在每次尝试时可能需要新的授权决策。复制整个重放策略可以保留正确的论点，并延续已经失效的决策。我希望明确我借鉴的是哪个决策。</p>
 <p>一项有用的调查可以以回归测试、对局部设计的修改，或需要保持上游代码不变为由结束。我希望将这些结果与合并的拉取请求一起保存。否则，当我回顾时，会发现每一个值得记录的想法都方便地变成了一个补丁。</p>
-<p>我想留给自己的问题是，真希望我在第一次阅读DeerFlow的评测时就已经问过的问题。</p>
+<p>我想留给自己的问题是，真希望我在第一次阅读 DeerFlow 的评测时就已经问过的问题。</p>
 <p><em>我知道，当同样的事情再次发生时会发生什么。那么，当下一个事情到来时又会怎样呢？</em></p>
 </article>
 <p class="visually-hidden" id="status" role="status"></p>

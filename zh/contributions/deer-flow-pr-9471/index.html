@@ -10,7 +10,7 @@
 <link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
-<script defer="" src="/analytics/readers.js?v=3"></script>
+<script defer="" src="/analytics/readers.js?v=4"></script>
 <title>一页 20 个批次，为什么需要 21 次查询？ · Teavamc</title>
 <link href="https://teavamc.github.io/zh/contributions/deer-flow-pr-9471/" rel="canonical"/>
 <link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
@@ -36,13 +36,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/contributions/deer-flow-pr-9471/", "name": "一页 20 个批次，为什么需要 21 次查询？", "description": "我找到了一个用于查找页面的查询，还有另外二十个查询是用来为各个批次分配物品计数的。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/deer-flow-pr-9471.png", "inLanguage": "zh-CN", "headline": "一页 20 个批次，为什么需要 21 次查询？", "mainEntityOfPage": "https://teavamc.github.io/zh/contributions/deer-flow-pr-9471/", "datePublished": "2026-12-20T10:17:35Z", "dateModified": "2026-12-20T10:17:35Z", "articleSection": "DeerFlow #9471"}</script>
 <link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
 <script defer="" src="/wiki/markdown-it.min.js"></script>
-<script defer="" src="/wiki/reader.js?v=11"></script>
-<script defer="" src="/wiki/search.js?v=4"></script>
-<script defer="" src="/wiki/outline.js?v=3"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
 <link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
 <link href="/fonts/type.css?v=2" rel="stylesheet"/>
 <link href="/wiki/header.css?v=1" rel="stylesheet"/>
-<script src="/wiki/theme.js?v=1"></script>
+<script src="/wiki/theme.js?v=2"></script>
 <!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/contributions/deer-flow-pr-9471/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/contributions/deer-flow-pr-9471/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/contributions/deer-flow-pr-9471/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
 <body data-wiki-index-label="All contributions" data-wiki-root="Home" data-wiki-title="Open Source Contributions">
 <a class="skip" href="#content">跳到正文</a>
@@ -88,27 +88,27 @@
 <p class="eyebrow" id="context">开源贡献 / DeerFlow / PR 9471</p>
 <article aria-busy="false" data-id="deer-flow-PR-9471" id="article"><p><a data-page="Home" href="/zh/contributions/">全部报告</a> · <a data-page="deer-flow" href="/zh/contributions/deer-flow/">DeerFlow</a></p>
 <h1 id="a-twenty-batch-page-needed-twenty-one-queries">一页 20 个批次，为什么需要 21 次查询？</h1><div class="reading-info"><a href="https://github.com/bytedance/deer-flow/pull/9471">PR #9471</a> · <time datetime="2026-12-20">2026年12月20日</time><span>2 分钟</span><span hidden="" id="article-views"></span></div>
-<p><strong>合并于2026-12-19</strong></p>
+<p><strong>合并于 2026-12-19</strong></p>
 <p>我找到了一个用于查找页面的查询，还有另外二十个查询是用来为各个批次分配物品计数的。</p>
 <h2 id="before-the-fix">修复前</h2>
 <p><code>list_by_thread</code>返回了预期的计数和顺序。一个两批次的页面需要三次查询，这使得额外的往返次数很容易在没有大型固定装置的情况下重现。</p>
 <p><img alt="One count query per batch — 21 queries. One grouped count for the page — 2 queries." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/deer-flow-9471-comparison-800x204.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/deer-flow-9471-comparison-800x204.svg"/></p>
-<p><em>图1. 包含二十个批次的线程页面。</em></p>
+<p><em>图 1　包含二十个批次的线程页面。</em></p>
 <h2 id="how-i-reproduced-it">复现过程</h2>
 <p>我将该页面与 SQLite 和 PostgreSQL 的单独读取结果进行了比较。在 <code>aa404a61</code> 上，查询计数检查失败了，而在 <code>9ff42ed0</code> 上则通过了。之后，我在本地 PostgreSQL 17.12 上进行了五次热身测试，每个版本都取了五十个交替样本。</p>
 <h2 id="root-cause">根因</h2>
-<p>每一批次都重复了相同类型的状态聚合。页面已经明确指出了需要统计的、以所有者为中心的批次ID。</p>
+<p>每一批次都重复了相同类型的状态聚合。页面已经明确指出了需要统计的、以所有者为中心的批次 ID。</p>
 <h2 id="after-the-fix">修复后</h2>
-<p>我按照批次ID和状态对物品进行了分组，并为这些ID填写了计数，同时保持了原始页面顺序，并保留了零值。现在，非空页面只需要两个查询即可处理。空页面只需要一个查询即可完成。</p>
+<p>我按照批次 ID 和状态对物品进行了分组，并为这些 ID 填写了计数，同时保持了原始页面顺序，并保留了零值。现在，非空页面只需要两个查询即可处理。空页面只需要一个查询即可完成。</p>
 <h2 id="verification-and-limits">验证与局限</h2>
-<p>每个测量的响应都匹配。单批次的中位数是稳定的。经过重点测试的套件在205次测试中通过了一次SQLite的跳过。下面的数据衡量的是仓库边界处的一个调用者，并排除了HTTP延迟。</p>
+<p>每个测量的响应都匹配。单批次的中位数是稳定的。经过重点测试的套件在 205 次测试中通过了一次 SQLite 的跳过。下面的数据衡量的是仓库边界处的一个调用者，并排除了 HTTP 延迟。</p>
 <div aria-label="Table" class="table-wrap" role="region" tabindex="0"><table>
 <thead>
 <tr>
 <th>批次 × 物品，每批</th>
 <th style="text-align:right">SQL 之前 / 之后</th>
 <th style="text-align:right">中位数（在/之后）</th>
-<th style="text-align:right">P95毫秒之前/之后</th>
+<th style="text-align:right">P95 ms 之前/之后</th>
 </tr>
 </thead>
 <tbody>
@@ -132,7 +132,7 @@
 </tr>
 </tbody>
 </table></div>
-<p><a href="https://github.com/bytedance/deer-flow/pull/9471/files">审查补丁</a> · <a href="https://github.com/bytedance/deer-flow/pull/9471/commits/e4578dc78701a09d799027d92fcce7fa36c9e77f">PR修订版本e4578dc</a></p>
+<p><a href="https://github.com/bytedance/deer-flow/pull/9471/files">查看补丁</a> · <a href="https://github.com/bytedance/deer-flow/pull/9471/commits/e4578dc78701a09d799027d92fcce7fa36c9e77f">提交 e4578dc</a></p>
 </article>
 <p class="visually-hidden" id="status" role="status"></p>
 </section>

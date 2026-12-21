@@ -10,7 +10,7 @@
 <link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
-<script defer="" src="/analytics/readers.js?v=3"></script>
+<script defer="" src="/analytics/readers.js?v=4"></script>
 <title>沙箱已恢复，控制台的 Shell 入口却仍不可用 · Teavamc</title>
 <link href="https://teavamc.github.io/zh/contributions/opensandbox-pr-3926/" rel="canonical"/>
 <link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
@@ -36,13 +36,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/contributions/opensandbox-pr-3926/", "name": "沙箱已恢复，控制台的 Shell 入口却仍不可用", "description": "我点击了“Resume”一次。服务器接受了请求，沙箱进入了“Running”状态，但详细视图仍然显示“Resuming with Shell disabled”。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/opensandbox-pr-3926.png", "inLanguage": "zh-CN", "headline": "沙箱已恢复，控制台的 Shell 入口却仍不可用", "mainEntityOfPage": "https://teavamc.github.io/zh/contributions/opensandbox-pr-3926/", "datePublished": "2026-12-20T10:17:35Z", "dateModified": "2026-12-20T10:17:35Z", "articleSection": "OpenSandbox #3926"}</script>
 <link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
 <script defer="" src="/wiki/markdown-it.min.js"></script>
-<script defer="" src="/wiki/reader.js?v=11"></script>
-<script defer="" src="/wiki/search.js?v=4"></script>
-<script defer="" src="/wiki/outline.js?v=3"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
 <link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
 <link href="/fonts/type.css?v=2" rel="stylesheet"/>
 <link href="/wiki/header.css?v=1" rel="stylesheet"/>
-<script src="/wiki/theme.js?v=1"></script>
+<script src="/wiki/theme.js?v=2"></script>
 <!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/contributions/opensandbox-pr-3926/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/contributions/opensandbox-pr-3926/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/contributions/opensandbox-pr-3926/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
 <body data-wiki-index-label="All contributions" data-wiki-root="Home" data-wiki-title="Open Source Contributions">
 <a class="skip" href="#content">跳到正文</a>
@@ -88,21 +88,21 @@
 <p class="eyebrow" id="context">开源贡献 / OpenSandbox / PR 3926</p>
 <article aria-busy="false" data-id="opensandbox-PR-3926" id="article"><p><a data-page="Home" href="/zh/contributions/">全部报告</a> · <a data-page="opensandbox" href="/zh/contributions/opensandbox/">OpenSandbox</a></p>
 <h1 id="resume-finished-while-the-console-still-disabled-shell">沙箱已恢复，控制台的 Shell 入口却仍不可用</h1><div class="reading-info"><a href="https://github.com/opensandbox-group/OpenSandbox/pull/3926">PR #3926</a> · <time datetime="2026-12-20">2026年12月20日</time><span>1 分钟</span><span hidden="" id="article-views"></span></div>
-<p><strong>接受评审</strong></p>
+<p><strong>等待评审</strong></p>
 <p>我点击了“Resume”一次。服务器接受了请求，沙箱进入了“Running”状态，但详细视图仍然显示“Resuming with Shell disabled”。</p>
 <h2 id="before-the-fix">修复前</h2>
-<p>在HTTP 202之后的第一个GET请求可以返回中间状态。在2.7秒的过渡时间内，暂停和恢复操作仍然会在<code>491bd1477</code>上显示其中间状态，持续时间为6.7秒。</p>
+<p>在 HTTP 202 之后的第一个 GET 请求可以返回中间状态。在 2.7 秒的过渡时间内，暂停和恢复操作仍然会在<code>491bd1477</code>上显示其中间状态，持续时间为 6.7 秒。</p>
 <p><img alt="Read once after acceptance — Resuming at 6.7 s. Follow the status with GETs — Running by 4.1 s." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/opensandbox-3926-comparison-800x204.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/opensandbox-3926-comparison-800x204.svg"/></p>
-<p><em>图1. 一个简历请求，过渡时间为2.7秒。</em></p>
+<p><em>图 1　一个简历请求，过渡时间为 2.7 秒。</em></p>
 <h2 id="how-i-reproduced-it">复现过程</h2>
-<p>我使用Chromium对模拟的API进行了测试。我统计了每个POST请求和GET请求，记录了Shell可用的时机，并在任务完成后立即重复检查。</p>
+<p>我使用 Chromium 对模拟的 API 进行了测试。我统计了每个 POST 请求和 GET 请求，记录了 Shell 可用的时机，并在任务完成后立即重复检查。</p>
 <h2 id="root-cause">根因</h2>
 <p>在验收后，详细视图才采用了一个样本。既没有中间状态，也没有前一个状态表明所请求的转换已经完成。</p>
 <h2 id="after-the-fix">修复后</h2>
-<p>我建议每两秒检查一次状态，包括第一次读取时仍显示之前的状态的情况。完成、错误、导航以及120秒的截止时间会停止检查。只有读取操作会重复进行。</p>
+<p>我建议每两秒检查一次状态，包括第一次读取时仍显示之前的状态的情况。完成、错误、导航以及 120 秒的截止时间会停止检查。只有读取操作会重复进行。</p>
 <h2 id="verification-and-limits">验证与局限</h2>
-<p>在记录的<code>b4cc71126</code>比较中，使用“Running with Shell”或“Paused”模式的响应时间缩短了4.1秒。每次点击仍然会触发一次POST请求。延迟过渡使用了三次GET请求，而立即过渡则在两个版本中均使用了一次GET请求。构建过程和14项Chromium检查都使用了模拟的API。</p>
-<p><a href="https://github.com/opensandbox-group/OpenSandbox/pull/3926/files">审核补丁</a> · <a href="https://github.com/opensandbox-group/OpenSandbox/pull/3926/commits/36c1c9b5ae38e74c19811d5bcafe64cdaf17dc14">PR修订版36c1c9b</a> · <a href="https://github.com/teavamc/OpenSandbox/tree/3b5bcb0c7c43c4cb86478d2fb5ee293a094b24bc">重放证据</a></p>
+<p>在记录的<code>b4cc71126</code>比较中，使用“Running with Shell”或“Paused”模式的响应时间缩短了 4.1 秒。每次点击仍然会触发一次 POST 请求。延迟过渡使用了三次 GET 请求，而立即过渡则在两个版本中均使用了一次 GET 请求。构建过程和 14 项 Chromium 检查都使用了模拟的 API。</p>
+<p><a href="https://github.com/opensandbox-group/OpenSandbox/pull/3926/files">查看补丁</a> · <a href="https://github.com/opensandbox-group/OpenSandbox/pull/3926/commits/36c1c9b5ae38e74c19811d5bcafe64cdaf17dc14">提交 36c1c9b</a> · <a href="https://github.com/teavamc/OpenSandbox/tree/3b5bcb0c7c43c4cb86478d2fb5ee293a094b24bc">回放记录</a></p>
 </article>
 <p class="visually-hidden" id="status" role="status"></p>
 </section>

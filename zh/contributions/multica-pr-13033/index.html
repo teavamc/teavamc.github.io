@@ -10,7 +10,7 @@
 <link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
-<script defer="" src="/analytics/readers.js?v=3"></script>
+<script defer="" src="/analytics/readers.js?v=4"></script>
 <title>快速粘贴后，团队指令被保存成了空白 · Teavamc</title>
 <link href="https://teavamc.github.io/zh/contributions/multica-pr-13033/" rel="canonical"/>
 <link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
@@ -36,13 +36,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/contributions/multica-pr-13033/", "name": "快速粘贴后，团队指令被保存成了空白", "description": "我看到了一个成功的保存通知，于是重新打开了小组，寻找一个空的操作字段。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/multica-pr-13033.png", "inLanguage": "zh-CN", "headline": "快速粘贴后，团队指令被保存成了空白", "mainEntityOfPage": "https://teavamc.github.io/zh/contributions/multica-pr-13033/", "datePublished": "2026-12-18T03:39:23Z", "dateModified": "2026-12-18T03:39:23Z", "articleSection": "Multica #13033"}</script>
 <link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
 <script defer="" src="/wiki/markdown-it.min.js"></script>
-<script defer="" src="/wiki/reader.js?v=11"></script>
-<script defer="" src="/wiki/search.js?v=4"></script>
-<script defer="" src="/wiki/outline.js?v=3"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
 <link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
 <link href="/fonts/type.css?v=2" rel="stylesheet"/>
 <link href="/wiki/header.css?v=1" rel="stylesheet"/>
-<script src="/wiki/theme.js?v=1"></script>
+<script src="/wiki/theme.js?v=2"></script>
 <!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/contributions/multica-pr-13033/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/contributions/multica-pr-13033/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/contributions/multica-pr-13033/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
 <body data-wiki-index-label="All contributions" data-wiki-root="Home" data-wiki-title="Open Source Contributions">
 <a class="skip" href="#content">跳到正文</a>
@@ -91,18 +91,18 @@
 <p>我看到了一个成功的保存通知，于是重新打开了小组，寻找一个空的操作字段。</p>
 <h2 id="before-the-fix">修复前</h2>
 <p><img alt="18 squad instruction saves. Before the change, 12 incorrect values." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/multica-13033-before-760x184.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/multica-13033-before-760x184.svg"/></p>
-<p><em>图1. 18条指令错误保存——12个错误的值。</em></p>
+<p><em>图 1　18 条指令错误保存——12 个错误的值。</em></p>
 <h2 id="how-i-reproduced-it">复现过程</h2>
-<p>我仔细阅读了说明，让空白编辑区域沉淀下来，然后粘贴了新文本，并立即保存了文件。我在六个Tiptap场景中改变了操作时机。</p>
+<p>我仔细阅读了说明，让空白编辑区域沉淀下来，然后粘贴了新文本，并立即保存了文件。我在六个 Tiptap 场景中改变了操作时机。</p>
 <h2 id="root-cause">根因</h2>
-<p>150毫秒的延迟使得清理操作可以在替换内容仍在编辑器中的情况下完成。</p>
+<p>150 ms 的延迟使得清理操作可以在替换内容仍在编辑器中的情况下完成。</p>
 <h2 id="after-the-fix">修复后</h2>
 <p>在保存之前，我清除了待编辑的内容，并将清除以后的数据保留下来以便重试。故意保存空指令仍然是有效的。</p>
 <p><img alt="18 squad instruction saves. After the change, 0 incorrect values." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/multica-13033-after-760x184.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/multica-13033-after-760x184.svg"/></p>
-<p><em>图2. 18个小组指令的保存情况——0个错误值。</em></p>
+<p><em>图 2　18 个小组指令的保存情况——0 个错误值。</em></p>
 <h2 id="verification-and-limits">验证与局限</h2>
-<p>在十八次试验中，原始数据有十二次提交了错误的值。但所有十八次试验都通过了该补丁的修复。仅仅获得成功的HTTP状态响应并不能解决该议题。</p>
-<p><a href="https://github.com/multica-ai/multica/pull/13033/files">审查补丁</a> · <a href="https://github.com/multica-ai/multica/pull/13033/commits/bfee7bfa1ba86a2ec26aa84b582c8bd49b4f76b3">PR修订bfee7bf</a></p>
+<p>在十八次试验中，原始数据有十二次提交了错误的值。但所有十八次试验都通过了该补丁的修复。仅仅获得成功的 HTTP 状态响应并不能解决该议题。</p>
+<p><a href="https://github.com/multica-ai/multica/pull/13033/files">查看补丁</a> · <a href="https://github.com/multica-ai/multica/pull/13033/commits/bfee7bfa1ba86a2ec26aa84b582c8bd49b4f76b3">提交 bfee7bf</a></p>
 </article>
 <p class="visually-hidden" id="status" role="status"></p>
 </section>

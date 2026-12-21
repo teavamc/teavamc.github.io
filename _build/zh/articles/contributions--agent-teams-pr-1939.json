@@ -1,10 +1,10 @@
 {
-  "I deleted 4,096 settled tasks. The controller kept downloading their replacements on every recovery scan even though their ETags stayed constant.": "我删除了4,096个已结算的任务。尽管这些任务的ETags保持不变，控制器在每次恢复扫描时仍然持续下载它们的替代任务。",
-  "[K0]Figure 1. Unchanged scan of 256 replacements — 256 object GETs.[K1]": "[K0]图1. 未改变的256次替换扫描——256个对象GET操作。[K1]",
-  "I warmed the cache and replaced all entries with 256 completed tasks of 32 KiB each. I counted object GETs in five trials per revision with in-memory OSS.": "我更新了缓存，并将所有条目替换为每个32 KiB的256个已完成任务。我使用内存中的OSS，对每个修订版本进行了五次测试，以统计对象GET操作的数量。",
+  "I deleted 4,096 settled tasks. The controller kept downloading their replacements on every recovery scan even though their ETags stayed constant.": "我删除了 4,096 个已结算的任务。尽管这些任务的 ETags 保持不变，控制器在每次恢复扫描时仍然持续下载它们的替代任务。",
+  "[K0]Figure 1. Unchanged scan of 256 replacements — 256 object GETs.[K1]": "[K0]图 1　未改变的 256 次替换扫描——256 个对象 GET 操作。[K1]",
+  "I warmed the cache and replaced all entries with 256 completed tasks of 32 KiB each. I counted object GETs in five trials per revision with in-memory OSS.": "我更新了缓存，并将所有条目替换为每个 32 KiB 的 256 个已完成任务。我使用内存中的 OSS，对每个修订版本进行了五次测试，以统计对象 GET 操作的数量。",
   "The cache retained reservations for deleted tasks. The next listing could no longer admit the replacement set.": "缓存保留了已删除任务的记录。下一个列表无法再接受该替换集合。",
-  "I rebuilt a bounded snapshot in listing order and published it only after a complete scan that no newer scan had superseded. Pending tasks and body ETags still require checks.": "我按照列表顺序重新构建了一个有界快照，并且只有在完成全面扫描后才会发布它，以确保没有新的扫描结果取代这个快照。待完成的任务和主体ETags仍需检查。",
-  "[K0]Figure 2. Unchanged scan of 256 replacements — 0 object GETs.[K1]": "[K0]图2. 未改变的256次替换扫描——0个对象GETs。[K1]",
-  "The first scan cost 256 GETs either way. Both later scans saved 8 MiB each. A full rebuild allocated about 320 KiB more per scan, and a warm set of 4,097 still needed one GET.": "第一次扫描需要256次GET操作，无论哪种方式。之后的两次扫描每次都节省了8 MiB的空间。完全重新构建时，每次扫描需要大约320 KiB更多的空间，而4,097个热集合仍然需要一次GET操作。",
-  "[K0]Review the patch[K1] · [K2]PR revision 2bd14ee[K3]": "[K0]审查补丁[K1] · [K2]PR修订版2bd14ee[K3]"
+  "I rebuilt a bounded snapshot in listing order and published it only after a complete scan that no newer scan had superseded. Pending tasks and body ETags still require checks.": "我按照列表顺序重新构建了一个有界快照，并且只有在完成全面扫描后才会发布它，以确保没有新的扫描结果取代这个快照。待完成的任务和主体 ETags 仍需检查。",
+  "[K0]Figure 2. Unchanged scan of 256 replacements — 0 object GETs.[K1]": "[K0]图 2　未改变的 256 次替换扫描——0 个对象 GETs。[K1]",
+  "The first scan cost 256 GETs either way. Both later scans saved 8 MiB each. A full rebuild allocated about 320 KiB more per scan, and a warm set of 4,097 still needed one GET.": "第一次扫描需要 256 次 GET 操作，无论哪种方式。之后的两次扫描每次都节省了 8 MiB 的空间。完全重新构建时，每次扫描需要大约 320 KiB 更多的空间，而 4,097 个热集合仍然需要一次 GET 操作。",
+  "[K0]Review the patch[K1] · [K2]PR revision 2bd14ee[K3]": "[K0]查看补丁[K1] · [K2]提交 2bd14ee[K3]"
 }

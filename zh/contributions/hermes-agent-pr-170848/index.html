@@ -10,7 +10,7 @@
 <link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
-<script defer="" src="/analytics/readers.js?v=3"></script>
+<script defer="" src="/analytics/readers.js?v=4"></script>
 <title>技能描述已经更新，下一轮却没有收到 · Teavamc</title>
 <link href="https://teavamc.github.io/zh/contributions/hermes-agent-pr-170848/" rel="canonical"/>
 <link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
@@ -36,13 +36,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/contributions/hermes-agent-pr-170848/", "name": "技能描述已经更新，下一轮却没有收到", "description": "我可以在正在进行的对话中编辑某个技能，同时仍然能在下一个请求中找到其旧的描述。查看文件后，我得知编辑操作已经成功。我需要检查模型实际接收到了什么内容。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/hermes-agent-pr-170848.png", "inLanguage": "zh-CN", "headline": "技能描述已经更新，下一轮却没有收到", "mainEntityOfPage": "https://teavamc.github.io/zh/contributions/hermes-agent-pr-170848/", "datePublished": "2026-12-16T17:01:07+08:00", "dateModified": "2026-12-16T17:01:07+08:00", "articleSection": "Hermes Agent #170848"}</script>
 <link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
 <script defer="" src="/wiki/markdown-it.min.js"></script>
-<script defer="" src="/wiki/reader.js?v=11"></script>
-<script defer="" src="/wiki/search.js?v=4"></script>
-<script defer="" src="/wiki/outline.js?v=3"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
 <link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
 <link href="/fonts/type.css?v=2" rel="stylesheet"/>
 <link href="/wiki/header.css?v=1" rel="stylesheet"/>
-<script src="/wiki/theme.js?v=1"></script>
+<script src="/wiki/theme.js?v=2"></script>
 <!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/contributions/hermes-agent-pr-170848/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/contributions/hermes-agent-pr-170848/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/contributions/hermes-agent-pr-170848/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
 <body data-wiki-index-label="All contributions" data-wiki-root="Home" data-wiki-title="Open Source Contributions">
 <a class="skip" href="#content">跳到正文</a>
@@ -91,7 +91,7 @@
 <p>我可以在正在进行的对话中编辑某个技能，同时仍然能在下一个请求中找到其旧的描述。查看文件后，我得知编辑操作已经成功。我需要检查模型实际接收到了什么内容。</p>
 <h2 id="before-the-fix">修复前</h2>
 <p><img alt="The cached prompt keeps its original description. A turn note carries the change and becomes the baseline for the next comparison." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/hermes-agent-170848-760x340.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/hermes-agent-170848-760x340.svg"/></p>
-<p><em>图1. 缓存的提示信息保留其原始描述。转述信息包含变更内容，成为下一次比较的基准。</em></p>
+<p><em>图 1　缓存的提示信息保留其原始描述。转述信息包含变更内容，成为下一次比较的基准。</em></p>
 <h2 id="how-i-reproduced-it">复现过程</h2>
 <p>我保留了名称不变，修改了可见的描述，并构建了下一个环节。然后，我没有对任何内容进行编辑，就重复了这个环节，最终恢复了原始文本。这种回退功能非常有用。仅与初始系统提示进行比较的话，就会忽略这一点。</p>
 <h2 id="root-cause">根因</h2>
@@ -99,9 +99,9 @@
 <h2 id="after-the-fix">修复后</h2>
 <p>我比较了可见的行，同时忽略了类别的缩进。历史重建会保留在轮流笔记中已宣布的描述，包括较旧的仅添加格式。这使得之前的公告成为重新回归的参考点。</p>
 <h2 id="verification-and-limits">验证与局限</h2>
-<p>在变更之前，四个回归案例失败了，但在变更之后通过了。更广泛的局部选择通过了68次测试，其中有一个仅适用于Windows系统的例外情况。在回顾中，whyyagswhy记录了通过真实智能体循环和局部端点的六次操作，检查了请求字节和稳定的缓存前缀。一个与缩进用户文本相关的单独重放问题导致了<a href="https://github.com/NousResearch/hermes-agent/pull/170877">#170877</a>的出现。</p>
-<p><a href="https://github.com/NousResearch/hermes-agent/pull/170848/files">审查补丁</a> · <a href="https://github.com/NousResearch/hermes-agent/pull/170848/commits/53d2c727200cfbe561b109d1a59378f7be215fdf">修订版53d2c727</a></p>
-<p><a href="https://teavamc.github.io/notes/hermes-skill-visibility/">相关研究·Hermes改变了技能。谁来主导下一回合呢？</a></p>
+<p>在变更之前，四个回归案例失败了，但在变更之后通过了。更广泛的局部选择通过了 68 次测试，其中有一个仅适用于 Windows 系统的例外情况。在回顾中，whyyagswhy 记录了通过真实智能体循环和局部端点的六次操作，检查了请求字节和稳定的缓存前缀。一个与缩进用户文本相关的单独重放问题导致了<a href="https://github.com/NousResearch/hermes-agent/pull/170877">#170877</a>的出现。</p>
+<p><a href="https://github.com/NousResearch/hermes-agent/pull/170848/files">查看补丁</a> · <a href="https://github.com/NousResearch/hermes-agent/pull/170848/commits/53d2c727200cfbe561b109d1a59378f7be215fdf">提交 53d2c727</a></p>
+<p><a href="https://teavamc.github.io/notes/hermes-skill-visibility/">相关研究·Hermes 改变了技能。谁来主导下一回合呢？</a></p>
 </article>
 <p class="visually-hidden" id="status" role="status"></p>
 </section>

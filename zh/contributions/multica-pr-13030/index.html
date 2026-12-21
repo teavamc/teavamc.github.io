@@ -10,7 +10,7 @@
 <link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
-<script defer="" src="/analytics/readers.js?v=3"></script>
+<script defer="" src="/analytics/readers.js?v=4"></script>
 <title>过了午夜，甘特图的日期标记还停在昨天 · Teavamc</title>
 <link href="https://teavamc.github.io/zh/contributions/multica-pr-13030/" rel="canonical"/>
 <link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
@@ -36,13 +36,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/contributions/multica-pr-13030/", "name": "过了午夜，甘特图的日期标记还停在昨天", "description": "我在上海午夜过后不久为“Today”设置了一个议题。日期选择器和标记指向了不同的日期。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/multica-pr-13030.png", "inLanguage": "zh-CN", "headline": "过了午夜，甘特图的日期标记还停在昨天", "mainEntityOfPage": "https://teavamc.github.io/zh/contributions/multica-pr-13030/", "datePublished": "2026-12-18T03:39:23Z", "dateModified": "2026-12-18T03:39:23Z", "articleSection": "Multica #13030"}</script>
 <link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
 <script defer="" src="/wiki/markdown-it.min.js"></script>
-<script defer="" src="/wiki/reader.js?v=11"></script>
-<script defer="" src="/wiki/search.js?v=4"></script>
-<script defer="" src="/wiki/outline.js?v=3"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
 <link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
 <link href="/fonts/type.css?v=2" rel="stylesheet"/>
 <link href="/wiki/header.css?v=1" rel="stylesheet"/>
-<script src="/wiki/theme.js?v=1"></script>
+<script src="/wiki/theme.js?v=2"></script>
 <!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/contributions/multica-pr-13030/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/contributions/multica-pr-13030/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/contributions/multica-pr-13030/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
 <body data-wiki-index-label="All contributions" data-wiki-root="Home" data-wiki-title="Open Source Contributions">
 <a class="skip" href="#content">跳到正文</a>
@@ -88,24 +88,24 @@
 <p class="eyebrow" id="context">开源贡献 / Multica / PR 13030</p>
 <article aria-busy="false" data-id="multica-PR-13030" id="article"><p><a data-page="Home" href="/zh/contributions/">全部报告</a> · <a data-page="multica" href="/zh/contributions/multica/">Multica</a></p>
 <h1 id="the-gantt-marker-stayed-on-yesterday-after-midnight">过了午夜，甘特图的日期标记还停在昨天</h1><div class="reading-info"><a href="https://github.com/multica-ai/multica/pull/13030">PR #13030</a> · <time datetime="2026-12-18">2026年12月18日</time><span>1 分钟</span><span hidden="" id="article-views"></span></div>
-<p><strong>合并于2026-12-18</strong> · <a href="https://github.com/multica-ai/multica/commit/cc746423c1790838c4d69ad4402ccda3234107cc">Multica合并提交cc74642</a></p>
+<p><strong>合并于 2026-12-18</strong> · <a href="https://github.com/multica-ai/multica/commit/cc746423c1790838c4d69ad4402ccda3234107cc">Multica 合并提交 cc74642</a></p>
 <p>我在上海午夜过后不久为“Today”设置了一个议题。日期选择器和标记指向了不同的日期。</p>
 <h2 id="before-the-fix">修复前</h2>
 <p><img alt="576 timestamps across six time zones. Before the change, 126 mismatches." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/multica-13030-before-760x184.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/multica-13030-before-760x184.svg"/></p>
-<p><em>图1. 六个时区中的576个时间戳——126处不匹配。</em></p>
+<p><em>图 1　六个时区中的 576 个时间戳——126 处不匹配。</em></p>
 <h2 id="how-i-reproduced-it">复现过程</h2>
-<p>我在六个时区中设置了576个时间戳来标记图表，并将标记与当地的日历日期进行了对比。</p>
+<p>我在六个时区中设置了 576 个时间戳来标记图表，并将标记与当地的日历日期进行了对比。</p>
 <h2 id="root-cause">根因</h2>
-<p>图表在UTC对齐的轴上标出了UTC日期，而选择工具则使用本地时间。一个打开的标签页可能会保留前一天的日期直到夜间。</p>
+<p>图表在 UTC 对齐的轴上标出了 UTC 日期，而选择工具则使用本地时间。一个打开的标签页可能会保留前一天的日期直到夜间。</p>
 <h2 id="after-the-fix">修复后</h2>
 <p>我将本地日历日映射到现有的轴上，在本地午夜时更新它，并在选项卡可见性更改时进行处理，同时在初始定位过程中考虑了粘性列的影响。</p>
 <p><img alt="576 timestamps across six time zones. After the change, 0 mismatches." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/multica-13030-after-760x184.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/multica-13030-after-760x184.svg"/></p>
-<p><em>图2. 六个时区中的576个时间戳——0个不匹配。</em></p>
+<p><em>图 2　六个时区中的 576 个时间戳——0 个不匹配。</em></p>
 <h2 id="review-follow-up">跟进审查</h2>
 <p>上游的后续处理还保留了最后的滚动偏移量，当轴缩小时，浏览器会固定当前位置。</p>
 <h2 id="verification-and-limits">验证与局限</h2>
-<p>原始标记有126次不一致。修订后的标记在每一个采样时间戳上都是一致的。组件检查包括23小时和25小时的时间段、标签页恢复以及滚动恢复功能。</p>
-<p><a href="https://github.com/multica-ai/multica/pull/13030/files">审核补丁</a> · <a href="https://github.com/multica-ai/multica/pull/13030/commits/0b82ae36430d0b82daf4ff80ed3ba4ed6b050973">PR修订版0b82ae3</a></p>
+<p>原始标记有 126 次不一致。修订后的标记在每一个采样时间戳上都是一致的。组件检查包括 23 小时和 25 小时的时间段、标签页恢复以及滚动恢复功能。</p>
+<p><a href="https://github.com/multica-ai/multica/pull/13030/files">查看补丁</a> · <a href="https://github.com/multica-ai/multica/pull/13030/commits/0b82ae36430d0b82daf4ff80ed3ba4ed6b050973">提交 0b82ae3</a></p>
 </article>
 <p class="visually-hidden" id="status" role="status"></p>
 </section>

@@ -10,7 +10,7 @@
 <link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
-<script defer="" src="/analytics/readers.js?v=3"></script>
+<script defer="" src="/analytics/readers.js?v=4"></script>
 <title>空闲调度器在一个周期内执行了 5,003 次 SQL 调用 · Teavamc</title>
 <link href="https://teavamc.github.io/zh/contributions/multica-pr-12988/" rel="canonical"/>
 <link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
@@ -36,13 +36,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/contributions/multica-pr-12988/", "name": "空闲调度器在一个周期内执行了 5,003 次 SQL 调用", "description": "我为未来的每个触发器都安排了调度。调度器仍然会为每个触发器调用数据库。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/multica-pr-12988.png", "inLanguage": "zh-CN", "headline": "空闲调度器在一个周期内执行了 5,003 次 SQL 调用", "mainEntityOfPage": "https://teavamc.github.io/zh/contributions/multica-pr-12988/", "datePublished": "2026-12-17T17:40:26+08:00", "dateModified": "2026-12-17T17:40:26+08:00", "articleSection": "Multica #12988"}</script>
 <link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
 <script defer="" src="/wiki/markdown-it.min.js"></script>
-<script defer="" src="/wiki/reader.js?v=11"></script>
-<script defer="" src="/wiki/search.js?v=4"></script>
-<script defer="" src="/wiki/outline.js?v=3"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
 <link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
 <link href="/fonts/type.css?v=2" rel="stylesheet"/>
 <link href="/wiki/header.css?v=1" rel="stylesheet"/>
-<script src="/wiki/theme.js?v=1"></script>
+<script src="/wiki/theme.js?v=2"></script>
 <!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/contributions/multica-pr-12988/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/contributions/multica-pr-12988/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/contributions/multica-pr-12988/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
 <body data-wiki-index-label="All contributions" data-wiki-root="Home" data-wiki-title="Open Source Contributions">
 <a class="skip" href="#content">跳到正文</a>
@@ -88,10 +88,10 @@
 <p class="eyebrow" id="context">开源贡献 / Multica / PR 12988</p>
 <article aria-busy="false" data-id="multica-PR-12988" id="article"><p><a data-page="Home" href="/zh/contributions/">全部报告</a> · <a data-page="multica" href="/zh/contributions/multica/">Multica</a></p>
 <h1 id="an-idle-scheduler-made-5003-sql-calls-in-one-tick">空闲调度器在一个周期内执行了 5,003 次 SQL 调用</h1><div class="reading-info"><a href="https://github.com/multica-ai/multica/pull/12988">PR #12988</a> · <time datetime="2026-12-17">2026年12月17日</time><span>1 分钟</span><span hidden="" id="article-views"></span></div>
-<p><strong>合并于2026-12-17</strong> · <a href="https://github.com/multica-ai/multica/commit/958a8ce3d0f824405d66b81d1b0dbfe972d0cf40">Multica主程序位于<code>958a8ce</code></a></p>
+<p><strong>合并于 2026-12-17</strong> · <a href="https://github.com/multica-ai/multica/commit/958a8ce3d0f824405d66b81d1b0dbfe972d0cf40">Multica 主程序位于<code>958a8ce</code></a></p>
 <p>我为未来的每个触发器都安排了调度。调度器仍然会为每个触发器调用数据库。</p>
 <h2 id="before-the-fix">修复前</h2>
-<p>有5,000个启用了Autopilot的触发器，且当前没有待处理的工作，因此我统计了5,000次最新的执行查询，另外还有三次调用。</p>
+<p>有 5,000 个启用了 Autopilot 的触发器，且当前没有待处理的工作，因此我统计了 5,000 次最新的执行查询，另外还有三次调用。</p>
 <p><img alt="Idle poll, before. 5,000 triggers · 5,000 history queries · 5,003 total sql calls." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/multica-12988-before-760x184.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/multica-12988-before-760x184.svg"/></p>
 <h2 id="how-i-reproduced-it">复现过程</h2>
 <p>在 PostgreSQL 17 上，每个触发器加载了八条执行记录，预热了一次，并计时了七次对 <code>RunOnce</code> 的调用。中位时间为 801.45 毫秒。</p>
@@ -101,8 +101,8 @@
 <p>在恢复陈旧数据之后，我会将相关查询与<code>unnest</code>以及横向索引查询一起进行批量处理。通过这种方式，调度器可以跳过那些无用的触发操作。对于仍然需要重新读取的数据，会进行新的读取操作。而如果某个批量操作失败，那么数据就会通过单独读取的方式来获取。</p>
 <p><img alt="Idle poll, after. 5,000 triggers · 1 history query · 4 total sql calls." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/multica-12988-after-760x184.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/multica-12988-after-760x184.svg"/></p>
 <h2 id="verification-and-limits">验证与局限</h2>
-<p>在中位数上，相同的空闲时间需要44.08毫秒。所有32次调度器测试都在竞争检测器下通过了，包括并发的历史变更。四个调用描述了一个空闲的Autopilot时间。实际的工作可能需要更多时间。</p>
-<p><a href="https://github.com/multica-ai/multica/pull/12988/files">审查补丁</a> · <a href="https://github.com/multica-ai/multica/pull/12988/commits/ddf212543781870277ab48aa4521ed67ff215e5a">修订版本 ddf2125</a></p>
+<p>在中位数上，相同的空闲时间需要 44.08 ms。所有 32 次调度器测试都在竞争检测器下通过了，包括并发的历史变更。四个调用描述了一个空闲的 Autopilot 时间。实际的工作可能需要更多时间。</p>
+<p><a href="https://github.com/multica-ai/multica/pull/12988/files">查看补丁</a> · <a href="https://github.com/multica-ai/multica/pull/12988/commits/ddf212543781870277ab48aa4521ed67ff215e5a">提交 ddf2125</a></p>
 </article>
 <p class="visually-hidden" id="status" role="status"></p>
 </section>

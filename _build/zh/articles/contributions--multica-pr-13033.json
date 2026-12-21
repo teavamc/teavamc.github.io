@@ -1,10 +1,10 @@
 {
   "I saw a successful save notification and reopened the squad to find an empty instruction field.": "我看到了一个成功的保存通知，于是重新打开了小组，寻找一个空的操作字段。",
-  "[K0]Figure 1. 18 squad instruction saves — 12 incorrect values.[K1]": "[K0]图1. 18条指令错误保存——12个错误的值。[K1]",
-  "I cleared the instructions, let the empty edit settle, pasted new text and saved immediately. I varied the timing across six Tiptap scenarios.": "我仔细阅读了说明，让空白编辑区域沉淀下来，然后粘贴了新文本，并立即保存了文件。我在六个Tiptap场景中改变了操作时机。",
-  "The 150 ms delay let the clear reach state while the replacement remained in the editor.": "150毫秒的延迟使得清理操作可以在替换内容仍在编辑器中的情况下完成。",
+  "[K0]Figure 1. 18 squad instruction saves — 12 incorrect values.[K1]": "[K0]图 1　18 条指令错误保存——12 个错误的值。[K1]",
+  "I cleared the instructions, let the empty edit settle, pasted new text and saved immediately. I varied the timing across six Tiptap scenarios.": "我仔细阅读了说明，让空白编辑区域沉淀下来，然后粘贴了新文本，并立即保存了文件。我在六个 Tiptap 场景中改变了操作时机。",
+  "The 150 ms delay let the clear reach state while the replacement remained in the editor.": "150 ms 的延迟使得清理操作可以在替换内容仍在编辑器中的情况下完成。",
   "I flushed pending edits before Save and retained the flushed value for a retry. Deliberately saving empty instructions remains valid.": "在保存之前，我清除了待编辑的内容，并将清除以后的数据保留下来以便重试。故意保存空指令仍然是有效的。",
-  "[K0]Figure 2. 18 squad instruction saves — 0 incorrect values.[K1]": "[K0]图2. 18个小组指令的保存情况——0个错误值。[K1]",
-  "Across eighteen trials the original submitted the wrong value twelve times. All eighteen passed with the patch. A successful HTTP status alone had missed the issue.": "在十八次试验中，原始数据有十二次提交了错误的值。但所有十八次试验都通过了该补丁的修复。仅仅获得成功的HTTP状态响应并不能解决该议题。",
-  "[K0]Review the patch[K1] · [K2]PR revision bfee7bf[K3]": "[K0]审查补丁[K1] · [K2]PR修订bfee7bf[K3]"
+  "[K0]Figure 2. 18 squad instruction saves — 0 incorrect values.[K1]": "[K0]图 2　18 个小组指令的保存情况——0 个错误值。[K1]",
+  "Across eighteen trials the original submitted the wrong value twelve times. All eighteen passed with the patch. A successful HTTP status alone had missed the issue.": "在十八次试验中，原始数据有十二次提交了错误的值。但所有十八次试验都通过了该补丁的修复。仅仅获得成功的 HTTP 状态响应并不能解决该议题。",
+  "[K0]Review the patch[K1] · [K2]PR revision bfee7bf[K3]": "[K0]查看补丁[K1] · [K2]提交 bfee7bf[K3]"
 }

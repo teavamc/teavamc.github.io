@@ -10,14 +10,14 @@
 <link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
-<script defer="" src="/analytics/readers.js?v=3"></script>
+<script defer="" src="/analytics/readers.js?v=4"></script>
 <title>就绪超时参数无效，恢复请求仍被发出 · Teavamc</title>
 <link href="https://teavamc.github.io/zh/contributions/opensandbox-pr-3903/" rel="canonical"/>
 <link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
-<meta content="我请求一个60秒的沙箱生命周期，其中没有超时情况。两个C#入口点在报告超时之前都发送了resume POST请求。" name="description"/>
+<meta content="我申请了一个生命周期为 60 秒的沙箱，把等待就绪的时间设为零。两个 C# 入口都先发出恢复请求 POST，再报告超时。" name="description"/>
 <meta content="Teavamc" name="author"/>
 <meta content="就绪超时参数无效，恢复请求仍被发出 · Teavamc" property="og:title"/>
-<meta content="我请求一个60秒的沙箱生命周期，其中没有超时情况。两个C#入口点在报告超时之前都发送了resume POST请求。" property="og:description"/>
+<meta content="我申请了一个生命周期为 60 秒的沙箱，把等待就绪的时间设为零。两个 C# 入口都先发出恢复请求 POST，再报告超时。" property="og:description"/>
 <meta content="article" property="og:type"/>
 <meta content="Teavamc · 工程笔记" property="og:site_name"/>
 <meta content="https://teavamc.github.io/zh/contributions/opensandbox-pr-3903/" property="og:url"/>
@@ -28,21 +28,21 @@
 <meta content="就绪超时参数无效，恢复请求仍被发出 · Teavamc" property="og:image:alt"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="就绪超时参数无效，恢复请求仍被发出 · Teavamc" name="twitter:title"/>
-<meta content="我请求一个60秒的沙箱生命周期，其中没有超时情况。两个C#入口点在报告超时之前都发送了resume POST请求。" name="twitter:description"/>
+<meta content="我申请了一个生命周期为 60 秒的沙箱，把等待就绪的时间设为零。两个 C# 入口都先发出恢复请求 POST，再报告超时。" name="twitter:description"/>
 <meta content="https://teavamc.github.io/social/opensandbox-pr-3903.png" name="twitter:image"/>
 <meta content="就绪超时参数无效，恢复请求仍被发出 · Teavamc" name="twitter:image:alt"/>
 <meta content="2026-12-20T10:17:35Z" property="article:published_time"/>
 <meta content="2026-12-20T10:17:35Z" property="article:modified_time"/>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/contributions/opensandbox-pr-3903/", "name": "就绪超时参数无效，恢复请求仍被发出", "description": "我请求一个60秒的沙箱生命周期，其中没有超时情况。两个C#入口点在报告超时之前都发送了resume POST请求。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/opensandbox-pr-3903.png", "inLanguage": "zh-CN", "headline": "就绪超时参数无效，恢复请求仍被发出", "mainEntityOfPage": "https://teavamc.github.io/zh/contributions/opensandbox-pr-3903/", "datePublished": "2026-12-20T10:17:35Z", "dateModified": "2026-12-20T10:17:35Z", "articleSection": "OpenSandbox #3903"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/contributions/opensandbox-pr-3903/", "name": "就绪超时参数无效，恢复请求仍被发出", "description": "我申请了一个生命周期为 60 秒的沙箱，把等待就绪的时间设为零。两个 C# 入口都先发出恢复请求 POST，再报告超时。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/opensandbox-pr-3903.png", "inLanguage": "zh-CN", "headline": "就绪超时参数无效，恢复请求仍被发出", "mainEntityOfPage": "https://teavamc.github.io/zh/contributions/opensandbox-pr-3903/", "datePublished": "2026-12-20T10:17:35Z", "dateModified": "2026-12-20T10:17:35Z", "articleSection": "OpenSandbox #3903"}</script>
 <link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
 <script defer="" src="/wiki/markdown-it.min.js"></script>
-<script defer="" src="/wiki/reader.js?v=11"></script>
-<script defer="" src="/wiki/search.js?v=4"></script>
-<script defer="" src="/wiki/outline.js?v=3"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
 <link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
 <link href="/fonts/type.css?v=2" rel="stylesheet"/>
 <link href="/wiki/header.css?v=1" rel="stylesheet"/>
-<script src="/wiki/theme.js?v=1"></script>
+<script src="/wiki/theme.js?v=2"></script>
 <!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/contributions/opensandbox-pr-3903/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/contributions/opensandbox-pr-3903/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/contributions/opensandbox-pr-3903/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
 <body data-wiki-index-label="All contributions" data-wiki-root="Home" data-wiki-title="Open Source Contributions">
 <a class="skip" href="#content">跳到正文</a>
@@ -88,21 +88,21 @@
 <p class="eyebrow" id="context">开源贡献 / OpenSandbox / PR 3903</p>
 <article aria-busy="false" data-id="opensandbox-PR-3903" id="article"><p><a data-page="Home" href="/zh/contributions/">全部报告</a> · <a data-page="opensandbox" href="/zh/contributions/opensandbox/">OpenSandbox</a></p>
 <h1 id="an-invalid-readiness-timeout-still-sent-the-resume-request">就绪超时参数无效，恢复请求仍被发出</h1><div class="reading-info"><a href="https://github.com/opensandbox-group/OpenSandbox/pull/3903">PR #3903</a> · <time datetime="2026-12-20">2026年12月20日</time><span>2 分钟</span><span hidden="" id="article-views"></span></div>
-<p><strong>接受评审</strong></p>
-<p>我请求一个60秒的沙箱生命周期，其中没有超时情况。两个C#入口点在报告超时之前都发送了resume POST请求。</p>
+<p><strong>等待评审</strong></p>
+<p>我申请了一个生命周期为 60 秒的沙箱，把等待就绪的时间设为零。两个 C# 入口都先发出恢复请求 POST，再报告超时。</p>
 <h2 id="before-the-fix">修复前</h2>
 <p>当调用者接收到<code>SandboxReadyTimeoutException</code>时，服务可能已经接受了新的生命周期。跳过健康检查后，端点发现的工作仍然需要完成。</p>
 <p><img alt="Dispatch before validation — 4 resume POSTs. Validate before dispatch — 0 resume POSTs." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/opensandbox-3903-comparison-800x204.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/opensandbox-3903-comparison-800x204.svg"/></p>
-<p><em>图1. 两个C#入口点出现两个无效值。</em></p>
+<p><em>图 1　两个 C#入口点出现两个无效值。</em></p>
 <h2 id="how-i-reproduced-it">复现过程</h2>
-<p>我使用了一个本地HTTP服务器，运行.NET 10和Java 17。我在每个C#重载中尝试了零和 minus one，并将实例设置排除在外，然后重复了五次秒或省略的准备超时。</p>
+<p>我使用了一个本地 HTTP 服务器，运行.NET 10 和 Java 17。我在每个 C#重载中尝试了零和 minus one，并将实例设置排除在外，然后重复了五次秒或省略的准备超时。</p>
 <h2 id="root-cause">根因</h2>
 <p>在发送请求之后进行了准备度验证。发送到服务器的生命周期是有效的，但客户端已经知道无法使用所请求的准备度预算。</p>
 <h2 id="after-the-fix">修复后</h2>
-<p>我将拒绝处理操作移到了两个<code>ResumeAsync</code>入口点。无效的调用现在会在传输之前返回<code>InvalidArgumentException</code>。积极的准备预算仍然在接受之后开始。JVM代码已经拒绝了输入，所以我在这里添加了一个共享的入口点测试。</p>
+<p>我将拒绝处理操作移到了两个<code>ResumeAsync</code>入口点。无效的调用现在会在传输之前返回<code>InvalidArgumentException</code>。积极的准备预算仍然在接受之后开始。JVM 代码已经拒绝了输入，所以我在这里添加了一个共享的入口点测试。</p>
 <h2 id="verification-and-limits">验证与局限</h2>
-<p>这四个新案例在<code>d13633485</code>时失败了。所有19个准备性测试都在<code>8be9d13f4</code>时通过了。Java在两个版本上都没有发送过无效的请求。每个有效的调用仍然会发送一个POST请求和两个端点GET请求。我没有测试实时恢复功能。</p>
-<p><a href="https://github.com/opensandbox-group/OpenSandbox/pull/3903/files">审查补丁</a> · <a href="https://github.com/opensandbox-group/OpenSandbox/pull/3903/commits/50cd5cd1ca6121e565c167be52a69e9e746abd00">PR修订版50cd5cd</a></p>
+<p>这四个新案例在<code>d13633485</code>时失败了。所有 19 个准备性测试都在<code>8be9d13f4</code>时通过了。Java 在两个版本上都没有发送过无效的请求。每个有效的调用仍然会发送一个 POST 请求和两个端点 GET 请求。我没有测试实时恢复功能。</p>
+<p><a href="https://github.com/opensandbox-group/OpenSandbox/pull/3903/files">查看补丁</a> · <a href="https://github.com/opensandbox-group/OpenSandbox/pull/3903/commits/50cd5cd1ca6121e565c167be52a69e9e746abd00">提交 50cd5cd</a></p>
 </article>
 <p class="visually-hidden" id="status" role="status"></p>
 </section>

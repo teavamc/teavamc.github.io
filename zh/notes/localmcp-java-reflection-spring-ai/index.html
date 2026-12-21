@@ -10,7 +10,7 @@
 <link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
-<script defer="" src="/analytics/readers.js?v=3"></script>
+<script defer="" src="/analytics/readers.js?v=4"></script>
 <title>用 Java 反射和 Spring AI 构建 LocalMCP · Teavamc</title>
 <link href="https://teavamc.github.io/zh/notes/localmcp-java-reflection-spring-ai/" rel="canonical"/>
 <link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
@@ -36,13 +36,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/notes/localmcp-java-reflection-spring-ai/", "name": "用 Java 反射和 Spring AI 构建 LocalMCP", "description": "每次请求结束后都能丢掉智能体，因为它依赖的大部分服务早就在运行。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/agent-infra-localmcp.png", "inLanguage": "zh-CN", "headline": "用 Java 反射和 Spring AI 构建 LocalMCP", "mainEntityOfPage": "https://teavamc.github.io/zh/notes/localmcp-java-reflection-spring-ai/", "datePublished": "2026-12-15T18:00:14+08:00", "dateModified": "2026-12-15T18:25:09+08:00", "articleSection": "Agent Infra"}</script>
 <link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
 <script defer="" src="/wiki/markdown-it.min.js"></script>
-<script defer="" src="/wiki/reader.js?v=11"></script>
-<script defer="" src="/wiki/search.js?v=4"></script>
-<script defer="" src="/wiki/outline.js?v=3"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
 <link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
 <link href="/fonts/type.css?v=2" rel="stylesheet"/>
 <link href="/wiki/header.css?v=1" rel="stylesheet"/>
-<script src="/wiki/theme.js?v=1"></script>
+<script src="/wiki/theme.js?v=2"></script>
 <!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/notes/localmcp-java-reflection-spring-ai/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/notes/localmcp-java-reflection-spring-ai/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/notes/localmcp-java-reflection-spring-ai/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
 <body data-wiki-index-label="All notes" data-wiki-root="Research-Notes" data-wiki-title="Research Notes">
 <a class="skip" href="#content">跳到正文</a>
@@ -88,16 +88,16 @@
 <p class="eyebrow" id="context">研究笔记 / 智能体基础设施</p>
 <article aria-busy="false" data-id="agent-infra-localmcp" id="article"><h1 id="building-localmcp-with-java-reflection-and-spring-ai">用 Java 反射和 Spring AI 构建 LocalMCP</h1><div class="reading-info"><time datetime="2026-12-15">2026年12月15日</time><span>12 分钟</span><span hidden="" id="article-views"></span></div>
 <p>我可以在每次请求后丢弃一个智能体，因为它所需的几乎所有资源都已经运行了。</p>
-<p>我正在开发SOFAAI，这是一个基于Spring AI构建的内部框架。我们最初的设计是将智能体视为一个需要管理流程的服务。我希望能有一种更便宜的方式来创建智能体。当收到请求时，我会加载其<code>AgentConfig</code>，组装一个<code>AgentInstance</code>，然后运行它，最后让这个实例继续执行。</p>
-<p>Spring应用程序仍然运行着。它的<code>ApplicationContext</code>已经保存了实现我们业务逻辑的组件。我需要一种方法来为当前智能体选择一些方法，告诉模型如何调用这些方法，并在正确的身份下运行每个调用。</p>
+<p>我正在开发 SOFAAI，这是一个基于 Spring AI 构建的内部框架。我们最初的设计是将智能体视为一个需要管理流程的服务。我希望能有一种更便宜的方式来创建智能体。当收到请求时，我会加载其<code>AgentConfig</code>，组装一个<code>AgentInstance</code>，然后运行它，最后让这个实例继续执行。</p>
+<p>Spring 应用程序仍然运行着。它的<code>ApplicationContext</code>已经保存了实现我们业务逻辑的组件。我需要一种方法来为当前智能体选择一些方法，告诉模型如何调用这些方法，并在正确的身份下运行每个调用。</p>
 <p>我将结果命名为<strong>LocalMCP</strong>。通过反射调用方法被证明是设计中最简单的一部分。更复杂的决策涉及在启动时注册什么内容、每个请求绑定什么内容，以及只有在模型实际调用工具时才进行解析。</p>
-<p>后来，我将一些页面移到了Codex CLI中。这让我对设计进行了有效的测试。一旦LocalMCP不再与我的JVM共享，那么有多少部分可以复用在另一个执行框架中呢？</p>
+<p>后来，我将一些页面移到了 Codex CLI 中。这让我对设计进行了有效的测试。一旦 LocalMCP 不再与我的 JVM 共享，那么有多少部分可以复用在另一个执行框架中呢？</p>
 <h2 id="one-method-two-representations">一种方法，两种表示方式</h2>
-<p>我使用了两个注释。一个带有<code>@LocalMcp</code>标记的bean定义了一个命名空间。在该命名空间内，<code>@LocalMcpTool</code>标记了可供注册的方法。我使用了完全限定的类名称作为命名空间标识符，即<code>serverCode</code>。</p>
+<p>我使用了两个注释。一个带有<code>@LocalMcp</code>标记的 bean 定义了一个命名空间。在该命名空间内，<code>@LocalMcpTool</code>标记了可供注册的方法。我使用了完全限定的类名称作为命名空间标识符，即<code>serverCode</code>。</p>
 <p><img alt="A callback exposes a serializable schema to the model and binds execution to a Spring bean in the JVM." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/localmcp-binding-960x530.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/localmcp-binding-960x530.svg"/></p>
-<p>该模型需要一个名称、描述以及输入模式。执行器需要一种可以在实际的Spring bean上调用的方法。我可以序列化第一个表示形式，并将其放入目录中。解决第二个问题需要一个正在运行的应用程序。</p>
-<p>“LocalMCP”这个名称引起了一些混淆。我借鉴了MCP中的术语“<em>服务器”</em>和“<em>工具”</em>。在<a href="https://modelcontextprotocol.io/specification/latest/architecture">MCP架构</a>中，服务器是一种协议角色。一个进程可以承载多个服务器。我的本地路径中没有MCP客户端、初始化握手过程，也没有用于列出和调用工具的JSON-RPC接口。</p>
-<p>这种区别在操作上非常重要。禁用一个LocalMCP“服务器”会更改数据库中的可用性标志。这个Bean会保留在应用程序上下文中。我所构建的是一个在进程中的工具注册表。</p>
+<p>该模型需要一个名称、描述以及输入模式。执行器需要一种可以在实际的 Spring bean 上调用的方法。我可以序列化第一个表示形式，并将其放入目录中。解决第二个问题需要一个正在运行的应用程序。</p>
+<p>“LocalMCP”这个名称引起了一些混淆。我借鉴了 MCP 中的术语“<em>服务器”</em>和“<em>工具”</em>。在<a href="https://modelcontextprotocol.io/specification/latest/architecture">MCP 架构</a>中，服务器是一种协议角色。一个进程可以承载多个服务器。我的本地路径中没有 MCP 客户端、初始化握手过程，也没有用于列出和调用工具的 JSON-RPC 接口。</p>
+<p>这种区别在操作上非常重要。禁用一个 LocalMCP“服务器”会更改数据库中的可用性标志。这个 Bean 会保留在应用程序上下文中。我所构建的是一个在进程中的工具注册表。</p>
 <h2 id="three-decisions-at-three-different-times">三个决策，发生在三个不同的时间</h2>
 <p>工具定义会随着版本的发布而发生变化。可用的工具取决于具体的请求。执行某个方法的身份属于某个特定的调用。将这些决策分开，使我能够在短命的智能体之间重复使用相同的工具。</p>
 <p><img alt="Startup scans beans and updates the catalog. Each request binds authorized tools. Each direct call sets and clears the caller identity." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/localmcp-sequence-960x986.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/localmcp-sequence-960x986.svg"/></p>
@@ -115,13 +115,13 @@
 <tbody>
 <tr>
 <td>工具合同与实施</td>
-<td>Java代码和注解</td>
+<td>Java 代码和注解</td>
 <td>发布</td>
 </tr>
 <tr>
 <td>可搜索的元数据</td>
 <td>创业扫描仪</td>
-<td>目录核对</td>
+<td>核对目录</td>
 </tr>
 <tr>
 <td>启用状态</td>
@@ -135,17 +135,17 @@
 </tr>
 </tbody>
 </table></div>
-<p>乐观锁定有助于并发目录更新。但它不能确保每个JVM在同一时刻加载相同的版本。仅目录条目并不能保证每个运行中的实例都能执行相应的方法。</p>
-<p>将类名使用为<code>serverCode</code>后，Java重构操作对授权系统可见。包重命名看起来就像是一个工具命名空间消失，另一个工具命名空间出现。差异分析可以告诉我哪些条目发生了变化。但它无法告诉我，与旧名称相关的权限是否应该沿用新名称。</p>
+<p>乐观锁定有助于并发目录更新。但它不能确保每个 JVM 在同一时刻加载相同的版本。仅目录条目并不能保证每个运行中的实例都能执行相应的方法。</p>
+<p>将类名使用为<code>serverCode</code>后，Java 重构操作对授权系统可见。包重命名看起来就像是一个工具命名空间消失，另一个工具命名空间出现。差异分析可以告诉我哪些条目发生了变化。但它无法告诉我，与旧名称相关的权限是否应该沿用新名称。</p>
 <p>这就对“<em>代码”的含义设定了限制，而</em>才是真正的来源。代码告诉我发布版本所声明的内容。操作者和授权策略仍然决定了哪些功能可供使用，以及这些功能适用于哪些用户。</p>
 <h3 id="a-request-determines-what-the-model-sees">请求决定了模型所看到的内容。</h3>
 <p><code>AgentCapabilityCatalog.loadLocal</code> 读取请求所需的授权服务器代码和工具。一旦范围确定，<code>ToolCallbackLoader</code> 会根据工具类型进行分发。如果本地查找失败，不会默默地回退到远程工具，反之亦然。</p>
-<p>在本地路径上，<code>LocalMcpCallbackLoader</code>构建了一个<code>LocalMcpToolCallback</code>。Spring AI的<a href="https://docs.spring.io/spring-ai/reference/api/tools.html">ToolCallback</a>接口为我提供了一个将两种方法表示形式结合起来的地方。</p>
+<p>在本地路径上，<code>LocalMcpCallbackLoader</code>构建了一个<code>LocalMcpToolCallback</code>。Spring AI 的<a href="https://docs.spring.io/spring-ai/reference/api/tools.html">ToolCallback</a>接口为我提供了一个将两种方法表示形式结合起来的地方。</p>
 <div aria-label="Table" class="table-wrap" role="region" tabindex="0"><table>
 <thead>
 <tr>
 <th>方法</th>
-<th>LocalMCP的责任</th>
+<th>LocalMCP 的责任</th>
 </tr>
 </thead>
 <tbody>
@@ -159,20 +159,20 @@
 </tr>
 </tbody>
 </table></div>
-<p><code>ReActExecutionPreparer</code>将回调传递给SOFAAI的ReAct循环，通过<code>withToolCallbacks(...)</code>进行处理。本地方法、远程MCP工具、知识检索和沙箱工具都可以出现在同一个列表中。我可以添加一个新的工具提供者，而无需更改聊天模型。</p>
+<p><code>ReActExecutionPreparer</code>将回调传递给 SOFAAI 的 ReAct 循环，通过<code>withToolCallbacks(...)</code>进行处理。本地方法、远程 MCP 工具、知识检索和沙箱工具都可以出现在同一个列表中。我可以添加一个新的工具提供者，而无需更改聊天模型。</p>
 <p>顺序很重要。我在构建回调之前先确定范围。模型为此次请求所选的工具提供了定义。我还需要确定是谁在调用这些工具的实际运行过程。</p>
 <h3 id="a-call-determines-whose-identity-to-use">调用决定了使用哪个身份。</h3>
 <p>这个回调函数接收一个参数。<code>AgentInvocationContext</code>从<code>ToolContext</code>或者<code>McpRequestContext</code>它将用户和角色的身份置于线程局部上下文中，并根据需要进行调度。<code>executionPolicy</code>，这标志着区分<code>DIRECT</code>以及<code>SANDBOX</code>.</p>
-<p>在直接路径上，<code>LocalMcpExecutor</code>通过反射调用已注册的Bean方法。模型提供参数。注册表和回调绑定决定了目标。即使方法抛出异常，<code>finally</code>块也会清除身份。下一个使用该线程的请求可能来自不同的用户。</p>
-<p>这样可以避免网络往返和MCP消息编码，用于本地调度。仍然需要输入解析，而且业务方法本身可能会进行远程调用。</p>
-<h3 id="reflection-and-spring-proxies">反射和Spring代理</h3>
-<p>值得检查的一个细节是，实际接收调用的对象。携带注解的类、被反射的<code>Method</code>的声明类，以及bean的运行时类型可能会有所不同。</p>
-<p>JDK动态代理会暴露接口。在实现了该接口的实现类中声明的方法，不能直接在仅实现了该接口的代理对象上调用。为了使用反射，需要解包目标对象，这可能会绕过事务建议或其他拦截器。</p>
-<p>我会独立验证两件事。扫描器能否找到目标类中的声明？在执行器调用Spring提供的对象上的相应方法时，能否保持预期的建议？</p>
-<p>Spring的<a href="https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/aop/support/AopUtils.html#selectInvocableMethod(java.lang.reflect.Method,java.lang.Class)">AopUtils.selectInvocableMethod</a>解决了方法匹配问题。我并未在此验证每种代理类型。</p>
-<h2 id="calling-localmcp-from-another-process">从另一个进程调用LocalMCP</h2>
-<p>当我开始使用Codex CLI处理某些页面时，我可以保留技能说明和工具模式。但我无法在沙箱中向执行框架传递对原始JVM中Bean的引用。</p>
-<p>我构建了一个MCP网关，该网关支持访问<code>list</code>、<code>discover</code>、<code>describe</code>和<code>invoke</code>。外部MCP客户端可以通过这些操作来查找和调用本地工具。图表展示了两种可用的路径。这里并不假设哪些页面已经采用了该网关。</p>
+<p>在直接路径上，<code>LocalMcpExecutor</code>通过反射调用已注册的 Bean 方法。模型提供参数。注册表和回调绑定决定了目标。即使方法抛出异常，<code>finally</code>块也会清除身份。下一个使用该线程的请求可能来自不同的用户。</p>
+<p>这样可以避免网络往返和 MCP 消息编码，用于本地调度。仍然需要输入解析，而且业务方法本身可能会进行远程调用。</p>
+<h3 id="reflection-and-spring-proxies">反射和 Spring 代理</h3>
+<p>值得检查的一个细节是，实际接收调用的对象。携带注解的类、被反射的<code>Method</code>的声明类，以及 bean 的运行时类型可能会有所不同。</p>
+<p>JDK 动态代理会暴露接口。在实现了该接口的实现类中声明的方法，不能直接在仅实现了该接口的代理对象上调用。为了使用反射，需要解包目标对象，这可能会绕过事务建议或其他拦截器。</p>
+<p>我会独立验证两件事。扫描器能否找到目标类中的声明？在执行器调用 Spring 提供的对象上的相应方法时，能否保持预期的建议？</p>
+<p>Spring 的<a href="https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/aop/support/AopUtils.html#selectInvocableMethod(java.lang.reflect.Method,java.lang.Class)">AopUtils.selectInvocableMethod</a>解决了方法匹配问题。我并未在此验证每种代理类型。</p>
+<h2 id="calling-localmcp-from-another-process">从另一个进程调用 LocalMCP</h2>
+<p>当我开始使用 Codex CLI 处理某些页面时，我可以保留技能说明和工具模式。但我无法在沙箱中向执行框架传递对原始 JVM 中 Bean 的引用。</p>
+<p>我构建了一个 MCP 网关，该网关支持访问<code>list</code>、<code>discover</code>、<code>describe</code>和<code>invoke</code>。外部 MCP 客户端可以通过这些操作来查找和调用本地工具。图表展示了两种可用的路径。这里并不假设哪些页面已经采用了该网关。</p>
 <p><img alt="A local callback reaches a bean in process. An external harness uses an MCP gateway that resolves the requested target in the Java application." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/localmcp-gateway-960x573.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/localmcp-gateway-960x573.svg"/></p>
 <p>业务方法仍然存在于应用程序中。注释仍然用于定义它们，而启动扫描仍然负责维护目录。网关为另一个进程提供了进入该应用程序的入口点。应用程序间的发现以及元数据的所有权仍然是两个独立的问题。</p>
 <h3 id="what-an-invocation-log-can-hide">调用日志能隐藏什么</h3>
@@ -204,8 +204,8 @@
 </tr>
 </tbody>
 </table></div>
-<p>使用网关的权限与执行特定业务方法的权限是分开决定的。线程局部状态在JVM内部具有唯一标识。外部客户端需要一种方式来确定是谁进行了委托，以及该委托涵盖了哪些内容。这些是审核标准，并不是说每个网关检查都是完整的。</p>
-<p>如果通过命令行界面来展示相同的功能，就可以复用这个调用路径。一个技能可以描述业务流程，命令行界面可以将命令转换为调用，而Java应用程序则保留执行的所有权。这个命令行界面适配器仍然是一个设计选项。</p>
+<p>使用网关的权限与执行特定业务方法的权限是分开决定的。线程局部状态在 JVM 内部具有唯一标识。外部客户端需要一种方式来确定是谁进行了委托，以及该委托涵盖了哪些内容。这些是审核标准，并不是说每个网关检查都是完整的。</p>
+<p>如果通过命令行界面来展示相同的功能，就可以复用这个调用路径。一个技能可以描述业务流程，命令行界面可以将命令转换为调用，而 Java 应用程序则保留执行的所有权。这个命令行界面适配器仍然是一个设计选项。</p>
 <h2 id="tool-discovery-as-context-engineering">工具发现作为上下文工程</h2>
 <p>该网关还让我在<strong>的情况下选择将工具定义放入模型的上下文中</strong>。</p>
 <p><img alt="Direct binding supplies scoped schemas before inference. Discovery defers the target schema until the model requests it." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/localmcp-discovery-960x522.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/localmcp-discovery-960x522.svg"/></p>
@@ -220,13 +220,13 @@
 <p>我目前还没有进行任何比较性测试。另一种方法是直接绑定常用的工具，然后让模型自行处理其余部分。关键在于用户所使用的工具之间的区别。<strong>可以使用</strong>以及该模型所使用的工具<strong>这一回合需要查看这个情况</strong>我可以优化后者，而不需要扩大前者的规模。</p>
 <h2 id="business-tools-and-a-working-environment">商业工具和工作环境</h2>
 <p>即使有所有这些功能可用，我的智能体仍然感到受限。我希望它能有一个工作目录，能够运行命令，并决定如何组织脚本和中间结果。</p>
-<p>当我注册一个Java方法时，我会在发布之前确定该操作的含义以及它接受的参数。通过shell和工作区，智能体可以在运行时组合命令，保存脚本，检查输出，并利用该输出来决定下一步的操作。这两者都可以被封装在<code>ToolCallback</code>后面。该接口并没有告诉我智能体在组合操作时的自由度有多大。</p>
+<p>当我注册一个 Java 方法时，我会在发布之前确定该操作的含义以及它接受的参数。通过 shell 和工作区，智能体可以在运行时组合命令，保存脚本，检查输出，并利用该输出来决定下一步的操作。这两者都可以被封装在<code>ToolCallback</code>后面。该接口并没有告诉我智能体在组合操作时的自由度有多大。</p>
 <p>工作区还改变了我管理上下文的方式。工具可以返回路径和摘要，让模型仅读取文件的相关部分。只有当后续步骤能够定位到同一文件，识别出产生该文件的运行，并判断其是否仍然有效时，这种方式才能节省上下文信息。</p>
-<p>这就是为什么我在使用Spring AI时，大部分工作都像是执行框架的构建。我需要决定模型能看到什么，以及观察结果如何反馈回来。SOFAAI的ReAct循环可以驱动多个步骤。我仍然需要一个执行框架来管理工作状态、观察进程，并决定如何恢复中断的工作。</p>
+<p>这就是为什么我在使用 Spring AI 时，大部分工作都像是执行框架的构建。我需要决定模型能看到什么，以及观察结果如何反馈回来。SOFAAI 的 ReAct 循环可以驱动多个步骤。我仍然需要一个执行框架来管理工作状态、观察进程，并决定如何恢复中断的工作。</p>
 <h2 id="where-the-agent-loop-runs">智能体循环运行的位置</h2>
-<p>我的第一个想法是将循环放在Java中，并按需调用Runtime Cloud Sandbox。LocalMCP将保留其对Bean和调用者上下文的现有访问权限。Java端还需要决定何时分配环境、保持环境的时长，以及后续请求如何重新连接到正在运行的进程。</p>
+<p>我的第一个想法是将循环放在 Java 中，并按需调用 Runtime Cloud Sandbox。LocalMCP 将保留其对 Bean 和调用者上下文的现有访问权限。Java 端还需要决定何时分配环境、保持环境的时长，以及后续请求如何重新连接到正在运行的进程。</p>
 <p>这里有两个独立的决策。回调的<code>executionPolicy</code>负责路由一个工具调用。执行框架负责决定接下来会发生什么。从第一个决策中看到<code>SANDBOX</code>，这对理解第二个决策并没有太大帮助。</p>
-<p>我最终将一些页面移到了<a href="https://github.com/openai/codex">Codex CLI</a>，而其他页面则保留在SOFAAI中。这样，该产品就拥有多个执行框架了。</p>
+<p>我最终将一些页面移到了<a href="https://github.com/openai/codex">Codex CLI</a>，而其他页面则保留在 SOFAAI 中。这样，该产品就拥有多个执行框架了。</p>
 <div aria-label="Table" class="table-wrap" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -237,24 +237,24 @@
 </thead>
 <tbody>
 <tr>
-<td>在SOFAAI中的直接调用</td>
-<td>Spring Bean和调用者上下文</td>
+<td>在 SOFAAI 中的直接调用</td>
+<td>Spring Bean 和调用者上下文</td>
 <td>哪个任务负责文件和进程？</td>
 </tr>
 <tr>
-<td>从Java调用的云沙箱，我的初步提案</td>
-<td>本地工具与ReAct循环</td>
-<td>Java应该如何安排环境并恢复工作状态？</td>
+<td>从 Java 调用的云沙箱，我的初步提案</td>
+<td>本地工具与 ReAct 循环</td>
+<td>Java 应该如何安排环境并恢复工作状态？</td>
 </tr>
 <tr>
-<td>选定的页面上的Codex CLI</td>
-<td>其执行循环、shell以及文件操作</td>
+<td>选定的页面上的 Codex CLI</td>
+<td>其执行循环、shell 以及文件操作</td>
 <td>它应该如何到达商业工具，保持其独特性，并产生有价值的成果？</td>
 </tr>
 </tbody>
 </table></div>
 <p>如果我在执行框架之间添加一个通用接口，我会从调用者需要了解的信息开始。哪个执行框架负责运行？它的结果在哪里？我可以取消它吗？我可以恢复它吗？我认为强制两个循环在关于上下文压缩、文件读取或模型轮数等方面做出相同的决策并没有多大价值。</p>
-<h2 id="what-should-a-user-and-agent-id-identify">用户和智能体ID应该标识什么？</h2>
+<h2 id="what-should-a-user-and-agent-id-identify">用户和智能体 ID 应该标识什么？</h2>
 <p>我更倾向于为每个<code>uid + agentId</code>设置一个沙箱。这样，当同一用户再次与同一个代理交互时，就能保持连续的体验。同时，这种方式也避免了每次请求都需要分配不同的环境资源的情况。</p>
 <p>但是，这对搭档回答：“这是谁的工作区？”它无法回答“这是哪个运行？”并发运行可以在不共享取消、清理或完成状态的情况下共享工作区所有者。</p>
 <p>我想探索的另一个设计是，通过那对参数来为持久性工作区设置密钥，并分别租用计算资源。</p>
@@ -287,9 +287,9 @@
 </table></div>
 <p>将存储与计算分离只有在计算能够真正释放时才有帮助。如果进程需要持续运行，没有传入请求就不足以作为空闲状态的信号。即使保持沙箱持续运行，并发写入问题仍然无法解决。是否通过运行隔离临时文件、序列化工作，还是允许共享写入，这取决于哪些中间结果需要在不同运行之间可见。我保留了这一决定。</p>
 <h2 id="two-kinds-of-reuse">两种复用方式</h2>
-<p>LocalMCP让我能够围绕长寿命业务对象构建短寿命智能体。反射技术在JVM内部解析了调用。Spring AI回调让我能够为每个请求组装不同的操作集。</p>
-<p>与工作区的对比是我一直铭记在心。<strong>我可以在多个请求中重复使用一个Bean，因为每次调用时我都可以提供一个新的身份。我之所以想要重复使用工作区，正是因为之前的运行对其产生了影响。</strong></p>
-<p>对于Bean来说，我必须清除那些不会泄露到下一次调用中的状态。对于工作区，我必须保留下一次运行所需的状态。这两者都可以放在工具接口之后。决定哪些状态会保留下来、由谁负责，以及何时释放它们，是接口留给我的部分工作。</p>
+<p>LocalMCP 让我能够围绕长寿命业务对象构建短寿命智能体。反射技术在 JVM 内部解析了调用。Spring AI 回调让我能够为每个请求组装不同的操作集。</p>
+<p>与工作区的对比是我一直铭记在心。<strong>我可以在多个请求中重复使用一个 Bean，因为每次调用时我都可以提供一个新的身份。我之所以想要重复使用工作区，正是因为之前的运行对其产生了影响。</strong></p>
+<p>对于 Bean 来说，我必须清除那些不会泄露到下一次调用中的状态。对于工作区，我必须保留下一次运行所需的状态。这两者都可以放在工具接口之后。决定哪些状态会保留下来、由谁负责，以及何时释放它们，是接口留给我的部分工作。</p>
 <p><a data-page="agent-infra" href="/zh/notes/agent-infra/">返回至智能体基础设施</a></p>
 </article>
 <p class="visually-hidden" id="status" role="status"></p>

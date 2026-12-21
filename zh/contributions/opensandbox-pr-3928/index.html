@@ -10,7 +10,7 @@
 <link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
-<script defer="" src="/analytics/readers.js?v=3"></script>
+<script defer="" src="/analytics/readers.js?v=4"></script>
 <title>快照操作已结束，状态却停在 Creating · Teavamc</title>
 <link href="https://teavamc.github.io/zh/contributions/opensandbox-pr-3928/" rel="canonical"/>
 <link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
@@ -36,13 +36,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/contributions/opensandbox-pr-3928/", "name": "快照操作已结束，状态却停在 Creating", "description": "我观察着快照在模拟后端中完成的过程，而控制台行上仍然显示着“创建”字样。失败的情况和成功的情况看起来完全一样。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/opensandbox-pr-3928.png", "inLanguage": "zh-CN", "headline": "快照操作已结束，状态却停在 Creating", "mainEntityOfPage": "https://teavamc.github.io/zh/contributions/opensandbox-pr-3928/", "datePublished": "2026-12-20T10:17:35Z", "dateModified": "2026-12-20T10:17:35Z", "articleSection": "OpenSandbox #3928"}</script>
 <link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
 <script defer="" src="/wiki/markdown-it.min.js"></script>
-<script defer="" src="/wiki/reader.js?v=11"></script>
-<script defer="" src="/wiki/search.js?v=4"></script>
-<script defer="" src="/wiki/outline.js?v=3"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
 <link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
 <link href="/fonts/type.css?v=2" rel="stylesheet"/>
 <link href="/wiki/header.css?v=1" rel="stylesheet"/>
-<script src="/wiki/theme.js?v=1"></script>
+<script src="/wiki/theme.js?v=2"></script>
 <!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/contributions/opensandbox-pr-3928/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/contributions/opensandbox-pr-3928/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/contributions/opensandbox-pr-3928/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
 <body data-wiki-index-label="All contributions" data-wiki-root="Home" data-wiki-title="Open Source Contributions">
 <a class="skip" href="#content">跳到正文</a>
@@ -88,21 +88,21 @@
 <p class="eyebrow" id="context">开源贡献 / OpenSandbox / PR 3928</p>
 <article aria-busy="false" data-id="opensandbox-PR-3928" id="article"><p><a data-page="Home" href="/zh/contributions/">全部报告</a> · <a data-page="opensandbox" href="/zh/contributions/opensandbox/">OpenSandbox</a></p>
 <h1 id="a-snapshot-stayed-in-creating-after-the-operation-finished">快照操作已结束，状态却停在 Creating</h1><div class="reading-info"><a href="https://github.com/opensandbox-group/OpenSandbox/pull/3928">PR #3928</a> · <time datetime="2026-12-20">2026年12月20日</time><span>2 分钟</span><span hidden="" id="article-views"></span></div>
-<p><strong>接受评审</strong></p>
+<p><strong>等待评审</strong></p>
 <p>我观察着快照在模拟后端中完成的过程，而控制台行上仍然显示着“创建”字样。失败的情况和成功的情况看起来完全一样。</p>
 <h2 id="before-the-fix">修复前</h2>
-<p>第一次列表更新可能在过渡之前就完成了。在<code>491bd1477</code>的情况下，行上仍然显示创建耗时为6.9秒，尽管后端实际上在2.7秒时就完成了。</p>
+<p>第一次列表更新可能在过渡之前就完成了。在<code>491bd1477</code>的情况下，行上仍然显示创建耗时为 6.9 秒，尽管后端实际上在 2.7 秒时就完成了。</p>
 <p><img alt="Use only the list refresh — Creating at 6.9 s. Follow the snapshot ID — Ready or Failed at ~4 s." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/opensandbox-3928-comparison-800x204.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/opensandbox-3928-comparison-800x204.svg"/></p>
-<p><em>图1. 快照在模拟后端中完成，耗时2.7秒。</em></p>
+<p><em>图 1　快照在模拟后端中完成，耗时 2.7 秒。</em></p>
 <h2 id="how-i-reproduced-it">复现过程</h2>
-<p>在Chromium中，每次运行都会创建一个快照，使用的是模拟后端。我使用了成功的租户路径、失败的管理员路径以及立即响应的就绪状态，以将轮询与创建分离开来。</p>
+<p>在 Chromium 中，每次运行都会创建一个快照，使用的是模拟后端。我使用了成功的租户路径、失败的管理员路径以及立即响应的就绪状态，以将轮询与创建分离开来。</p>
 <h2 id="root-cause">根因</h2>
 <p>该列表反映了一个时间点。一旦返回了“创建”信息，就不会再有与新的快照 ID 相关的读取操作。即使出现较慢的列表响应，也可能是在新的详细结果之后才发生的。</p>
 <h2 id="after-the-fix">修复后</h2>
 <p>我建议每隔两秒通过 ID 获取快照，以便在创建终端结果时防止延迟。在完成、出错、删除、租户变更、导航或五分钟超时时， polling 操作将停止。</p>
 <h2 id="verification-and-limits">验证与局限</h2>
-<p>在<code>7809673ce</code>上，大约四秒后的第二次GET请求显示租户已准备好，而管理员则失败。每次运行都会发送一次POST请求。立即准备好不需要对任一构建进行轮询。Web构建和11个Chromium检查使用了模拟后端。</p>
-<p><a href="https://github.com/opensandbox-group/OpenSandbox/pull/3928/files">审核补丁</a> · <a href="https://github.com/opensandbox-group/OpenSandbox/pull/3928/commits/7809673ce4b85a2c0d86b27314970d0213ccf786">PR修订版7809673</a> · <a href="https://github.com/teavamc/OpenSandbox/tree/c48a8dfc287746cddce7d55882480a5ba081cd06">重放证据</a></p>
+<p>在<code>7809673ce</code>上，大约四秒后的第二次 GET 请求显示租户已准备好，而管理员则失败。每次运行都会发送一次 POST 请求。立即准备好不需要对任一构建进行轮询。Web 构建和 11 个 Chromium 检查使用了模拟后端。</p>
+<p><a href="https://github.com/opensandbox-group/OpenSandbox/pull/3928/files">查看补丁</a> · <a href="https://github.com/opensandbox-group/OpenSandbox/pull/3928/commits/7809673ce4b85a2c0d86b27314970d0213ccf786">提交 7809673</a> · <a href="https://github.com/teavamc/OpenSandbox/tree/c48a8dfc287746cddce7d55882480a5ba081cd06">回放记录</a></p>
 </article>
 <p class="visually-hidden" id="status" role="status"></p>
 </section>

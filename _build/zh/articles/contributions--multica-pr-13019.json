@@ -1,10 +1,10 @@
 {
-  "At 20:54 I changed a daily trigger to 20:52. The next run showed tomorrow, yet the scheduler immediately created an issue for today.": "在20:54时，我将每日触发时间改为20:52。下一次运行将在明天进行，但调度器立即为今天创建了一个议题。",
-  "[K0]Figure 1. 5 edits moving a rule two minutes into the past — 5 immediate issues.[K1]": "[K0]图1. 在规则实施两分钟后进行的5次编辑——5个直接问题。[K1]",
-  "I moved an existing schedule from an hour ahead to two minutes ago, then ran Manager.RunOnce with zero jitter. I compared a newly created trigger with the same schedule.": "我将一个现有的调度时间从一小时提前改到了两分钟前，然后以零抖动的方式运行了Manager.RunOnce。我将新创建的触发器与相同的调度时间进行了比较。",
+  "At 20:54 I changed a daily trigger to 20:52. The next run showed tomorrow, yet the scheduler immediately created an issue for today.": "在 20:54 时，我将每日触发时间改为 20:52。下一次运行将在明天进行，但调度器立即为今天创建了一个议题。",
+  "[K0]Figure 1. 5 edits moving a rule two minutes into the past — 5 immediate issues.[K1]": "[K0]图 1　在规则实施两分钟后进行的 5 次编辑——5 个直接问题。[K1]",
+  "I moved an existing schedule from an hour ahead to two minutes ago, then ran Manager.RunOnce with zero jitter. I compared a newly created trigger with the same schedule.": "我将一个现有的调度时间从一小时提前改到了两分钟前，然后以零抖动的方式运行了 Manager.RunOnce。我将新创建的触发器与相同的调度时间进行了比较。",
   "The five-minute catch-up window evaluated the new rule against history that belonged to its predecessor.": "这个五分钟的回顾窗口用于将新规则与其前身的历史数据进行比较。",
-  "I recorded database time for cron or effective timezone changes in migration 848. After eligible retries, planning uses the later of that time and the ordinary history anchor.": "我在迁移848中记录了用于cron或有效时区更改的数据库时间。在符合条件的重试之后，规划会使用该时间以及普通历史基准中的较晚时间。",
-  "[K0]Figure 2. 5 edits moving a rule two minutes into the past — 0 immediate issues.[K1]": "[K0]图表/图片2. 5这些编辑操作将规则移到了两分钟之前——0立即需要解决的问题。[K1]",
+  "I recorded database time for cron or effective timezone changes in migration 848. After eligible retries, planning uses the later of that time and the ordinary history anchor.": "我在迁移 848 中记录了用于 cron 或有效时区更改的数据库时间。在符合条件的重试之后，规划会使用该时间以及普通历史基准中的较晚时间。",
+  "[K0]Figure 2. 5 edits moving a rule two minutes into the past — 0 immediate issues.[K1]": "[K0]图表/图片 2. 5 这些编辑操作将规则移到了两分钟之前——0 立即需要解决的问题。[K1]",
   "Five independent fixtures all created an immediate issue on the baseline and none did after the change. I saw the same split for run-only tasks and extra tasks after prior dispatch.": "五个独立的固定装置都在基线线上立即产生了议题，而在更改之后，这些装置都没有再产生议题。我在之前的调度中看到了同样的分割情况，无论是仅运行任务还是额外任务。",
-  "[K0]Review the patch[K1] · [K2]PR revision ec27e37[K3]": "[K0]审查补丁[K1] · [K2]PR修订版本ec27e37[K3]"
+  "[K0]Review the patch[K1] · [K2]PR revision ec27e37[K3]": "[K0]查看补丁[K1] · [K2]提交 ec27e37[K3]"
 }

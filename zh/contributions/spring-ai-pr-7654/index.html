@@ -10,7 +10,7 @@
 <link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
-<script defer="" src="/analytics/readers.js?v=3"></script>
+<script defer="" src="/analytics/readers.js?v=4"></script>
 <title>关闭 Google Gen AI 流时，一直在等阻塞的读取线程 · Teavamc</title>
 <link href="https://teavamc.github.io/zh/contributions/spring-ai-pr-7654/" rel="canonical"/>
 <link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
@@ -36,13 +36,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/contributions/spring-ai-pr-7654/", "name": "关闭 Google Gen AI 流时，一直在等阻塞的读取线程", "description": "我在第一个线程等待下一个数据块时，关闭了来自第二个线程的响应流。读取器需要手动释放。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/spring-ai-pr-7654.png", "inLanguage": "zh-CN", "headline": "关闭 Google Gen AI 流时，一直在等阻塞的读取线程", "mainEntityOfPage": "https://teavamc.github.io/zh/contributions/spring-ai-pr-7654/", "datePublished": "2026-12-18T03:39:23Z", "dateModified": "2026-12-18T03:39:23Z", "articleSection": "Spring AI #7654"}</script>
 <link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
 <script defer="" src="/wiki/markdown-it.min.js"></script>
-<script defer="" src="/wiki/reader.js?v=11"></script>
-<script defer="" src="/wiki/search.js?v=4"></script>
-<script defer="" src="/wiki/outline.js?v=3"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
 <link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
 <link href="/fonts/type.css?v=2" rel="stylesheet"/>
 <link href="/wiki/header.css?v=1" rel="stylesheet"/>
-<script src="/wiki/theme.js?v=1"></script>
+<script src="/wiki/theme.js?v=2"></script>
 <!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/contributions/spring-ai-pr-7654/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/contributions/spring-ai-pr-7654/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/contributions/spring-ai-pr-7654/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
 <body data-wiki-index-label="All contributions" data-wiki-root="Home" data-wiki-title="Open Source Contributions">
 <a class="skip" href="#content">跳到正文</a>
@@ -91,18 +91,18 @@
 <p>我在第一个线程等待下一个数据块时，关闭了来自第二个线程的响应流。读取器需要手动释放。</p>
 <h2 id="before-the-fix">修复前</h2>
 <p><img alt="3 blocked reads with a two-second observation window. Before the change, 3 manual releases." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/spring-ai-7654-before-760x184.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/spring-ai-7654-before-760x184.svg"/></p>
-<p><em>图表/图片1. 3 blocked reads with a two-second observation window — 3手动发布。</em></p>
+<p><em>图 1　在两秒观察窗口内，3 次阻塞读取需要手动解除 3 次。</em></p>
 <h2 id="how-i-reproduced-it">复现过程</h2>
-<p>我使用了一个真实的SDK ResponseStream，其中包含一个本地ApiResponse，其输入被阻塞在一个锁上。我等待read进入，调用close，并在两秒内检查了底层的响应。</p>
+<p>我使用了一个真实的 SDK ResponseStream，其中包含一个本地 ApiResponse，其输入被阻塞在一个锁上。我等待 read 进入，调用 close，并在两秒内检查了底层的响应。</p>
 <h2 id="root-cause">根因</h2>
 <p>SDK 2.7.0 先关闭了读取器。被阻塞的读取操作保持锁定状态，而释放锁定的操作则等待之后执行。</p>
 <h2 id="after-the-fix">修复后</h2>
-<p>我将Google Gen AI模块升级到2.10.0版本。这个软件开发生成在关闭读取器之前先关闭了底层响应，使得被阻塞的读取能够完成。</p>
+<p>我将 Google Gen AI 模块升级到 2.10.0 版本。这个软件开发生成在关闭读取器之前先关闭了底层响应，使得被阻塞的读取能够完成。</p>
 <p><img alt="3 blocked reads with a two-second observation window. After the change, 0 manual releases." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/spring-ai-7654-after-760x184.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/spring-ai-7654-after-760x184.svg"/></p>
-<p><em>图表/图片2. 3 blocked reads with a two-second observation window — 0手动发布。</em></p>
+<p><em>图 2　在两秒观察窗口内，3 次阻塞读取需要手动解除 0 次。</em></p>
 <h2 id="verification-and-limits">验证与局限</h2>
-<p>对于每个版本，我都为三次试验分别创建了新的实验设置。在2.7.0版本中，有零次试验的响应在人工干预之前就结束了；而在2.10.0版本中，所有试验的响应都在人工干预之前就结束了。这个实验设置能够将网络延迟对结果的影响隔离出来。</p>
-<p><a href="https://github.com/spring-projects/spring-ai/pull/7654/files">审核补丁</a> · <a href="https://github.com/spring-projects/spring-ai/pull/7654/commits/bf0022871a6e6222cebf60e7d61920ec9b03fa27">PR修订版bf00228</a></p>
+<p>对于每个版本，我都为三次试验分别创建了新的实验设置。在 2.7.0 版本中，有零次试验的响应在人工干预之前就结束了；而在 2.10.0 版本中，所有试验的响应都在人工干预之前就结束了。这个实验设置能够将网络延迟对结果的影响隔离出来。</p>
+<p><a href="https://github.com/spring-projects/spring-ai/pull/7654/files">查看补丁</a> · <a href="https://github.com/spring-projects/spring-ai/pull/7654/commits/bf0022871a6e6222cebf60e7d61920ec9b03fa27">提交 bf00228</a></p>
 </article>
 <p class="visually-hidden" id="status" role="status"></p>
 </section>

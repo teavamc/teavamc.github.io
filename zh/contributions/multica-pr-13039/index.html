@@ -10,7 +10,7 @@
 <link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
-<script defer="" src="/analytics/readers.js?v=3"></script>
+<script defer="" src="/analytics/readers.js?v=4"></script>
 <title>按下 Escape 后，议题标题保住了，最新描述却丢了 · Teavamc</title>
 <link href="https://teavamc.github.io/zh/contributions/multica-pr-13039/" rel="canonical"/>
 <link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
@@ -36,13 +36,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/contributions/multica-pr-13039/", "name": "按下 Escape 后，议题标题保住了，最新描述却丢了", "description": "我重新打开了“New Issue”草稿，发现了一个较旧的描述旁边有正确的标题。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/multica-pr-13039.png", "inLanguage": "zh-CN", "headline": "按下 Escape 后，议题标题保住了，最新描述却丢了", "mainEntityOfPage": "https://teavamc.github.io/zh/contributions/multica-pr-13039/", "datePublished": "2026-12-18T03:39:23Z", "dateModified": "2026-12-18T03:39:23Z", "articleSection": "Multica #13039"}</script>
 <link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
 <script defer="" src="/wiki/markdown-it.min.js"></script>
-<script defer="" src="/wiki/reader.js?v=11"></script>
-<script defer="" src="/wiki/search.js?v=4"></script>
-<script defer="" src="/wiki/outline.js?v=3"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
 <link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
 <link href="/fonts/type.css?v=2" rel="stylesheet"/>
 <link href="/wiki/header.css?v=1" rel="stylesheet"/>
-<script src="/wiki/theme.js?v=1"></script>
+<script src="/wiki/theme.js?v=2"></script>
 <!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/contributions/multica-pr-13039/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/contributions/multica-pr-13039/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/contributions/multica-pr-13039/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
 <body data-wiki-index-label="All contributions" data-wiki-root="Home" data-wiki-title="Open Source Contributions">
 <a class="skip" href="#content">跳到正文</a>
@@ -91,18 +91,18 @@
 <p>我重新打开了“New Issue”草稿，发现了一个较旧的描述旁边有正确的标题。</p>
 <h2 id="before-the-fix">修复前</h2>
 <p><img alt="6 quick dismissals after editing. Before the change, 4 edits lost." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/multica-13039-before-760x184.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/multica-13039-before-760x184.svg"/></p>
-<p><em>图1. 编辑后6次快速驳回——4次编辑被丢失。</em></p>
+<p><em>图 1　编辑后 6 次快速驳回——4 次编辑被丢失。</em></p>
 <h2 id="how-i-reproduced-it">复现过程</h2>
-<p>在手动模式下，我让初稿稳定下来，修改了描述，然后按了Escape键。我比较了立即关闭的情况，发现需要等待700毫秒。</p>
+<p>在手动模式下，我让初稿稳定下来，修改了描述，然后按了 Escape 键。我比较了立即关闭的情况，发现需要等待 700 ms。</p>
 <h2 id="root-cause">根因</h2>
-<p>在编辑器500毫秒的延迟窗口内，对话框可以在收到最新描述之前被卸载。</p>
+<p>编辑器的防抖窗口为 500 ms。对话框可能在窗口结束前就被卸载，此时草稿还没收到最新描述。</p>
 <h2 id="after-the-fix">修复后</h2>
-<p>我根据文档和项目概述，启用了现有的ContentEditor选项<code>flushPendingOnUnmount</code>。</p>
+<p>我根据文档和项目概述，启用了现有的 ContentEditor 选项<code>flushPendingOnUnmount</code>。</p>
 <p><img alt="6 quick dismissals after editing. After the change, 0 edits lost." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/multica-13039-after-760x184.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/multica-13039-after-760x184.svg"/></p>
-<p><em>图2. 编辑后6次快速删除操作——0次编辑操作丢失。</em></p>
+<p><em>图 2　编辑后 6 次快速删除操作——0 次编辑操作丢失。</em></p>
 <h2 id="verification-and-limits">验证与局限</h2>
-<p>Chromium在六个快速关闭操作中，有四个操作失去了最后一次编辑。但所有六个操作都成功通过了变更。所有三个较慢的控制操作在这两个版本中均得以通过。</p>
-<p><a href="https://github.com/multica-ai/multica/pull/13039/files">审查补丁</a> · <a href="https://github.com/multica-ai/multica/pull/13039/commits/dbb4a7fc460d4b8899eacd2a2166844a5d0140aa">PR修订版dbb4a7f</a></p>
+<p>Chromium 在六个快速关闭操作中，有四个操作失去了最后一次编辑。但所有六个操作都成功通过了变更。所有三个较慢的控制操作在这两个版本中均得以通过。</p>
+<p><a href="https://github.com/multica-ai/multica/pull/13039/files">查看补丁</a> · <a href="https://github.com/multica-ai/multica/pull/13039/commits/dbb4a7fc460d4b8899eacd2a2166844a5d0140aa">提交 dbb4a7f</a></p>
 </article>
 <p class="visually-hidden" id="status" role="status"></p>
 </section>

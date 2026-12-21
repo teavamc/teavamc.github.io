@@ -10,7 +10,7 @@
 <link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
-<script defer="" src="/analytics/readers.js?v=3"></script>
+<script defer="" src="/analytics/readers.js?v=4"></script>
 <title>20 次工具调用全部完成，HTTP/2 响应却没送达 · Teavamc</title>
 <link href="https://teavamc.github.io/zh/contributions/dubbo-pr-16750/" rel="canonical"/>
 <link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
@@ -36,13 +36,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/contributions/dubbo-pr-16750/", "name": "20 次工具调用全部完成，HTTP/2 响应却没送达", "description": "我的提供商已经完成了所有查询。客户端没有收到任何结果。重试可能会再次引发写入操作。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/dubbo-pr-16750.png", "inLanguage": "zh-CN", "headline": "20 次工具调用全部完成，HTTP/2 响应却没送达", "mainEntityOfPage": "https://teavamc.github.io/zh/contributions/dubbo-pr-16750/", "datePublished": "2026-12-17T15:14:43+08:00", "dateModified": "2026-12-17T15:14:43+08:00", "articleSection": "Apache Dubbo #16750"}</script>
 <link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
 <script defer="" src="/wiki/markdown-it.min.js"></script>
-<script defer="" src="/wiki/reader.js?v=11"></script>
-<script defer="" src="/wiki/search.js?v=4"></script>
-<script defer="" src="/wiki/outline.js?v=3"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
 <link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
 <link href="/fonts/type.css?v=2" rel="stylesheet"/>
 <link href="/wiki/header.css?v=1" rel="stylesheet"/>
-<script src="/wiki/theme.js?v=1"></script>
+<script src="/wiki/theme.js?v=2"></script>
 <!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/contributions/dubbo-pr-16750/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/contributions/dubbo-pr-16750/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/contributions/dubbo-pr-16750/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
 <body data-wiki-index-label="All contributions" data-wiki-root="Home" data-wiki-title="Open Source Contributions">
 <a class="skip" href="#content">跳到正文</a>
@@ -91,18 +91,18 @@
 <p>我的提供商已经完成了所有查询。客户端没有收到任何结果。重试可能会再次引发写入操作。</p>
 <h2 id="before-the-fix">修复前</h2>
 <p><img alt="Before the patch, 20 completed provider calls with retries disabled. Results received by curl — 0 of 20. First rejected header — Content-Type." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-16750-before-760x230.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/dubbo-16750-before-760x230.svg"/></p>
-<p><em>图1. 尽管curl拒绝了响应，提供者仍然对每个ID进行了一次处理。</em></p>
+<p><em>图 1　尽管 curl 拒绝了响应，提供者仍然对每个 ID 进行了一次处理。</em></p>
 <h2 id="how-i-reproduced-it">复现过程</h2>
-<p>我通过HTTP/1.1开启了会话，并为每个唯一的ID发送了一个h2c POST请求，同时关闭了重试功能。在JDK 17和21上，我使用curl 8.14.1 payloads来比较provider completions，每个JDK进行十次调用。</p>
+<p>我通过 HTTP/1.1 开启了会话，并为每个唯一的 ID 发送了一个 h2c POST 请求，同时关闭了重试功能。在 JDK 17 和 21 上，我使用 curl 8.14.1 payloads 来比较 provider completions，每个 JDK 进行十次调用。</p>
 <h2 id="root-cause">根因</h2>
-<p>curl在响应字段为大写时退出，并出现错误92。将名称改为小写后又出现第二次拒绝。HTTP/2也禁止使用连接特定的<code>connection</code>字段。</p>
+<p>curl 在响应字段为大写时退出，并出现错误 92。将名称改为小写后又出现第二次拒绝。HTTP/2 也禁止使用连接特定的<code>connection</code>字段。</p>
 <h2 id="after-the-fix">修复后</h2>
-<p>我将初始化和SSE响应头的小写化处理改为小写，而将保持活体处理留给HTTP/1.1编解码器。这种仅使用小写的中间版本仍然没有产生任何效果。</p>
+<p>我将初始化和 SSE 响应头的小写化处理改为小写，而将保持活体处理留给 HTTP/1.1 编解码器。这种仅使用小写的中间版本仍然没有产生任何效果。</p>
 <p><img alt="After the patch, 20 completed provider calls with retries disabled. Results received by curl — 20 of 20. HTTP/2 headers — Lowercase, no connection." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-16750-after-760x230.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/dubbo-16750-after-760x230.svg"/></p>
-<p><em>图2. 消除所有头部违规后，在相同的调用次数下恢复了性能。</em></p>
+<p><em>图 2　消除所有头部违规后，在相同的调用次数下恢复了性能。</em></p>
 <h2 id="verification-and-limits">验证与局限</h2>
-<p>MCP套件的数量从89增加到92，每个JDK的通过测试数量也有所增加。Node完成了初始化、列表生成和调用响应处理。HTTP/1.1协议保持了keep-alive特性。我独立计算了负载量，与<a href="https://github.com/apache/dubbo/issues/16723">反转的错误标志</a>无关。</p>
-<p><a href="https://github.com/apache/dubbo/pull/16750/files">审查补丁</a> · <a href="https://github.com/apache/dubbo/pull/16750/commits/c3df2012ce3c4225a7dc30491460b37f8ea7c60d">修订版本c3df201</a> · <a href="https://teavamc.github.io/notes/dubbo-mcp-http2/">阅读调查报告</a></p>
+<p>MCP 套件的数量从 89 增加到 92，每个 JDK 的通过测试数量也有所增加。Node 完成了初始化、列表生成和调用响应处理。HTTP/1.1 协议保持了 keep-alive 特性。我独立计算了负载量，与<a href="https://github.com/apache/dubbo/issues/16723">反转的错误标志</a>无关。</p>
+<p><a href="https://github.com/apache/dubbo/pull/16750/files">审查补丁</a> · <a href="https://github.com/apache/dubbo/pull/16750/commits/c3df2012ce3c4225a7dc30491460b37f8ea7c60d">修订版本 c3df201</a> · <a href="https://teavamc.github.io/notes/dubbo-mcp-http2/">阅读调查报告</a></p>
 </article>
 <p class="visually-hidden" id="status" role="status"></p>
 </section>

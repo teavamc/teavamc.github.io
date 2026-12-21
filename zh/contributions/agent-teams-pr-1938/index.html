@@ -10,7 +10,7 @@
 <link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
-<script defer="" src="/analytics/readers.js?v=3"></script>
+<script defer="" src="/analytics/readers.js?v=4"></script>
 <title>两次进度上报都成功，历史记录却只留下一条 · Teavamc</title>
 <link href="https://teavamc.github.io/zh/contributions/agent-teams-pr-1938/" rel="canonical"/>
 <link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
@@ -36,13 +36,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/contributions/agent-teams-pr-1938/", "name": "两次进度上报都成功，历史记录却只留下一条", "description": "我可以为一个任务获得两个成功的进展反馈，但仍然会失去第二个作者的项目事件笔记。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/agent-teams-pr-1938.png", "inLanguage": "zh-CN", "headline": "两次进度上报都成功，历史记录却只留下一条", "mainEntityOfPage": "https://teavamc.github.io/zh/contributions/agent-teams-pr-1938/", "datePublished": "2026-12-18T03:39:23Z", "dateModified": "2026-12-18T03:39:23Z", "articleSection": "AgentTeams #1938"}</script>
 <link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
 <script defer="" src="/wiki/markdown-it.min.js"></script>
-<script defer="" src="/wiki/reader.js?v=11"></script>
-<script defer="" src="/wiki/search.js?v=4"></script>
-<script defer="" src="/wiki/outline.js?v=3"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
 <link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
 <link href="/fonts/type.css?v=2" rel="stylesheet"/>
 <link href="/wiki/header.css?v=1" rel="stylesheet"/>
-<script src="/wiki/theme.js?v=1"></script>
+<script src="/wiki/theme.js?v=2"></script>
 <!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/contributions/agent-teams-pr-1938/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/contributions/agent-teams-pr-1938/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/contributions/agent-teams-pr-1938/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
 <body data-wiki-index-label="All contributions" data-wiki-root="Home" data-wiki-title="Open Source Contributions">
 <a class="skip" href="#content">跳到正文</a>
@@ -91,18 +91,18 @@
 <p>我可以为一个任务获得两个成功的进展反馈，但仍然会失去第二个作者的项目事件笔记。</p>
 <h2 id="before-the-fix">修复前</h2>
 <p><img alt="20 reports with B committing between A’s reads. Before the change, 20 missing notes." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/agent-teams-1938-before-760x184.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/agent-teams-1938-before-760x184.svg"/></p>
-<p><em>图1. 有20份报告显示B在A的读取之间进行了提交——20份报告缺少注释。</em></p>
+<p><em>图 1　有 20 份报告显示 B 在 A 的读取之间进行了提交——20 份报告缺少注释。</em></p>
 <h2 id="how-i-reproduced-it">复现过程</h2>
-<p>我使用了两个MCP工作区来与控制器进行交互，并采用内存存储方式。在A获取任务之后，但在A读取其ETag之前，B完成了提交操作。我重复了这一顺序，同时使用了空历史和满历史的情况。</p>
+<p>我使用了两个 MCP 工作区来与控制器进行交互，并采用内存存储方式。在 A 获取任务之后，但在 A 读取其 ETag 之前，B 完成了提交操作。我重复了这一顺序，同时使用了空历史和满历史的情况。</p>
 <h2 id="root-cause">根因</h2>
-<p>A可以为过期的历史数据附加一个新的ETag。冲突重试还可以重新使用已经分配给B的序列号。</p>
+<p>A 可以为过期的历史数据附加一个新的 ETag。冲突重试还可以重新使用已经分配给 B 的序列号。</p>
 <h2 id="after-the-fix">修复后</h2>
-<p>我将注释附加到与If-Match相同的版本上，重新检查了所有权和冲突情况，并验证了存储的条目和序列。我尝试了三次写入操作。</p>
+<p>我将注释附加到与 If-Match 相同的版本上，重新检查了所有权和冲突情况，并验证了存储的条目和序列。我尝试了三次写入操作。</p>
 <p><img alt="20 reports with B committing between A’s reads. After the change, 0 missing notes." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/agent-teams-1938-after-760x184.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/agent-teams-1938-after-760x184.svg"/></p>
-<p><em>图表2. 20在A的读取过程中，B负责完成B的读取操作——0缺少注释信息。</em></p>
+<p><em>图表 2. 20 在 A 的读取过程中，B 负责完成 B 的读取操作——0 缺少注释信息。</em></p>
 <h2 id="verification-and-limits">验证与局限</h2>
-<p>在所有的二十次排序实验中，B都在所有情况下都消失了，而使用修复方法后则没有这种情况发生。真是无奈啊。409得到了相同的结果。在……时候50- 条目上限B保持序列不变51并且A接收到了52earlier的serial control并没有丢失任何数据。</p>
-<p><a href="https://github.com/agentscope-ai/AgentTeams/pull/1938/files">审查补丁</a> · <a href="https://github.com/agentscope-ai/AgentTeams/pull/1938/commits/cc039afc3222401555e723b86d4deabf92ac142b">PR修订版cc039af</a></p>
+<p>按这个顺序执行二十次，B 每次都消失。修复后一次也没有丢。强制返回 409 时结果相同。在容量上限为 50 条的情况下，B 保留序号 51，A 获得 52。之前的串行对照没有丢失任何备注。</p>
+<p><a href="https://github.com/agentscope-ai/AgentTeams/pull/1938/files">查看补丁</a> · <a href="https://github.com/agentscope-ai/AgentTeams/pull/1938/commits/cc039afc3222401555e723b86d4deabf92ac142b">提交 cc039af</a></p>
 </article>
 <p class="visually-hidden" id="status" role="status"></p>
 </section>

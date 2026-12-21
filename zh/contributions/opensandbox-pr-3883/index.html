@@ -10,7 +10,7 @@
 <link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
-<script defer="" src="/analytics/readers.js?v=3"></script>
+<script defer="" src="/analytics/readers.js?v=4"></script>
 <title>不到 1 毫秒的端点查询被无关任务挡住了 · Teavamc</title>
 <link href="https://teavamc.github.io/zh/contributions/opensandbox-pr-3883/" rel="canonical"/>
 <link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
@@ -36,13 +36,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/contributions/opensandbox-pr-3883/", "name": "不到 1 毫秒的端点查询被无关任务挡住了", "description": "我收到了简历确认消息，但仍然要等待数百毫秒才能发现第一个命令的端点。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/opensandbox-pr-3883.png", "inLanguage": "zh-CN", "headline": "不到 1 毫秒的端点查询被无关任务挡住了", "mainEntityOfPage": "https://teavamc.github.io/zh/contributions/opensandbox-pr-3883/", "datePublished": "2026-12-18T03:39:23Z", "dateModified": "2026-12-18T03:39:23Z", "articleSection": "OpenSandbox #3883"}</script>
 <link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
 <script defer="" src="/wiki/markdown-it.min.js"></script>
-<script defer="" src="/wiki/reader.js?v=11"></script>
-<script defer="" src="/wiki/search.js?v=4"></script>
-<script defer="" src="/wiki/outline.js?v=3"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
 <link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
 <link href="/fonts/type.css?v=2" rel="stylesheet"/>
 <link href="/wiki/header.css?v=1" rel="stylesheet"/>
-<script src="/wiki/theme.js?v=1"></script>
+<script src="/wiki/theme.js?v=2"></script>
 <!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/contributions/opensandbox-pr-3883/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/contributions/opensandbox-pr-3883/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/contributions/opensandbox-pr-3883/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
 <body data-wiki-index-label="All contributions" data-wiki-root="Home" data-wiki-title="Open Source Contributions">
 <a class="skip" href="#content">跳到正文</a>
@@ -91,18 +91,18 @@
 <p>我收到了简历确认消息，但仍然要等待数百毫秒才能发现第一个命令的端点。</p>
 <h2 id="before-the-fix">修复前</h2>
 <p><img alt="10 endpoint GETs while the only worker is busy. Before the change, 0 within 200 ms." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/opensandbox-3883-before-760x184.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/opensandbox-3883-before-760x184.svg"/></p>
-<p><em>图1. 当唯一的工作进程忙碌时，有10个端点请求GET操作——在200毫秒内为0。</em></p>
+<p><em>图 1　唯一的工作进程忙碌时，10 次端点 GET 请求中，在 200 ms 内完成的有 0 次。</em></p>
 <h2 id="how-i-reproduced-it">复现过程</h2>
-<p>我将一个在Python 3.10环境下运行的Uvicorn进程与合成后端进行了比较。我在阻塞后端中持有唯一的工作进程令牌，并在释放令牌之前测量了Fast Sandbox的GET请求执行时间。</p>
+<p>我将一个在 Python 3.10 环境下运行的 Uvicorn 进程与合成后端进行了比较。我在阻塞后端中持有唯一的工作进程令牌，并在释放令牌之前测量了 Fast Sandbox 的 GET 请求执行时间。</p>
 <h2 id="root-cause">根因</h2>
-<p>同步路由将处理与响应验证都施加在AnyIO worker上。在三次分别发送512个请求的尝试中，所有1,536次查找都在处理阶段在毫秒内完成，但在调度阶段至少等待了100毫秒。</p>
+<p>同步路由将处理与响应验证都施加在 AnyIO worker 上。在三次分别发送 512 个请求的尝试中，所有 1,536 次查找都在处理阶段在毫秒内完成，但在调度阶段至少等待了 100 ms。</p>
 <h2 id="after-the-fix">修复后</h2>
 <p>我选择了异步路由上的后端，并内联构建了 Fast Sandbox 端点。Docker 和普通的 Kubernetes 查询仍然留在工作进程中。</p>
 <p><img alt="10 endpoint GETs while the only worker is busy. After the change, 10 within 200 ms." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/opensandbox-3883-after-760x184.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/opensandbox-3883-after-760x184.svg"/></p>
-<p><em>图表2. 10当唯一的工作者处于忙碌状态时，会触发端点请求——10在……范围内200女士</em></p>
+<p><em>图 2　唯一的工作进程忙碌时，10 次端点 GET 请求中，在 200 ms 内完成的有 10 次。</em></p>
 <h2 id="verification-and-limits">验证与局限</h2>
-<p>有一个工作进程在运行，在变更之前，有零个请求达到了200毫秒的阈值，而在变更之后，所有十个请求都达到了该阈值。每个请求最终返回了200的结果。这些都是受控制的回环测试。</p>
-<p><a href="https://github.com/opensandbox-group/OpenSandbox/pull/3883/files">审查补丁</a> · <a href="https://github.com/opensandbox-group/OpenSandbox/pull/3883/commits/b04ea6479f89395381ff304f8797784ce44ec0fa">PR修订版b04ea64</a></p>
+<p>唯一的工作进程被占用时，改动前十次请求中没有一次能在 200 ms 内完成，改动后十次全部达标。每次请求最终都返回了 200。这些数据来自受控的本机回环实验。</p>
+<p><a href="https://github.com/opensandbox-group/OpenSandbox/pull/3883/files">查看补丁</a> · <a href="https://github.com/opensandbox-group/OpenSandbox/pull/3883/commits/b04ea6479f89395381ff304f8797784ce44ec0fa">提交 b04ea64</a></p>
 </article>
 <p class="visually-hidden" id="status" role="status"></p>
 </section>
