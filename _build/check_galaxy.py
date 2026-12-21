@@ -32,10 +32,6 @@ def check(browser, base):
         assert links('.sky-list li a')==expected
         assert page.locator('.sky-star').count()==page.locator('.sky-list section').count()
         assert page.locator('.sky-name').evaluate_all("as=>as.every(a=>a.querySelectorAll('.sky-star').length===1)")
-        import base64
-        if width in [1480,1280,390,320]:
-            jpg=page.locator('.sky').screenshot(type='jpeg',quality=83,animations='disabled')
-            print('SHOT sky'+str(width),base64.b64encode(jpg).decode(),flush=True)
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), (width,page.evaluate("[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth).map(e=>e.className).slice(0,8)"))
         assert page.locator('.sky-name').evaluate_all("""items=>{
             const rects=items.map(el=>el.getBoundingClientRect());

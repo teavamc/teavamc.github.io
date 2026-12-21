@@ -1,8 +1,8 @@
-# 研究笔记 · 星图
+# 研究笔记 · 分类星图
 
-[下载交互预览](https://github.com/teavamc/teavamc.github.io/raw/e77c70278e073dd046a6190bffcc4e8f1dfeeed3/_preview/galaxy.html)
+[下载交互预览](https://github.com/teavamc/teavamc.github.io/raw/90d856e71780b8709119e8663d176919ce3c14e7/_preview/galaxy.html)
 
-在浏览器里打开下载的 HTML。点主题名或左右箭头切换笔记，点星星直达原文。切换到列表可以按主题浏览所有文章。
+用浏览器打开下载的 HTML。7 个亮点分别代表 7 个分类。点击亮点或分类名称，右侧会列出该分类的文章，手机上显示在星图下方。点文章标题即可阅读原文。
 
 ![星图 · 中文深色版](sky1480.jpg)
 
