@@ -39,6 +39,9 @@ def exercise(browser,base):
         page.wait_for_url(base+'/zh/')
         page.evaluate('document.fonts.ready')
         assert page.locator('.language').inner_text()=='EN'
+        tagline = page.locator('.tagline[lang="en"]')
+        assert tagline.text_content().strip() == 'Read the source. Share the findings.'
+        assert tagline.locator('em').evaluate('el => getComputedStyle(el).fontStyle') == 'italic'
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),width
         assert page.locator('.memo').count()==12
         assert page.locator('.sheet').count()==len([a for a in pages() if a['section']=='notes'])

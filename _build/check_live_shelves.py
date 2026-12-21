@@ -69,13 +69,15 @@ chinese = json.loads((root / 'zh/search.json').read_text())
 deadline = time.monotonic() + 300
 while True:
     try:
+        zh_home = fetch('/zh/')
         if (json.loads(fetch('/zh/search.json')) == chinese and
-                '/wiki/language.js' in fetch('/') and '研究笔记' in fetch('/zh/')):
+                '/wiki/language.js' in fetch('/') and '研究笔记' in zh_home and
+                '<p class="tagline" lang="en">Read the source. <em>Share the findings.</em></p>' in zh_home):
             break
     except (TimeoutError, URLError, ValueError) as exc:
         print(exc)
     if time.monotonic() >= deadline:
-        raise SystemExit('The live Chinese search index differs from the release')
+        raise SystemExit('The live Chinese homepage or search index differs from the release')
     time.sleep(10)
 for route in ('/zh'+paper, '/zh'+links[0]):
     entry = next(a for a in chinese if a['url'] == route)

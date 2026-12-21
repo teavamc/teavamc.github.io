@@ -206,6 +206,7 @@ def run(pending=False,approve=False):
                 a['aria-label']=TITLES[h]
             if h=='/' or h.startswith(('/notes/','/contributions/')):a['href']='/zh'+h
         if url=='/':
+            soup.select_one('.tagline')['lang']='en'
             title='Teavamc · 工程笔记'
             desc='我为 AI 智能体构建基础设施。这里记录我在智能体运行时、工具调用、沙箱和分布式系统上的研究与开源贡献。'
         else:
