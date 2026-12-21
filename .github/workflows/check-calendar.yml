@@ -1,0 +1,45 @@
+name: Verify published project map and contribution calendar
+on:
+  push:
+    branches: [ui/github-calendar-ad8ba18]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 395e1f32270a67cf9eee5136e30541e50282203e
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -q playwright && python -m playwright install chromium
+      - name: Check the public deployment
+        run: |
+          python - <<'PY'
+          import time
+          from urllib.request import urlopen
+          from urllib.error import URLError
+          from pathlib import Path
+          base = 'https://teavamc.github.io'
+          for i in range(24):
+              try:
+                  for path in ['/zh/contributions/','/contributions/','/zh/','/','/wiki/projects.js','/wiki/projects.css','/shelf/activity.json','/shelf/activity.js']:
+                      with urlopen(base + path + '?check=395e1f32270a67cf9eee5136e30541e50282203e',timeout=12) as response:
+                          data = response.read()
+                      if path.endswith('/'):
+                          assert (b'projects.js?v=1' if 'contributions' in path else b'activity.js?v=1') in data, path
+                      else:
+                          assert data == Path(path[1:]).read_bytes(), path
+                  print('Both languages and all published assets matched')
+                  break
+              except (URLError,AssertionError,TimeoutError) as e:
+                  print(e,flush=True)
+                  time.sleep(7)
+          else:
+              raise SystemExit('Waiting for public assets timed out')
+          PY
+          python _build/check_projects.py https://teavamc.github.io
