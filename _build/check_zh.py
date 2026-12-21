@@ -39,6 +39,7 @@ def exercise(browser,base):
         page.wait_for_url(base+'/zh/')
         page.evaluate('document.fonts.ready')
         assert page.locator('.language').inner_text()=='EN'
+        assert page.locator('.top-nav a[aria-current="page"]').inner_text()=='主页'
         tagline = page.locator('.tagline[lang="en"]')
         assert tagline.text_content().strip() == 'Read the source. Share the findings.'
         assert tagline.locator('em').evaluate('el => getComputedStyle(el).fontStyle') == 'italic'
@@ -69,10 +70,17 @@ def exercise(browser,base):
         assert page.locator('#before-the-fix').inner_text()=='Before the fix'
         page.goto(base+'/contributions/dubbo-pr-16752/')
         assert page.locator('html').get_attribute('lang')=='en'
+        page.locator('.top-nav a').first.click()
+        page.wait_for_url(base+'/')
+        assert page.locator('.top-nav a[aria-current="page"]').inner_text()=='Home'
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),width
+        page.goto(base+'/contributions/dubbo-pr-16752/')
         page.locator('.language').click()
         page.wait_for_url(base+'/zh/contributions/dubbo-pr-16752/')
         assert page.locator('article a[href="https://github.com/apache/dubbo/pull/16752"]').count()
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),width
+        page.locator('.top-nav a').first.click()
+        page.wait_for_url(base+'/zh/')
         assert not errors,errors
         page.close()
         print('Verified default, switch, hash, memory, PR, layout, search at',width)

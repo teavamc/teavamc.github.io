@@ -335,7 +335,7 @@ with sync_playwright() as pw:
     pattern = r'<header class="top">.*?</dialog>'
     header = re.search(pattern, reader('notes'), re.S).group(0)
     header = header.replace(' aria-current="page"', '').replace(
-        'aria-label="TEAVAMC home"', 'aria-label="TEAVAMC home" aria-current="page"')
+        '<a href="/">Home</a>', '<a href="/" aria-current="page">Home</a>')
     text, count = re.subn(pattern, lambda _: header, text, flags=re.S)
     assert count == 1
     head = metadata('/','teavamc','Teavamc · Engineering Notes','Agent infrastructure',page.locator('meta[name=description]').get_attribute('content'),logo)
