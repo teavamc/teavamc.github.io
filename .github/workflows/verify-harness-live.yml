@@ -57,7 +57,12 @@ jobs:
                   assert page.locator('article h1').inner_text().strip()==names[lang]
                   assert page.locator('article').get_attribute('data-id')==key
                   page.evaluate("document.querySelectorAll('article img').forEach(i=>i.loading='eager')")
-                  page.wait_for_function("document.querySelectorAll('article img').length===4 && [...document.querySelectorAll('article img')].every(x=>x.complete&&x.naturalWidth>0&&x.src.startsWith(location.origin+'/figures/'))")
+                  images=page.locator('article img')
+                  assert images.count()==4
+                  for img in images.all():
+                      img.evaluate("el => el.decode()")
+                      assert img.evaluate("el => el.naturalWidth>0 && el.src.startsWith(location.origin+'/figures/') && el.closest('a')?.href===el.src")
+                      print('Decoded',img.get_attribute('src'))
                   print('Article',page.url,lang,'4 local figures')
                   if lang=='zh' and page.evaluate("sessionStorage.getItem('checked')"): break
                   if lang=='zh': page.evaluate("sessionStorage.setItem('checked','yes')")
@@ -76,4 +81,23 @@ jobs:
         run: python _build/check_search.py https://teavamc.github.io
       - name: Check published figures and fallbacks
         if: always()
-        run: python -u _build/check_figures.py https://teavamc.github.io
+        run: |
+          python -u - <<'PY'
+          import sys,time
+          sys.path.insert(0,'_build')
+          from playwright.sync_api import Page,sync_playwright
+          from check_figures import verify
+          goto = Page.goto
+          def retry_page(self,url,*args,**kwargs):
+              for i in range(5):
+                  r=goto(self,url,*args,**kwargs)
+                  if r.ok: return r
+                  print('Retry',url,r.status)
+                  time.sleep(7*(i+1))
+              return r
+          Page.goto=retry_page
+          with sync_playwright() as p:
+              b=p.chromium.launch()
+              verify(b,'https://teavamc.github.io')
+              b.close()
+          PY
