@@ -1,69 +1,26 @@
-name: Chinese archive build
+name: Validate Chinese static edition
 on:
   push:
     branches: [localize/zh-reader-f67c87a]
-    paths: ['_build/zh_import.py', '.github/workflows/zh-build.yml']
 permissions:
-  contents: read
+  contents: write
 jobs:
-  translate:
+  render:
     runs-on: ubuntu-latest
-    timeout-minutes: 70
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: [0,1,2,3,4,5,6,7,8,9,10,11]
     steps:
       - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - name: Prepare temporary translation runner
+      - name: Compile bilingual snapshots
         run: |
-          pip install -q beautifulsoup4 requests huggingface_hub
-          python _build/zh_boot.py
-          LD_LIBRARY_PATH=/tmp/llama /tmp/llama/llama-server -m /tmp/mt.gguf --host 127.0.0.1 --port 8787 -c 12288 -np 4 -t 4 -tb 4 --no-webui > /tmp/mt.log 2>&1 &
-          for n in {1..90}; do
-            if curl -fs http://127.0.0.1:8787/health; then exit 0; fi
-            sleep 2
-          done
-          tail -40 /tmp/mt.log
-          exit 1
-      - run: python _build/zh_import.py ${{ matrix.shard }}
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: drafts-${{ matrix.shard }}
-          path: drafts/*.json
-          retention-days: 3
-  collect:
-    if: always() && !cancelled()
-    needs: translate
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: drafts-*
-          path: _build/zh/articles/
-          merge-multiple: true
-      - name: Store translations on the review branch
+          pip install -q beautifulsoup4==4.13.5 playwright
+          python _build/zh_render.py --accept-metadata
+          git add index.html notes contributions rattle zh sitemap.xml _build/zh
+          python _build/zh_render.py
+          git diff --exit-code --stat
+      - name: Stage outputs
         run: |
-          python - <<'PY'
-          import json,re,pathlib
-          fs=list(pathlib.Path('_build/zh/articles').glob('*.json'))
-          print('Received', len(fs))
-          for f in fs:
-              assert re.fullmatch(r'(notes|contributions)--[a-z0-9-]+.json',f.name)
-              rows=json.loads(f.read_text())
-              assert isinstance(rows,dict) and all(isinstance(v,str) for v in rows.values())
-          PY
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- '_build/zh/articles/*.json'
-          git commit -m 'Stage the Chinese translation catalog for review'
-          git push origin HEAD:refs/heads/localize/zh-reader-f67c87a
+          if ! git diff --cached --quiet; then
+            git commit -qm 'Build complete bilingual static snapshots'
+            git push origin HEAD:refs/heads/localize/zh-reader-f67c87a
+          fi
