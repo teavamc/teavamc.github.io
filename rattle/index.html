@@ -9,7 +9,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <meta name="reader-service" content="https://teavamc-readers.teavamc.workers.dev">
-<script defer src="/analytics/readers.js?v=3"></script>
+<script defer src="/analytics/readers.js?v=4"></script>
 <title>Rattle Wiki · TEAVAMC</title>
 <link rel="canonical" href="https://teavamc.github.io/rattle/">
 <link rel="alternate" hreflang="zh" href="https://teavamc.github.io/rattle/">
@@ -18,44 +18,44 @@
 <script defer src="/rattle/wiki.js?v=2"></script>
 <link rel="stylesheet" href="/wiki/reader.css?v=5587c0dd665f">
 <script src="/wiki/markdown-it.min.js" defer></script>
-<script src="/wiki/reader.js?v=11" defer></script>
-<script src="/wiki/search.js?v=4" defer></script>
-<script src="/wiki/outline.js?v=3" defer></script>
+<script src="/wiki/reader.js?v=12" defer></script>
+<script src="/wiki/search.js?v=5" defer></script>
+<script src="/wiki/outline.js?v=4" defer></script>
 <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/type.css?v=2">
 <link rel="stylesheet" href="/wiki/header.css?v=1">
-<script src="/wiki/theme.js?v=1"></script>
-</head>
+<script src="/wiki/theme.js?v=2"></script>
+<!-- locale --><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
 <body data-wiki-root="Rattle" data-wiki-title="Rattle Wiki" data-wiki-index-label="全部课程">
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
-<a class="wordmark" href="/" aria-label="TEAVAMC home">TEAVAMC</a>
-<nav class="top-nav" aria-label="Site navigation">
-<a href="/notes/" aria-label="Research Notes"><span class="nav-full">Research Notes</span><span class="nav-short" aria-hidden="true">Notes</span></a>
-<a href="/contributions/" aria-label="Open Source Contributions">Contributions</a>
-<a href="/rattle/" aria-current="page">Rattle Wiki</a>
-<a href="https://github.com/teavamc" aria-label="GitHub Profile">GitHub <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 10L10 2M3 2H10V9" fill="none" stroke="currentColor" stroke-width="1.25"/></svg></a>
+<a aria-label="TEAVAMC 首页" class="wordmark" href="/zh/">TEAVAMC</a>
+<nav aria-label="站点导航" class="top-nav">
+<a aria-label="研究笔记" href="/zh/notes/"><span class="nav-full">研究笔记</span><span aria-hidden="true" class="nav-short">笔记</span></a>
+<a aria-label="开源贡献" href="/zh/contributions/">开源贡献</a>
+<a aria-current="page" href="/rattle/">Rattle 指南</a>
+<a aria-label="GitHub 主页" href="https://github.com/teavamc">GitHub <svg aria-hidden="true" height="12" viewbox="0 0 12 12" width="12"><path d="M2 10L10 2M3 2H10V9" fill="none" stroke="currentColor" stroke-width="1.25"></path></svg></a>
 </nav>
-<div class="tools">
-<button id="open-search" type="button" hidden aria-label="Search all articles" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k">
-<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><kbd>Ctrl K</kbd></button>
-<button id="color-switch" type="button" hidden aria-label="Switch color scheme">
-<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path class="moon" d="M20.8 15.1A9.2 9.2 0 0 1 9 3.2a9.2 9.2 0 1 0 11.8 11.9Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.3 2.3m11.4 11.4L20 20M4 20l2.3-2.3M17.7 6.3 20 4"/></g></svg>
+<div class="tools"><!-- locale --><a class="language" lang="en" hreflang="en" href="/rattle/en/?lang=en" aria-label="English">EN</a><!-- /locale -->
+<button aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" aria-label="搜索全站文章" hidden="" id="open-search" type="button">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24" width="20"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg><kbd>Ctrl K</kbd></button>
+<button aria-label="切换配色" hidden="" id="color-switch" type="button">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="20"><path class="moon" d="M20.8 15.1A9.2 9.2 0 0 1 9 3.2a9.2 9.2 0 1 0 11.8 11.9Z"></path><g class="sun"><circle cx="12" cy="12" r="4"></circle><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.3 2.3m11.4 11.4L20 20M4 20l2.3-2.3M17.7 6.3 20 4"></path></g></svg>
 </button>
 </div>
 </header>
-<dialog id="search" aria-label="Search articles">
+<dialog aria-label="搜索文章" id="search">
 <div class="search-bar">
-<input type="search" aria-label="Search articles" placeholder="Title, project, PR or text" maxlength="150" autocomplete="off" autofocus>
-<button type="button" aria-label="Close search">Close</button>
+<input aria-label="搜索文章" autocomplete="off" autofocus="" maxlength="150" placeholder="搜索标题、项目、PR 或正文" type="search"/>
+<button aria-label="关闭搜索" type="button">关闭</button>
 </div>
-<div class="scopes" role="group" aria-label="Search in">
-<button type="button" data-scope="all">All</button>
-<button type="button" data-scope="notes">Notes</button>
-<button type="button" data-scope="contributions">Contributions</button>
-<button type="button" data-scope="rattle">Rattle</button>
+<div aria-label="搜索范围" class="scopes" role="group">
+<button data-scope="all" type="button">全部</button>
+<button data-scope="notes" type="button">笔记</button>
+<button data-scope="contributions" type="button">开源贡献</button>
+<button data-scope="rattle" type="button">Rattle</button>
 </div>
-<p role="status" id="search-status"></p>
+<p id="search-status" role="status"></p>
 <div id="matches"></div>
 </dialog>
 <main class="layout">

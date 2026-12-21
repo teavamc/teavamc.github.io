@@ -1,0 +1,10 @@
+{
+  "I closed a response stream from a second thread while the first waited for the next chunk. The reader needed a manual release.": "我在第一个线程等待下一个数据块时，关闭了来自第二个线程的响应流。读取器需要手动释放。",
+  "[K0]Figure 1. 3 blocked reads with a two-second observation window — 3 manual releases.[K1]": "[K0]图 1　在两秒观察窗口内，3 次阻塞读取需要手动解除 3 次。[K1]",
+  "I backed a real SDK ResponseStream with a local ApiResponse whose input blocked on a latch. I waited for read to enter, called close and checked the underlying response within two seconds.": "我使用了一个真实的 SDK ResponseStream，其中包含一个本地 ApiResponse，其输入被阻塞在一个锁上。我等待 read 进入，调用 close，并在两秒内检查了底层的响应。",
+  "SDK 2.7.0 closed the reader first. The blocked read held its lock while the operation that would release the latch waited behind it.": "SDK 2.7.0 先关闭了读取器。被阻塞的读取操作保持锁定状态，而释放锁定的操作则等待之后执行。",
+  "I upgraded the Google Gen AI modules to 2.10.0. This SDK closes the underlying response before closing the reader, allowing the blocked read to finish.": "我将 Google Gen AI 模块升级到 2.10.0 版本。这个软件开发生成在关闭读取器之前先关闭了底层响应，使得被阻塞的读取能够完成。",
+  "[K0]Figure 2. 3 blocked reads with a two-second observation window — 0 manual releases.[K1]": "[K0]图 2　在两秒观察窗口内，3 次阻塞读取需要手动解除 0 次。[K1]",
+  "I created a fresh fixture for each of three trials per version. The response closed before manual intervention in zero trials on 2.7.0 and all three on 2.10.0. The fixture isolates close ordering from network latency.": "对于每个版本，我都为三次试验分别创建了新的实验设置。在 2.7.0 版本中，有零次试验的响应在人工干预之前就结束了；而在 2.10.0 版本中，所有试验的响应都在人工干预之前就结束了。这个实验设置能够将网络延迟对结果的影响隔离出来。",
+  "[K0]Review the patch[K1] · [K2]PR revision bf00228[K3]": "[K0]查看补丁[K1] · [K2]提交 bf00228[K3]"
+}

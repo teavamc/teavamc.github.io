@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="light dark" name="color-scheme"/>
+<meta content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https: data:; connect-src 'self' https://teavamc-readers.teavamc.workers.dev https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"/>
+<link href="/favicon.ico" rel="icon" sizes="16x16 32x32 48x48 64x64"/>
+<link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
+<link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
+<meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
+<script defer="" src="/analytics/readers.js?v=4"></script>
+<title>43 字节的 Dubbo 响应，如何让 MCP Java SDK 的initialize()失效 · Teavamc</title>
+<link href="https://teavamc.github.io/zh/notes/dubbo-mcp-ack/" rel="canonical"/>
+<link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
+<meta content="HTTP 状态码写错时，Java 客户端工作正常。改对以后，它反而卡了 20 秒。" name="description"/>
+<meta content="Teavamc" name="author"/>
+<meta content="43 字节的 Dubbo 响应，如何让 MCP Java SDK 的initialize()失效 · Teavamc" property="og:title"/>
+<meta content="HTTP 状态码写错时，Java 客户端工作正常。改对以后，它反而卡了 20 秒。" property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="Teavamc · 工程笔记" property="og:site_name"/>
+<meta content="https://teavamc.github.io/zh/notes/dubbo-mcp-ack/" property="og:url"/>
+<meta content="https://teavamc.github.io/social/dubbo-mcp-ack.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="image/png" property="og:image:type"/>
+<meta content="43 字节的 Dubbo 响应，如何让 MCP Java SDK 的initialize()失效 · Teavamc" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="43 字节的 Dubbo 响应，如何让 MCP Java SDK 的initialize()失效 · Teavamc" name="twitter:title"/>
+<meta content="HTTP 状态码写错时，Java 客户端工作正常。改对以后，它反而卡了 20 秒。" name="twitter:description"/>
+<meta content="https://teavamc.github.io/social/dubbo-mcp-ack.png" name="twitter:image"/>
+<meta content="43 字节的 Dubbo 响应，如何让 MCP Java SDK 的initialize()失效 · Teavamc" name="twitter:image:alt"/>
+<meta content="2026-12-17T14:52:52+08:00" property="article:published_time"/>
+<meta content="2026-12-17T15:10:40+08:00" property="article:modified_time"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/notes/dubbo-mcp-ack/", "name": "43 字节的 Dubbo 响应，如何让 MCP Java SDK 的initialize()失效", "description": "HTTP 状态码写错时，Java 客户端工作正常。改对以后，它反而卡了 20 秒。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/dubbo-mcp-ack.png", "inLanguage": "zh-CN", "headline": "43 字节的 Dubbo 响应，如何让 MCP Java SDK 的initialize()失效", "mainEntityOfPage": "https://teavamc.github.io/zh/notes/dubbo-mcp-ack/", "datePublished": "2026-12-17T14:52:52+08:00", "dateModified": "2026-12-17T15:10:40+08:00", "articleSection": "Agent Infra"}</script>
+<link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
+<script defer="" src="/wiki/markdown-it.min.js"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
+<link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
+<link href="/fonts/type.css?v=2" rel="stylesheet"/>
+<link href="/wiki/header.css?v=1" rel="stylesheet"/>
+<script src="/wiki/theme.js?v=2"></script>
+<!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/notes/dubbo-mcp-ack/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/notes/dubbo-mcp-ack/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/notes/dubbo-mcp-ack/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
+<body data-wiki-index-label="All notes" data-wiki-root="Research-Notes" data-wiki-title="Research Notes">
+<a class="skip" href="#content">跳到正文</a>
+<header class="top">
+<a aria-label="TEAVAMC 首页" class="wordmark" href="/zh/">TEAVAMC</a>
+<nav aria-label="站点导航" class="top-nav">
+<a aria-current="page" aria-label="研究笔记" href="/zh/notes/"><span class="nav-full">研究笔记</span><span aria-hidden="true" class="nav-short">笔记</span></a>
+<a aria-label="开源贡献" href="/zh/contributions/">开源贡献</a>
+<a href="/rattle/">Rattle 指南</a>
+<a aria-label="GitHub 主页" href="https://github.com/teavamc">GitHub <svg aria-hidden="true" height="12" viewbox="0 0 12 12" width="12"><path d="M2 10L10 2M3 2H10V9" fill="none" stroke="currentColor" stroke-width="1.25"></path></svg></a>
+</nav>
+<div class="tools"><!-- locale --><a class="language" lang="en" hreflang="en" href="/notes/dubbo-mcp-ack/?lang=en" aria-label="English">EN</a><!-- /locale -->
+<button aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" aria-label="搜索全站文章" hidden="" id="open-search" type="button">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24" width="20"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg><kbd>Ctrl K</kbd></button>
+<button aria-label="切换配色" hidden="" id="color-switch" type="button">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="20"><path class="moon" d="M20.8 15.1A9.2 9.2 0 0 1 9 3.2a9.2 9.2 0 1 0 11.8 11.9Z"></path><g class="sun"><circle cx="12" cy="12" r="4"></circle><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.3 2.3m11.4 11.4L20 20M4 20l2.3-2.3M17.7 6.3 20 4"></path></g></svg>
+</button>
+</div>
+</header>
+<dialog aria-label="搜索文章" id="search">
+<div class="search-bar">
+<input aria-label="搜索文章" autocomplete="off" autofocus="" maxlength="150" placeholder="搜索标题、项目、PR 或正文" type="search"/>
+<button aria-label="关闭搜索" type="button">关闭</button>
+</div>
+<div aria-label="搜索范围" class="scopes" role="group">
+<button data-scope="all" type="button">全部</button>
+<button data-scope="notes" type="button">笔记</button>
+<button data-scope="contributions" type="button">开源贡献</button>
+<button data-scope="rattle" type="button">Rattle</button>
+</div>
+<p id="search-status" role="status"></p>
+<div id="matches"></div>
+</dialog>
+<main class="layout">
+<aside class="aside">
+<details id="menu" open="">
+<summary>目录</summary>
+<p class="wiki-updated">更新于 · <time data-revision="2d8e4c243bf358f7f7678b59807910198bc34732" datetime="2026-12-20T18:17:35+08:00" id="wiki-updated">2026年12月20日 18:17</time><span class="wiki-time-zone"> UTC+8</span></p>
+<nav aria-label="文章目录" id="index"><a data-page="Home" href="/zh/notes/" title="全部笔记">全部笔记</a><section class="group"><a data-page="distributed-systems" href="/zh/notes/distributed-systems/" title="分布式系统">分布式系统</a><ul><li><a data-page="dubbo-earthchen-diary" href="/zh/notes/dubbo-earthchen-diary/" title="17 秒内，5 个 Dubbo PR 通过评审，我却差点漏看两个版本">17 秒内，5 个 Dubbo PR 通过评审，我却差点漏看两个版本</a></li><li><a data-page="dubbo-xds-fixture" href="/zh/notes/dubbo-xds-fixture/" title="两个 Invoker 都已就绪，Dubbo 为什么还报连接失败？">两个 Invoker 都已就绪，Dubbo 为什么还报连接失败？</a></li><li><a data-page="dubbo-xds-line-141" href="/zh/notes/dubbo-xds-line-141/" title="两个互不相关的 Dubbo PR，为什么都在第 141 行失败？">两个互不相关的 Dubbo PR，为什么都在第 141 行失败？</a></li><li><a data-page="dubbo-exporter-lifetime" href="/zh/notes/dubbo-exporter-lifetime/" title="Dubbo 注册了两次服务，为什么有三份 Exporter 引用？">Dubbo 注册了两次服务，为什么有三份 Exporter 引用？</a></li></ul></section><section class="group"><a data-page="agent-infra" href="/zh/notes/agent-infra/" title="智能体基础设施">智能体基础设施</a><ul><li><a data-page="agentteams-task-reliability" href="/zh/notes/agentteams-task-reliability/" title="AgentTeams 如何让任务决策、报告与 Matrix 消息投递保持一致">AgentTeams 如何让任务决策、报告与 Matrix 消息投递保持一致</a></li><li><a data-page="multica-six-buffers" href="/zh/notes/multica-six-buffers/" title="一次 Multica 评论查询，如何把缓冲区访问从 11,368 次降到 6 次">一次 Multica 评论查询，如何把缓冲区访问从 11,368 次降到 6 次</a></li><li><a data-page="multica-cursor-and-unread" href="/zh/notes/multica-cursor-and-unread/" title="读 10,000 条 Multica 消息，PostgreSQL 为什么过滤了 995,000 行？">读 10,000 条 Multica 消息，PostgreSQL 为什么过滤了 995,000 行？</a></li><li><a data-page="multica-timeline" href="/zh/notes/multica-timeline/" title="55,602 字节的 Multica 时间线，为什么分配了 15 MB 内存？">55,602 字节的 Multica 时间线，为什么分配了 15 MB 内存？</a></li><li><a aria-current="page" data-page="dubbo-mcp-ack" href="/zh/notes/dubbo-mcp-ack/" title="43 字节的 Dubbo 响应，如何让 MCP Java SDK 的 initialize() 失效">43 字节的 Dubbo 响应，如何让 MCP Java SDK 的 initialize() 失效</a></li><li><a data-page="dubbo-mcp-http2" href="/zh/notes/dubbo-mcp-http2/" title="Dubbo 跑完了 20 次工具调用，我的 HTTP/2 客户端却没收到一个结果">Dubbo 跑完了 20 次工具调用，我的 HTTP/2 客户端却没收到一个结果</a></li><li><a data-page="opensandbox-redis-cancellation" href="/zh/notes/opensandbox-redis-cancellation/" title="Redis 已经删掉沙箱 ID，为什么我的 Python 代码还在等？">Redis 已经删掉沙箱 ID，为什么我的 Python 代码还在等？</a></li><li><a data-page="dubbo-agent-tools" href="/zh/notes/dubbo-agent-tools/" title="从 LocalMCP 到 Dubbo，本地工具能调用远程服务吗？">从 LocalMCP 到 Dubbo，本地工具能调用远程服务吗？</a></li><li><a data-page="hermes-redundant-lessons" href="/zh/notes/hermes-redundant-lessons/" title="一个空行如何改变 Hermes 学习效果测试的结论">一个空行如何改变 Hermes 学习效果测试的结论</a></li><li><a data-page="hermes-lesson-probe-writeback" href="/zh/notes/hermes-lesson-probe-writeback/" title="Hermes 选出了更好的技能，下一轮评估却失败了">Hermes 选出了更好的技能，下一轮评估却失败了</a></li><li><a data-page="hermes-skill-evidence" href="/zh/notes/hermes-skill-evidence/" title="Hermes 怎么知道技能变好了？">Hermes 怎么知道技能变好了？</a></li><li><a data-page="hermes-skill-visibility" href="/zh/notes/hermes-skill-visibility/" title="Hermes 改了技能，下一轮怎么知道？">Hermes 改了技能，下一轮怎么知道？</a></li><li><a data-page="agent-loop-evidence" href="/zh/notes/agent-loop-evidence/" title="什么情况下应该让智能体再跑一轮？">什么情况下应该让智能体再跑一轮？</a></li><li><a data-page="deer-flow-second-wake" href="/zh/notes/deer-flow-second-wake/" title="第二个批次为什么唤不醒同一个 DeerFlow 目标？">第二个批次为什么唤不醒同一个 DeerFlow 目标？</a></li><li><a data-page="deer-flow-goal-wakeups" href="/zh/notes/deer-flow-goal-wakeups/" title="一次唤醒，DeerFlow 为什么调用了两次同一个工具？">一次唤醒，DeerFlow 为什么调用了两次同一个工具？</a></li><li><a data-page="opensandbox-snapshot-recovery" href="/zh/notes/opensandbox-snapshot-recovery/" title="OpenSandbox 的快照恢复与重试条件">OpenSandbox 的快照恢复与重试条件</a></li><li><a data-page="agent-infra-opensandbox" href="/zh/notes/opensandbox-architecture-and-internals/" title="深入 OpenSandbox 的架构与实现">深入 OpenSandbox 的架构与实现</a></li><li><a data-page="agent-infra-localmcp" href="/zh/notes/localmcp-java-reflection-spring-ai/" title="用 Java 反射和 Spring AI 构建 LocalMCP">用 Java 反射和 Spring AI 构建 LocalMCP</a></li></ul></section></nav>
+</details>
+</aside>
+<section aria-label="文章正文" class="pane" id="content" tabindex="-1">
+<p class="eyebrow" id="context">研究笔记 / 智能体基础设施</p>
+<article aria-busy="false" data-id="dubbo-mcp-ack" id="article"><h1 id="how-a-43-byte-dubbo-reply-broke-initialize-in-the-mcp-java-sdk">43 字节的 Dubbo 响应，如何让 MCP Java SDK 的 <code>initialize()</code> 失效</h1><div class="reading-info"><time datetime="2026-12-17">2026年12月17日</time><span>5 分钟</span><span hidden="" id="article-views"></span></div>
+<p>工程日记 · 2026 年 12 月 17 日 · <a href="https://github.com/apache/dubbo/pull/16748">Dubbo #16748</a> · <a href="https://github.com/apache/dubbo/issues/16749">Issue #16749</a></p>
+<p>我的 Java 客户端运行时的 HTTP 状态码不正确。在修正了状态码后，客户端仍然挂起了二十秒。</p>
+<p>我想记住中间的版本。最终的差异中有一个名为<code>acknowledgePost</code>的小工具。这个名称透露的信息非常少。</p>
+<h2 id="i-wanted-to-see-two-tool-names">我想看到两个工具的名称。</h2>
+<p>在<a href="https://teavamc.github.io/notes/dubbo-agent-tools/">我的第一个 Dubbo 实验中</a>，我调用了一个 Spring bean，并检查了实际执行工作的 JVM。这次，我想看看这种配置的另一面。如果我导出一个完全普通的 Dubbo 服务，一个 Java MCP 客户端会发现什么呢？</p>
+<p>我的本地 Triple 服务有两个工具，分别是<code>get_order</code>和<code>count_orders</code>。其中一个工具需要订单 ID 作为参数，另一个则不需要任何参数。通过 Dubbo 的通用调用器调用该提供者时，返回了<code>found-42</code>。我选择了 MCP Java SDK 版本，即 Dubbo 本身使用的 0.11.2 版本。这似乎是一个相当无聊的选择。不过，还不错。</p>
+<p>我还没有看到完整的列表。这是例外情况，为了适应小屏幕显示，进行了一些调整。</p>
+<pre><code>IllegalArgumentException
+Cannot deserialize
+JSONRPCMessage:
+{"status":"accepted"}
+</code></pre>
+<p>让我感到困扰的单词是<code>accepted</code>。我能看到服务器正在接收某些数据。但从异常信息中无法判断它接收了哪条消息。</p>
+<h2 id="one-java-call-two-http-requests">一次 Java 调用，两次 HTTP 请求</h2>
+<p>我将交换过程拆分开来，自己发送了 POST 请求。第一个请求，<code>initialize</code>，返回了会话 ID 和协商好的功能。我可以使用这个会话 ID，请求工具列表，并获取两个工具的名称。然而，SDK 返回了<code>initialize()</code>。</p>
+<p>在该方法中又发生了一次 POST 操作。一旦客户端获得了服务器的能力，它就会发送<code>notifications/initialized</code>来表明自己已准备好。该通知没有 JSON-RPC 请求 ID。服务器仍需向 HTTP 客户端返回响应。该响应没有 SDK 需要回答的未解决 JSON-RPC 问题。</p>
+<p><img alt="Within a single initialize call the first POST creates the session. The second POST returns a 43-byte event that prevents the SDK from listing tools." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-mcp-two-posts-760x468.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/dubbo-mcp-two-posts-760x468.svg"/></p>
+<p><em>图 1　我可以使用原始客户端进行会话。Java SDK 在代码调用 listTools()之前就停止了，只处理到了第二次回复。</em></p>
+<p>这是第二条回复的完整内容，包括末尾的空行。每行都以一个 LF 字符结尾。</p>
+<pre><code>event:response
+data:{"status":"accepted"}
+</code></pre>
+<p>四十三字节。完全可读。HTTP 响应为<code>200 OK</code>，附带<code>Content-Type: text/event-stream</code>信息。SDK 将事件数据传递给了其 JSON-RPC 解码器，而该解码器有充分的理由提出反对。因为其中并没有 JSON-RPC 消息。</p>
+<p><a href="https://modelcontextprotocol.io/specification/2025-03-26/basic/transports#sending-messages-to-the-server">Streamable HTTP 传输规范</a>为接受的通知或接受的 JSON-RPC 响应提供了一个非常精确的响应。返回 HTTP 202 状态码，并附带空体。</p>
+<p>接着我打开 <a href="https://github.com/apache/dubbo/blob/c65865be42caae21e5e69d696c28853afa7e6486/dubbo-plugin/dubbo-mcp/src/main/java/org/apache/dubbo/mcp/transport/DubboMcpStreamableTransportProvider.java#L397-L432">3.3 分支上的服务提供方代码</a>。它早已把状态码设成了 202。</p>
+<h2 id="the-fix-i-would-have-shipped-with-one-less-check">我所提供的修复方案，少了一个检查步骤。</h2>
+<p>在设置状态后，提供商通过服务器发送的事件调用了<code>onNext</code>。Triple 以 HTTP 200 状态码发送了流响应。仅关注对<code>setStatus</code>的调用的测试人员可能会对我原始代码的出色表现表示赞赏。</p>
+<p>我完成了事件的记录，得到了我的两个名字。我甚至给<code>get_order</code>打了电话，得到了<code>found-42</code>的回复。如果只是在 Java 输出界面进行操作的话，这个下午就会非常短暂了。</p>
+<p>原始的响应是一个空的 <strong>200</strong>。我让一个客户满意了，但仍然没有达到规格要求的状态。</p>
+<p>我尝试将 202 传递给 Triple 的 HTTP 结果路径，并完成观察者任务。响应现在具有正确的状态，且字节数为零。SDK 等待了 20,000 ms。我花费了所有这些努力，却让客户端什么也没有得到。现在它正在等待某件事情发生。</p>
+<p><img alt="Four versions of the same acknowledgement. Empty 200 let the SDK proceed, empty 202 with an event stream timed out, and empty 202 without that header worked." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-mcp-ack-trials-760x490.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/dubbo-mcp-ack-trials-760x490.svg"/></p>
+<p><em>图 2　这些是通知 POST 的四个选定局部运行结果。每一行都保持提供者方法和 Java 客户端的相同。中间两行是实验数据。</em></p>
+<p>剩余的头部信息为<code>text/event-stream</code>。我让客户端等待一个事件。我设置了编码器的内容类型为“确认”，保留了 202 和空体，然后再次运行相同的 Java 客户端。两个名称都返回了。</p>
+<h2 id="why-a-successful-acknowledgement-calls-onerror">为什么成功的确认会调用 onError 函数</h2>
+<p>这一行代码也会让我在代码审查时停下来。在<a href="https://github.com/apache/dubbo/pull/16748/files">补丁</a>中，消息在进入辅助组件时就已经被会话接收了。传输层使用观察者的<code>onError</code>路径将载荷<code>HttpResult</code>传递给 Triple。载荷携带了 HTTP 202 响应，并清除了内容类型。之后，辅助组件完成了观察者的任务。在这里发送一个普通的事件会让我们回到流路径上。</p>
+<p>我希望这些测试能明确表明那个决策的界限。被接受的客户响应与被接受的通知路径相同。被拒绝的响应绝不能到达 202。像<code>tools/list</code>这样的请求仍然需要其事件流。全局清除头部信息会破坏我花费整个下午试图联系的目标。</p>
+<p>在 JDK 17 和 21 中，这两个确认测试在<a href="https://github.com/apache/dubbo/commit/c65865be42caae21e5e69d696c28853afa7e6486">c65865be</a>的情况下均未能通过。另外 91 个测试通过了。在<a href="https://github.com/teavamc/incubator-dubbo/commit/c38038b1e02c0cd7fb55ff3763cc461938dcbd2e">c38038b</a>的情况下，每个 JDK 的 93 个测试都通过了。</p>
+<p>我还使用全新的 JVM 运行了 SDK，并设置了默认参数，同时在每个 JDK 中添加了<code>openConnectionOnStartup(false)</code>。在更改之前，所有四个工具都在解码器处停止了。之后，所有四个工具都列出了工具，并返回了文本<code>found-42</code>。我在这里对“文本”的定义比较严格。结果中还包含了<code>isError=true</code>，这部分由<a href="https://github.com/apache/dubbo/pull/16723">#16723</a>单独处理。</p>
+<h2 id="a-qualification-i-nearly-lost-in-the-test-summary">我在测试总结中差点丢失了一个资格认证</h2>
+<p>我在 HTTP/1.1 和 HTTP/2 上测量了一个空的 202 响应。这句话对于通知 POST 来说是准确的。最初我必须使用 HTTP/1.1 来获取会话 ID。当我让 curl 通过 HTTP/2 完成整个过程时，它对第一个响应头中的一个大写字母提出了异议。</p>
+<p>我保存了会话 ID。如果我能利用它跳过初始化步骤，就可以通过 HTTP/2 发送工具调用，并独立检查提供商的日志。最终，我在服务器上获得了<a href="https://teavamc.github.io/notes/dubbo-mcp-http2/">的订单 ID，但在客户端却没有得到任何结果</a>。</p>
+<p>我把那个空的 200 也记在笔记里了。这是我最有可能再次使用的版本。</p>
+</article>
+<p class="visually-hidden" id="status" role="status"></p>
+</section>
+</main>
+</body>
+</html>

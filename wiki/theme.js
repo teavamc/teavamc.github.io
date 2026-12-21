@@ -11,7 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const system = matchMedia('(prefers-color-scheme: dark)');
   const dark = () => root.dataset.theme ? root.dataset.theme === 'dark' : system.matches;
   function label() {
-    const title = dark() ? 'Use light background' : 'Use dark background';
+    const title = document.documentElement.lang.startsWith('zh') ? (dark() ? '切换到浅色' : '切换到深色') : dark() ? 'Use light background' : 'Use dark background';
     control.title = title;
     control.setAttribute('aria-label',title);
     control.querySelector('.moon').style.display = dark() ? 'none' : '';

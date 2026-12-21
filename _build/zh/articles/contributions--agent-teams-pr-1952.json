@@ -1,0 +1,11 @@
+{
+  "[K0]Open for review[K1]": "[K0]等待评审[K1]",
+  "I saw a GET start 10.4165 seconds into a ten-second history round. Its result could no longer be committed, but the call still kept live work waiting.": "在十秒的历史轮次中，我看到了一个 GET 请求，发起时间是在 10.4165 秒。该请求的结果无法被提交，但调用仍然保持活跃状态，等待处理。",
+  "Five batches delayed by 2.6 seconds each took a median 13.0224 seconds per poll. No slow page committed.": "每批次延迟 2.6 秒，总中位时间为每轮 polls 13.0224 秒。没有出现慢速页面。",
+  "[K0]Figure 1. Median poll with a 2.6 s delay per batch.[K1]": "[K0]图 1　每批延迟 2.6 s 时的轮询耗时中位数。[K1]",
+  "I prepared one gap, fifty messages and a pending live item. I delayed five batches of ten keys in a local urllib double and timed three polls per mode. I also let the double ignore its timeout.": "我准备了一个间隙，五十条消息，还有一个待处理的实时项目。我延迟了五批各十个键的操作，在本地使用了 urllib 双线程模式，并且每种模式下都进行了三次轮询。我还让双线程模式忽略了超时问题。",
+  "Synchronous preparation inside [K0] gave each nested read a fresh fifteen seconds. The outer coroutine could not interrupt the blocking reads in time.": "在[K0]内部进行同步准备，为每个嵌套读取任务提供了新鲜的十五秒时间。外部协程未能及时中断这些阻塞读取操作。",
+  "I checked remaining time before each event and batch, bounded preparation GETs and retries, and skipped retry when the 250 ms backoff could not fit. In the first slow run the fourth GET received just 2.1765 seconds.": "我检查了每个事件和批次之前的剩余时间，限制了准备 GET 和重试的次数，并且在 250 ms 的延迟无法适应的情况下跳过了重试。在第一次慢速运行时，第四个 GET 只获得了 2.1765 秒的时间。",
+  "The slow median fell to 10.0030 seconds. Ignoring timeout still took 10.4240 seconds, with four GETs. The 20 ms control kept five reads and one commit. All 266 tests passed. Ordinary reads and writes retain their existing timeouts.": "慢路径耗时中位数降到 10.0030 秒。忽略超时的场景仍耗时 10.4240 秒，发出四次 GET。20 ms 的对照组仍读取五次、提交一次。全部 266 个测试通过，普通读写沿用原来的超时设置。",
+  "[K0]Review the patch[K1] · [K2]PR revision 8f51747[K3] · [K4]Replay evidence[K5]": "[K0]查看补丁[K1] · [K2]提交 8f51747[K3] · [K4]回放记录[K5]"
+}

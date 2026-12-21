@@ -1,0 +1,10 @@
+{
+  "I needed a replayed tool call to carry the provider’s thought signature without duplicating the standard fields Spring AI already represents.": "我需要一个重新生成的工具调用，以携带提供者的思维签名，同时避免重复 Spring AI 已经代表的标准字段。",
+  "[K0]Figure 1. Same 482 test IDs across the SDK migration — 4.101.0 · 482 passed.[K1]": "[K0]图 1　在 SDK 迁移过程中，有相同的 482 个测试 ID——4.101.0 版本，其中 482 个通过了测试。[K1]",
+  "I checked the exact additional keys and nested extra_content in blocking and streaming fixtures. I compared individual JUnit IDs and outcomes across the two SDK builds.": "我检查了阻塞和流式配置中额外的键以及嵌套的额外内容。我比较了两个 SDK 版本中的各个 JUnit ID 和结果。",
+  "The SDK 5 accessor _allProperties() includes declared fields as well as extensions. A direct substitution for _additionalProperties() would also copy the standard fields. Required getters now return Optional.": "SDK 5 的 accessor_allProperties()方法包含了声明过的字段以及扩展字段。直接替换_additionalProperties()方法也会复制标准字段。现在，必需的 getter 方法返回的是 Optional 类型。",
+  "I excluded declared SDK fields when collecting extensions and used OrThrow where the earlier API required a value. Optional fields retain their existing handling.": "在收集扩展信息时，我排除了已声明的 SDK 字段，并在早期 API 需要某个值时使用了 OrThrow。可选字段仍保留其原有的处理方式。",
+  "[K0]Figure 2. Same 482 test IDs across the SDK migration — 5.7.0 · 482 passed.[K1]": "[K0]图 2　相同的 482 个测试 ID 在 SDK 迁移过程中保持不变——5.7.0 版本，其中 482 个测试 ID 通过了测试。[K1]",
+  "Both the 4.101.0 and 5.7.0 runs passed the same 482 test IDs with no skips. I updated fixtures for the new API. Direct SDK consumers may need to recompile. The new SDK requires Kotlin 2.3.0 or later. No live OpenAI or Azure calls were made.": "4.101.0 和 5.7.0 版本都通过了相同的 482 个测试 ID，没有遗漏。我更新了新 API 的测试环境。直接 SDK 的用户可能需要重新编译。新的 SDK 需要 Kotlin 2.3.0 或更高版本。没有进行任何与 OpenAI 或 Azure 的实时调用。",
+  "[K0]Review the patch[K1] · [K2]PR revision d0d96c8[K3]": "[K0]查看补丁[K1] · [K2]提交 d0d96c8[K3]"
+}

@@ -1,0 +1,12 @@
+{
+  "[K0]Closed without merge on 2026-12-17.[K1]": "[K0]2026-12-17 未合并关闭。[K1]",
+  "I followed a comment back to its MCP call. PostgreSQL had to look through the workspace history to find a single matching row.": "我回复了一条评论，指向其 MCP 调用。PostgreSQL 必须查看工作区历史记录，以找到匹配的一行数据。",
+  "The workspace and user indexes support time-ordered browsing. They give PostgreSQL no direct way to seek to an old comment ID.": "工作区和用户索引支持按时间顺序浏览。它们没有让 PostgreSQL 有直接的方式去查找旧的评论 ID。",
+  "I replayed the prepared query on PostgreSQL 17.12 with 250,000 synthetic calls, 10% targeting comments, one old match and a limit of 51. I used three rounds of nine measured executions after two warmups per round.": "我在 PostgreSQL 17.12 上回放预处理查询。250,000 条合成调用中有 10% 指向评论，只有一条较早的匹配记录，返回上限为 51。共测三轮，每轮先预热两次，再计时九次。",
+  "The cursor keys describe where to resume a list. A comment link already supplies a much more selective key, but none of the indexes included it.": "游标键描述了在列表中继续操作的位置。注释链接已经提供了一个更为精确的键，但所包含的索引中并没有这样的键。",
+  "I added a partial index on [K0] for [K1]. It occupied 2.52 MiB. Ordinary pagination still touched eight buffers. The workspace lookup fell from 65.716 ms to 0.020 ms.": "我在[K0]上添加了一个部分索引，用于[K1]。它占用了 2.52 MiB 的空间。普通的分页仍然需要访问八个缓冲区。工作区查找的时间从 65.716 ms 缩短到了 0.020 ms。",
+  "The full personal handler went from 101.44 ms to 33.30 ms on fresh connections with identical JSON. It still queries client options. A generic plan cannot assume the optional comment filter is active. Connections already using one showed no consistent gain. I checked rollback, both scopes, cross-workspace isolation, role restrictions and tied cursor timestamps. Buffer accesses do not count physical disk reads.": "在全新连接的情况下，完整的个人处理程序从 101.44 ms 缩短到了 33.30 ms，且 JSON 内容保持不变。它仍然会查询客户端选项。一个通用的计划不能假设可选的注释过滤器是激活的。已经在使用该功能的连接并没有显示出明显的性能提升。我检查了回滚、两个范围、跨工作区的隔离、角色限制以及绑定的游标时间戳。缓冲区访问并不包括物理磁盘读取。",
+  "After the review": "审核之后",
+  "The maintainers closed the proposal. A pooled connection can switch to a generic plan, where the optional comment filter prevents PostgreSQL from using this partial index. The six-buffer result describes a particular plan. It does not establish enough production benefit to justify another index on the log table. We discussed splitting comment lookup into a separate query if production measurements warrant it.": "维护人员已经关闭了该提案。合并连接可以转换为一个通用计划，其中可选的注释过滤器可以防止 PostgreSQL 使用这个部分索引。六缓冲区的结果描述了一个特定的计划。这并没有带来足够的生产效益，不足以证明在日志表上再创建一个索引的必要性。我们讨论了如果生产测量表明有必要的话，将注释查找拆分为单独的查询。",
+  "[K0]Review the patch[K1] · [K2]Revision 32fd077[K3]": "[K0]查看补丁[K1] · [K2]提交 32fd077[K3]"
+}

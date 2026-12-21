@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="light dark" name="color-scheme"/>
+<meta content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https: data:; connect-src 'self' https://teavamc-readers.teavamc.workers.dev https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"/>
+<link href="/favicon.ico" rel="icon" sizes="16x16 32x32 48x48 64x64"/>
+<link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
+<link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
+<meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
+<script defer="" src="/analytics/readers.js?v=4"></script>
+<title>Hermes 改了技能，下一轮怎么知道？ · Teavamc</title>
+<link href="https://teavamc.github.io/zh/notes/hermes-skill-visibility/" rel="canonical"/>
+<link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
+<meta content="我想研究 Hermes Agent 的递归自我改进，最后却盯住了两个单引号。" name="description"/>
+<meta content="Teavamc" name="author"/>
+<meta content="Hermes 改了技能，下一轮怎么知道？ · Teavamc" property="og:title"/>
+<meta content="我想研究 Hermes Agent 的递归自我改进，最后却盯住了两个单引号。" property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="Teavamc · 工程笔记" property="og:site_name"/>
+<meta content="https://teavamc.github.io/zh/notes/hermes-skill-visibility/" property="og:url"/>
+<meta content="https://teavamc.github.io/social/hermes-skill-visibility.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="image/png" property="og:image:type"/>
+<meta content="Hermes 改了技能，下一轮怎么知道？ · Teavamc" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Hermes 改了技能，下一轮怎么知道？ · Teavamc" name="twitter:title"/>
+<meta content="我想研究 Hermes Agent 的递归自我改进，最后却盯住了两个单引号。" name="twitter:description"/>
+<meta content="https://teavamc.github.io/social/hermes-skill-visibility.png" name="twitter:image"/>
+<meta content="Hermes 改了技能，下一轮怎么知道？ · Teavamc" name="twitter:image:alt"/>
+<meta content="2026-12-16T11:37:27+08:00" property="article:published_time"/>
+<meta content="2026-12-16T17:01:07+08:00" property="article:modified_time"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/notes/hermes-skill-visibility/", "name": "Hermes 改了技能，下一轮怎么知道？", "description": "我想研究 Hermes Agent 的递归自我改进，最后却盯住了两个单引号。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/hermes-skill-visibility.png", "inLanguage": "zh-CN", "headline": "Hermes 改了技能，下一轮怎么知道？", "mainEntityOfPage": "https://teavamc.github.io/zh/notes/hermes-skill-visibility/", "datePublished": "2026-12-16T11:37:27+08:00", "dateModified": "2026-12-16T17:01:07+08:00", "articleSection": "Agent Infra"}</script>
+<link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
+<script defer="" src="/wiki/markdown-it.min.js"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
+<link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
+<link href="/fonts/type.css?v=2" rel="stylesheet"/>
+<link href="/wiki/header.css?v=1" rel="stylesheet"/>
+<script src="/wiki/theme.js?v=2"></script>
+<!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/notes/hermes-skill-visibility/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/notes/hermes-skill-visibility/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/notes/hermes-skill-visibility/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
+<body data-wiki-index-label="All notes" data-wiki-root="Research-Notes" data-wiki-title="Research Notes">
+<a class="skip" href="#content">跳到正文</a>
+<header class="top">
+<a aria-label="TEAVAMC 首页" class="wordmark" href="/zh/">TEAVAMC</a>
+<nav aria-label="站点导航" class="top-nav">
+<a aria-current="page" aria-label="研究笔记" href="/zh/notes/"><span class="nav-full">研究笔记</span><span aria-hidden="true" class="nav-short">笔记</span></a>
+<a aria-label="开源贡献" href="/zh/contributions/">开源贡献</a>
+<a href="/rattle/">Rattle 指南</a>
+<a aria-label="GitHub 主页" href="https://github.com/teavamc">GitHub <svg aria-hidden="true" height="12" viewbox="0 0 12 12" width="12"><path d="M2 10L10 2M3 2H10V9" fill="none" stroke="currentColor" stroke-width="1.25"></path></svg></a>
+</nav>
+<div class="tools"><!-- locale --><a class="language" lang="en" hreflang="en" href="/notes/hermes-skill-visibility/?lang=en" aria-label="English">EN</a><!-- /locale -->
+<button aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" aria-label="搜索全站文章" hidden="" id="open-search" type="button">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24" width="20"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg><kbd>Ctrl K</kbd></button>
+<button aria-label="切换配色" hidden="" id="color-switch" type="button">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="20"><path class="moon" d="M20.8 15.1A9.2 9.2 0 0 1 9 3.2a9.2 9.2 0 1 0 11.8 11.9Z"></path><g class="sun"><circle cx="12" cy="12" r="4"></circle><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.3 2.3m11.4 11.4L20 20M4 20l2.3-2.3M17.7 6.3 20 4"></path></g></svg>
+</button>
+</div>
+</header>
+<dialog aria-label="搜索文章" id="search">
+<div class="search-bar">
+<input aria-label="搜索文章" autocomplete="off" autofocus="" maxlength="150" placeholder="搜索标题、项目、PR 或正文" type="search"/>
+<button aria-label="关闭搜索" type="button">关闭</button>
+</div>
+<div aria-label="搜索范围" class="scopes" role="group">
+<button data-scope="all" type="button">全部</button>
+<button data-scope="notes" type="button">笔记</button>
+<button data-scope="contributions" type="button">开源贡献</button>
+<button data-scope="rattle" type="button">Rattle</button>
+</div>
+<p id="search-status" role="status"></p>
+<div id="matches"></div>
+</dialog>
+<main class="layout">
+<aside class="aside">
+<details id="menu" open="">
+<summary>目录</summary>
+<p class="wiki-updated">更新于 · <time data-revision="2d8e4c243bf358f7f7678b59807910198bc34732" datetime="2026-12-20T18:17:35+08:00" id="wiki-updated">2026年12月20日 18:17</time><span class="wiki-time-zone"> UTC+8</span></p>
+<nav aria-label="文章目录" id="index"><a data-page="Home" href="/zh/notes/" title="全部笔记">全部笔记</a><section class="group"><a data-page="distributed-systems" href="/zh/notes/distributed-systems/" title="分布式系统">分布式系统</a><ul><li><a data-page="dubbo-earthchen-diary" href="/zh/notes/dubbo-earthchen-diary/" title="17 秒内，5 个 Dubbo PR 通过评审，我却差点漏看两个版本">17 秒内，5 个 Dubbo PR 通过评审，我却差点漏看两个版本</a></li><li><a data-page="dubbo-xds-fixture" href="/zh/notes/dubbo-xds-fixture/" title="两个 Invoker 都已就绪，Dubbo 为什么还报连接失败？">两个 Invoker 都已就绪，Dubbo 为什么还报连接失败？</a></li><li><a data-page="dubbo-xds-line-141" href="/zh/notes/dubbo-xds-line-141/" title="两个互不相关的 Dubbo PR，为什么都在第 141 行失败？">两个互不相关的 Dubbo PR，为什么都在第 141 行失败？</a></li><li><a data-page="dubbo-exporter-lifetime" href="/zh/notes/dubbo-exporter-lifetime/" title="Dubbo 注册了两次服务，为什么有三份 Exporter 引用？">Dubbo 注册了两次服务，为什么有三份 Exporter 引用？</a></li></ul></section><section class="group"><a data-page="agent-infra" href="/zh/notes/agent-infra/" title="智能体基础设施">智能体基础设施</a><ul><li><a data-page="agentteams-task-reliability" href="/zh/notes/agentteams-task-reliability/" title="AgentTeams 如何让任务决策、报告与 Matrix 消息投递保持一致">AgentTeams 如何让任务决策、报告与 Matrix 消息投递保持一致</a></li><li><a data-page="multica-six-buffers" href="/zh/notes/multica-six-buffers/" title="一次 Multica 评论查询，如何把缓冲区访问从 11,368 次降到 6 次">一次 Multica 评论查询，如何把缓冲区访问从 11,368 次降到 6 次</a></li><li><a data-page="multica-cursor-and-unread" href="/zh/notes/multica-cursor-and-unread/" title="读 10,000 条 Multica 消息，PostgreSQL 为什么过滤了 995,000 行？">读 10,000 条 Multica 消息，PostgreSQL 为什么过滤了 995,000 行？</a></li><li><a data-page="multica-timeline" href="/zh/notes/multica-timeline/" title="55,602 字节的 Multica 时间线，为什么分配了 15 MB 内存？">55,602 字节的 Multica 时间线，为什么分配了 15 MB 内存？</a></li><li><a data-page="dubbo-mcp-ack" href="/zh/notes/dubbo-mcp-ack/" title="43 字节的 Dubbo 响应，如何让 MCP Java SDK 的 initialize() 失效">43 字节的 Dubbo 响应，如何让 MCP Java SDK 的 initialize() 失效</a></li><li><a data-page="dubbo-mcp-http2" href="/zh/notes/dubbo-mcp-http2/" title="Dubbo 跑完了 20 次工具调用，我的 HTTP/2 客户端却没收到一个结果">Dubbo 跑完了 20 次工具调用，我的 HTTP/2 客户端却没收到一个结果</a></li><li><a data-page="opensandbox-redis-cancellation" href="/zh/notes/opensandbox-redis-cancellation/" title="Redis 已经删掉沙箱 ID，为什么我的 Python 代码还在等？">Redis 已经删掉沙箱 ID，为什么我的 Python 代码还在等？</a></li><li><a data-page="dubbo-agent-tools" href="/zh/notes/dubbo-agent-tools/" title="从 LocalMCP 到 Dubbo，本地工具能调用远程服务吗？">从 LocalMCP 到 Dubbo，本地工具能调用远程服务吗？</a></li><li><a data-page="hermes-redundant-lessons" href="/zh/notes/hermes-redundant-lessons/" title="一个空行如何改变 Hermes 学习效果测试的结论">一个空行如何改变 Hermes 学习效果测试的结论</a></li><li><a data-page="hermes-lesson-probe-writeback" href="/zh/notes/hermes-lesson-probe-writeback/" title="Hermes 选出了更好的技能，下一轮评估却失败了">Hermes 选出了更好的技能，下一轮评估却失败了</a></li><li><a data-page="hermes-skill-evidence" href="/zh/notes/hermes-skill-evidence/" title="Hermes 怎么知道技能变好了？">Hermes 怎么知道技能变好了？</a></li><li><a aria-current="page" data-page="hermes-skill-visibility" href="/zh/notes/hermes-skill-visibility/" title="Hermes 改了技能，下一轮怎么知道？">Hermes 改了技能，下一轮怎么知道？</a></li><li><a data-page="agent-loop-evidence" href="/zh/notes/agent-loop-evidence/" title="什么情况下应该让智能体再跑一轮？">什么情况下应该让智能体再跑一轮？</a></li><li><a data-page="deer-flow-second-wake" href="/zh/notes/deer-flow-second-wake/" title="第二个批次为什么唤不醒同一个 DeerFlow 目标？">第二个批次为什么唤不醒同一个 DeerFlow 目标？</a></li><li><a data-page="deer-flow-goal-wakeups" href="/zh/notes/deer-flow-goal-wakeups/" title="一次唤醒，DeerFlow 为什么调用了两次同一个工具？">一次唤醒，DeerFlow 为什么调用了两次同一个工具？</a></li><li><a data-page="opensandbox-snapshot-recovery" href="/zh/notes/opensandbox-snapshot-recovery/" title="OpenSandbox 的快照恢复与重试条件">OpenSandbox 的快照恢复与重试条件</a></li><li><a data-page="agent-infra-opensandbox" href="/zh/notes/opensandbox-architecture-and-internals/" title="深入 OpenSandbox 的架构与实现">深入 OpenSandbox 的架构与实现</a></li><li><a data-page="agent-infra-localmcp" href="/zh/notes/localmcp-java-reflection-spring-ai/" title="用 Java 反射和 Spring AI 构建 LocalMCP">用 Java 反射和 Spring AI 构建 LocalMCP</a></li></ul></section></nav>
+</details>
+</aside>
+<section aria-label="文章正文" class="pane" id="content" tabindex="-1">
+<p class="eyebrow" id="context">研究笔记 / 智能体基础设施</p>
+<article aria-busy="false" data-id="hermes-skill-visibility" id="article"><h1 id="hermes-changed-the-skill-who-tells-the-next-turn">Hermes 改了技能，下一轮怎么知道？</h1><div class="reading-info"><time datetime="2026-12-16">2026年12月16日</time><span>10 分钟</span><span hidden="" id="article-views"></span></div>
+<p>我在 Hermes 智能体中寻找递归自我改进的方法，结果却盯着两个单引号发呆。</p>
+<pre><code class="language-text">AssertionError: assert 'Diagnose deployment rollbacks.' in ''
+</code></pre>
+<p>右边的空字符串表示我的测试在下一个回合得到的完整更新结果。</p>
+<p>我给一个名为<code>terraform-ops</code>的技能安排了一次职业变动。它原来的描述是“规划基础设施”。现在的新描述是“诊断部署回退”。这两个职位之间的时间间隔足够长，我可以一眼就看出自己正在处理的是哪个版本。欢迎大家对我负责的基础设施团队发表意见。</p>
+<p>保存成功了。我打开了文件。里面有了新的描述。我让 Hermes 从零开始构建可用技能列表。它又出现了。</p>
+<p>现在想象一下，在需要回滚的情况下，向这段长期进行的对话寻求帮助。我刚刚给了模型什么理由来开启那个技能？</p>
+<p><img alt="The file and a freshly built index say Diagnose deployment rollbacks. The cached prompt says Plan infra. The next turn gets an empty update." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/hermes-skill-copies-760x436.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/hermes-skill-copies-760x436.svg"/></p>
+<p><em>图 1　我在四个地方找到了相同的句子。如果重新开始聊天，我可能会错过这一行。</em></p>
+<p>有一种特别讨厌的演示这个漏洞的方式。修改技能设置，开始一个新的对话以获得干净的测试环境，向所有人展示更新后的描述，然后宣布胜利。我制作的演示越简洁，软件运行效果就越好。</p>
+<h2 id="i-wanted-to-see-an-agent-teach-itself-something">我希望看到智能体能够自我教授知识。</h2>
+<p>在<a data-page="agent-loop-evidence" href="/zh/notes/agent-loop-evidence/">《什么能让智能体继续前进？》</a>中，我关注的是继续前进的决策。这一次，我想知道智能体能够利用什么资源。如果它花费二十分钟来纠正错误，最终弄清楚了方法并写下了技巧，那么周二究竟有什么事情会变得更便宜呢？</p>
+<p>我带着那个问题的大版本来到了赫尔墨斯。递归自我改进。在某个地方，可能是一个图表、一个评估器，以及一个聪明的机制，用来决定哪些经验值得下一代借鉴。</p>
+<p>实际上，<a href="https://github.com/NousResearch/hermes-agent/blob/f62d4c15b75469fa7724beeb0172493f7a120845/agent/learning_graph.py">是一个图</a>。它能够通过明确的关系和重叠的词汇来绘制技能之间的连接。当你已经倾向于寻找一个图时，这是一件很棒的事情。我不得不把它记下来。我可以追踪到桌面是如何绘制这些边的。但我无法从那里追溯到决定加载<code>terraform-ops</code>的过程。</p>
+<p>我发现了一个更小的循环，可以一直沿着它进行下去。Hermes 能够回顾一次对话，修改可重复执行的流程，并在后续步骤中应用该流程。这里被编辑的是一个文本文件。模型权重保持不变。无论该流程是否有所改进，Hermes 的表现也会随之提升。<em>改进程序流程</em>还有两个问题。我希望先解决第一个问题，然后再考虑第二个问题。</p>
+<p><img alt="A conversation retains a prompt while a background review can edit the skill store. The next turn compares the two." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/hermes-skill-fork-760x490.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/hermes-skill-fork-760x490.svg"/></p>
+<p><em>图 2　沿着左侧分支走，旧的描述就位于我停留的地方。沿着右侧分支走，就能找到新的描述。它们在底部再次交汇。</em></p>
+<p>在<a href="https://github.com/NousResearch/hermes-agent/blob/f62d4c15b75469fa7724beeb0172493f7a120845/agent/background_review.py#L545-L571">评估说明</a>中，我最欣赏的一点就是关于操作顺序的描述。试着改进你刚刚使用的技能。寻找一种更全面的技能来替代这个技能，或许可以作为参考。创建新的技能则属于次要的事情了。</p>
+<p>在调试部署一个月之后，想想其他选择。我可能会选择“回滚”、“再次回滚”、“使用 Helm 进行回滚”，以及不可避免的“回滚-最终版-v2”。希望下一个在这两个选项之间做出选择的模型能顺利完成工作。</p>
+<p>这种对编辑现有技能的偏好使得空字符串变得更加有趣。<strong>该审查可以完全按照说明的要求进行，并选择通知检查遗漏的那条路径。</strong></p>
+<h2 id="quick-quiz-how-long-is-ten-turns">快速测试。十圈有多长？</h2>
+<p>我原以为可以用一句话来回答这个问题。不过后来我发现，在赫尔墨斯那里，有一个名为<a href="https://github.com/NousResearch/hermes-agent/blob/f62d4c15b75469fa7724beeb0172493f7a120845/tests/agent/test_review_signals.py#L103-L136">a four-turn test</a>的测试工具。</p>
+<p>将记忆和技能评估的间隔设置為两次。给代理一个普通的问题。在第二个问题中，让代理调用一个无害的工具，再次调用该工具，然后回答问题。最后再进行两个普通的问题。</p>
+<p>在第二个答案上暂停。这两个计数器是什么？</p>
+<p><img alt="Across four turns the skill counter reads 1, 4, 1, 2 and the memory counter reads 1, 0, 1, 0. Both are due on turns two and four." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/hermes-skill-clocks-760x457.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/hermes-skill-clocks-760x457.svg"/></p>
+<p><em>图 3　在输出钩处观察到的值。如果你猜对了两个和两个，那么下一个我们应该配对处理。</em></p>
+<p><a href="https://github.com/NousResearch/hermes-agent/blob/f62d4c15b75469fa7724beeb0172493f7a120845/agent/turn_context.py#L874-L884">记忆计数器</a>按符合条件的用户轮次递增。到第二轮钩子查看时，它已经归零。<a href="https://github.com/NousResearch/hermes-agent/blob/f62d4c15b75469fa7724beeb0172493f7a120845/agent/turn_iteration_prep.py#L165-L167">技能计数器</a>按内层循环中符合条件的迭代次数递增，连给出答案的那次也算。第一个问题一次，第二个问题三次，共四次。它要到稍后才会重置。</p>
+<p>这两篇评论恰好都在这个时间段到期。我喜欢这个细节。一个只有两个“评论到期”灯标的仪表盘会让这些时钟看起来一模一样。给一个用户安排一个轻松的问答环节，而另一个用户则需要花费大量时间处理每个问题，需要调用多个工具。同样的<a href="https://github.com/NousResearch/hermes-agent/blob/f62d4c15b75469fa7724beeb0172493f7a120845/agent/agent_init.py#L1117-L1193">默认间隔为十</a>，但这两种情况会让他们进行不同数量的对话。</p>
+<p>即便如此，snapshot 仍然只是一个信号。<a href="https://github.com/NousResearch/hermes-agent/blob/f62d4c15b75469fa7724beeb0172493f7a120845/agent/turn_finalizer.py#L636-L661">turn finalizer</a> 会检查最终的响应、中断情况以及跳过评审的理由。<a href="https://github.com/NousResearch/hermes-agent/blob/f62d4c15b75469fa7724beeb0172493f7a120845/agent/background_review.py#L1108-L1116">background fork</a> 可以在有限的工具和 16 次迭代的预算下，从快照状态开始工作。这两种自动评审间隔在 fork 中都被归零了。</p>
+<p>是的，我确实去查找了递归机制，并找到了那些阻止评审者自动安排其自身评审的语句。确实如此。</p>
+<p>这个分叉机制决定了是否有值得保留的内容。在我的实验中，我放弃了这个决定。我直接进行了编辑。我希望每次都能得到完全相同的、完美保存的课程内容。</p>
+<h2 id="the-bug-fits-inside-a-pair-of-parentheses">这个错误位于一对括号之内。</h2>
+<p>该模型会在其系统提示中显示一份简短的技能目录。可以将这个描述视为餐厅菜单上的菜品说明。完整的流程位于<code>skill_view</code>之后。在我还在餐桌前思考为何有人会点“Plan infra”时，厨房可能已经准备好了新食谱。</p>
+<p>Hermes 能够保持原始提示前缀的稳定性，并可以在用户发送后续消息时进行微小的调整。我喜欢这种设计。对技能进行一行的编辑，不必干扰那些长而可重复使用的前缀。</p>
+<p>这是我在<a href="https://github.com/NousResearch/hermes-agent/blob/f62d4c15b75469fa7724beeb0172493f7a120845/agent/skills_index_delta.py#L102-L139">版本上进行的比较，测试了</a>版本。</p>
+<pre><code class="language-python">if (set(stored) | told_added) - told_removed == set(current):
+</code></pre>
+<p>在 Python shell 中尝试一下。</p>
+<pre><code class="language-python">old = {"terraform-ops": "Plan infra."}
+new = {"terraform-ops": "Diagnose deployment rollbacks."}
+
+set(old) == set(new)  # True
+old == new            # False
+</code></pre>
+<p><img alt="The original comparison keeps only terraform-ops on both sides. Comparing the visible rows preserves the two different descriptions." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/hermes-skill-compare-760x447.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/hermes-skill-compare-760x447.svg"/></p>
+<p><em>图 4　我丢弃了字典中唯一可能回答我问题的部分内容。</em></p>
+<p>添加一项技能会改变键值。删除一项技能也会改变键值。这确实是两个非常合理的绿色测试。我可以编辑目录中的每一项描述，仍然能够通过相等性检查。</p>
+<p>我的<a href="https://github.com/NousResearch/hermes-agent/pull/170848/files">patch in Hermes #170848</a>模型比较了实际可见的行。最后一个限定条件比编写 Python 代码要花费更多的心思。</p>
+<p>假设我在程序执行到一半时添加了一个有用的故障排除步骤。下一个用户消息是否应该包含对菜单的修正？它会说什么呢？其实就是菜单已经说的内容。如果我重新编写冗长的描述，而索引在第一个被修改的字符之前就将其截断，问题还是会出现。</p>
+<p>这让我遇到了两种情况，我确实希望把那两个单引号加回来。</p>
+<h2 id="six-edits-two-ways-to-remember">六种编辑方式，两种记忆方法</h2>
+<p>我对每个编辑操作进行了两次尝试。在第一次尝试中，我保留了相同的轻量级智能体对象在每次转换之间。在第二次尝试中，我在两次调用之间丢弃了该对象，并让一个替代智能体从对话历史中恢复之前所宣布的内容。在这两种情况下，原始提示保持不变。重新构建该提示会使这项调查变得非常简单。</p>
+<p><img alt="Twelve checks per revision. Edits to a skill in the prompt and to a skill introduced later fail in both modes on the base. All twelve pass with the patch." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/hermes-skill-checks-760x498.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/hermes-skill-checks-760x498.svg"/></p>
+<p><em>图 5　每对数据代表了在包含原始 Python 对象的情况下和情况下进行的编辑尝试。点表示观察到的行为与预期一致，包括我期望出现沉默的情况。</em></p>
+<p>十二个智能体中的八个在基地上行动。十二个智能体中的十二个在补丁上行动。这四个失误形成了一个整齐的小矩形。即使有一个完全健康的智能体在内存中，我仍然可能会失去更新。即使在重建智能体之后，我也可能失去更新。而且，无论技能是从一开始就存在的，还是后来才添加的，都没有区别。</p>
+<p>最后一个案例改变了修复的方式。仅将当前行与原始提示进行比较，会导致新添加的技能永远保持新状态。</p>
+<p>为了重现该图表，请将<a href="https://github.com/teavamc/engineering-notes/blob/0eccf0ff60e2bee3f710d97a0259c502b0a1bf9d/experiments/hermes/test_skill_visibility.py">this experiment</a>复制到<code>tests/agent/</code>中，并在准备好的 Hermes 环境中运行。我在<a href="https://github.com/NousResearch/hermes-agent/commit/f62d4c15b75469fa7724beeb0172493f7a120845">f62d4c15</a>和<a href="https://github.com/teavamc/hermes-agent/commit/53d2c727200cfbe561b109d1a59378f7be215fdf">53d2c727</a>条件下进行了运行。</p>
+<pre><code class="language-sh">scripts/run_tests.sh tests/agent/test_skill_visibility.py
+</code></pre>
+<p>该实验借鉴了 Hermes 自带的轮流辅助功能。它接收 staged note 并将其记录到模拟的转录文件中。每个案例还需要额外进行一轮检查，以排除不必要的重复。在这十二次检查中，没有实际的网关或模型参与。</p>
+<h2 id="my-favorite-edit-is-undo">我最喜欢的编辑是撤销。</h2>
+<p>这就是我会在设计评审中提出的方案。从“规划基础设施”开始。改为“诊断部署回退”。告诉模型。现在再改回去。</p>
+<p>当前文件与原始提示内容完全一致，直到描述的最后一个字节。我需要给模型发送一条消息吗？</p>
+<p><img alt="The first edit sends a note, reconstruction stays quiet, undo sends a correction, and another unchanged turn stays quiet." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/hermes-skill-replay-760x514.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/hermes-skill-replay-760x514.svg"/></p>
+<p><em>图 6　撤销操作需要单独的一条消息。之前的修正仍然处于讨论阶段。</em></p>
+<p>是的。我告诉它相信别的东西。</p>
+<p>在<a href="https://github.com/teavamc/hermes-agent/blob/53d2c727200cfbe561b109d1a59378f7be215fdf/agent/skills_index_delta.py">中提出的实现方案</a>中有两个比较。我觉得把它们当作两个问题来记忆会更方便。</p>
+<p><strong>我需要说话吗？</strong>从原始目录开始，应用最新的修正，并移除它撤回的条目。将那个视图与今天的目录进行比较。如果两者一致，就保持沉默。</p>
+<p><strong>如果我说出来，我会说什么呢？</strong>描述所有与原始目录不同的内容。当没有不同之处时，明确说明原始目录仍然准确。</p>
+<p>为什么要花钱重复做同样的事情呢？假设我在周一编辑 Terraform 技能，在周二编辑 Docker 技能。到了周三，替代智能体只会读取最新的修正内容。如果周二的笔记只涉及 Docker，那么周一的修改内容就会从重建的视图中消失。在周二同时发送这两行内容，可以获得一个有用的属性。我可以从中恢复信息，只需一次记录。不过，这种方式的代价是，长时间进行的编辑操作可能会多次保留某些行的内容。</p>
+<p>这也是我为什么喜欢阅读较旧的、仅包含补充信息的笔记。一场对话可以在软件升级的过程中持续进行。我可不想向用户解释，智能体在周一学到了一些东西，但由于我在周二发布了解析器，而忘记了那些知识。</p>
+<h2 id="what-i-still-owe-tuesday">我周二仍需偿还的款项</h2>
+<p>我现在可以指向<a href="https://github.com/NousResearch/hermes-agent/blob/f62d4c15b75469fa7724beeb0172493f7a120845/agent/turn_context.py#L1038-L1065">下一轮上下文组装</a>中的某个位置，新的词汇可以到达模型。我还没有检测到提示-缓存的命中情况，也没有找到更好的工具选择，也没有在真正的回滚操作中节省了一分钟的时间。</p>
+<p>这是我想进行的实验。保持请求、模型、工具预算和起始工作区的固定不变。让一个智能体运行旧的菜单，另一个运行修正后的菜单，第三个智能体对一个不相关的技能进行类似的修改。保持实际操作流程不变。重复这些操作，并记录哪个技能首先被打开，智能体是否能找到相关的步骤，以及最终工作区的独立检查是否通过。</p>
+<p>我特别感兴趣的是那种技能被频繁使用，但工作质量却没有提高的结果。这种情况会让我立刻联想到相关程序。如果无关的操作同样有效，我想知道仅仅打断一张新的笔记，究竟能带来多少效果。</p>
+<p>这就是我在上次发言中提到的<strong>以战养战</strong>策略的含义。我参与了一个开源项目，希望能学习如何构建能够自我改进的智能体。回来后，我设计了一个测试方案，可以在未来自己的产品中应用。</p>
+<p>保持对话开放。教智能体一些知识。在同一对话中，提出下一个问题<strong>。</strong></p>
+<p>我曾经认为，学习循环中最有趣的成果就是它所产生的教训。现在，我想看看这个教训所影响的第一个决策。</p>
+<p><a href="https://teavamc.github.io/contributions/hermes-agent-pr-170848/">贡献报告 · Hermes 智能体 #170848</a></p>
+</article>
+<p class="visually-hidden" id="status" role="status"></p>
+</section>
+</main>
+</body>
+</html>

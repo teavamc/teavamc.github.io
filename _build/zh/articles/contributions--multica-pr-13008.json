@@ -1,0 +1,13 @@
+{
+  "[K0]Merged on 2026-12-18[K1] · [K2]Multica merge commit bc09fe2[K3]": "[K0]合并于 2026-12-18[K1] · [K2]Multica 合并提交 bc09fe2[K3]",
+  "I moved a trigger to minute 15 and changed its label in another request. Both returned 200. The trigger ended up back on the hour.": "我在第 15 分钟移动了一个触发器，并在另一个请求中更改了它的标签。两者都返回了 200。最终，这个触发器又回到了每小时一次的状态。",
+  "[K0]Figure 1. Rename waits behind a schedule edit — Old rule restored.[K1]": "[K0]图 1　按计划重命名等待时间——旧规则已恢复。[K1]",
+  "On PostgreSQL 17 I held a change to cron, timezone and enabled state uncommitted. I waited for the rename to block before committing the change.": "在 PostgreSQL 17 上，我修改了 cron、时区设置，并启用了未提交状态。我等待重命名操作完成后再提交更改。",
+  "PATCH defaults came from a read outside the write transaction. A stale comparison could also publish a spurious version under the person who renamed the trigger.": "PATCH 默认值来自写事务之外的读取。过时的比较也可能导致在重新命名触发器的人名下发布一个虚假的版本。",
+  "I selected the trigger by both IDs with [K0] inside the transaction. That row supplies both the defaults and the version comparison.": "我通过两个 ID 选择了触发器，并在事务中使用了[K0]作为标识符。这一行数据同时提供了默认值和版本比较信息。",
+  "[K0]Figure 2. Rename waits behind a schedule edit — New rule retained.[K1]": "[K0]图 2　按计划重命名等待时间——新规则被保留。[K1]",
+  "Review follow-up": "跟进审查",
+  "The upstream follow-up replaced fixed five-second deadlines in the test with a check for actual blocking under the test context. It also fails if PATCH finishes before blocking.": "上游的后续处理将测试中固定的五秒截止时间替换为在测试环境下检测实际阻塞情况的方法。如果 PATCH 操作在阻塞之前完成，该方法也会失败。",
+  "The controlled interleaving failed five times in five runs on 63d8b17. All twenty runs passed with the locked read. Those counts cover the forced ordering.": "在 63d8b17 版本中，有五次尝试进行受控交错操作失败。不过，所有二十次尝试都成功完成了锁定读取操作。这些失败的情况都涉及到强制性的排序操作。",
+  "[K0]Review the patch[K1] · [K2]PR revision b283dab[K3]": "[K0]查看补丁[K1] · [K2]提交 b283dab[K3]"
+}

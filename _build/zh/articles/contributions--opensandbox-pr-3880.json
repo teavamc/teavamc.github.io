@@ -1,0 +1,10 @@
+{
+  "I gave a wake cycle 1.5 seconds and still saw a third GET arrive after two seconds.": "我让唤醒周期持续了 1.5 秒，但两秒后仍然收到了第三个 GET 请求。",
+  "[K0]Figure 1. 10 wake cycles with two one-second delays — 10 third requests.[K1]": "[K0]图 1：10 个唤醒周期，每个周期之间有两次一秒的延迟——共 10 个请求。[K1]",
+  "I returned a marked 503 followed by an ordinary 502 or 429. Each advertised a one-second delay. I repeated each status five times over loopback with real OkHttp waits.": "我返回了一个标记为 503 的异常状态，随后是普通的 502 或 429 状态。每个状态都标明了一秒的延迟。我在回环环境中重复测试了每个状态五次，并使用了真实的 OkHttp 库进行等待。",
+  "The second response sent the interceptor back to the generic deadline. A later 200 hid the extra wait and request.": "第二次响应将拦截器送回了通用截止时间。后来，200 个请求隐藏了额外的等待时间。",
+  "I kept the wake budget active for ordinary retries and checked the clock again before dispatch. If the wait would exhaust the budget, the caller keeps the readable response or original I/O failure.": "我保持唤醒预算处于激活状态，以进行常规的重试操作，并在出发前再次检查时钟。如果等待耗尽了预算，调用者将保留可读的响应或原始的 I/O 失败信息。",
+  "[K0]Figure 2. 10 wake cycles with two one-second delays — 0 third requests.[K1]": "[K0]图表/图片 2. 10 具有两个一秒延迟的唤醒周期——0 第三个请求。[K1]",
+  "All ten original third requests arrived between 2,017 and 2,055 ms. None arrived after the change. The 71 passing retry tests included exact fit, a millisecond to spare and scheduler oversleep.": "所有十个原始的第三次请求都在 2,017 到 2,055 ms 之间到达。在更改之后，没有新的请求到达。这 71 个通过重试测试的项目包括完全匹配、仅差一毫秒以及调度器延迟。",
+  "[K0]Review the patch[K1] · [K2]PR revision b320afe[K3]": "[K0]查看补丁[K1] · [K2]提交 b320afe[K3]"
+}

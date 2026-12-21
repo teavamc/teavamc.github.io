@@ -1,0 +1,10 @@
+{
+  "I skipped 512 offers and counted 658,684 readiness reads with both share counters at three.": "我跳过了 512 个报价，统计了 658,684 个准备就绪的读数，同时使用了三个共享计数器。",
+  "[K0]Figure 1. 512 skipped offers with both counters at three — 658,684 reads.[K1]": "[K0]图 1　512 个被跳过的报价，两个计数器均为三——658,684 次读取。[K1]",
+  "I used ready issue_assigned runs of equal age and priority. I repeatedly requested the next offer without recording a claim until the last run.": "我使用了年龄和优先级相同的已分配任务。我不断请求下一个任务，而不记录索赔，直到最后一个任务完成。",
+  "Successive skips repeatedly inspected remaining candidates. Treating every offer as a start would also change fairness counters.": "连续跳过剩余的候选者，对每一个提议都进行重新评估。将每一个提议都视为一个开始点，也会改变公平性计数器。",
+  "I kept the short path and switched to the indexed queue after four consecutive skips, carrying the current counters forward. Only a claim advances them.": "我选择了最短的路径，在连续跳过四个队列后，切换到了索引队列，同时继续携带当前的计数器。只有一项索赔能够推动它们前进。",
+  "[K0]Figure 2. 512 skipped offers with both counters at three — 15,302 reads.[K1]": "[K0]图 2　使用两个计数器时，有 512 个被跳过的报价，共阅读了 15,302 次。[K1]",
+  "Readiness reads fell to 15,302. Starting both counters at zero reduced reads from 264,700 to 9,176. All 5,000 seeded claim and skip sequences preserved offer order. This measures queue work, separate from the server CI result.": "准备读取的数量降到了 15,302。将两个计数器都重置为零后，读取数量从 264,700 减少到 9,176。所有 5,000 个已播种的索赔和跳过序列都保持了顺序。这衡量的是队列工作，与服务器 CI 结果分开。",
+  "[K0]Review the patch[K1] · [K2]PR revision 4657485[K3]": "[K0]查看补丁[K1] · [K2]提交 4657485[K3]"
+}

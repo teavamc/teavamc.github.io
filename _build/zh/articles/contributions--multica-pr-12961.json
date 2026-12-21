@@ -1,0 +1,11 @@
+{
+  "[K0]Merged on 2026-12-17[K1] · [K2]Multica main at [K3][K4]": "[K0]于 2026-12-17 合并 [K1] · [K2]在[K3]的多功能主程序 [K4]",
+  "I made the latest 20 replies slower to read by enlarging only the 978 older replies outside the SQL result.": "我通过仅放大 SQL 结果中那些较旧的 978 条回复，使得最新的 20 条回复的阅读速度变慢了。",
+  "[K0]Figure 1. The newest page paid for hashing bodies that would never reach it.[K1]": "[K0]图 1　最新的页面用于支付那些永远无法到达该页面的哈希值。[K1]",
+  "On PostgreSQL 17.12 I held the root, 20 replies and one lookahead row fixed in a 1,000-comment thread alongside 80,000 unrelated comments. I alternated query order over 11 warm runs per version.": "在 PostgreSQL 17.12 上，我准备了包含 1,000 条评论的会话和另外 80,000 条无关评论，固定根评论、20 条回复和一条预读记录。每个版本在预热后运行 11 次，交替执行查询。",
+  "The recursive [K0] hashed complete rows to remove duplicates before pagination. Each reply has one parent and the walk starts at one root, so a descendant has only one path into this result.": "递归的[K0]哈希处理完整行，以在分页之前去除重复项。每个回复都有一个父节点，遍历从根节点开始，因此一个后代节点只有一条通往该结果的路径。",
+  "I changed the recursive expansion to [K0]. The query still visits each descendant. It saves the cost of hashing the body at each step.": "我将递归展开改成了[K0]。查询仍然会访问每个后代节点。这样可以节省在每一步中对主体进行哈希处理的成本。",
+  "[K0]Figure 2. The result stayed identical while duplicate elimination disappeared.[K1]": "[K0]图 2　结果保持不变，而重复项被消除了。[K1]",
+  "All 22 rows matched field for field. With 64-byte older replies the medians were 2.26 and 1.97 ms. I also checked tied timestamps across branches, 67 handler tests, 32 public MCP tests and the long-discussion route. These timings cover SQL only.": "所有 22 行字段都匹配了。对于 64 字节的旧回复，中位时间分别为 2.26 ms 和 1.97 ms。我还检查了分支之间的时间戳一致性、67 次处理程序测试、32 次公共 MCP 测试以及长时间讨论的路径。这些时间测量仅涵盖 SQL 操作。",
+  "[K0]Review the patch[K1] · [K2]Revision 971680c[K3]": "[K0]查看补丁[K1] · [K2]提交 971680c[K3]"
+}

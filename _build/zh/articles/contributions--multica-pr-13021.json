@@ -1,0 +1,10 @@
+{
+  "I archived a project while resuming its autopilot. Both operations succeeded and restoring the project later allowed an issue to be created without a new resume.": "我在恢复项目的自动运行模式时对其进行了归档。这两个操作都成功了，之后恢复项目时无需重新启动项目，就可以创建一个议题。",
+  "[K0]Figure 1. Resume competing with an archive that wins — HTTP 200.[K1]": "[K0]图 1　与获胜的存档竞争——HTTP 200。[K1]",
+  "I held the archive update open on PostgreSQL 17, started a save and checked the blocking process IDs before committing the archive.": "我在 PostgreSQL 17 上打开了归档更新，开始保存，并检查了阻塞进程 ID，然后才提交归档。",
+  "The archive sweep saw a paused automation while resume still saw a live project. Neither operation observed the other’s change.": "归档扫描程序暂停了自动化操作，而恢复操作则仍在进行中。这两种操作都没有注意到对方的改变。",
+  "I took a workspace-scoped shared lock on the destination project before locking the autopilot. An archive that wins now causes a 409. If the save wins, the archive can pause the saved automation.": "我先在工作区范围内对目标项目加共享锁，再锁定 Autopilot。归档先完成时，保存会返回 409。保存先完成时，归档仍可暂停刚保存的自动化任务。",
+  "[K0]Figure 2. Resume competing with an archive that wins — HTTP 409.[K1]": "[K0]图 2　与获胜的存档竞争——HTTP 409。[K1]",
+  "Resume and retarget each returned premature 200s and creation returned 201 in three baseline trials apiece. Five patched runs per operation returned 409 and left zero active automations.": "在三个基准试验中，分别重新整理和重新定位那些返回了 200 秒的过早结果，以及返回了 201 的结果。每个操作进行了五次修补，最终得到了 409 个结果，并且没有激活任何自动化流程。",
+  "[K0]Review the patch[K1] · [K2]PR revision 7a17007[K3]": "[K0]查看补丁[K1] · [K2]提交 7a17007[K3]"
+}

@@ -1,0 +1,10 @@
+{
+  "I kept typing after saving agent instructions. The response closed the editor before I could save the second revision.": "在保存智能体指令后，我继续输入代码。响应在我能保存第二次修订之前就关闭了编辑器。",
+  "[K0]Figure 1. 3 saves with a newer revision — 0 revisions retained.[K1]": "[K0]图 1　使用更新版本的软件进行了 3 次保存操作——保留了 0 个版本信息。[K1]",
+  "I paused the PUT in Playwright, entered a second revision and released the first save. I also let a save finish without further edits.": "我在 Playwright 中暂停了 PUT 操作，输入了第二个版本，并释放了第一个保存。我还让一个保存操作在没有进一步编辑的情况下完成。",
+  "Success closed the editor without comparing the submitted instructions with the current value.": "Success 在无需将提交的指令与当前值进行比较的情况下就关闭了编辑器。",
+  "I made completion check the live editor. If the user has changed the text, even back to its original value, it stays available for another save.": "我让完成检查在实时编辑器中运行。如果用户修改了文本，即使恢复到了原始值，它仍然可以再次用于保存。",
+  "[K0]Figure 2. 3 saves with a newer revision — 3 revisions retained.[K1]": "[K0]图表 2. 3 使用更新版本的版本进行保存——3 保留了这些修订内容。[K1]",
+  "The original editor lost all three later revisions. The revised editor kept all three and a second save persisted each in PostgreSQL. The unchanged control still closed normally.": "原始编辑丢失了所有三次修订版本。修订后的编辑保留了所有版本，并且在 PostgreSQL 中分别保存了第二次保存的版本。未更改的控制选项仍然正常关闭。",
+  "[K0]Review the patch[K1] · [K2]PR revision d61b408[K3]": "[K0]查看补丁[K1] · [K2]提交 d61b408[K3]"
+}

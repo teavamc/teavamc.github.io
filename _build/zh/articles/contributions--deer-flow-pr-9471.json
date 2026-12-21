@@ -1,0 +1,15 @@
+{
+  "[K0]Merged on 2026-12-19[K1]": "[K0]合并于 2026-12-19[K1]",
+  "I counted one query to find the page and twenty more to give its batches their item counts.": "我找到了一个用于查找页面的查询，还有另外二十个查询是用来为各个批次分配物品计数的。",
+  "[K0] returned the expected counts and order. A two-batch page took three queries, which made the extra round trips easy to reproduce without a large fixture.": "[K0]返回了预期的计数和顺序。一个两批次的页面需要三次查询，这使得额外的往返次数很容易在没有大型固定装置的情况下重现。",
+  "[K0]Figure 1. Thread page with twenty batches.[K1]": "[K0]图 1　包含二十个批次的线程页面。[K1]",
+  "I compared the page with individual reads on SQLite and PostgreSQL. The query-count check failed on [K0] and passed on [K1]. I then took fifty alternating samples per version after five warm-ups on local PostgreSQL 17.12.": "我将该页面与 SQLite 和 PostgreSQL 的单独读取结果进行了比较。在 [K0] 上，查询计数检查失败了，而在 [K1] 上则通过了。之后，我在本地 PostgreSQL 17.12 上进行了五次热身测试，每个版本都取了五十个交替样本。",
+  "Each batch repeated the same kind of status aggregation. The page had already identified exactly which owner-scoped batch IDs needed counts.": "每一批次都重复了相同类型的状态聚合。页面已经明确指出了需要统计的、以所有者为中心的批次 ID。",
+  "I grouped items by batch ID and status for those IDs and filled counts in the original page order, retaining zeros. Nonempty pages now take two queries. An empty page needs just the first.": "我按照批次 ID 和状态对物品进行了分组，并为这些 ID 填写了计数，同时保持了原始页面顺序，并保留了零值。现在，非空页面只需要两个查询即可处理。空页面只需要一个查询即可完成。",
+  "Every measured response matched. The single-batch median was flat. The focused suites passed 205 tests with one SQLite skip. The figures below measure one caller at the repository boundary and exclude HTTP latency.": "每个测量的响应都匹配。单批次的中位数是稳定的。经过重点测试的套件在 205 次测试中通过了一次 SQLite 的跳过。下面的数据衡量的是仓库边界处的一个调用者，并排除了 HTTP 延迟。",
+  "Batches × items each": "批次 × 物品，每批",
+  "SQL before / after": "SQL 之前 / 之后",
+  "Median ms before / after": "中位数（在/之后）",
+  "P95 ms before / after": "P95 ms 之前/之后",
+  "[K0]Review the patch[K1] · [K2]PR revision e4578dc[K3]": "[K0]查看补丁[K1] · [K2]提交 e4578dc[K3]"
+}

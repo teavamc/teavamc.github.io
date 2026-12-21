@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="light dark" name="color-scheme"/>
+<meta content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https: data:; connect-src 'self' https://teavamc-readers.teavamc.workers.dev https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"/>
+<link href="/favicon.ico" rel="icon" sizes="16x16 32x32 48x48 64x64"/>
+<link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
+<link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
+<meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
+<script defer="" src="/analytics/readers.js?v=4"></script>
+<title>55,602 字节的 Multica 时间线，为什么分配了 15 MB 内存？ · Teavamc</title>
+<link href="https://teavamc.github.io/zh/notes/multica-timeline/" rel="canonical"/>
+<link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
+<meta content="把每次运行的输出量翻倍，响应一个字节都没变，Go 每次请求的内存分配量中位数却增加了 13.75 MB。" name="description"/>
+<meta content="Teavamc" name="author"/>
+<meta content="55,602 字节的 Multica 时间线，为什么分配了 15 MB 内存？ · Teavamc" property="og:title"/>
+<meta content="把每次运行的输出量翻倍，响应一个字节都没变，Go 每次请求的内存分配量中位数却增加了 13.75 MB。" property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="Teavamc · 工程笔记" property="og:site_name"/>
+<meta content="https://teavamc.github.io/zh/notes/multica-timeline/" property="og:url"/>
+<meta content="https://teavamc.github.io/social/multica-timeline.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="image/png" property="og:image:type"/>
+<meta content="55,602 字节的 Multica 时间线，为什么分配了 15 MB 内存？ · Teavamc" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="55,602 字节的 Multica 时间线，为什么分配了 15 MB 内存？ · Teavamc" name="twitter:title"/>
+<meta content="把每次运行的输出量翻倍，响应一个字节都没变，Go 每次请求的内存分配量中位数却增加了 13.75 MB。" name="twitter:description"/>
+<meta content="https://teavamc.github.io/social/multica-timeline.png" name="twitter:image"/>
+<meta content="55,602 字节的 Multica 时间线，为什么分配了 15 MB 内存？ · Teavamc" name="twitter:image:alt"/>
+<meta content="2026-12-17T14:54:49+08:00" property="article:published_time"/>
+<meta content="2026-12-17T15:10:40+08:00" property="article:modified_time"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/notes/multica-timeline/", "name": "55,602 字节的 Multica 时间线，为什么分配了 15 MB 内存？", "description": "把每次运行的输出量翻倍，响应一个字节都没变，Go 每次请求的内存分配量中位数却增加了 13.75 MB。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/multica-timeline.png", "inLanguage": "zh-CN", "headline": "55,602 字节的 Multica 时间线，为什么分配了 15 MB 内存？", "mainEntityOfPage": "https://teavamc.github.io/zh/notes/multica-timeline/", "datePublished": "2026-12-17T14:54:49+08:00", "dateModified": "2026-12-17T15:10:40+08:00", "articleSection": "Agent Infra"}</script>
+<link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
+<script defer="" src="/wiki/markdown-it.min.js"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
+<link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
+<link href="/fonts/type.css?v=2" rel="stylesheet"/>
+<link href="/wiki/header.css?v=1" rel="stylesheet"/>
+<script src="/wiki/theme.js?v=2"></script>
+<!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/notes/multica-timeline/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/notes/multica-timeline/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/notes/multica-timeline/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
+<body data-wiki-index-label="All notes" data-wiki-root="Research-Notes" data-wiki-title="Research Notes">
+<a class="skip" href="#content">跳到正文</a>
+<header class="top">
+<a aria-label="TEAVAMC 首页" class="wordmark" href="/zh/">TEAVAMC</a>
+<nav aria-label="站点导航" class="top-nav">
+<a aria-current="page" aria-label="研究笔记" href="/zh/notes/"><span class="nav-full">研究笔记</span><span aria-hidden="true" class="nav-short">笔记</span></a>
+<a aria-label="开源贡献" href="/zh/contributions/">开源贡献</a>
+<a href="/rattle/">Rattle 指南</a>
+<a aria-label="GitHub 主页" href="https://github.com/teavamc">GitHub <svg aria-hidden="true" height="12" viewbox="0 0 12 12" width="12"><path d="M2 10L10 2M3 2H10V9" fill="none" stroke="currentColor" stroke-width="1.25"></path></svg></a>
+</nav>
+<div class="tools"><!-- locale --><a class="language" lang="en" hreflang="en" href="/notes/multica-timeline/?lang=en" aria-label="English">EN</a><!-- /locale -->
+<button aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" aria-label="搜索全站文章" hidden="" id="open-search" type="button">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24" width="20"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg><kbd>Ctrl K</kbd></button>
+<button aria-label="切换配色" hidden="" id="color-switch" type="button">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="20"><path class="moon" d="M20.8 15.1A9.2 9.2 0 0 1 9 3.2a9.2 9.2 0 1 0 11.8 11.9Z"></path><g class="sun"><circle cx="12" cy="12" r="4"></circle><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.3 2.3m11.4 11.4L20 20M4 20l2.3-2.3M17.7 6.3 20 4"></path></g></svg>
+</button>
+</div>
+</header>
+<dialog aria-label="搜索文章" id="search">
+<div class="search-bar">
+<input aria-label="搜索文章" autocomplete="off" autofocus="" maxlength="150" placeholder="搜索标题、项目、PR 或正文" type="search"/>
+<button aria-label="关闭搜索" type="button">关闭</button>
+</div>
+<div aria-label="搜索范围" class="scopes" role="group">
+<button data-scope="all" type="button">全部</button>
+<button data-scope="notes" type="button">笔记</button>
+<button data-scope="contributions" type="button">开源贡献</button>
+<button data-scope="rattle" type="button">Rattle</button>
+</div>
+<p id="search-status" role="status"></p>
+<div id="matches"></div>
+</dialog>
+<main class="layout">
+<aside class="aside">
+<details id="menu" open="">
+<summary>目录</summary>
+<p class="wiki-updated">更新于 · <time data-revision="2d8e4c243bf358f7f7678b59807910198bc34732" datetime="2026-12-20T18:17:35+08:00" id="wiki-updated">2026年12月20日 18:17</time><span class="wiki-time-zone"> UTC+8</span></p>
+<nav aria-label="文章目录" id="index"><a data-page="Home" href="/zh/notes/" title="全部笔记">全部笔记</a><section class="group"><a data-page="distributed-systems" href="/zh/notes/distributed-systems/" title="分布式系统">分布式系统</a><ul><li><a data-page="dubbo-earthchen-diary" href="/zh/notes/dubbo-earthchen-diary/" title="17 秒内，5 个 Dubbo PR 通过评审，我却差点漏看两个版本">17 秒内，5 个 Dubbo PR 通过评审，我却差点漏看两个版本</a></li><li><a data-page="dubbo-xds-fixture" href="/zh/notes/dubbo-xds-fixture/" title="两个 Invoker 都已就绪，Dubbo 为什么还报连接失败？">两个 Invoker 都已就绪，Dubbo 为什么还报连接失败？</a></li><li><a data-page="dubbo-xds-line-141" href="/zh/notes/dubbo-xds-line-141/" title="两个互不相关的 Dubbo PR，为什么都在第 141 行失败？">两个互不相关的 Dubbo PR，为什么都在第 141 行失败？</a></li><li><a data-page="dubbo-exporter-lifetime" href="/zh/notes/dubbo-exporter-lifetime/" title="Dubbo 注册了两次服务，为什么有三份 Exporter 引用？">Dubbo 注册了两次服务，为什么有三份 Exporter 引用？</a></li></ul></section><section class="group"><a data-page="agent-infra" href="/zh/notes/agent-infra/" title="智能体基础设施">智能体基础设施</a><ul><li><a data-page="agentteams-task-reliability" href="/zh/notes/agentteams-task-reliability/" title="AgentTeams 如何让任务决策、报告与 Matrix 消息投递保持一致">AgentTeams 如何让任务决策、报告与 Matrix 消息投递保持一致</a></li><li><a data-page="multica-six-buffers" href="/zh/notes/multica-six-buffers/" title="一次 Multica 评论查询，如何把缓冲区访问从 11,368 次降到 6 次">一次 Multica 评论查询，如何把缓冲区访问从 11,368 次降到 6 次</a></li><li><a data-page="multica-cursor-and-unread" href="/zh/notes/multica-cursor-and-unread/" title="读 10,000 条 Multica 消息，PostgreSQL 为什么过滤了 995,000 行？">读 10,000 条 Multica 消息，PostgreSQL 为什么过滤了 995,000 行？</a></li><li><a aria-current="page" data-page="multica-timeline" href="/zh/notes/multica-timeline/" title="55,602 字节的 Multica 时间线，为什么分配了 15 MB 内存？">55,602 字节的 Multica 时间线，为什么分配了 15 MB 内存？</a></li><li><a data-page="dubbo-mcp-ack" href="/zh/notes/dubbo-mcp-ack/" title="43 字节的 Dubbo 响应，如何让 MCP Java SDK 的 initialize() 失效">43 字节的 Dubbo 响应，如何让 MCP Java SDK 的 initialize() 失效</a></li><li><a data-page="dubbo-mcp-http2" href="/zh/notes/dubbo-mcp-http2/" title="Dubbo 跑完了 20 次工具调用，我的 HTTP/2 客户端却没收到一个结果">Dubbo 跑完了 20 次工具调用，我的 HTTP/2 客户端却没收到一个结果</a></li><li><a data-page="opensandbox-redis-cancellation" href="/zh/notes/opensandbox-redis-cancellation/" title="Redis 已经删掉沙箱 ID，为什么我的 Python 代码还在等？">Redis 已经删掉沙箱 ID，为什么我的 Python 代码还在等？</a></li><li><a data-page="dubbo-agent-tools" href="/zh/notes/dubbo-agent-tools/" title="从 LocalMCP 到 Dubbo，本地工具能调用远程服务吗？">从 LocalMCP 到 Dubbo，本地工具能调用远程服务吗？</a></li><li><a data-page="hermes-redundant-lessons" href="/zh/notes/hermes-redundant-lessons/" title="一个空行如何改变 Hermes 学习效果测试的结论">一个空行如何改变 Hermes 学习效果测试的结论</a></li><li><a data-page="hermes-lesson-probe-writeback" href="/zh/notes/hermes-lesson-probe-writeback/" title="Hermes 选出了更好的技能，下一轮评估却失败了">Hermes 选出了更好的技能，下一轮评估却失败了</a></li><li><a data-page="hermes-skill-evidence" href="/zh/notes/hermes-skill-evidence/" title="Hermes 怎么知道技能变好了？">Hermes 怎么知道技能变好了？</a></li><li><a data-page="hermes-skill-visibility" href="/zh/notes/hermes-skill-visibility/" title="Hermes 改了技能，下一轮怎么知道？">Hermes 改了技能，下一轮怎么知道？</a></li><li><a data-page="agent-loop-evidence" href="/zh/notes/agent-loop-evidence/" title="什么情况下应该让智能体再跑一轮？">什么情况下应该让智能体再跑一轮？</a></li><li><a data-page="deer-flow-second-wake" href="/zh/notes/deer-flow-second-wake/" title="第二个批次为什么唤不醒同一个 DeerFlow 目标？">第二个批次为什么唤不醒同一个 DeerFlow 目标？</a></li><li><a data-page="deer-flow-goal-wakeups" href="/zh/notes/deer-flow-goal-wakeups/" title="一次唤醒，DeerFlow 为什么调用了两次同一个工具？">一次唤醒，DeerFlow 为什么调用了两次同一个工具？</a></li><li><a data-page="opensandbox-snapshot-recovery" href="/zh/notes/opensandbox-snapshot-recovery/" title="OpenSandbox 的快照恢复与重试条件">OpenSandbox 的快照恢复与重试条件</a></li><li><a data-page="agent-infra-opensandbox" href="/zh/notes/opensandbox-architecture-and-internals/" title="深入 OpenSandbox 的架构与实现">深入 OpenSandbox 的架构与实现</a></li><li><a data-page="agent-infra-localmcp" href="/zh/notes/localmcp-java-reflection-spring-ai/" title="用 Java 反射和 Spring AI 构建 LocalMCP">用 Java 反射和 Spring AI 构建 LocalMCP</a></li></ul></section></nav>
+</details>
+</aside>
+<section aria-label="文章正文" class="pane" id="content" tabindex="-1">
+<p class="eyebrow" id="context">研究笔记 / 智能体基础设施</p>
+<article aria-busy="false" data-id="multica-timeline" id="article"><h1 id="why-a-55602-byte-multica-timeline-allocated-15-mb">55,602 字节的 Multica 时间线，为什么分配了 15 MB 内存？</h1><div class="reading-info"><time datetime="2026-12-17">2026年12月17日</time><span>4 分钟</span><span hidden="" id="article-views"></span></div>
+<p><a href="https://github.com/multica-ai/multica/pull/12975">Multica #12975</a></p>
+<p>我把同一个议题下每次智能体运行的输出量翻了一倍。时间线响应一个字节都没变，Go 每次请求的内存分配量中位数却增加了 13.75 MB。</p>
+<p>这个实验有意思的地方就在这里。只要改动一段读者在时间线上根本看不到的文字，我就能让刷新一次的成本变高。</p>
+<h2 id="before-the-fix">修复前</h2>
+<p>Multica 保留运行结果有两个充分的理由。议题时间线要展示内联回复，打开执行历史时我也想看到剩下的输出。这两个视图用的是同一条查询。</p>
+<p><a href="https://github.com/multica-ai/multica/blob/40a2a40fa6cfe563e5a706a6e98a4b107d4cb1cd/server/internal/handler/daemon.go#L7399-L7446">旧版时间线代码</a>看上去已经很节省了。它清理交接记录，只留下名为 <code>comment</code> 的字符串，丢弃其余 <code>result</code> 内容。我沿着调用链回溯到 <a href="https://github.com/multica-ai/multica/blob/40a2a40fa6cfe563e5a706a6e98a4b107d4cb1cd/server/internal/handler/agent.go#L945-L963">taskToResponse</a>，才看清过滤发生的时机。到这一步，PostgreSQL 已经发回完整结果，Go 驱动已经读取了它，JSON 解码器也已经把它构造成了映射。</p>
+<p><img alt="Go allocated 1.27 MB for empty output and 29.22 MB for 128 KiB per run. All four responses were 55,602 bytes." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/multica-timeline-before-760x410.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/multica-timeline-before-760x410.svg"/></p>
+<p><em>图 1　我保留了相同的 100 个回复。仅将输出大小从 64 KiB 改为 128 KiB 后，内存分配的中位数从 15.47 MB 变为 29.22 MB。</em></p>
+<h2 id="how-i-reproduced-it">复现过程</h2>
+<p>我针对一个议题完成了 100 次运行，每次运行都有各自的时间戳。我将回复设置为五个字母<code>reply</code>，并将输出内容填充为<code>x</code>的副本。这是我用来生成结果的表达式，其中议题 ID 被表示为<code>$1</code>，输出长度则表示为<code>$2</code>。</p>
+<pre><code class="language-sql">UPDATE agent_task_queue
+SET result = jsonb_build_object(
+    'comment', 'reply',
+    'output', repeat('x', $2::int)
+)
+WHERE issue_id = $1
+</code></pre>
+<p>我调用了正在处理中的<code>GET /api/issues/{id}/task-runs?view=timeline</code>的 Go 处理程序。对于每一个大小，我比较了整个响应体与第一个响应体，统计了所有 100 个回复，然后打开完整的历史记录，确认输出仍然存在。如果一个处理程序能够在两种视图中都能安静地丢失输出，那看起来会非常高效。</p>
+<h2 id="after-the-fix">修复后</h2>
+<p>在<a href="https://github.com/multica-ai/multica/pull/12975">#12975</a>中，我为时间线设定了独立的<a href="https://github.com/teavamc/multica/blob/ba05dfa44728a8d12ffee48c8b1679f4f89460aa/server/pkg/db/queries/agent.sql#L3017-L3054">查询</a>。处理结果的这部分可以用三行代码来实现。</p>
+<pre><code class="language-sql">CASE WHEN jsonb_typeof(atq.result-&gt;'comment') = 'string'
+     THEN jsonb_build_object('comment', atq.result-&gt;'comment')
+END::jsonb AS result
+</code></pre>
+<p>为什么要检查类型呢？旧的 Go 代码中，变量存储了一个空字符串。它忽略了一个布尔值。使用<code>-&gt;&gt;</code>直接提取文本会将<code>false</code>转换为可以打印的回复<code>"false"</code>。这个检查使得这两种情况被区分开来。完整的历史记录仍然使用原来的查询方式。</p>
+<p><img alt="With the reply selected in PostgreSQL, Go allocated 1.21 MB at every tested size. The response stayed at 55,602 bytes." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/multica-timeline-after-760x410.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/multica-timeline-after-760x410.svg"/></p>
+<p><em>图 2　相同的运行，相同的比例。在所示的精度下，Go 为所有四个尺寸分配了相同的数量。</em></p>
+<div aria-label="Table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>每轮输出量</th>
+<th style="text-align:right">处理程序之前</th>
+<th style="text-align:right">处理程序之后</th>
+<th style="text-align:right">在 Go 中先进行内存分配</th>
+<th style="text-align:right">修复后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>空白</td>
+<td style="text-align:right">2.75 ms</td>
+<td style="text-align:right">3.99 ms</td>
+<td style="text-align:right">1.27 MB</td>
+<td style="text-align:right">1.21 MB</td>
+</tr>
+<tr>
+<td>8 KiB</td>
+<td style="text-align:right">16.41 ms</td>
+<td style="text-align:right">5.32 ms</td>
+<td style="text-align:right">3.19 MB</td>
+<td style="text-align:right">1.21 MB</td>
+</tr>
+<tr>
+<td>64 KiB</td>
+<td style="text-align:right">107.15 ms</td>
+<td style="text-align:right">13.65 ms</td>
+<td style="text-align:right">15.47 MB</td>
+<td style="text-align:right">1.21 MB</td>
+</tr>
+<tr>
+<td>128 KiB</td>
+<td style="text-align:right">183.31 ms</td>
+<td style="text-align:right">34.42 毫秒</td>
+<td style="text-align:right">29.22 MB</td>
+<td style="text-align:right">1.21 MB</td>
+</tr>
+</tbody>
+</table></div>
+<p>第一行让我有些犹豫。由于输出为空，新路径花费了<strong>1.24 ms 的时间</strong>。尽管内存分配列保持不变，但时间列却持续上升。PostgreSQL 仍然需要从存储的 JSON 中提取回复。我没有测量这花费了剩余多少时间。</p>
+<h2 id="the-test-that-caught-my-first-attempt">这次测试让我第一次尝试失败了</h2>
+<p>我最初尝试将较窄的行映射到任务，这些任务包括运行时间 ID 和重试次数。但是，通过计数回复并不能捕捉到这些信息。只有将每个时间线条目与现有的 Go 代码从完整历史条目中获取的信息进行比较，才能捕捉到这些信息。</p>
+<p>我现在在<a href="https://github.com/teavamc/multica/blob/ba05dfa44728a8d12ffee48c8b1679f4f89460aa/server/internal/handler/issue_timeline_projection_test.go">回归测试</a>中检查了两件事。一件是比较不同任务的条目；另一件是在解码之前，查看数据库驱动程序中的原始结果列，以检测我只在提供者输出中设置的标记。原始处理程序在所有四种情况下都传递了响应比较，并将该标记带回。我尝试了一个议题及其子议题，分别在有和没有活动过滤器的条件下进行测试。</p>
+<h2 id="verification-and-limits">验证与局限</h2>
+<p>我在本地 PostgreSQL 17 上比较了 <a href="https://github.com/multica-ai/multica/tree/40a2a40fa6cfe563e5a706a6e98a4b107d4cb1cd">40a2a40</a> 和 <a href="https://github.com/teavamc/multica/commit/ba05dfa44728a8d12ffee48c8b1679f4f89460aa">ba05dfa</a> 的内存分配情况。经过预热后，我交替使用这两种处理器的顺序，并对七对数据进行了中位数计算。这些内存分配数值实际上是 Go 语言中进程范围 <code>TotalAlloc</code> 计数器中的增量。它们反映了调用过程中分配的内存大小。这些数值并不能告诉我内存的峰值情况，也无法得知浏览器等待的时间。重复出现的字符被很好地压缩了，而实际输出则有所不同。</p>
+<p>执行框架是一项本地实验。该补丁包含了回归测试，该测试通过了，同时还通过了另外 144 项重点测试。<a href="https://github.com/multica-ai/multica/actions/runs/49994145011">CI 通过了</a>。</p>
+<p>在整个练习中，最有用的发现是我无法从 HTTP 客户端获得的信息。<strong>输出是否真的到达了 Go？</strong>我需要在<a data-page="multica-cursor-and-unread" href="/zh/notes/multica-cursor-and-unread/">两个 PostgreSQL 查询</a>中，从<a href="https://github.com/multica-ai/multica/issues/12978">同一项调查中，提前一步进行类似的检查。</a></p>
+</article>
+<p class="visually-hidden" id="status" role="status"></p>
+</section>
+</main>
+</body>
+</html>

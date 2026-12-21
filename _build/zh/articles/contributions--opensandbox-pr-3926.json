@@ -1,0 +1,11 @@
+{
+  "[K0]Open for review[K1]": "[K0]等待评审[K1]",
+  "I clicked Resume once. The server accepted it, the sandbox reached Running, and the detail view still showed Resuming with Shell disabled.": "我点击了“Resume”一次。服务器接受了请求，沙箱进入了“Running”状态，但详细视图仍然显示“Resuming with Shell disabled”。",
+  "The first GET after HTTP 202 could return an intermediate state. With a 2.7-second transition, both pause and resume still displayed their intermediate states at 6.7 seconds on [K0].": "在 HTTP 202 之后的第一个 GET 请求可以返回中间状态。在 2.7 秒的过渡时间内，暂停和恢复操作仍然会在[K0]上显示其中间状态，持续时间为 6.7 秒。",
+  "[K0]Figure 1. One resume request with a 2.7 s transition.[K1]": "[K0]图 1　一个简历请求，过渡时间为 2.7 秒。[K1]",
+  "I used Chromium against a mock API. I counted each POST and status GET, recorded when Shell became available and repeated the check with immediate completion.": "我使用 Chromium 对模拟的 API 进行了测试。我统计了每个 POST 请求和 GET 请求，记录了 Shell 可用的时机，并在任务完成后立即重复检查。",
+  "The detail view took one sample after acceptance. Neither an intermediate state nor the previous state establishes that the requested transition has finished.": "在验收后，详细视图才采用了一个样本。既没有中间状态，也没有前一个状态表明所请求的转换已经完成。",
+  "I proposed checking status every two seconds, including when the first read still shows the previous state. Completion, errors, navigation and a 120-second deadline stop the checks. Only the reads repeat.": "我建议每两秒检查一次状态，包括第一次读取时仍显示之前的状态的情况。完成、错误、导航以及 120 秒的截止时间会停止检查。只有读取操作会重复进行。",
+  "In the recorded [K0] comparison, Running with Shell enabled or Paused appeared by 4.1 seconds. Each click still sent one POST. Delayed transitions used three GETs and immediate transitions one on both versions. The build and 14 Chromium checks used a mock API.": "在记录的[K0]比较中，使用“Running with Shell”或“Paused”模式的响应时间缩短了 4.1 秒。每次点击仍然会触发一次 POST 请求。延迟过渡使用了三次 GET 请求，而立即过渡则在两个版本中均使用了一次 GET 请求。构建过程和 14 项 Chromium 检查都使用了模拟的 API。",
+  "[K0]Review the patch[K1] · [K2]PR revision 36c1c9b[K3] · [K4]Replay evidence[K5]": "[K0]查看补丁[K1] · [K2]提交 36c1c9b[K3] · [K4]回放记录[K5]"
+}

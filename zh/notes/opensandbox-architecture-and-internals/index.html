@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="light dark" name="color-scheme"/>
+<meta content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https: data:; connect-src 'self' https://teavamc-readers.teavamc.workers.dev https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"/>
+<link href="/favicon.ico" rel="icon" sizes="16x16 32x32 48x48 64x64"/>
+<link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
+<link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
+<meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
+<script defer="" src="/analytics/readers.js?v=4"></script>
+<title>深入 OpenSandbox 的架构与实现 · Teavamc</title>
+<link href="https://teavamc.github.io/zh/notes/opensandbox-architecture-and-internals/" rel="canonical"/>
+<link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
+<meta content="Kubernetes 已经能启动容器、挂载存储、执行命令。再加一层 OpenSandbox 能解决什么问题？" name="description"/>
+<meta content="Teavamc" name="author"/>
+<meta content="深入 OpenSandbox 的架构与实现 · Teavamc" property="og:title"/>
+<meta content="Kubernetes 已经能启动容器、挂载存储、执行命令。再加一层 OpenSandbox 能解决什么问题？" property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="Teavamc · 工程笔记" property="og:site_name"/>
+<meta content="https://teavamc.github.io/zh/notes/opensandbox-architecture-and-internals/" property="og:url"/>
+<meta content="https://teavamc.github.io/social/agent-infra-opensandbox.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="image/png" property="og:image:type"/>
+<meta content="深入 OpenSandbox 的架构与实现 · Teavamc" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="深入 OpenSandbox 的架构与实现 · Teavamc" name="twitter:title"/>
+<meta content="Kubernetes 已经能启动容器、挂载存储、执行命令。再加一层 OpenSandbox 能解决什么问题？" name="twitter:description"/>
+<meta content="https://teavamc.github.io/social/agent-infra-opensandbox.png" name="twitter:image"/>
+<meta content="深入 OpenSandbox 的架构与实现 · Teavamc" name="twitter:image:alt"/>
+<meta content="2026-12-15T19:48:14+08:00" property="article:published_time"/>
+<meta content="2026-12-15T19:48:14+08:00" property="article:modified_time"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/notes/opensandbox-architecture-and-internals/", "name": "深入 OpenSandbox 的架构与实现", "description": "Kubernetes 已经能启动容器、挂载存储、执行命令。再加一层 OpenSandbox 能解决什么问题？", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/agent-infra-opensandbox.png", "inLanguage": "zh-CN", "headline": "深入 OpenSandbox 的架构与实现", "mainEntityOfPage": "https://teavamc.github.io/zh/notes/opensandbox-architecture-and-internals/", "datePublished": "2026-12-15T19:48:14+08:00", "dateModified": "2026-12-15T19:48:14+08:00", "articleSection": "Agent Infra"}</script>
+<link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
+<script defer="" src="/wiki/markdown-it.min.js"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
+<link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
+<link href="/fonts/type.css?v=2" rel="stylesheet"/>
+<link href="/wiki/header.css?v=1" rel="stylesheet"/>
+<script src="/wiki/theme.js?v=2"></script>
+<!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/notes/opensandbox-architecture-and-internals/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/notes/opensandbox-architecture-and-internals/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/notes/opensandbox-architecture-and-internals/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
+<body data-wiki-index-label="All notes" data-wiki-root="Research-Notes" data-wiki-title="Research Notes">
+<a class="skip" href="#content">跳到正文</a>
+<header class="top">
+<a aria-label="TEAVAMC 首页" class="wordmark" href="/zh/">TEAVAMC</a>
+<nav aria-label="站点导航" class="top-nav">
+<a aria-current="page" aria-label="研究笔记" href="/zh/notes/"><span class="nav-full">研究笔记</span><span aria-hidden="true" class="nav-short">笔记</span></a>
+<a aria-label="开源贡献" href="/zh/contributions/">开源贡献</a>
+<a href="/rattle/">Rattle 指南</a>
+<a aria-label="GitHub 主页" href="https://github.com/teavamc">GitHub <svg aria-hidden="true" height="12" viewbox="0 0 12 12" width="12"><path d="M2 10L10 2M3 2H10V9" fill="none" stroke="currentColor" stroke-width="1.25"></path></svg></a>
+</nav>
+<div class="tools"><!-- locale --><a class="language" lang="en" hreflang="en" href="/notes/opensandbox-architecture-and-internals/?lang=en" aria-label="English">EN</a><!-- /locale -->
+<button aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" aria-label="搜索全站文章" hidden="" id="open-search" type="button">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24" width="20"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg><kbd>Ctrl K</kbd></button>
+<button aria-label="切换配色" hidden="" id="color-switch" type="button">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="20"><path class="moon" d="M20.8 15.1A9.2 9.2 0 0 1 9 3.2a9.2 9.2 0 1 0 11.8 11.9Z"></path><g class="sun"><circle cx="12" cy="12" r="4"></circle><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.3 2.3m11.4 11.4L20 20M4 20l2.3-2.3M17.7 6.3 20 4"></path></g></svg>
+</button>
+</div>
+</header>
+<dialog aria-label="搜索文章" id="search">
+<div class="search-bar">
+<input aria-label="搜索文章" autocomplete="off" autofocus="" maxlength="150" placeholder="搜索标题、项目、PR 或正文" type="search"/>
+<button aria-label="关闭搜索" type="button">关闭</button>
+</div>
+<div aria-label="搜索范围" class="scopes" role="group">
+<button data-scope="all" type="button">全部</button>
+<button data-scope="notes" type="button">笔记</button>
+<button data-scope="contributions" type="button">开源贡献</button>
+<button data-scope="rattle" type="button">Rattle</button>
+</div>
+<p id="search-status" role="status"></p>
+<div id="matches"></div>
+</dialog>
+<main class="layout">
+<aside class="aside">
+<details id="menu" open="">
+<summary>目录</summary>
+<p class="wiki-updated">更新于 · <time data-revision="2d8e4c243bf358f7f7678b59807910198bc34732" datetime="2026-12-20T18:17:35+08:00" id="wiki-updated">2026年12月20日 18:17</time><span class="wiki-time-zone"> UTC+8</span></p>
+<nav aria-label="文章目录" id="index"><a data-page="Home" href="/zh/notes/" title="全部笔记">全部笔记</a><section class="group"><a data-page="distributed-systems" href="/zh/notes/distributed-systems/" title="分布式系统">分布式系统</a><ul><li><a data-page="dubbo-earthchen-diary" href="/zh/notes/dubbo-earthchen-diary/" title="17 秒内，5 个 Dubbo PR 通过评审，我却差点漏看两个版本">17 秒内，5 个 Dubbo PR 通过评审，我却差点漏看两个版本</a></li><li><a data-page="dubbo-xds-fixture" href="/zh/notes/dubbo-xds-fixture/" title="两个 Invoker 都已就绪，Dubbo 为什么还报连接失败？">两个 Invoker 都已就绪，Dubbo 为什么还报连接失败？</a></li><li><a data-page="dubbo-xds-line-141" href="/zh/notes/dubbo-xds-line-141/" title="两个互不相关的 Dubbo PR，为什么都在第 141 行失败？">两个互不相关的 Dubbo PR，为什么都在第 141 行失败？</a></li><li><a data-page="dubbo-exporter-lifetime" href="/zh/notes/dubbo-exporter-lifetime/" title="Dubbo 注册了两次服务，为什么有三份 Exporter 引用？">Dubbo 注册了两次服务，为什么有三份 Exporter 引用？</a></li></ul></section><section class="group"><a data-page="agent-infra" href="/zh/notes/agent-infra/" title="智能体基础设施">智能体基础设施</a><ul><li><a data-page="agentteams-task-reliability" href="/zh/notes/agentteams-task-reliability/" title="AgentTeams 如何让任务决策、报告与 Matrix 消息投递保持一致">AgentTeams 如何让任务决策、报告与 Matrix 消息投递保持一致</a></li><li><a data-page="multica-six-buffers" href="/zh/notes/multica-six-buffers/" title="一次 Multica 评论查询，如何把缓冲区访问从 11,368 次降到 6 次">一次 Multica 评论查询，如何把缓冲区访问从 11,368 次降到 6 次</a></li><li><a data-page="multica-cursor-and-unread" href="/zh/notes/multica-cursor-and-unread/" title="读 10,000 条 Multica 消息，PostgreSQL 为什么过滤了 995,000 行？">读 10,000 条 Multica 消息，PostgreSQL 为什么过滤了 995,000 行？</a></li><li><a data-page="multica-timeline" href="/zh/notes/multica-timeline/" title="55,602 字节的 Multica 时间线，为什么分配了 15 MB 内存？">55,602 字节的 Multica 时间线，为什么分配了 15 MB 内存？</a></li><li><a data-page="dubbo-mcp-ack" href="/zh/notes/dubbo-mcp-ack/" title="43 字节的 Dubbo 响应，如何让 MCP Java SDK 的 initialize() 失效">43 字节的 Dubbo 响应，如何让 MCP Java SDK 的 initialize() 失效</a></li><li><a data-page="dubbo-mcp-http2" href="/zh/notes/dubbo-mcp-http2/" title="Dubbo 跑完了 20 次工具调用，我的 HTTP/2 客户端却没收到一个结果">Dubbo 跑完了 20 次工具调用，我的 HTTP/2 客户端却没收到一个结果</a></li><li><a data-page="opensandbox-redis-cancellation" href="/zh/notes/opensandbox-redis-cancellation/" title="Redis 已经删掉沙箱 ID，为什么我的 Python 代码还在等？">Redis 已经删掉沙箱 ID，为什么我的 Python 代码还在等？</a></li><li><a data-page="dubbo-agent-tools" href="/zh/notes/dubbo-agent-tools/" title="从 LocalMCP 到 Dubbo，本地工具能调用远程服务吗？">从 LocalMCP 到 Dubbo，本地工具能调用远程服务吗？</a></li><li><a data-page="hermes-redundant-lessons" href="/zh/notes/hermes-redundant-lessons/" title="一个空行如何改变 Hermes 学习效果测试的结论">一个空行如何改变 Hermes 学习效果测试的结论</a></li><li><a data-page="hermes-lesson-probe-writeback" href="/zh/notes/hermes-lesson-probe-writeback/" title="Hermes 选出了更好的技能，下一轮评估却失败了">Hermes 选出了更好的技能，下一轮评估却失败了</a></li><li><a data-page="hermes-skill-evidence" href="/zh/notes/hermes-skill-evidence/" title="Hermes 怎么知道技能变好了？">Hermes 怎么知道技能变好了？</a></li><li><a data-page="hermes-skill-visibility" href="/zh/notes/hermes-skill-visibility/" title="Hermes 改了技能，下一轮怎么知道？">Hermes 改了技能，下一轮怎么知道？</a></li><li><a data-page="agent-loop-evidence" href="/zh/notes/agent-loop-evidence/" title="什么情况下应该让智能体再跑一轮？">什么情况下应该让智能体再跑一轮？</a></li><li><a data-page="deer-flow-second-wake" href="/zh/notes/deer-flow-second-wake/" title="第二个批次为什么唤不醒同一个 DeerFlow 目标？">第二个批次为什么唤不醒同一个 DeerFlow 目标？</a></li><li><a data-page="deer-flow-goal-wakeups" href="/zh/notes/deer-flow-goal-wakeups/" title="一次唤醒，DeerFlow 为什么调用了两次同一个工具？">一次唤醒，DeerFlow 为什么调用了两次同一个工具？</a></li><li><a data-page="opensandbox-snapshot-recovery" href="/zh/notes/opensandbox-snapshot-recovery/" title="OpenSandbox 的快照恢复与重试条件">OpenSandbox 的快照恢复与重试条件</a></li><li><a aria-current="page" data-page="agent-infra-opensandbox" href="/zh/notes/opensandbox-architecture-and-internals/" title="深入 OpenSandbox 的架构与实现">深入 OpenSandbox 的架构与实现</a></li><li><a data-page="agent-infra-localmcp" href="/zh/notes/localmcp-java-reflection-spring-ai/" title="用 Java 反射和 Spring AI 构建 LocalMCP">用 Java 反射和 Spring AI 构建 LocalMCP</a></li></ul></section></nav>
+</details>
+</aside>
+<section aria-label="文章正文" class="pane" id="content" tabindex="-1">
+<p class="eyebrow" id="context">研究笔记 / 智能体基础设施</p>
+<article aria-busy="false" data-id="agent-infra-opensandbox" id="article"><h1 id="opensandbox-architecture-and-internals">深入 OpenSandbox 的架构与实现</h1><div class="reading-info"><time datetime="2026-12-15">2026年12月15日</time><span>18 分钟</span><span hidden="" id="article-views"></span></div>
+<p>我想为智能体提供一个工作目录和 shell。我们已经有办法启动容器、挂载存储、运行命令以及设置资源限制。从工程角度来看，如果在我的应用程序和 Kubernetes 之间使用 OpenSandbox，我到底在做什么呢？</p>
+<p>当我开始将 Codex CLI 与 Java 智能体结合使用时，这个问题变得更加有趣了。在一种路径中，Java 应用程序需要单个命令的结果，以便模型能够决定接下来该做什么。在另一种路径中，该命令会启动第二个执行框架，该框架可以在整个运行过程中决定接下来该做什么。这两种路径都可以从对<code>sandbox.commands().run(...)</code>的相同调用开始。</p>
+<p>我沿着那个调用路径回到了 Java 构建器，通过 Python 生命周期服务器和 Kubernetes 控制器，最终到达了 Go 执行守护进程。我一直回想起的一个关键点是：<strong>谁拥有下一个决策权，以及哪个状态必须能够承受这一决策。</strong></p>
+<p>这是从<a href="https://github.com/opensandbox-group/OpenSandbox/tree/a70955806d24d374754e7d2cd3f0d431775630bf">OpenSandbox 在 a709558</a>和<a href="https://github.com/spring-projects/spring-ai/tree/eb3992ca27a9931ca79d7e2a817badfbb0fa6867">Spring AI 1.1.8</a>中的源读取数据。我追踪了基于图像的 Kubernetes BatchSandbox 路径，但没有使用热池。以下的 Spring AI 集成和资源模型是我会进行评估的设计。我尚未对运行时间进行基准测试，也没有在集群上运行此集成。</p>
+<h2 id="what-a-pod-already-gives-me">What a Pod 已经为我提供了很多功能</h2>
+<p>对于具有一个镜像和已知生命周期的受控工作负载，我会从 Pod 和持久卷声明(PVC)开始。Pod 为我提供了运行进程的场所。声明允许替代 Pod 挂载相同的文件。Kubernetes 还让我能够在运行的容器中执行命令。</p>
+<p>这项工作从我希望以下操作在多个请求中具有一致的含义时开始。</p>
+<ul>
+<li><strong>连接.</strong> 给定一个环境 ID，找到其当前的执行端点，并判断该端点是否能够接受工作。</li>
+<li><strong>执行。</strong>分离输出、完成和失败信息。在客户端断开连接后，仍继续跟踪后台进程。</li>
+<li><strong>恢复。</strong>告知调用者是否会恢复文件、shell 会话、正在运行的进程，还是仅恢复重新启动所需的配置。</li>
+<li><strong>发布。</strong>关闭客户端，结束运行，放弃计算，并在不同时间删除存储。</li>
+</ul>
+<p>一个团队可以利用现有的集群实现这四项功能。我将把这种工程工作与采用 OpenSandbox 进行比较。考虑到创建 Pod 所需的代码行数，成本其实并不高。</p>
+<h2 id="the-control-plane-and-the-execution-endpoint">控制平面和执行端点</h2>
+<p><img alt="The Java SDK calls the lifecycle server for provisioning and resolves a separate execd endpoint for commands and files." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/opensandbox-architecture-960x741.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/opensandbox-architecture-960x741.svg"/></p>
+<p><em>图 1　该应用程序有两个逻辑目标。指向 execd 的箭头可以通过入口网关或服务器代理进行传输。</em></p>
+<p>我的第一个阅读错误可能是按照 Python 服务器的要求来操作每一个请求。SDK 需要这个服务器来创建一个沙箱并定位其服务。一旦获得了端点，命令适配器就会执行相应的协议。沙箱内的 Go 守护进程负责处理这些命令。</p>
+<div aria-label="Table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>组件</th>
+<th>拥有什么</th>
+<th>我开始阅读的地方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JVM SDK</td>
+<td>远程服务的本地接口和客户端</td>
+<td><a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/Sandbox.kt#L211-L310">Sandbox.kt</a></td>
+</tr>
+<tr>
+<td>生命周期服务器</td>
+<td>创建、检查、更新、暂停、恢复和删除</td>
+<td><a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/server/opensandbox_server/api/lifecycle.py#L69-L110">FastAPI 路由</a></td>
+</tr>
+<tr>
+<td>运行时选择</td>
+<td>选择已配置的后端，并路由请求。</td>
+<td><a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/server/opensandbox_server/services/factory.py#L33-L65">服务工厂</a></td>
+</tr>
+<tr>
+<td>Kubernetes 提供程序</td>
+<td>将创建请求转换为工作负载</td>
+<td><a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/server/opensandbox_server/services/k8s/batchsandbox_provider.py#L427">批次沙箱提供者</a></td>
+</tr>
+<tr>
+<td>控制器</td>
+<td>将 BatchSandbox 资源与 Pod 进行协调</td>
+<td><a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/kubernetes/internal/controller/batchsandbox_controller.go#L109">批量整理沙箱文件工具</a></td>
+</tr>
+<tr>
+<td>执行守护进程</td>
+<td>环境中的命令、文件和会话</td>
+<td><a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/components/execd/pkg/web/router.go#L65-L145">执行路由</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>该文本翻译如下： “The”<a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/server/opensandbox_server/services/factory.py#L33">服务工厂</a>在初始化时做出一个决定。Docker 部署使用 Docker 服务。Kubernetes 部署则构建了一个复合服务。这个复合服务又会做出另一个决定。<a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/server/opensandbox_server/services/composite_service.py#L82-L93">在每次创建请求时</a>. 模板 ID 或解析出 Fast Sandbox 后端信息的快照会确定微虚拟机路径。其他情况则会将微虚拟机指向 Kubernetes 工作负载服务。</p>
+<p>这个细节改变了我对 API 的理解。同一个客户端可以请求一个沙箱，然后在其上调用<code>pause()</code>。我仍然需要了解它是如何被配置好的，以预测在暂停期间还能存活下来的是什么。</p>
+<h2 id="from-the-java-builder-to-a-usable-environment">从 Java 构建工具到可用的环境</h2>
+<p><a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/sdks/sandbox/kotlin/README.md#L36-L69">JVM 快速入门</a>适用于单屏幕环境。我感兴趣的部分是，构建器返回 Java 对象与服务器创建远程资源之间的差距。</p>
+<pre><code class="language-java">try (Sandbox sandbox = Sandbox.builder()
+        .connectionConfig(config)
+        .image(image)
+        .build()) {
+    String sandboxId = sandbox.getId();
+    // Record the binding before handing work to the sandbox.
+    Execution result = sandbox.commands().run(request);
+    // Inspect the terminal result before completing the run.
+}
+</code></pre>
+<p>这是一个简化的调用路径。应用程序负责提供连接、图像和命令请求。我故意没有在代码中提及远程删除的操作。生命周期所有者必须单独处理清理或到期的问题。</p>
+<p><img alt="The SDK creates a workload, receives its ID, resolves the execution endpoint, checks health, and runs a command. A later client can reconnect." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/opensandbox-sequence-960x1195.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/opensandbox-sequence-960x1195.svg"/></p>
+<p><em>图 2　正常的 foreground 路径。虚线箭头表示响应。下方的分支展示了使用实时客户端时的后续决策。</em></p>
+<h3 id="what-the-server-waits-for">服务器等待的内容</h3>
+<p><a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/Sandbox.kt#L1579">Builder.build()</a>会进入 SDK 的<a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/Sandbox.kt#L379-L445">创建路径</a>。该请求包含了图像信息、入口点、环境设置、资源配置、卷文件以及生命周期选项等信息。服务器会在根目录下提供生命周期相关路由<a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/server/opensandbox_server/main.py#L357-L376">，这些路由位于<code>/v1</code></a>路径下。</p>
+<p>在<a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/server/opensandbox_server/api/lifecycle.py#L94-L110">create_sandbox</a>中，路由会验证请求并在必要时解析快照源。<a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/server/opensandbox_server/services/k8s/kubernetes_service.py#L1159-L1354">Kubernetes 服务</a>会生成 ID，准备工作负载和卷，并调用提供者。提供者会提交一个 BatchSandbox 自定义资源。控制器会对其进行协调处理，然后 Kubernetes 会安排 Pod 的启动。</p>
+<p>HTTP 状态为<code>202 Accepted</code>。如果我只阅读路由声明，我可能会低估该响应背后的延迟。这条路径在构建响应之前实际上会调用<a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/server/opensandbox_server/services/k8s/kubernetes_service.py#L1305-L1322"><code>_wait_for_sandbox_ready</code></a>。其他后端可能有不同的确认语义。</p>
+<h3 id="what-the-sdk-waits-for">SDK 等待的内容</h3>
+<p>客户端获取 ID 并请求<a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/server/opensandbox_server/api/lifecycle.py#L479-L571"><code>GET /sandboxes/{id}/endpoints/{port}</code></a>。它根据解析出的端点构建命令、文件系统、指标、会话和健康客户端。默认的<a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/Sandbox.kt#L812-L846">准备性检查</a>会执行 ping execd 操作，除非调用者进行了覆盖或跳过此操作。</p>
+<p>这里至少有三个有用的时间戳。创建 API 的响应时间是什么时候？SDK 返回健康处理结果的时间是什么时候？第一个有效的命令完成的时间是什么时候？我会把这三个时间都放入一个基准测试中。比较一个后端的中断时间与另一个后端第一个成功的命令时间，并不能告诉我太多信息。</p>
+<p>该 SDK 还区分了创建过程中的失败和重新连接时的失败。在其<a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/Sandbox.kt#L297-L338">初始化清理过程</a>中，如果初始化失败，它会尝试终止新创建的沙箱。与现有环境的连接失败并不会使新的调用者拥有相同的所有权。这种区分值得在应用程序级别的重试策略中加以考虑。</p>
+<h3 id="what-actually-ends-at-the-closing-brace">实际上，在闭合大括号处结束</h3>
+<div aria-label="Table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>JVM 操作</th>
+<th>远程效应</th>
+<th>我所坚持的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>builder().build()</code></td>
+<td>创建环境</td>
+<td>它的 ID 和新的处理方式</td>
+</tr>
+<tr>
+<td><code>connector().sandboxId(id).connect()</code></td>
+<td>附加到现有环境</td>
+<td>新鲜的把手</td>
+</tr>
+<tr>
+<td><code>resumer().sandboxId(id).resume()</code></td>
+<td>请求 resumes 并重新附着</td>
+<td>返回的句柄，因为端点可能会发生变化</td>
+</tr>
+<tr>
+<td><code>renew(duration)</code></td>
+<td>更新有效期</td>
+<td>修订后的截止时间</td>
+</tr>
+<tr>
+<td><code>close()</code></td>
+<td>释放本地客户端资源</td>
+<td>远程环境可以持续可用</td>
+</tr>
+<tr>
+<td><code>kill()</code></td>
+<td>请求远程删除</td>
+<td>在确认删除之前，保留一个清理记录。</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/Sandbox.kt#L764-L805">的实现依赖于<code>close()</code>和<code>kill()</code></a>，这就是为什么我可以保留 Java 智能体请求级管理。我可以释放其句柄，并在另一个应用程序实例上重新连接。相反，正确关闭每个 Java 对象并不能防止远程资源泄漏。</p>
+<h2 id="following-a-command-into-execd">追踪一条命令如何进入 execd</h2>
+<p><a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/infrastructure/adapters/service/CommandsAdapter.kt#L137-L182">CommandsAdapter.runCommand</a> 根据解析出的 execd 基础 URL 构建请求，附加 <code>/command</code>，并将响应传递给流处理程序。<a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/components/execd/pkg/web/router.go#L126-L132">Go 路由器</a> 将该 POST 请求分发到 <a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/components/execd/pkg/web/controller/command.go#L72-L132">RunCommand</a>。</p>
+<p><img alt="The process emits output through runner hooks and execd sends SSE events. A foreground execution needs a terminal event." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/opensandbox-events-960x726.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/opensandbox-events-960x726.svg"/></p>
+<p><em>图 3　输出可以在进程退出之前到达调用者。传输结束和命令完成是两种不同的情况。</em></p>
+<p>控制器会安装事件钩子，调用运行器，并等待完成。它会延迟提交服务器发送的事件头，直到第一个事件发生。因此，同步启动失败仍可能以结构化的 HTTP 错误形式出现。一旦开始流式传输，应用程序就必须处理这些事件。</p>
+<p>JVM 适配器中最有用的代码段是流请求返回后的那几行代码。对于前台命令，<a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/infrastructure/adapters/service/CommandsAdapter.kt#L137-L152"><code>requireTerminalEvent</code></a>会检查是否完成或发生执行错误。如果一个流正常结束而没有发生这两种情况，那么就会产生<code>COMMAND_STREAM_INCOMPLETE</code>。</p>
+<p>这给了我三个需要考虑的不同结果。</p>
+<ol>
+<li>命令已完成。检查结果和退出信息。</li>
+<li>命令报告了一个错误。请保留该错误以及已经输出的所有信息。</li>
+<li>客户端无法确定结果。在决定是否重试之前，先记录这种不确定性。重复已经改变了工作区的命令可能会再次改变工作区。</li>
+</ol>
+<p><a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/domain/services/Commands.kt#L34-L145">命令接口</a>还将后台执行与有状态的 shell 分离。后台命令有一个执行 ID，用于跟踪状态、记录日志以及处理中断。而 shell 会话则有一个会话 ID，使得连续的命令可以共享 shell 状态，例如工作目录。这两个 ID 都无法告诉我哪些用户拥有这些文件，以及哪些智能体对话产生了这些文件。</p>
+<h2 id="two-ways-to-use-opensandbox-with-spring-ai">使用 OpenSandbox 与 Spring AI 的两种方式</h2>
+<p>在编写适配器之前，我需要决定的因素是我要传递的单元的大小。调用者想要的是<strong>个操作的结果</strong>，还是<strong>个可能需要多个操作</strong>的任务的结果呢？</p>
+<p><img alt="In the first design Spring AI chooses each action. In the second it delegates a task to Codex CLI and receives progress and a final outcome." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/opensandbox-harness-960x744.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/opensandbox-harness-960x744.svg"/></p>
+<p><em>图 4　使用相同执行环境的两种集成设计。决策循环的位置有所改变。</em></p>
+<h3 id="a-expose-sandbox-operations-as-spring-ai-tools">A. 将沙箱操作作为 Spring AI 工具进行展示</h3>
+<p>在这里，我将模型和工具循环放在了 Spring 应用程序中。模型可以请求操作，观察结果，并决定是否调用另一个工具。沙箱负责提供执行和存储功能。</p>
+<p>Spring AI 已经拥有我需要的两个输入：<a href="https://github.com/spring-projects/spring-ai/blob/eb3992ca27a9931ca79d7e2a817badfbb0fa6867/spring-ai-client-chat/src/main/java/org/springframework/ai/chat/client/ChatClient.java#L215-L230"><code>ChatClient.tools(...)</code>和<code>toolContext(...)</code></a>。它们允许我分别注册工具和提供调用上下文。<a href="https://github.com/spring-projects/spring-ai/blob/eb3992ca27a9931ca79d7e2a817badfbb0fa6867/spring-ai-model/src/main/java/org/springframework/ai/util/json/schema/JsonSchemaGenerator.java#L129-L136">模式生成器</a>在面向模型的 JSON 模式中排除了<code>ToolContext</code>参数。</p>
+<p>我会从一个基于运行时间的工具开始。这个 Java 代码展示了边界。应用程序提供了已经授权的沙箱环境，以及为这次运行准备好的 OpenSandbox 请求集。这不是一个打包的集成工具。</p>
+<pre><code class="language-java">record RunScope(Sandbox sandbox,
+                Map&lt;String, RunCommandRequest&gt; operations) {}
+
+class SandboxTools {
+    @Tool(description = "Execute a named operation available to this run")
+    public String execute(String operation, ToolContext context) {
+        RunScope run = (RunScope) context.getContext().get("run");
+        RunCommandRequest request = run.operations().get(operation);
+        if (request == null) {
+            return "Operation unavailable for this run";
+        }
+        Execution result = run.sandbox().commands().run(request);
+        return summarize(result);
+    }
+}
+</code></pre>
+<pre><code class="language-java">String answer = chatClient.prompt()
+    .user(task)
+    .tools(sandboxTools)
+    .toolContext(Map.of("run", scope))
+    .call()
+    .content();
+</code></pre>
+<p>该应用程序还必须通过任务上下文或每次运行时的工具定义，告知模型哪些操作名称是可用的。映射查找强制执行实际的选择。模型提供一个操作名称。它永远不需要选择租户、沙箱 ID 或卷。<a href="https://github.com/spring-projects/spring-ai/blob/eb3992ca27a9931ca79d7e2a817badfbb0fa6867/spring-ai-model/src/main/java/org/springframework/ai/tool/method/MethodToolCallback.java#L100-L143">方法回调</a>在调用 Java 方法时提供上下文。</p>
+<p>我将<code>summarize</code>应用特定化处理。我会包含终端状态、有限量的输出，以及对任何较大工件的引用。不完整的流必须以不确定的结果形式传递给运行所有者。如果应用程序支持通用 shell 命令，那么还需要一个策略来规定智能体可以执行的操作。准备好的操作映射比 shell 提供的自由度要少。</p>
+<p>我会在整个工具循环过程中保持沙箱开启状态。在每一个工具方法中开启一个新的沙箱会破坏调用之间的连续性。在方法的<code>finally</code>块中终止操作，将使整个运行过程由单一操作负责。对于流式 Spring 响应，资源所有者还需要在返回流的方法之后处理完成、取消和错误信号。</p>
+<h3 id="b-use-spring-ai-as-the-application-layer-and-delegate-the-loop">B. 使用 Spring AI 作为应用层，并委托处理循环任务</h3>
+<p>在这里，Spring 应用程序接受任务，解析身份和工作空间，选择执行框架，并记录运行过程。它可以利用 Spring AI 来路由或解释最终答案。一旦将任务交给 Codex CLI，CLI 将负责内部模型调用、工具选择、文件编辑以及关于下一步要尝试什么的决策。</p>
+<p>可以从<a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/examples/codex-cli/main.py#L80-L122">上游的 Codex CLI 示例</a>入手。它创建一个沙箱，安装 CLI，运行 <code>codex exec --json</code>，提取 <code>thread_id</code>（来自 <code>thread.started</code> 事件），再将这个 ID 传给 <code>codex exec resume</code>。最后销毁沙箱。</p>
+<p>对于 Spring 应用程序，我会将交接任务放在一个运行服务中。固定的路由可以直接调用它。如果模型需要选择是否进行委托，我会提供一个任务级别的工具，让该工具调用同一个服务。在这两种情况下，我都会在启动进程之前记录下交接过程，这样客户端就可以重试并找到现有的运行实例。</p>
+<p>以下参数列表展示了我在 Java 中使用的边界。该应用程序会解析可执行文件、工作目录以及任务输入。SDK 的<a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/sdks/sandbox/kotlin/sandbox/src/main/kotlin/com/alibaba/opensandbox/sandbox/domain/models/execd/executions/RunCommandRequest.kt#L61-L102">请求构建器</a>接受一个参数向量，因此任务文本可以作为一个单独的参数。</p>
+<pre><code class="language-java">List&lt;String&gt; argv = threadId == null
+    ? List.of("codex", "exec", "--json", task)
+    : List.of("codex", "exec", "--json", "resume", threadId, task);
+
+RunCommandRequest request = RunCommandRequest.builder()
+    .argv(argv)
+    .workingDirectory(workspacePath)
+    .timeout(commandTimeout)
+    .build();
+
+Execution execution = sandbox.commands().run(request);
+</code></pre>
+<p>此概述假设所选图像已经提供了配置好的 CLI。在应用程序中，我会将 CLI 版本固定在运行时规范中，验证其标志，并保持任务工作进程与浏览器连接的生命周期独立。</p>
+<p>这里嵌套了两个协议。外部的 execd 流描述了命令处理过程。在其 stdout 中，Codex 会写入描述任务的 JSON 行。我会将 stdout 缓冲区保存起来，直到获得完整的 JSONL 记录，将 stderr 分开存储，并将 Codex 线程 ID 与运行过程一起保存。上游示例会解析收集到的输出。实时转发将是额外的应用程序工作。</p>
+<p><em>resume</em>也有两种不同的含义。OpenSandbox 用于恢复执行环境。Codex 则利用其线程状态来恢复对话。这个例子展示了后者在一个沙箱中的表现。它并不能证明仅通过线程 ID 就能在替代沙箱中恢复对话。在依赖这种行为之前，我需要验证哪些执行框架文件必须保持持久性。</p>
+<div aria-label="Table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>决策</th>
+<th>沙箱工具</th>
+<th>委托执行框架</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>什么跨越了边界？</td>
+<td>一个操作及其结果</td>
+<td>任务、进度事件和成果</td>
+</tr>
+<tr>
+<td>谁来决定下一步的行动？</td>
+<td>Spring AI 工具循环</td>
+<td>环境内的 Codex CLI</td>
+</tr>
+<tr>
+<td>Java 保留了什么？</td>
+<td>工具历史记录、运行范围以及沙箱绑定</td>
+<td>商业运行、沙箱绑定以及执行框架线程引用</td>
+</tr>
+<tr>
+<td>取消意味着什么？</td>
+<td>中断正在进行的操作并停止循环</td>
+<td>请执行框架结束任务并协调处理结果。</td>
+</tr>
+</tbody>
+</table></div>
+<p>当应用程序需要管理每一个决策时，我会选择 A。当我希望现有的执行框架来管理一系列编辑和检查时，我会选择 B。将整个 CLI 封装在 Spring AI 工具中也是可行的。如果 CLI 负责中间决策，那么仍然应该选择 B。</p>
+<h2 id="what-pause-actually-preserves">实际上，什么能保持暂停状态</h2>
+<p>我开始比较沙箱产品的原因，是因为等待的成本问题。智能体可以在环境闲置时等待模型推理、外部服务或人类审批。每次重启时重新构建会浪费启动时间。保持每个环境处于运行状态会占用资源，即使实际上没有任务需要执行也是如此。</p>
+<p>过去我会询问某项服务是否支持暂停。现在我会询问下一次请求会得到什么结果，以及在暂停期间需要保留哪些资源。</p>
+<div aria-label="Table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>产品与操作</th>
+<th>返回状态</th>
+<th>空闲时会发生什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://docs.e2b.dev/sandbox/persistence">E2B，全状态暂停</a></td>
+<td>在正常的内存保留路径中，文件、内存和正在运行的进程都能存活下来。</td>
+<td><a href="https://docs.e2b.dev/billing">计算计费停止</a>。配置好的<a href="https://docs.e2b.dev/sandbox/auto-resume">自动恢复</a>功能可以在访问时唤醒它。</td>
+</tr>
+<tr>
+<td><a href="https://www.daytona.io/docs/en/linux-sandboxes/">代托纳，Linux 虚拟机暂停</a></td>
+<td>虚拟机从其冻结的进程和内存状态中继续运行。</td>
+<td>一旦暂停，<a href="https://www.daytona.io/docs/en/billing/">保留的磁盘仍然需要付费</a>。CPU 和 RAM 的消耗将停止。</td>
+</tr>
+<tr>
+<td>Daytona，在持续的 Linux 沙箱中停留</td>
+<td>文件系统仍然可用。进程将重新启动。容器沙箱使用停止操作，而不是虚拟机暂停。</td>
+<td>停止的实例仍会保留磁盘费用。但迁移本身仍可能会产生计算费用。</td>
+</tr>
+<tr>
+<td><a href="https://modal.com/docs/guide/sandbox-persistence">模态、持久性沙箱</a></td>
+<td>相同的身份和文件系统可以在新的容器中继续使用。入口点再次运行。</td>
+<td>暂停会结束计算会话。我在阅读文档时看到这个功能被标记为私有 alpha 版本。</td>
+</tr>
+<tr>
+<td><a href="https://modal.com/docs/guide/sandbox-snapshots">模态，内存快照</a></td>
+<td>新的沙箱可以从保存的进程、内存和文件系统状态开始。</td>
+<td>调用者单独管理原始实例。适用快照保留限制。</td>
+</tr>
+</tbody>
+</table></div>
+<p>产品比较反映了相关文档的关联性，而非性能排名。Daytona 向调用者展示了更多的状态。这增加了我需要考虑的转换数量，但对于命令延迟的影响却很小。Modal 提供了多种方式来结合存储和计算。E2B 使得持续运行的机器成为一种方便的心理模型。每种方式都提供了超越该起始点的方法。</p>
+<p>OpenSandBox 之所以与众不同，是因为其<a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/docs/guides/pause-resume.md">暂停合约</a>可以跨越多个后端运行。</p>
+<div aria-label="Table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>OpenSandBox 后端</th>
+<th>计算过程中会发生什么</th>
+<th>提交简历后我能期待什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Docker</td>
+<td>进程已冻结。主机资源仍被分配。</td>
+<td>相同的进程和内存状态。</td>
+</tr>
+<tr>
+<td>Kubernetes BatchSandbox，默认路径</td>
+<td>根文件系统被提交到 OCI 镜像中，Pod 也被移除。</td>
+<td>入口点再次运行。外部卷有自己的生命周期。可选的 QEMU VMState 支持是一个独立的路径。</td>
+</tr>
+<tr>
+<td>快速沙箱</td>
+<td>微虚拟机检查点允许释放计算资源。</td>
+<td>磁盘、内存和设备的状态可以恢复。</td>
+</tr>
+</tbody>
+</table></div>
+<p>稳定的沙箱 ID 可以涵盖所有三种行为。我建议将所需的恢复语义附加到运行时配置中，而不是从 ID 中推断出来。在我的集群中，释放一个 Pod 并不会自动减少云账单。必须重新使用该容量，或者缩小节点池。</p>
+<h3 id="idle-is-a-workload-policy">空闲是一种工作负载策略</h3>
+<p>E2B 文档表明，在运行的沙箱中执行普通操作不会重置其配置的<a href="https://docs.e2b.dev/sandbox/auto-resume">超时时间</a>。Modal 的<a href="https://modal.com/docs/guide/sandboxes#idle-timeouts">空闲超时时间</a>考虑了活动的命令、标准输入写入以及打开的隧道连接。Daytona 提供了一个明确的<a href="https://www.daytona.io/docs/en/sandboxes/#update-sandbox-last-activity">最后活动更新</a>，用于其他工作场景。</p>
+<p>OpenSandbox 的<a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/docs/guides/auto-pause-wake.md">自动暂停和恢复机制</a>适用于配置在入口网关之后的快速沙箱实例。新的请求可以触发恢复操作，但整个过程会在一个有限的时间内进行。而对于已经打开的 SSE 或 WebSocket 连接来说，情况则更为复杂。帧数据可以继续发送，而无需在入口处产生新的 HTTP 请求。此外，长时间运行的命令也可能完全不产生任何反应。</p>
+<p>这直接影响了委托代码设计。一个 HTTP 请求可能会启动一个长时间的任务。仅测量自该请求以来的时间，无法将环境分类为空闲状态，因为执行框架仍在运行。<code>activeProbe</code>可以让工作负载否决暂停操作。我会独立跟踪活跃的运行情况，并将沙箱到期时间视为一个独立的计时器。暂停不会冻结该到期时间。</p>
+<h3 id="a-warm-pool-solves-a-different-problem">温水池解决的是另一个问题。</h3>
+<p>实验性的<a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/docs/guides/client-pool.md">SDK 客户端池</a>会保留一个缓冲区，用于存储准备使用的远程沙箱 ID。获取一个沙箱 ID 会将所有权转移给调用者。没有相应的释放操作可以将使用过的沙箱重新放回空闲池中。缓冲区的大小受到最大空闲数量的限制，而不是活跃环境的总数。</p>
+<p>这个池可以缩短首次使用的周期。我的<code>uid + agentId</code>查询回答的是另一个问题。用户的当前工作状态在哪里？从池中获取的新环境只有在我能附加或重建正确的状态时才有用。</p>
+<h2 id="a-persistent-workspace-with-replaceable-compute">可替换计算的持久化工作区</h2>
+<p>我的第一个设计是每<code>uid + agentId</code>个机器使用一个沙箱。我仍然喜欢用这种方式来定位一个工作环境。不过，我不太认为这种方式应该永久地标识一台机器。</p>
+<p>我希望这些资源能够持续存在。我还希望尽可能保留所有的运行时配置信息，以便能够重现。默认情况下保留每一个过程，对于许多任务来说，这已经是一个足够有力的承诺了。</p>
+<p><img alt="Two runs have different records, handles, and compute leases while the workspace and runtime specification persist." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/opensandbox-continuity-960x593.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/opensandbox-continuity-960x593.svg"/></p>
+<p><em>图 5　一种提议的替代路径。即使第一个沙箱已经失效，后续的运行仍然可以访问相同的工作空间。</em></p>
+<p>我会将四份记录分开保存。</p>
+<div aria-label="Table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>记录</th>
+<th>它所识别的内容</th>
+<th>当它改变时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>工作区绑定</td>
+<td>租户、用户、智能体、工作空间 ID 和存储引用</td>
+<td>所有权或存储位置的变更</td>
+</tr>
+<tr>
+<td>运行时间规范</td>
+<td>版本化镜像、依赖清单、挂载点、资源需求以及初始化策略</td>
+<td>发布了新的环境修订版</td>
+</tr>
+<tr>
+<td>沙箱绑定</td>
+<td>当前沙箱 ID、运行时版本、有效期和绑定生成</td>
+<td>计算任务被创建、替换或退役</td>
+</tr>
+<tr>
+<td>运行记录</td>
+<td>运行 ID、会话、执行框架类型、执行或线程 ID、进度以及工件引用</td>
+<td>工作进展、完成或中断</td>
+</tr>
+</tbody>
+</table></div>
+<p>外壳可以改变其自身的环境。保存镜像不会捕获在可写入层中后来安装的依赖项。我会保留工作空间中的用户工作成果，将可重复的运行时更改转化为版本化的构建，在需要重现精确的工作状态时，使用文件系统快照。只有在重新启动进程会丢失无法重建的工作时，才进行内存恢复操作。</p>
+<h3 id="the-pvc-flag-that-changes-the-ownership-model">改变所有权模型的 PVC 标志</h3>
+<p><a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/server/opensandbox_server/api/schema.py#L874-L914">卷模式</a>默认设置为<code>createIfNotExists</code>真，而<code>deleteOnSandboxTermination</code>设置为假。删除选项适用于服务器为该请求创建的卷。它不会删除现有的卷。</p>
+<p>对于由我的应用程序拥有的工作区，我会独立配置声明，并考虑将<code>createIfNotExists</code>设置为 false。如果绑定指向了一个缺失的声明，我希望能看到一个明显的错误。在智能体尝试查找其文件之前，默默创建一个空工作区看起来就像是成功的恢复。</p>
+<p>相反的情况也很有趣。当服务器拥有新创建的声明，并且需要删除时，<a href="https://github.com/opensandbox-group/OpenSandbox/blob/a70955806d24d374754e7d2cd3f0d431775630bf/server/opensandbox_server/services/k8s/kubernetes_service.py#L1293-L1303">Kubernetes 服务会附加所有者引用</a>。到期时，可以通过控制器在无需调用服务器的删除端点的情况下删除自定义资源。清理操作必须在两种情况下都进行。</p>
+<h3 id="how-i-would-acquire-and-release-a-run">我如何获取和发布一个运行程序</h3>
+<ol>
+<li>解决授权的工作空间问题和所需的运行版本。即使两次运行共享同一个工作空间，也要创建单独的运行记录。</li>
+<li>检查当前的绑定状态。连接到兼容的正在运行的实例。恢复暂停的实例并使用新的句柄。如果旧的实例已经消失，请根据现有的存储资源配置一个新的实例。</li>
+<li>序列化同一绑定下的竞争分配，或者通过版本检查来公布获胜者。失败的分配器仍然负责清理其创建的额外资源。</li>
+<li>通过选定的执行框架执行。保持足够的进度，以便区分已断开连接的客户端和已完成的任务。当该客户端完成时，关闭本地 SDK 句柄。</li>
+<li>在退出计算之前，再次检查活跃的运行和绑定生成。延迟的清理操作不得删除由较新请求创建的替换内容。</li>
+</ol>
+<p>这仍然涉及到文件并发问题。单个内存分配锁可以防止重复的内存分配。然而，它无法阻止两个正在运行的程序覆盖同一个文件。因此，我需要在单个写入者、特定于运行的工作目录以及共享写入者之间进行选择。选择哪种方式取决于哪些编辑内容需要在多个运行之间保持可见性。</p>
+<h2 id="where-i-would-draw-the-product-boundary">我如何划定产品的边界</h2>
+<p>在 OpenSandbox 中处理的三个议题让我对将数据库记录视为资源状态的最终定论保持谨慎态度。</p>
+<ul>
+<li><a href="https://github.com/teavamc/engineering-notes/wiki/opensandbox-PR-3726">#3726</a> 表示从成功记录快照到未能创建快照的整个过程中出现的失败。</li>
+<li><a href="https://github.com/teavamc/engineering-notes/wiki/opensandbox-PR-3728">#3728</a>展示了如何使完成的快照在快照状态保持可见，直到目录更新完毕。<code>Creating</code>表示在目录更新之前，快照仍然可见。</li>
+<li><a href="https://github.com/teavamc/engineering-notes/wiki/opensandbox-PR-3753">#3753</a>揭示了从资源池中移除空闲 ID 与删除远程资源之间的差距。</li>
+</ul>
+<p>当 Java 请求可以在远程工作完成之前结束时，这三个间隙都非常重要。如果我有控制权，那么当记录与实际资源不一致时，我也有责任进行协调。</p>
+<p>对于拥有成熟调度器的团队来说，我会首先评估更窄的集成。我们能否保留我们的供应系统，并复用<a href="https://github.com/opensandbox-group/OpenSandbox/tree/a70955806d24d374754e7d2cd3f0d431775630bf/specs">OpenSandbox 执行协议</a>以及<a href="https://github.com/opensandbox-group/OpenSandbox/tree/a70955806d24d374754e7d2cd3f0d431775630bf/components/execd">execd</a>？这仍然需要我们提供执行端点，初始化守护进程，跟踪准备状态，并协调清理工作。标准的 JVM 构建器需要生命周期服务，因此仅用于执行的适配器还需要进行单独的集成工作。我尚未测试该部署方案。</p>
+<p>当需求涉及到多个运行时、热容量、检查点恢复或自动唤醒时，我会采用更多的平台功能。无论哪种情况，我都会保留应用程序中用户与工作空间之间的映射关系，以及完成业务运行的含义。</p>
+<p>我对原始 Pod 问题的回答现在更加精确了。Pod 可以为智能体提供一个工作空间。我首先需要设计的部分是：<strong>下一个请求有权在何处找到它</strong>。这个决策决定了我需要的是体积、可复制的镜像、进程检查点，还是能够自行恢复任务的执行框架。</p>
+<p><a data-page="agent-infra" href="/zh/notes/agent-infra/">返回智能体基础设施</a></p>
+</article>
+<p class="visually-hidden" id="status" role="status"></p>
+</section>
+</main>
+</body>
+</html>

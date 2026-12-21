@@ -1,0 +1,18 @@
+{
+  "I copied [K0] from the output of [K1] into the same command's [K2] option. The CLI rejected it. The most useful clue was the request count. The server received nothing.": "我将[K0]从[K1]的输出中复制到了同一命令的[K2]选项中。命令行界面拒绝了该操作。最有用的线索是请求计数。服务器没有收到任何响应。",
+  "[K0]Figure 1. The CLI displays Resuming but rejects both filters that include it. Paused alone reaches the local HTTP fixture.[K1]": "[K0]图 1　CLI 显示“恢复”状态，但会拒绝包含它的两个过滤器。单独暂停时，会到达本地 HTTP 接口。[K1]",
+  "I used two fixed records so a sandbox finishing its resume between requests could not affect the result. With the [K0]baseline CLI and Python SDK[K1], I saw the following behavior.": "我使用了两个固定的记录，这样在请求之间完成沙箱操作的结果就不会影响最终的结果。通过使用[K0]基线 CLI 和 Python SDK[K1]，我观察到了以下行为。",
+  "Filter": "过滤器",
+  "Request observed": "请求观察",
+  "No filter": "无过滤",
+  "Resuming and Paused": "恢复与暂停",
+  "Paused": "暂停",
+  "Exit 1, invalid state": "退出 1，无效状态",
+  "I pointed the CLI at a local HTTP fixture that recorded requests and returned matching sandbox records. These commands also reproduce the validation difference against a configured lifecycle service. The service does not need a sandbox actively resuming to trigger the original error.": "我将 CLI 指向了一个本地 HTTP 接口，该接口记录请求并返回匹配的沙箱记录。这些命令还再现了与配置好的生命周期服务之间的验证差异。该服务不需要一个正在恢复的沙箱来触发原始错误。",
+  "As a control, I passed [K0] directly to the Python SDK manager. It sent [K1] and returned the matching record. I also checked the server's [K2] helper with a Resuming record. It accepted both [K3] and [K4] and rejected [K5].": "作为测试，我将[K0]直接传递给了 Python SDK 管理器。它发送了[K1]，并返回了相应的记录。我还检查了服务器的[K2]辅助功能，其中有一个恢复记录。它接受了[K3]和[K4]，并拒绝了[K5]。",
+  "The [K0]lifecycle specification[K1] describes the transition from Paused through Resuming to Running. The SDK can read a status string from the response. For input, the [K2] builds its list of accepted spellings from the Python SDK's [K3]. That list omitted Resuming.": "[K0]生命周期规范[K1]描述了从暂停到恢复再到运行的过渡过程。SDK 可以从响应中读取状态字符串。作为输入，[K2]从 Python SDK 的[K3]中构建其接受的拼写列表。该列表中省略了“恢复”这一项。",
+  "[K0]Figure 2. Both filters now reach the same fixture. A single request with two state parameters returns both records, while Paused alone still returns one.[K1]": "[K0]图 2　现在两个过滤器都到达了同一个固定装置。一个包含两个状态参数的单一请求会返回两条记录，而仅使用“Paused”选项时仍然只返回一条记录。[K1]",
+  "[K0]The patch[K1] adds [K2] to the handwritten SDK model. The existing CLI code now converts [K3] to [K4]. Combining the two filters produced one request and returned both records.": "[K0]该补丁[K1]将[K2]添加到手写 SDK 模型中。现有的 CLI 代码现在将[K3]转换为[K4]。结合这两个过滤器后，产生了一个请求，并返回了两条记录。",
+  "An unknown state still failed locally with exit code 1. The CLI needs an SDK version containing the new constant for this behavior.": "未知状态在本地仍然失败，退出代码为 1。CLI 需要包含新常数的 SDK 版本来修复此问题。",
+  "The SDK model test and the extended CLI test both failed before the change. Afterward, all 1,363 Python SDK tests and 300 CLI tests passed. Ruff, Pyright and the SDK build passed. I verified the request paths with real CLI processes and a local HTTP fixture. I did not run a Kubernetes pause and resume cycle. The PR was open when I published this report.": "在变更之前，SDK 模型测试和扩展的 CLI 测试都失败了。之后，所有 1,363 个 Python SDK 测试和 300 个 CLI 测试都通过了。Ruff、Pyright 以及 SDK 构建都通过了。我使用真实的 CLI 进程和本地 HTTP 工具对请求路径进行了验证。我没有运行 Kubernetes 的暂停和恢复循环。在我发布这份报告时，这个 Pull Request 仍然是开放的。"
+}

@@ -9,7 +9,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <meta name="reader-service" content="https://teavamc-readers.teavamc.workers.dev">
-<script defer src="/analytics/readers.js?v=3"></script>
+<script defer src="/analytics/readers.js?v=4"></script>
 <title>OpenSandbox #3726 · When a database lock turns a ready snapshot into a failed one</title>
 <link rel="canonical" href="https://teavamc.github.io/contributions/opensandbox-pr-3726/">
 <link rel="alternate" type="application/rss+xml" title="Engineering Notes" href="/feed.xml">
@@ -35,14 +35,14 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/contributions/opensandbox-pr-3726/", "name": "When a database lock turns a ready snapshot into a failed one", "description": "A SQLite write lock turned a ready OpenSandbox snapshot into a failed record. See how the recovery path distinguishes storage errors from worker failures.", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/opensandbox-pr-3726.png", "inLanguage": "en", "headline": "When a database lock turns a ready snapshot into a failed one", "mainEntityOfPage": "https://teavamc.github.io/contributions/opensandbox-pr-3726/", "datePublished": "2026-12-15T09:32:31+08:00", "dateModified": "2026-12-16T17:01:07+08:00", "articleSection": "OpenSandbox #3726"}</script>
 <link rel="stylesheet" href="/wiki/reader.css?v=5587c0dd665f">
 <script src="/wiki/markdown-it.min.js" defer></script>
-<script src="/wiki/reader.js?v=11" defer></script>
-<script src="/wiki/search.js?v=4" defer></script>
-<script src="/wiki/outline.js?v=3" defer></script>
+<script src="/wiki/reader.js?v=12" defer></script>
+<script src="/wiki/search.js?v=5" defer></script>
+<script src="/wiki/outline.js?v=4" defer></script>
 <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/type.css?v=2">
 <link rel="stylesheet" href="/wiki/header.css?v=1">
-<script src="/wiki/theme.js?v=1"></script>
-</head>
+<script src="/wiki/theme.js?v=2"></script>
+<!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/contributions/opensandbox-pr-3726/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/contributions/opensandbox-pr-3726/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/contributions/opensandbox-pr-3726/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
 <body data-wiki-root="Home" data-wiki-title="Open Source Contributions" data-wiki-index-label="All contributions">
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
@@ -53,7 +53,7 @@
 <a href="/rattle/">Rattle Wiki</a>
 <a href="https://github.com/teavamc" aria-label="GitHub Profile">GitHub <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 10L10 2M3 2H10V9" fill="none" stroke="currentColor" stroke-width="1.25"/></svg></a>
 </nav>
-<div class="tools">
+<div class="tools"><!-- locale --><a class="language" lang="zh" hreflang="zh" href="/zh/contributions/opensandbox-pr-3726/?lang=zh" aria-label="切换到中文">中文</a><!-- /locale -->
 <button id="open-search" type="button" hidden aria-label="Search all articles" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k">
 <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><kbd>Ctrl K</kbd></button>
 <button id="color-switch" type="button" hidden aria-label="Switch color scheme">

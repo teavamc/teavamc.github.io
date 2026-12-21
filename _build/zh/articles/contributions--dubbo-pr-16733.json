@@ -1,0 +1,21 @@
+{
+  "I opened the [K0]Java 21 job[K1] for my xDS test fix and found that Maven had skipped xDS entirely. The build had stopped one module earlier in the test sequence. At line 315 of [K2], the store held two entries. The test expected three.": "我打开了[K0]Java 21 作业[K1]来进行 xDS 测试修复，发现 Maven 完全忽略了 xDS。构建在测试序列中的某个模块之前就停止了。在[K2]的第 315 行，存储中只保存了两个条目，而测试期望有三个。",
+  "[K0]Figure 1. Completing one executor task lets the original assertion run while the third write is still pending. The revised wait observes the store directly.[K1]": "[K0]图 1　完成一个执行器任务后，原始断言可以运行，而第三个写入操作仍待处理。修改后的等待过程直接观察存储情况。[K1]",
+  "I started with the empty store used by [K0]. I held the third write so the first two could finish. The original wait returned and the assertion saw exactly the count from CI. Releasing that write let the store reach three entries.": "我以[K0]所使用的空存储开始。我持着第三个写入操作，这样前两个操作就可以完成。原始等待操作返回，断言显示的数量与 CI 中的数量完全一致。释放该写入操作后，存储达到了三个条目。",
+  "I also found [K0]the same symptom on Java 8[K1] five months earlier. A shared assertion made it worth testing both JDKs under the same controlled schedule.": "我也发现了[K0]在 Java 语言中同样会出现这种症状 8[K1]五个月前。有一个共同的声明指出，有必要在相同的控制环境下对这两个 JDK 进行测试。",
+  "The test sampled [K0] before calling [K1]. The executor runs work serially. The very first completed task can make the counter exceed the sample. Nothing about that comparison says the remaining writes are visible by the time the test reads the store.": "该测试的样本数量如下：[K0]在调用之前[K1]执行者会串行地运行任务。第一个完成任务的操作可能会使得计数器超过预设值。不过，即便如此，在测试过程中读取存储结果时，仍然无法得知其余的写入操作是否已经完成。",
+  "I moved the size assertion into the existing bounded wait.": "我将尺寸断言移到了现有的有限等待机制中。",
+  "Counting three executor tasks instead would couple the test to the way publication splits its work. I kept the checks on the stored values. A store of the right size could still hold incorrect metadata.": "与其执行三个任务，不如将测试与发布系统的工作方式结合起来。我保留了对存储值的检查。一个合适大小的存储仍然可能保存错误的元数据。",
+  "Check": "检查",
+  "Observation": "观测结果",
+  "Delay the third write on Java 8 and 21": "延迟在 Java 8 和 21 中的第三次写入",
+  "The original wait failed. The revised wait passed after release.": "最初的等待失败了。修改后的等待在发布后通过了测试。",
+  "Drop the third write permanently": "永久删除第三个写入内容",
+  "The revised test still failed.": "修改后的测试仍然失败了。",
+  "Local suites": "本地套件",
+  "36 module tests passed on Java 21 and 25 targeted tests passed on Java 17. Spotless passed.": "在 Java 21 和 25 上通过了 36 个模块测试，而在 Java 17 上通过了针对特定测试的测试。没有发现任何问题。",
+  "EarthChen independently delayed [K0] by 300 ms. The old assertion saw one entry, the revised test passed, and all 36 module tests passed. Without the injected delay both revisions passed 12 out of 12 runs in that review. Those different early counts are consistent with the same premature read. The patch changes only the test.": "EarthChen 将[K0]的延迟独立地延长了 300 ms。旧的断言只出现了一个错误，而修订后的测试通过了，所有 36 个模块测试也都通过了。如果没有注入延迟，这两种修订版本在 12 次运行中都有 12 次通过。这些不同的早期计数与相同的过早读取是一致的。该补丁只是改变了测试。",
+  "[K0]The other failure in this build[K1] happened on Java 11 during fixture startup.": "[K0]此次构建中出现的另一个故障发生在 Java 11 版本时，具体位置是在启动插件的时候。[K1]",
+  "[K0]Review the patch[K1] · [K2]Revision 61ef1758[K3]": "[K0]查看补丁[K1] · [K2]提交 61ef1758[K3]",
+  "[K0]Related research[K1] · [K2]Five Dubbo approvals in seventeen seconds, and two releases I nearly skipped[K3]": "[K0]相关研究[K1] · [K2]十七秒内获得五项 Dubbo 批准，还有两项发布我差点错过了[K3]"
+}

@@ -1,0 +1,10 @@
+{
+  "[K0]Merged on 2026-12-17[K1] · [K2]Multica merge commit 63d8b17[K3]": "[K0]合并于 2026-12-17[K1] · [K2]Multica 合并提交 63d8b17[K3]",
+  "The second page was getting slower even though the dropdown still had the same five choices.": "第二页的加载速度变慢了，尽管下拉菜单仍然有同样的五个选项。",
+  "The cursor limited the rows shown in the log. A second query still searched the entire visible history for distinct client names.": "游标限制了日志中显示的行数。第二个查询仍在搜索整个可见的历史记录，以查找不同的客户端名称。",
+  "I replayed the same second-page cursor with and without [K0] on PostgreSQL 17.12. Two users split the history 80/20. I alternated request order over eleven measured pairs after three warmups and took the median of three run medians.": "我重新尝试了使用同一个光标在页面上的移动，分别是在有和没有括号的情况下。[K0]在 PostgreSQL 上 17.12. 两位用户共同分享了这段历史记录 80/20 在三次热身之后，我交替了对十一个测量对进行请求操作，然后最终得到了结果。中位数三个运行中的中位数。",
+  "The endpoint bundled the page and filter options. The browser requested both on every click even when it already had the options.": "该端点整合了页面和过滤选项。即使浏览器已经拥有了这些选项，每次点击时仍然会请求这些选项。",
+  "Load more keeps the current choices and opts out of the lookup. A refresh or scope change fetches them again. The view ignores late responses from earlier scopes. Existing callers still get the full array by default.": "“加载更多”会保留当前的选项，并取消查找操作。通过刷新或范围更改，可以再次获取这些选项。该视图会忽略早期范围的延迟响应。现有的调用者默认仍然可以获得全部选项。",
+  "At 250,000 rows the personal handler median fell from 37.82 ms to 1.03 ms. Workspace results are shown above. Every pair matched except for [K0]. I checked owner, admin and member visibility, non-members, MCP-only tokens and another workspace. The first page still pays for the dropdown.": "在 250,000 行数据的情况下，个人处理器的中位数从 37.82 ms 降到了 1.03 ms。工作区的结果显示如上。除了[K0]之外，每一对数据都是匹配的。我检查了所有者、管理员和成员的可视性，非成员、仅 MCP 令牌以及另一个工作区的情况。首页仍然提供了下拉菜单。",
+  "[K0]Review the patch[K1] · [K2]Revision cd76d9a[K3]": "[K0]查看补丁[K1] · [K2]提交 cd76d9a[K3]"
+}

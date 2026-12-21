@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="light dark" name="color-scheme"/>
+<meta content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https: data:; connect-src 'self' https://teavamc-readers.teavamc.workers.dev https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"/>
+<link href="/favicon.ico" rel="icon" sizes="16x16 32x32 48x48 64x64"/>
+<link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
+<link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
+<meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
+<script defer="" src="/analytics/readers.js?v=4"></script>
+<title>OpenSandbox 的快照恢复与重试条件 · Teavamc</title>
+<link href="https://teavamc.github.io/zh/notes/opensandbox-snapshot-recovery/" rel="canonical"/>
+<link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
+<meta content="第一次更新受阻时我立刻释放了 SQLite 写锁，恰好让 OpenSandbox 保存了错误的结果。" name="description"/>
+<meta content="Teavamc" name="author"/>
+<meta content="OpenSandbox 的快照恢复与重试条件 · Teavamc" property="og:title"/>
+<meta content="第一次更新受阻时我立刻释放了 SQLite 写锁，恰好让 OpenSandbox 保存了错误的结果。" property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="Teavamc · 工程笔记" property="og:site_name"/>
+<meta content="https://teavamc.github.io/zh/notes/opensandbox-snapshot-recovery/" property="og:url"/>
+<meta content="https://teavamc.github.io/social/opensandbox-snapshot-recovery.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="image/png" property="og:image:type"/>
+<meta content="OpenSandbox 的快照恢复与重试条件 · Teavamc" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="OpenSandbox 的快照恢复与重试条件 · Teavamc" name="twitter:title"/>
+<meta content="第一次更新受阻时我立刻释放了 SQLite 写锁，恰好让 OpenSandbox 保存了错误的结果。" name="twitter:description"/>
+<meta content="https://teavamc.github.io/social/opensandbox-snapshot-recovery.png" name="twitter:image"/>
+<meta content="OpenSandbox 的快照恢复与重试条件 · Teavamc" name="twitter:image:alt"/>
+<meta content="2026-12-15T20:56:22+08:00" property="article:published_time"/>
+<meta content="2026-12-15T20:56:22+08:00" property="article:modified_time"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/notes/opensandbox-snapshot-recovery/", "name": "OpenSandbox 的快照恢复与重试条件", "description": "第一次更新受阻时我立刻释放了 SQLite 写锁，恰好让 OpenSandbox 保存了错误的结果。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/opensandbox-snapshot-recovery.png", "inLanguage": "zh-CN", "headline": "OpenSandbox 的快照恢复与重试条件", "mainEntityOfPage": "https://teavamc.github.io/zh/notes/opensandbox-snapshot-recovery/", "datePublished": "2026-12-15T20:56:22+08:00", "dateModified": "2026-12-15T20:56:22+08:00", "articleSection": "Agent Infra"}</script>
+<link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
+<script defer="" src="/wiki/markdown-it.min.js"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
+<link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
+<link href="/fonts/type.css?v=2" rel="stylesheet"/>
+<link href="/wiki/header.css?v=1" rel="stylesheet"/>
+<script src="/wiki/theme.js?v=2"></script>
+<!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/notes/opensandbox-snapshot-recovery/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/notes/opensandbox-snapshot-recovery/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/notes/opensandbox-snapshot-recovery/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
+<body data-wiki-index-label="All notes" data-wiki-root="Research-Notes" data-wiki-title="Research Notes">
+<a class="skip" href="#content">跳到正文</a>
+<header class="top">
+<a aria-label="TEAVAMC 首页" class="wordmark" href="/zh/">TEAVAMC</a>
+<nav aria-label="站点导航" class="top-nav">
+<a aria-current="page" aria-label="研究笔记" href="/zh/notes/"><span class="nav-full">研究笔记</span><span aria-hidden="true" class="nav-short">笔记</span></a>
+<a aria-label="开源贡献" href="/zh/contributions/">开源贡献</a>
+<a href="/rattle/">Rattle 指南</a>
+<a aria-label="GitHub 主页" href="https://github.com/teavamc">GitHub <svg aria-hidden="true" height="12" viewbox="0 0 12 12" width="12"><path d="M2 10L10 2M3 2H10V9" fill="none" stroke="currentColor" stroke-width="1.25"></path></svg></a>
+</nav>
+<div class="tools"><!-- locale --><a class="language" lang="en" hreflang="en" href="/notes/opensandbox-snapshot-recovery/?lang=en" aria-label="English">EN</a><!-- /locale -->
+<button aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" aria-label="搜索全站文章" hidden="" id="open-search" type="button">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24" width="20"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg><kbd>Ctrl K</kbd></button>
+<button aria-label="切换配色" hidden="" id="color-switch" type="button">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="20"><path class="moon" d="M20.8 15.1A9.2 9.2 0 0 1 9 3.2a9.2 9.2 0 1 0 11.8 11.9Z"></path><g class="sun"><circle cx="12" cy="12" r="4"></circle><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.3 2.3m11.4 11.4L20 20M4 20l2.3-2.3M17.7 6.3 20 4"></path></g></svg>
+</button>
+</div>
+</header>
+<dialog aria-label="搜索文章" id="search">
+<div class="search-bar">
+<input aria-label="搜索文章" autocomplete="off" autofocus="" maxlength="150" placeholder="搜索标题、项目、PR 或正文" type="search"/>
+<button aria-label="关闭搜索" type="button">关闭</button>
+</div>
+<div aria-label="搜索范围" class="scopes" role="group">
+<button data-scope="all" type="button">全部</button>
+<button data-scope="notes" type="button">笔记</button>
+<button data-scope="contributions" type="button">开源贡献</button>
+<button data-scope="rattle" type="button">Rattle</button>
+</div>
+<p id="search-status" role="status"></p>
+<div id="matches"></div>
+</dialog>
+<main class="layout">
+<aside class="aside">
+<details id="menu" open="">
+<summary>目录</summary>
+<p class="wiki-updated">更新于 · <time data-revision="2d8e4c243bf358f7f7678b59807910198bc34732" datetime="2026-12-20T18:17:35+08:00" id="wiki-updated">2026年12月20日 18:17</time><span class="wiki-time-zone"> UTC+8</span></p>
+<nav aria-label="文章目录" id="index"><a data-page="Home" href="/zh/notes/" title="全部笔记">全部笔记</a><section class="group"><a data-page="distributed-systems" href="/zh/notes/distributed-systems/" title="分布式系统">分布式系统</a><ul><li><a data-page="dubbo-earthchen-diary" href="/zh/notes/dubbo-earthchen-diary/" title="17 秒内，5 个 Dubbo PR 通过评审，我却差点漏看两个版本">17 秒内，5 个 Dubbo PR 通过评审，我却差点漏看两个版本</a></li><li><a data-page="dubbo-xds-fixture" href="/zh/notes/dubbo-xds-fixture/" title="两个 Invoker 都已就绪，Dubbo 为什么还报连接失败？">两个 Invoker 都已就绪，Dubbo 为什么还报连接失败？</a></li><li><a data-page="dubbo-xds-line-141" href="/zh/notes/dubbo-xds-line-141/" title="两个互不相关的 Dubbo PR，为什么都在第 141 行失败？">两个互不相关的 Dubbo PR，为什么都在第 141 行失败？</a></li><li><a data-page="dubbo-exporter-lifetime" href="/zh/notes/dubbo-exporter-lifetime/" title="Dubbo 注册了两次服务，为什么有三份 Exporter 引用？">Dubbo 注册了两次服务，为什么有三份 Exporter 引用？</a></li></ul></section><section class="group"><a data-page="agent-infra" href="/zh/notes/agent-infra/" title="智能体基础设施">智能体基础设施</a><ul><li><a data-page="agentteams-task-reliability" href="/zh/notes/agentteams-task-reliability/" title="AgentTeams 如何让任务决策、报告与 Matrix 消息投递保持一致">AgentTeams 如何让任务决策、报告与 Matrix 消息投递保持一致</a></li><li><a data-page="multica-six-buffers" href="/zh/notes/multica-six-buffers/" title="一次 Multica 评论查询，如何把缓冲区访问从 11,368 次降到 6 次">一次 Multica 评论查询，如何把缓冲区访问从 11,368 次降到 6 次</a></li><li><a data-page="multica-cursor-and-unread" href="/zh/notes/multica-cursor-and-unread/" title="读 10,000 条 Multica 消息，PostgreSQL 为什么过滤了 995,000 行？">读 10,000 条 Multica 消息，PostgreSQL 为什么过滤了 995,000 行？</a></li><li><a data-page="multica-timeline" href="/zh/notes/multica-timeline/" title="55,602 字节的 Multica 时间线，为什么分配了 15 MB 内存？">55,602 字节的 Multica 时间线，为什么分配了 15 MB 内存？</a></li><li><a data-page="dubbo-mcp-ack" href="/zh/notes/dubbo-mcp-ack/" title="43 字节的 Dubbo 响应，如何让 MCP Java SDK 的 initialize() 失效">43 字节的 Dubbo 响应，如何让 MCP Java SDK 的 initialize() 失效</a></li><li><a data-page="dubbo-mcp-http2" href="/zh/notes/dubbo-mcp-http2/" title="Dubbo 跑完了 20 次工具调用，我的 HTTP/2 客户端却没收到一个结果">Dubbo 跑完了 20 次工具调用，我的 HTTP/2 客户端却没收到一个结果</a></li><li><a data-page="opensandbox-redis-cancellation" href="/zh/notes/opensandbox-redis-cancellation/" title="Redis 已经删掉沙箱 ID，为什么我的 Python 代码还在等？">Redis 已经删掉沙箱 ID，为什么我的 Python 代码还在等？</a></li><li><a data-page="dubbo-agent-tools" href="/zh/notes/dubbo-agent-tools/" title="从 LocalMCP 到 Dubbo，本地工具能调用远程服务吗？">从 LocalMCP 到 Dubbo，本地工具能调用远程服务吗？</a></li><li><a data-page="hermes-redundant-lessons" href="/zh/notes/hermes-redundant-lessons/" title="一个空行如何改变 Hermes 学习效果测试的结论">一个空行如何改变 Hermes 学习效果测试的结论</a></li><li><a data-page="hermes-lesson-probe-writeback" href="/zh/notes/hermes-lesson-probe-writeback/" title="Hermes 选出了更好的技能，下一轮评估却失败了">Hermes 选出了更好的技能，下一轮评估却失败了</a></li><li><a data-page="hermes-skill-evidence" href="/zh/notes/hermes-skill-evidence/" title="Hermes 怎么知道技能变好了？">Hermes 怎么知道技能变好了？</a></li><li><a data-page="hermes-skill-visibility" href="/zh/notes/hermes-skill-visibility/" title="Hermes 改了技能，下一轮怎么知道？">Hermes 改了技能，下一轮怎么知道？</a></li><li><a data-page="agent-loop-evidence" href="/zh/notes/agent-loop-evidence/" title="什么情况下应该让智能体再跑一轮？">什么情况下应该让智能体再跑一轮？</a></li><li><a data-page="deer-flow-second-wake" href="/zh/notes/deer-flow-second-wake/" title="第二个批次为什么唤不醒同一个 DeerFlow 目标？">第二个批次为什么唤不醒同一个 DeerFlow 目标？</a></li><li><a data-page="deer-flow-goal-wakeups" href="/zh/notes/deer-flow-goal-wakeups/" title="一次唤醒，DeerFlow 为什么调用了两次同一个工具？">一次唤醒，DeerFlow 为什么调用了两次同一个工具？</a></li><li><a aria-current="page" data-page="opensandbox-snapshot-recovery" href="/zh/notes/opensandbox-snapshot-recovery/" title="OpenSandbox 的快照恢复与重试条件">OpenSandbox 的快照恢复与重试条件</a></li><li><a data-page="agent-infra-opensandbox" href="/zh/notes/opensandbox-architecture-and-internals/" title="深入 OpenSandbox 的架构与实现">深入 OpenSandbox 的架构与实现</a></li><li><a data-page="agent-infra-localmcp" href="/zh/notes/localmcp-java-reflection-spring-ai/" title="用 Java 反射和 Spring AI 构建 LocalMCP">用 Java 反射和 Spring AI 构建 LocalMCP</a></li></ul></section></nav>
+</details>
+</aside>
+<section aria-label="文章正文" class="pane" id="content" tabindex="-1">
+<p class="eyebrow" id="context">研究笔记 / 智能体基础设施</p>
+<article aria-busy="false" data-id="opensandbox-snapshot-recovery" id="article"><h1 id="snapshot-recovery-and-retry-eligibility-in-opensandbox">OpenSandbox 的快照恢复与重试条件</h1><div class="reading-info"><time datetime="2026-12-15">2026年12月15日</time><span>7 分钟</span><span hidden="" id="article-views"></span></div>
+<p>一旦 SQLite 写入锁阻塞了第一次更新，我就释放了锁。这给了 OpenSandbox 足够的时间来保存错误的答案。</p>
+<p>运行时间报告了一个准备好的图像。在下一个恢复过程中，我统计了<strong>零次调用来检查该图像</strong>。数据库可以再次写入，服务正在运行，恢复循环正按照其查询的要求执行任务。</p>
+<p>我在 <a href="https://github.com/opensandbox-group/OpenSandbox/pull/3726">OpenSandbox #3726</a> 中追踪了这个行为。处理快照存储库时，我还发现新启动的 Python 解释器可能在打开数据库之前就失败。我在 <a href="https://github.com/opensandbox-group/OpenSandbox/pull/3730">#3730</a> 中单独修复了它。两项改动均于 2026 年 12 月 15 日合并。为了核对实际合入的内容，我在每个合并提交及其第一父提交上分别重跑了回归测试。</p>
+<h2 id="the-recovery-query-defines-what-can-be-retried">恢复查询定义了可以重新尝试的内容。</h2>
+<p>我是从读取端开始处理的。<a href="https://github.com/opensandbox-group/OpenSandbox/blob/10daf76c68c7655af08bbac5f97d3817604a364d/server/opensandbox_server/services/snapshot_service.py#L462-L466">未完成的快照过滤器</a>会选择两组行数据。将这些数据组合成一个谓词后，就可以得到最终的结果了。</p>
+<pre><code class="language-sql">state IN ('Creating', 'Deleting')
+OR (state = 'Ready' AND reason = 'snapshot_runtime_publishing')
+</code></pre>
+<p>第二个条款很重要。在运行时仍在发布快照时，快照 already 可以被标记为 <code>Ready</code>。这样做是为了让快照在恢复过程中仍然可见。普通的 <code>Ready</code> 行会从扫描中排除，同样，所有的 <code>Failed</code> 行也会从扫描中排除。</p>
+<p>对于这个循环，编写状态还会决定服务是否会向运行时提出另一个问题。一旦服务执行了<code>Failed</code>，再次运行相同的查询时，仍然会针对相同的行得到同样的结果——即空结果。该图像仍然可能存在。</p>
+<h2 id="how-a-second-write-made-the-failure-permanent">第二次编写使得失败永久化</h2>
+<p>在复制过程中，存储库以单行<code>Creating</code>开始。 stub 运行时返回<code>Ready</code>，图像引用为<code>registry/test:snap-a</code>。我使用了真实的 SQLite 存储库，并从第二个连接处持有了写入锁<code>BEGIN IMMEDIATE</code>。将忙碌超时设置为零使得第一次阻塞的写入操作无需等待休眠时间即可完成。</p>
+<p><a href="https://github.com/opensandbox-group/OpenSandbox/blob/10daf76c68c7655af08bbac5f97d3817604a364d/server/opensandbox_server/services/snapshot_service.py#L712-L762">完成例程</a>会读取当前行数据，并准备进行条件性更新操作。SQLite 会拒绝该写入操作，因为存在<code>SQLITE_BUSY</code>问题。在重新抛出异常之前，我们会释放锁<strong>。</strong>步骤完成后，运行时会报告操作成功，而数据库仍然显示着<code>Creating</code>状态。</p>
+<p><img alt="After the blocked Ready write, the old handler saves Failed. The merged handler keeps Creating eligible for a second inspection that saves Ready." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/opensandbox-retry-960x666.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/opensandbox-retry-960x666.svg"/></p>
+<p><em>图 1　每个框都显示了持久化后的状态。两个分支都从相同的运行时观察和相同的锁释放开始。检查计数仅针对第二次扫描进行统计。</em></p>
+<p><a href="https://github.com/opensandbox-group/OpenSandbox/blob/1ff87f47cdd1cefca365c51709f777b0759e7570/server/opensandbox_server/services/snapshot_service.py#L783-L796">old 的异常处理程序</a>创建了一个新的<code>SnapshotRuntimeStatus</code>对象，该对象的状态为<code>Failed</code>，异常原因则为<code>snapshot_recovery_failed</code>。它将该值传递给了<code>_complete_snapshot</code>。第二次写入操作成功，因为我已经释放了锁。</p>
+<p>为什么条件更新允许回退成功呢？<a href="https://github.com/opensandbox-group/OpenSandbox/blob/10daf76c68c7655af08bbac5f97d3817604a364d/server/opensandbox_server/repositories/snapshots/sqlite.py#L210-L241">SQLite 谓词</a>会检查 ID 和预期状态，并可以提供一个可选的理由。第一次写入从未被提交，因此行仍然与<code>Creating</code>匹配。这个检查有效地防止了状态转换的竞争。它无法判断调用者是否通过存储异常制造了第二个结果。</p>
+<p>这一区别决定了补丁的大小。在<a href="https://github.com/opensandbox-group/OpenSandbox/blob/10daf76c68c7655af08bbac5f97d3817604a364d/server/opensandbox_server/services/snapshot_service.py#L764-L828">中，合并的循环</a>中，我保留了警告信息，并移除了回退完成操作。扫描继续到下一个记录。在这种锁定情况下，最后一个持久状态会存活下来，后续的遍历可以再次检查运行时情况。</p>
+<h2 id="what-the-second-scan-actually-did">第二次扫描实际所做的事情</h2>
+<p>我在上游补丁的外部添加了一个<a href="https://github.com/teavamc/engineering-notes/blob/8a4c96c1620ce3dcc2d42ac5da5c4edbc9235aa5/docs/evidence/snapshot_trace.py">诊断探针</a>。它负责包装真正的条件性更新，统计对 stub 的 <code>inspect_snapshot</code> 的调用次数，并在每次扫描后读取该行数据。服务构建会执行第一次扫描。我会显式地触发第二次扫描，并在两次扫描之间重置计数器。</p>
+<div aria-label="Table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>修订和通过</th>
+<th style="text-align:right">检查次数</th>
+<th>按顺序写入</th>
+<th>存储状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>父级，首先</td>
+<td style="text-align:right">1</td>
+<td><code>Ready</code> 被阻塞，<code>Failed</code> 已保存</td>
+<td><code>Failed</code></td>
+</tr>
+<tr>
+<td>父级，第二</td>
+<td style="text-align:right">0</td>
+<td>无</td>
+<td><code>Failed</code></td>
+</tr>
+<tr>
+<td>合并，首先</td>
+<td style="text-align:right">1</td>
+<td><code>Ready</code>被阻塞了</td>
+<td><code>Creating</code></td>
+</tr>
+<tr>
+<td>合并，第二次</td>
+<td style="text-align:right">1</td>
+<td><code>Ready</code> 已保存</td>
+<td><code>Ready</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>在两次传递过程中，父进程都未填充图像字段。合并的服务在第二次传递时存储了<code>registry/test:snap-a</code>。我还检查了运行时的创建和删除调用列表，两者都保持为空。服务在无需重新构建现有工件的情况下恢复了对其的引用。</p>
+<p>对于该控件，我插入了上游测试的<code>snap-missing</code>行。这次， stub 明确返回了<code>Failed</code>，并附带了原因<code>snapshot_recovery_missing_image</code>。这两个版本都保留了该原因。这里重要的是故障的源头。运行时可以报告该工件缺失。但一个被阻塞的数据库写入操作无法证明这一事实。</p>
+<h2 id="two-more-ways-the-fallback-could-hurt">还有两种方式可能导致备用方案失效</h2>
+<p>这<a href="https://github.com/opensandbox-group/OpenSandbox/blob/10daf76c68c7655af08bbac5f97d3817604a364d/server/tests/test_snapshot_service.py#L950-L1018">个上游回归案例</a>涵盖了不止一个调用链。锁测试使用两行数据，因此如果其中一行出现故障，可能会导致其余调用链出现问题。</p>
+<div aria-label="Table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>故障</th>
+<th>Before #3726</th>
+<th>After #3726</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>在首次阻塞更新后释放锁</td>
+<td>处理程序为该行保存了<code>Failed</code>。</td>
+<td>它保持不变为<code>Creating</code>。另一行在同一过程中达到<code>Ready</code>。</td>
+</tr>
+<tr>
+<td>在扫描过程中保持锁定</td>
+<td>备用写入也引发了问题。异常导致服务构建中断。</td>
+<td>两行都遇到了锁定问题。下一个未锁定的扫描会保存这两个图像引用。</td>
+</tr>
+<tr>
+<td>在运行时清理后删除元数据会引发错误</td>
+<td>完成操作再次进入删除分支。元数据错误被忽略。</td>
+<td>在那一阶段会进行一次运行时删除操作。这一行数据会保持为<code>Deleting</code>，直到下一阶段将其移除。</td>
+</tr>
+</tbody>
+</table></div>
+<p>第三个案例改变了我对名称<code>_complete_snapshot</code>的理解。该函数会重新读取该行数据。如果它找到了<code>Deleting</code>，它会在删除元数据之前执行运行时清理操作。因此，从通用的异常处理器调用该函数时，即使我只是想记录一个错误，也可能重复执行外部操作。</p>
+<p>该测试要求执行一次运行时删除操作。<strong>在第一次遍历过程中</strong>. 在后续的操作中，可能会再次需要进行清理工作。对于那些需要精确控制删除次数的设计来说，必须单独处理外部清理操作与元数据提交之间的时间间隔问题。</p>
+<h2 id="a-fresh-interpreter-exposed-a-second-problem">一个新的解释器暴露了第二个问题</h2>
+<p>我的恢复测试在已经初始化的服务器测试进程中导入了仓库。这并不是一个检查仓库是否能够独立加载的好方法。<a href="https://github.com/opensandbox-group/OpenSandbox/blob/32b7f878f360f64f4e334bcc6eb4a788810067c6/server/tests/conftest.py#L25-L32">测试设置</a>在测试运行前就导入了应用程序。Python 可以满足从内存中已有的模块进行导入的需求。</p>
+<p>我使用 SQLite 仓库启动了一个新的解释器，作为 OpenSandbox 的第一个导入。跟踪信息跟随后端进入了服务模型。Python 初始化了服务包，该包加载了 Docker 服务、快照恢复，最后是仓库工厂。工厂试图从仍在定义它的模块中导入 <code>SQLiteSnapshotRepository</code>。</p>
+<p><img alt="The factory closes an import cycle by requesting SQLite too early. After the fix it resolves the backend only when constructing the repository." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/opensandbox-cold-import-960x488.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/opensandbox-cold-import-960x488.svg"/></p>
+<p><em>图 2　上层路径将服务初始化压缩到一个盒子中。下层路径在调用者请求存储库时运行。</em></p>
+<p>在<a href="https://github.com/opensandbox-group/OpenSandbox/blob/32b7f878f360f64f4e334bcc6eb4a788810067c6/server/opensandbox_server/repositories/snapshots/factory.py#L19-L52">#3730</a>中，我将每个后端导入操作移到了构建该部分的分支中。我把仓库协议放在了<code>TYPE_CHECKING</code>之后，因为工厂只在注释中使用它。<a href="https://github.com/opensandbox-group/OpenSandbox/blob/32b7f878f360f64f4e334bcc6eb4a788810067c6/server/tests/test_module_imports.py#L26-L55">回归测试</a>为每个入口点启动一个独立的进程。在合并之前，这些进程在三个不同的名称上出现了失败。</p>
+<div aria-label="Table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>在<code>repositories.snapshots</code>下导入的第一个模块</th>
+<th>在初始化期间，名称不可用</th>
+<th>After #3730</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sqlite</code></td>
+<td><code>SQLiteSnapshotRepository</code></td>
+<td>退出码 0</td>
+</tr>
+<tr>
+<td><code>postgresql</code></td>
+<td><code>PostgreSQLSnapshotRepository</code></td>
+<td>退出码 0</td>
+</tr>
+<tr>
+<td><code>factory</code></td>
+<td><code>get_snapshot_repository</code></td>
+<td>退出码 0</td>
+</tr>
+</tbody>
+</table></div>
+<p>导入周期并没有导致重试失败。我是通过这种关联来测试这两种修复方法的。为了了解数据库记住了什么，我不得不释放锁并重新进行扫描。为了了解 Python 为我记住了什么，我不得不启动另一个解释器。</p>
+<h2 id="merge-records-and-reproducible-evidence">合并记录与可复制的证据</h2>
+<p>我在 Linux 操作系统上，使用 CPython 3.12.14 版本进行了两次对比测试。对于每一个 Pull Request，我都会从合并文件中提取测试文件，并在两个版本上分别进行测试。如果仅运行父版本的测试套件，就会遗漏了我想测量的那些情况。</p>
+<div aria-label="Table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>上游合并，UTC 时间</th>
+<th>第一个父节点</th>
+<th>合并提交</th>
+<th>专注测试</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/opensandbox-group/OpenSandbox/pull/3726">#3726</a>· 十二月 15, 2026 10:03</td>
+<td><a href="https://github.com/opensandbox-group/OpenSandbox/commit/1ff87f47cdd1cefca365c51709f777b0759e7570">1ff87f4</a></td>
+<td><a href="https://github.com/opensandbox-group/OpenSandbox/commit/10daf76c68c7655af08bbac5f97d3817604a364d">10daf76</a></td>
+<td>3 次失败 → 3 次成功</td>
+</tr>
+<tr>
+<td><a href="https://github.com/opensandbox-group/OpenSandbox/pull/3730">#3730</a>· 十二月 15, 2026 10:09</td>
+<td><a href="https://github.com/opensandbox-group/OpenSandbox/commit/a110beda84470045ff4e261d656928eb335dfeb0">a110bed</a></td>
+<td><a href="https://github.com/opensandbox-group/OpenSandbox/commit/32b7f878f360f64f4e334bcc6eb4a788810067c6">32b7f87</a></td>
+<td>3 次失败 → 3 次成功</td>
+</tr>
+</tbody>
+</table></div>
+<p>我在<code>32b7f87</code>同时运行了完整的测试文件，记录到了<a href="https://github.com/teavamc/engineering-notes/blob/8a4c96c1620ce3dcc2d42ac5da5c4edbc9235aa5/docs/evidence/opensandbox-results.txt">77 次通过和 113 条警告</a>。这次测试使用了真实的 SQLite 文件、模拟的运行时响应以及伪造的 Docker 初始化。测试并未对真实的 Docker、Kubernetes 或 PostgreSQL 进行验证。</p>
+<p>为了重复比较，我使用了 Git、Bash、tar 和 uv，并配合 Python 3.12 版本。<a href="https://github.com/teavamc/engineering-notes/blob/8a4c96c1620ce3dcc2d42ac5da5c4edbc9235aa5/docs/evidence/replay-opensandbox.sh">replay 脚本</a>会提取临时目录，并打印包含日志的目录。它不会修改 OpenSandbox 的检出状态。</p>
+<pre><code class="language-sh">git clone https://github.com/teavamc/engineering-notes.git
+git clone --filter=blob:none --no-checkout https://github.com/opensandbox-group/OpenSandbox.git
+bash engineering-notes/docs/evidence/replay-opensandbox.sh OpenSandbox
+</code></pre>
+<h2 id="what-still-has-to-happen-for-recovery-to-work">要使恢复工作顺利进行，还需要完成哪些步骤？</h2>
+<p>留下一个行资格字段可以为服务提供另一个机会。调用者仍需执行扫描操作。<a href="https://github.com/opensandbox-group/OpenSandbox/blob/10daf76c68c7655af08bbac5f97d3817604a364d/server/opensandbox_server/services/snapshot_service.py#L127-L154">持续服务</a>默认在构建过程中进行扫描。<a href="https://github.com/opensandbox-group/OpenSandbox/blob/10daf76c68c7655af08bbac5f97d3817604a364d/server/opensandbox_server/services/snapshot_service.py#L1083-L1119">PostgreSQL 和 Kubernetes 组合</a>也有定期恢复循环。仅在上启动时进行扫描的部署可能需要重新启动。该补丁不添加计时器，不改变创建工作进程的重试策略，并且无法恢复已被排除的行。<code>Failed</code></p>
+<p>我需要记录的测量值是在故障清除后的检查次数。检查服务在锁定状态下是否仍然正常运行，可能会错过那些较短且更具破坏性的故障。我想知道下一个健康的进程是否仍然能够找到工作。</p>
+</article>
+<p class="visually-hidden" id="status" role="status"></p>
+</section>
+</main>
+</body>
+</html>

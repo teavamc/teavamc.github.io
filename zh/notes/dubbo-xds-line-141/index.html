@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="light dark" name="color-scheme"/>
+<meta content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https: data:; connect-src 'self' https://teavamc-readers.teavamc.workers.dev https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"/>
+<link href="/favicon.ico" rel="icon" sizes="16x16 32x32 48x48 64x64"/>
+<link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
+<link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
+<meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
+<script defer="" src="/analytics/readers.js?v=4"></script>
+<title>两个互不相关的 Dubbo PR，为什么都在第 141 行失败？ · Teavamc</title>
+<link href="https://teavamc.github.io/zh/notes/dubbo-xds-line-141/" rel="canonical"/>
+<link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
+<meta content="第一次看到失败时，我回头看了自己的代码。第二次，我盯住了报错的行号。" name="description"/>
+<meta content="Teavamc" name="author"/>
+<meta content="两个互不相关的 Dubbo PR，为什么都在第 141 行失败？ · Teavamc" property="og:title"/>
+<meta content="第一次看到失败时，我回头看了自己的代码。第二次，我盯住了报错的行号。" property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="Teavamc · 工程笔记" property="og:site_name"/>
+<meta content="https://teavamc.github.io/zh/notes/dubbo-xds-line-141/" property="og:url"/>
+<meta content="https://teavamc.github.io/social/dubbo-xds-line-141.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="image/png" property="og:image:type"/>
+<meta content="两个互不相关的 Dubbo PR，为什么都在第 141 行失败？ · Teavamc" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="两个互不相关的 Dubbo PR，为什么都在第 141 行失败？ · Teavamc" name="twitter:title"/>
+<meta content="第一次看到失败时，我回头看了自己的代码。第二次，我盯住了报错的行号。" name="twitter:description"/>
+<meta content="https://teavamc.github.io/social/dubbo-xds-line-141.png" name="twitter:image"/>
+<meta content="两个互不相关的 Dubbo PR，为什么都在第 141 行失败？ · Teavamc" name="twitter:image:alt"/>
+<meta content="2026-12-16T17:01:08+08:00" property="article:published_time"/>
+<meta content="2026-12-16T17:01:08+08:00" property="article:modified_time"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/notes/dubbo-xds-line-141/", "name": "两个互不相关的 Dubbo PR，为什么都在第 141 行失败？", "description": "第一次看到失败时，我回头看了自己的代码。第二次，我盯住了报错的行号。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/dubbo-xds-line-141.png", "inLanguage": "zh-CN", "headline": "两个互不相关的 Dubbo PR，为什么都在第 141 行失败？", "mainEntityOfPage": "https://teavamc.github.io/zh/notes/dubbo-xds-line-141/", "datePublished": "2026-12-16T17:01:08+08:00", "dateModified": "2026-12-16T17:01:08+08:00", "articleSection": "Distributed Systems"}</script>
+<link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
+<script defer="" src="/wiki/markdown-it.min.js"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
+<link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
+<link href="/fonts/type.css?v=2" rel="stylesheet"/>
+<link href="/wiki/header.css?v=1" rel="stylesheet"/>
+<script src="/wiki/theme.js?v=2"></script>
+<!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/notes/dubbo-xds-line-141/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/notes/dubbo-xds-line-141/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/notes/dubbo-xds-line-141/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
+<body data-wiki-index-label="All notes" data-wiki-root="Research-Notes" data-wiki-title="Research Notes">
+<a class="skip" href="#content">跳到正文</a>
+<header class="top">
+<a aria-label="TEAVAMC 首页" class="wordmark" href="/zh/">TEAVAMC</a>
+<nav aria-label="站点导航" class="top-nav">
+<a aria-current="page" aria-label="研究笔记" href="/zh/notes/"><span class="nav-full">研究笔记</span><span aria-hidden="true" class="nav-short">笔记</span></a>
+<a aria-label="开源贡献" href="/zh/contributions/">开源贡献</a>
+<a href="/rattle/">Rattle 指南</a>
+<a aria-label="GitHub 主页" href="https://github.com/teavamc">GitHub <svg aria-hidden="true" height="12" viewbox="0 0 12 12" width="12"><path d="M2 10L10 2M3 2H10V9" fill="none" stroke="currentColor" stroke-width="1.25"></path></svg></a>
+</nav>
+<div class="tools"><!-- locale --><a class="language" lang="en" hreflang="en" href="/notes/dubbo-xds-line-141/?lang=en" aria-label="English">EN</a><!-- /locale -->
+<button aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" aria-label="搜索全站文章" hidden="" id="open-search" type="button">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24" width="20"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg><kbd>Ctrl K</kbd></button>
+<button aria-label="切换配色" hidden="" id="color-switch" type="button">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="20"><path class="moon" d="M20.8 15.1A9.2 9.2 0 0 1 9 3.2a9.2 9.2 0 1 0 11.8 11.9Z"></path><g class="sun"><circle cx="12" cy="12" r="4"></circle><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.3 2.3m11.4 11.4L20 20M4 20l2.3-2.3M17.7 6.3 20 4"></path></g></svg>
+</button>
+</div>
+</header>
+<dialog aria-label="搜索文章" id="search">
+<div class="search-bar">
+<input aria-label="搜索文章" autocomplete="off" autofocus="" maxlength="150" placeholder="搜索标题、项目、PR 或正文" type="search"/>
+<button aria-label="关闭搜索" type="button">关闭</button>
+</div>
+<div aria-label="搜索范围" class="scopes" role="group">
+<button data-scope="all" type="button">全部</button>
+<button data-scope="notes" type="button">笔记</button>
+<button data-scope="contributions" type="button">开源贡献</button>
+<button data-scope="rattle" type="button">Rattle</button>
+</div>
+<p id="search-status" role="status"></p>
+<div id="matches"></div>
+</dialog>
+<main class="layout">
+<aside class="aside">
+<details id="menu" open="">
+<summary>目录</summary>
+<p class="wiki-updated">更新于 · <time data-revision="2d8e4c243bf358f7f7678b59807910198bc34732" datetime="2026-12-20T18:17:35+08:00" id="wiki-updated">2026年12月20日 18:17</time><span class="wiki-time-zone"> UTC+8</span></p>
+<nav aria-label="文章目录" id="index"><a data-page="Home" href="/zh/notes/" title="全部笔记">全部笔记</a><section class="group"><a data-page="distributed-systems" href="/zh/notes/distributed-systems/" title="分布式系统">分布式系统</a><ul><li><a data-page="dubbo-earthchen-diary" href="/zh/notes/dubbo-earthchen-diary/" title="17 秒内，5 个 Dubbo PR 通过评审，我却差点漏看两个版本">17 秒内，5 个 Dubbo PR 通过评审，我却差点漏看两个版本</a></li><li><a data-page="dubbo-xds-fixture" href="/zh/notes/dubbo-xds-fixture/" title="两个 Invoker 都已就绪，Dubbo 为什么还报连接失败？">两个 Invoker 都已就绪，Dubbo 为什么还报连接失败？</a></li><li><a aria-current="page" data-page="dubbo-xds-line-141" href="/zh/notes/dubbo-xds-line-141/" title="两个互不相关的 Dubbo PR，为什么都在第 141 行失败？">两个互不相关的 Dubbo PR，为什么都在第 141 行失败？</a></li><li><a data-page="dubbo-exporter-lifetime" href="/zh/notes/dubbo-exporter-lifetime/" title="Dubbo 注册了两次服务，为什么有三份 Exporter 引用？">Dubbo 注册了两次服务，为什么有三份 Exporter 引用？</a></li></ul></section><section class="group"><a data-page="agent-infra" href="/zh/notes/agent-infra/" title="智能体基础设施">智能体基础设施</a><ul><li><a data-page="agentteams-task-reliability" href="/zh/notes/agentteams-task-reliability/" title="AgentTeams 如何让任务决策、报告与 Matrix 消息投递保持一致">AgentTeams 如何让任务决策、报告与 Matrix 消息投递保持一致</a></li><li><a data-page="multica-six-buffers" href="/zh/notes/multica-six-buffers/" title="一次 Multica 评论查询，如何把缓冲区访问从 11,368 次降到 6 次">一次 Multica 评论查询，如何把缓冲区访问从 11,368 次降到 6 次</a></li><li><a data-page="multica-cursor-and-unread" href="/zh/notes/multica-cursor-and-unread/" title="读 10,000 条 Multica 消息，PostgreSQL 为什么过滤了 995,000 行？">读 10,000 条 Multica 消息，PostgreSQL 为什么过滤了 995,000 行？</a></li><li><a data-page="multica-timeline" href="/zh/notes/multica-timeline/" title="55,602 字节的 Multica 时间线，为什么分配了 15 MB 内存？">55,602 字节的 Multica 时间线，为什么分配了 15 MB 内存？</a></li><li><a data-page="dubbo-mcp-ack" href="/zh/notes/dubbo-mcp-ack/" title="43 字节的 Dubbo 响应，如何让 MCP Java SDK 的 initialize() 失效">43 字节的 Dubbo 响应，如何让 MCP Java SDK 的 initialize() 失效</a></li><li><a data-page="dubbo-mcp-http2" href="/zh/notes/dubbo-mcp-http2/" title="Dubbo 跑完了 20 次工具调用，我的 HTTP/2 客户端却没收到一个结果">Dubbo 跑完了 20 次工具调用，我的 HTTP/2 客户端却没收到一个结果</a></li><li><a data-page="opensandbox-redis-cancellation" href="/zh/notes/opensandbox-redis-cancellation/" title="Redis 已经删掉沙箱 ID，为什么我的 Python 代码还在等？">Redis 已经删掉沙箱 ID，为什么我的 Python 代码还在等？</a></li><li><a data-page="dubbo-agent-tools" href="/zh/notes/dubbo-agent-tools/" title="从 LocalMCP 到 Dubbo，本地工具能调用远程服务吗？">从 LocalMCP 到 Dubbo，本地工具能调用远程服务吗？</a></li><li><a data-page="hermes-redundant-lessons" href="/zh/notes/hermes-redundant-lessons/" title="一个空行如何改变 Hermes 学习效果测试的结论">一个空行如何改变 Hermes 学习效果测试的结论</a></li><li><a data-page="hermes-lesson-probe-writeback" href="/zh/notes/hermes-lesson-probe-writeback/" title="Hermes 选出了更好的技能，下一轮评估却失败了">Hermes 选出了更好的技能，下一轮评估却失败了</a></li><li><a data-page="hermes-skill-evidence" href="/zh/notes/hermes-skill-evidence/" title="Hermes 怎么知道技能变好了？">Hermes 怎么知道技能变好了？</a></li><li><a data-page="hermes-skill-visibility" href="/zh/notes/hermes-skill-visibility/" title="Hermes 改了技能，下一轮怎么知道？">Hermes 改了技能，下一轮怎么知道？</a></li><li><a data-page="agent-loop-evidence" href="/zh/notes/agent-loop-evidence/" title="什么情况下应该让智能体再跑一轮？">什么情况下应该让智能体再跑一轮？</a></li><li><a data-page="deer-flow-second-wake" href="/zh/notes/deer-flow-second-wake/" title="第二个批次为什么唤不醒同一个 DeerFlow 目标？">第二个批次为什么唤不醒同一个 DeerFlow 目标？</a></li><li><a data-page="deer-flow-goal-wakeups" href="/zh/notes/deer-flow-goal-wakeups/" title="一次唤醒，DeerFlow 为什么调用了两次同一个工具？">一次唤醒，DeerFlow 为什么调用了两次同一个工具？</a></li><li><a data-page="opensandbox-snapshot-recovery" href="/zh/notes/opensandbox-snapshot-recovery/" title="OpenSandbox 的快照恢复与重试条件">OpenSandbox 的快照恢复与重试条件</a></li><li><a data-page="agent-infra-opensandbox" href="/zh/notes/opensandbox-architecture-and-internals/" title="深入 OpenSandbox 的架构与实现">深入 OpenSandbox 的架构与实现</a></li><li><a data-page="agent-infra-localmcp" href="/zh/notes/localmcp-java-reflection-spring-ai/" title="用 Java 反射和 Spring AI 构建 LocalMCP">用 Java 反射和 Spring AI 构建 LocalMCP</a></li></ul></section></nav>
+</details>
+</aside>
+<section aria-label="文章正文" class="pane" id="content" tabindex="-1">
+<p class="eyebrow" id="context">研究笔记 / 分布式系统</p>
+<article aria-busy="false" data-id="dubbo-xds-line-141" id="article"><h1 id="why-two-unrelated-dubbo-prs-failed-at-line-141">两个互不相关的 Dubbo PR，为什么都在第 141 行失败？</h1><div class="reading-info"><time datetime="2026-12-16">2026年12月16日</time><span>6 分钟</span><span hidden="" id="article-views"></span></div>
+<p><a href="https://github.com/apache/dubbo/pull/16731">Dubbo PR #16731</a> · <a href="https://teavamc.github.io/contributions/dubbo-pr-16731/">贡献报告</a></p>
+<p>我第一次看到这个错误时，回到了我的差分文件。第二次，我又回到了对应的行号。</p>
+<p>我正在处理<a href="https://github.com/apache/dubbo/pull/16716">registry rollback in #16716</a>和<a href="https://github.com/apache/dubbo/pull/16721">Micrometer tracing in #16721</a>。其中一个在 JDK 17 上失败了，另一个在 JDK 8 上失败了。两者都传到了这里。</p>
+<pre><code class="language-text">XdsDualProtocolTest.java:141
+expected: &lt;IllegalStateException&gt; but was: &lt;null&gt;
+</code></pre>
+<p><a href="https://github.com/apache/dubbo/actions/runs/49492266019/job/152366298601">Java 8 作业</a>已经通过了我的新跟踪测试。我已经得到了 PR 的批准。我仍在请求有适当权限的人重新运行 CI。</p>
+<p>最后那部分让我很困扰。每次发生这种情况，我都得先解决一个问题，判断是否又出现了另一个问题，然后在公开场合解释相关证据，再等待下一次构建。只要代码能重新运行成功，我就能度过这一天。但下一个贡献者看到的代码还是和之前一模一样。</p>
+<p>所以我开始寻找那个缺失的异常。<strong>我发现它存在于一个已经捕获了它的工作进程中。</strong></p>
+<p><img alt="The registry and tracing PRs and the upstream checkout all produced null at the same assertion." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-xds-line-141-760x378.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/dubbo-xds-line-141-760x378.svg"/></p>
+<p><em>图 1　即使我把所有的修改都去掉，结果仍然会失败。</em></p>
+<h2 id="how-i-nearly-blamed-the-tracing-patch">我差点把责任归咎于那个描摹贴片</h2>
+<p>我第一次进行的本地比较结果并不理想，这对我的 PR 来说是个打击。在 Zulu 8 和 JaCoCo 环境下，父类通过了所有四个 xDS 测试。而我的分支只通过了三个测试。然后，我单独运行了那个出现问题的方法。</p>
+<div aria-label="Table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>运行</th>
+<th>父级</th>
+<th>追踪问题报告</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>整个测试类</td>
+<td>4 个通过</td>
+<td>3 个通过，第 141 行失败</td>
+</tr>
+<tr>
+<td>首次隔离运行</td>
+<td>第 141 行出错</td>
+<td>通过</td>
+</tr>
+<tr>
+<td>第二次隔离运行</td>
+<td>通过</td>
+<td>通过</td>
+</tr>
+</tbody>
+</table></div>
+<p>如果我在第一行之后就停止了，我会花更多的时间阅读 Micrometer 代码。第二行才是有用的部分。我可以在不进行任何修改的情况下重现该断言。我在<a href="https://github.com/apache/dubbo/pull/16721#issuecomment-7738681997">上发布了比较</a>，并在<a href="https://github.com/apache/dubbo/tree/28953c476b905f175ccd25b633a00b0a0091207c">Dubbo 3.3 版本中，以 28953c4</a>的版本重复了这项调查。</p>
+<p>那些运行告诉我该往哪里查找。每次修订后的三次观察结果并不能告诉我这种情况发生的频率有多高。</p>
+<h2 id="there-are-two-waits-in-three-lines-of-java">在 Java 的这三行代码中，有两条等待语句。</h2>
+<p><a href="https://github.com/apache/dubbo/blob/28953c476b905f175ccd25b633a00b0a0091207c/dubbo-xds/src/test/java/org/apache/dubbo/xds/registry/XdsDualProtocolTest.java#L133-L150">test</a>同时运行两个协议。它改变了二进制 Dubbo 服务的集群配置，检查其地址是否消失，通过 Triple 进行调用以验证服务是否仍然正常工作，然后恢复二进制服务。中间的断言提出了为什么二进制目标服务会失去地址的问题。</p>
+<pre><code class="language-java">await(() -&gt; f.binaryDirectory.getAllInvokers().isEmpty());
+assertEquals(
+        "IllegalStateException",
+        discovery.inspectTargets().join().get(BINARY_KEY).getLastError());
+</code></pre>
+<p>我几乎直接跳过了<code>join()</code>这部分内容。我肯定已经等待了结果吧？</p>
+<p>我曾经有过。<strong>那结果是什么？</strong></p>
+<p>第一次等待观察目录，第二次等待<a href="https://github.com/apache/dubbo/blob/28953c476b905f175ccd25b633a00b0a0091207c/dubbo-xds/src/main/java/org/apache/dubbo/xds/registry/XdsServiceDiscovery.java#L865-L892">调度到服务发现状态线程上的诊断快照</a>。工作线程还在准备我关心的结果，状态线程却已经可以准确回答当前状态是什么。</p>
+<p><img alt="The discovery thread publishes withdrawal, answers an inspection, and only later records the worker result." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-xds-schedule-760x508.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/dubbo-xds-schedule-760x508.svg"/></p>
+<p><em>图 2　一种可能的排序方式，从上到下阅读。间距仅表示顺序。完成后的检查可以在工作进程提交之前进行。</em></p>
+<p>在<a href="https://github.com/apache/dubbo/blob/28953c476b905f175ccd25b633a00b0a0091207c/dubbo-xds/src/main/java/org/apache/dubbo/xds/registry/XdsServiceDiscovery.java#L405-L443">update()</a>中，两个重要的调用是相邻的。</p>
+<pre><code class="language-java">publish(binding);
+requestDispatch();
+</code></pre>
+<p>该目录在第一次调用时可能会丢失其旧地址。第二次请求会处理更多工作。一个<a href="https://github.com/apache/dubbo/blob/28953c476b905f175ccd25b633a00b0a0091207c/dubbo-xds/src/main/java/org/apache/dubbo/xds/registry/XdsServiceDiscovery.java#L1083-L1109">元数据工作进程</a>会捕获异常并将其存储在任务结果中。当工作进程退出时，它会调度<code>finished()</code>进入状态线程。对于当前任务，<a href="https://github.com/apache/dubbo/blob/28953c476b905f175ccd25b633a00b0a0091207c/dubbo-xds/src/main/java/org/apache/dubbo/xds/registry/XdsServiceDiscovery.java#L531-L587">完成()</a>会增加失败计数器并更新<code>lastError</code>。</p>
+<p>现在对于<strong>一个串行化的线程</strong>，我有两种可能的顺序。先处理工作进程的结果，这样断言就会通过。先回答检查问题，这可能会失败。即使每个写入操作都有完美的可见性，第二种顺序仍然会受到影响。</p>
+<h2 id="i-held-the-exception-still">我仍然持有这个例外情况。</h2>
+<p>我在临时副本里加了一道闩锁，让工作线程在保存捕获的异常后暂停。服务发现线程仍能响应查询。我先让测试读取目标，在 <code>finally</code> 块里放行工作线程，等失败计数增加后再检查同一个目标。</p>
+<pre><code class="language-text">PROBE worker failed IllegalStateException
+PROBE empty available=0 error=null failuresDelta=0
+PROBE after release error=IllegalStateException
+</code></pre>
+<p><img alt="While the worker is paused, the target has zero available instances, zero new failures and a null error. Releasing the worker exposes IllegalStateException." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-xds-hold-760x382.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/dubbo-xds-hold-760x382.svg"/></p>
+<p><em>图 3　异常在第一次检查时就已经存在了。我在工作进程可以归还时进行了修改。</em></p>
+<p>就在那一刻，我不再想要重新运行它了。我可以保持测试处于那种难以在持续集成中捕获的状态。我也可以让它继续运行下去。</p>
+<p>移除闩锁后，我观察到了更早的情况。目录变空，测试读到了 <code>null</code>，这发生在工作线程记录异常<strong>之前</strong>。两种执行顺序都指向同一个解释。此时测试还不能假定失败已记录。</p>
+<h2 id="three-added-lines-including-the-comment">添加三行代码，包括注释</h2>
+<p>我希望测试能够告诉我 Dubbo 是否报告了错误的异常。等到字符串恰好等于<code>"IllegalStateException"</code>时，有用的不匹配情况就会变成超时。等待任何非空字符串的出现，就会将旧的诊断结果视为进展的标志。</p>
+<p>我在发送更新之前，先记下二进制目标的失败次数作为基线。下面是 <a href="https://github.com/apache/dubbo/pull/16731/files">patch I submitted in #16731</a>，省略了未改动的准备步骤。</p>
+<pre><code class="language-diff">+long failures = discovery.inspectTargets().join().get(BINARY_KEY).getMetadataFailures();
+ // Existing cluster override and CDS update
+ await(() -&gt; f.binaryDirectory.getAllInvokers().isEmpty());
++// Withdrawal is published before the asynchronous metadata failure is recorded.
++await(() -&gt; discovery.inspectTargets().join().get(BINARY_KEY).getMetadataFailures() &gt; failures);
+ assertEquals(
+         "IllegalStateException",
+         discovery.inspectTargets().join().get(BINARY_KEY).getLastError());
+</code></pre>
+<p><img alt="The patch adds a wait for a new failure on the binary target before reading lastError. Both paths retain the same exception assertion." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-xds-verdict-760x412.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/dubbo-xds-verdict-760x412.svg"/></p>
+<p><em>图 4　等待的回答是“是否记录了新的故障？”断言的回答是“这是预期的故障吗？”</em></p>
+<p>这里有一个细微的细节。计数器会在几行之后进行递增。<strong>之前</strong>分配给<code>lastError</code>为什么我没有把比赛地点移动一下呢？</p>
+<p>这两种写入操作都在同一个<code>complete()</code>调用中的单一状态线程内发生。观察增量的检查也在该线程上进行。它无法中断该调用过程。工作进程的交接就是那个间隙，我现在在它的另一端等待。</p>
+<p>计数器仍然有其局限性。它在这个受控环境中为这个目标设定了进度。如果多个不相关的操作同时发生在同一个目标上，我希望在将特定的失败归因于某个更新之前，能够有一个操作 ID 或生成的记录。</p>
+<h2 id="what-i-checked">我检查的内容</h2>
+<div aria-label="Table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>本地检查</th>
+<th>观测结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>上游保持不变，使用 JaCoCo 的 JDK 8</td>
+<td>第 141 行出错</td>
+</tr>
+<tr>
+<td>捕获异常后，工作进程被保留。</td>
+<td>原始声明为 null</td>
+</tr>
+<tr>
+<td>完成度可控的候选者，使用 JDK 8</td>
+<td>通过</td>
+</tr>
+<tr>
+<td>候选人，在 JDK 8 上执行完整的 XdsDualProtocolTest</td>
+<td>4 个中的 4 个通过</td>
+</tr>
+<tr>
+<td>候选方法，适用于 JDK 17</td>
+<td>连续 5 次传递</td>
+</tr>
+<tr>
+<td>无瑕疵的 Dubbo-Xds</td>
+<td>通过</td>
+</tr>
+</tbody>
+</table></div>
+<p>在 fixture 初始化期间，一次使用不同等待时间的探索性运行在断言之前超时了。我将其单独保存下来。这些是目标局部结果。我没有运行整个 Dubbo 矩阵，也没有证据表明每个红色的 xDS 作业都是由于这个原因导致的。<a href="https://github.com/teavamc/incubator-dubbo/commit/1418c60d72ea0b76b8c758781ae2100dfdb33fde">提交的提交</a>更改了一个测试文件。所有探针都保持为局部状态。</p>
+<h2 id="the-question-im-taking-back-to-my-agent-loops">我向智能体提出的这个问题</h2>
+<p>在<a href="https://teavamc.github.io/notes/deer-flow-goal-wakeups/">中的 DeerFlow 唤醒案例中</a>，我得到了非常清晰的助手回复。这些信息属于之前的步骤。在 Dubbo，我得到了非常清晰的快照。我需要的结果属于后面的步骤。</p>
+<p>有一个观察结果太陈旧了。另一个则来得太早了。两者看起来都很有说服力，因为阅读本身已经成功了。</p>
+<p>现在，我想指出这一点，并询问<strong>哪段代码产生了这条语句所引用的证据，以及是什么让它在我到达这里之前就完成了呢？</strong></p>
+<p>在第 141 行，我指向了生产者。我无法将箭头重新指向测试。那个缺失的箭头让我不得不两次通过 CI 流程，并且需要三行代码才能在页面上显示出来。</p>
+</article>
+<p class="visually-hidden" id="status" role="status"></p>
+</section>
+</main>
+</body>
+</html>

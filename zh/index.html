@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="light dark" name="color-scheme"/>
+<link href="/favicon.ico" rel="icon" sizes="16x16 32x32 48x48 64x64"/>
+<link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
+<link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
+<meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
+<script defer="" src="/analytics/readers.js?v=4"></script>
+<title>Teavamc · 工程笔记</title>
+<link href="https://teavamc.github.io/zh/" rel="canonical"/>
+<link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
+<meta content="我为 AI 智能体构建基础设施。这里记录我在智能体运行时、工具调用、沙箱和分布式系统上的研究与开源贡献。" name="description"/>
+<meta content="Teavamc" name="author"/>
+<meta content="Teavamc · 工程笔记" property="og:title"/>
+<meta content="我为 AI 智能体构建基础设施。这里记录我在智能体运行时、工具调用、沙箱和分布式系统上的研究与开源贡献。" property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="Teavamc · 工程笔记" property="og:site_name"/>
+<meta content="https://teavamc.github.io/zh/" property="og:url"/>
+<meta content="https://teavamc.github.io/social/teavamc.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="image/png" property="og:image:type"/>
+<meta content="Teavamc · 工程笔记" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Teavamc · 工程笔记" name="twitter:title"/>
+<meta content="我为 AI 智能体构建基础设施。这里记录我在智能体运行时、工具调用、沙箱和分布式系统上的研究与开源贡献。" name="twitter:description"/>
+<meta content="https://teavamc.github.io/social/teavamc.png" name="twitter:image"/>
+<meta content="Teavamc · 工程笔记" name="twitter:image:alt"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "url": "https://teavamc.github.io/zh/", "name": "Teavamc · 工程笔记", "description": "我为 AI 智能体构建基础设施。这里记录我在智能体运行时、工具调用、沙箱和分布式系统上的研究与开源贡献。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/teavamc.png", "inLanguage": "zh-CN"}</script>
+<style>
+:root{color-scheme:light dark;font-family:system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);min-height:100svh}
+</style>
+<link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
+<link href="/fonts/type.css" rel="stylesheet"/>
+<link href="/analytics/readers.css" rel="stylesheet"/>
+<link href="/wiki/header.css?v=1" rel="stylesheet"/>
+<script src="/wiki/theme.js?v=2"></script>
+<link href="/shelf/home.css?v=7" rel="stylesheet"/>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/shelf/rack.js?v=4"></script>
+<!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
+<body>
+<header class="top">
+<a aria-current="page" aria-label="TEAVAMC 首页" class="wordmark" href="/zh/">TEAVAMC</a>
+<nav aria-label="站点导航" class="top-nav">
+<a aria-label="研究笔记" href="/zh/notes/"><span class="nav-full">研究笔记</span><span aria-hidden="true" class="nav-short">笔记</span></a>
+<a aria-label="开源贡献" href="/zh/contributions/">开源贡献</a>
+<a href="/rattle/">Rattle 指南</a>
+<a aria-label="GitHub 主页" href="https://github.com/teavamc">GitHub <svg aria-hidden="true" height="12" viewbox="0 0 12 12" width="12"><path d="M2 10L10 2M3 2H10V9" fill="none" stroke="currentColor" stroke-width="1.25"></path></svg></a>
+</nav>
+<div class="tools"><!-- locale --><a class="language" lang="en" hreflang="en" href="/?lang=en" aria-label="English">EN</a><!-- /locale -->
+<button aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" aria-label="搜索全站文章" hidden="" id="open-search" type="button">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24" width="20"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg><kbd>Ctrl K</kbd></button>
+<button aria-label="切换配色" hidden="" id="color-switch" type="button">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="20"><path class="moon" d="M20.8 15.1A9.2 9.2 0 0 1 9 3.2a9.2 9.2 0 1 0 11.8 11.9Z"></path><g class="sun"><circle cx="12" cy="12" r="4"></circle><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.3 2.3m11.4 11.4L20 20M4 20l2.3-2.3M17.7 6.3 20 4"></path></g></svg>
+</button>
+</div>
+</header>
+<dialog aria-label="搜索文章" id="search">
+<div class="search-bar">
+<input aria-label="搜索文章" autocomplete="off" autofocus="" maxlength="150" placeholder="搜索标题、项目、PR 或正文" type="search"/>
+<button aria-label="关闭搜索" type="button">关闭</button>
+</div>
+<div aria-label="搜索范围" class="scopes" role="group">
+<button data-scope="all" type="button">全部</button>
+<button data-scope="notes" type="button">笔记</button>
+<button data-scope="contributions" type="button">开源贡献</button>
+<button data-scope="rattle" type="button">Rattle</button>
+</div>
+<p id="search-status" role="status"></p>
+<div id="matches"></div>
+</dialog>
+<main>
+<h1 style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">Teavamc · 工程笔记</h1>
+<p class="tagline">读源码， <em>分享发现。</em></p>
+<nav aria-label="已采纳的开源贡献" class="credits">
+<div class="credit-heading"><span class="merged-total">53 项贡献获采纳</span><a href="https://github.com/search?q=author%3Ateavamc+is%3Apr+is%3Aopen+is%3Apublic+-user%3Ateavamc&amp;type=pullrequests">待合并的 PR ↗</a></div>
+<div class="credit-detail">合并了 38 个 PR · 共同署名修复 15 项</div>
+<div class="upstreams">
+<a aria-label="在 GitHub 查看 Multica by Index Labs, 22 merged PRs and 1 co-authored via #13068" href="https://github.com/multica-ai/multica/pulls?q=is%3Apr+is%3Amerged+author%3Ateavamc" title="22 merged PRs and 1 co-authored via #13068">
+<img alt="" height="26" src="/brands/multica.svg" width="26"/>
+<span>Multica</span><sup aria-hidden="true">23</sup>
+<small>Index Labs</small>
+<span aria-hidden="true" class="merge-count">合并 22 · 共同署名 1 ↗</span>
+</a>
+<a aria-label="在 GitHub 查看 OpenSandbox by Alibaba, 5 merged PRs" href="https://github.com/opensandbox-group/OpenSandbox/pulls?q=is%3Apr+is%3Amerged+author%3Ateavamc" title="5 merged PRs">
+<img alt="" height="26" src="/brands/opensandbox.svg" width="26"/>
+<span>OpenSandbox</span><sup aria-hidden="true">5</sup>
+<small>Alibaba</small>
+<span aria-hidden="true" class="merge-count">已合并 5 个 PR ↗</span>
+</a>
+<a aria-label="在 GitHub 查看 AgentTeams by Alibaba, 4 merged PRs and 14 co-authored via #1935, #1953" href="https://github.com/agentscope-ai/AgentTeams/pulls?q=is%3Apr+is%3Amerged+author%3Ateavamc" title="4 merged PRs and 14 co-authored via #1935, #1953">
+<img alt="" height="26" src="/brands/agentteams.svg" width="26"/>
+<span>AgentTeams</span><sup aria-hidden="true">18</sup>
+<small>Alibaba</small>
+<span aria-hidden="true" class="merge-count">合并 4 · 共同署名 14 ↗</span>
+</a>
+<a aria-label="在 GitHub 查看 DeerFlow by ByteDance, 7 merged PRs" href="https://github.com/bytedance/deer-flow/pulls?q=is%3Apr+is%3Amerged+author%3Ateavamc" title="7 merged PRs">
+<img alt="" height="26" src="/brands/deer-flow.svg" width="26"/>
+<span>DeerFlow</span><sup aria-hidden="true">7</sup>
+<small>ByteDance</small>
+<span aria-hidden="true" class="merge-count">已合并 7 个 PR ↗</span>
+</a>
+</div>
+</nav>
+<div class="work">
+<section class="library">
+<header class="shelf-head">
+<h2><a href="/zh/notes/">研究笔记 <span aria-hidden="true">→</span></a></h2>
+<div class="paging" hidden="">
+<output aria-label="当前显示的笔记" aria-live="polite"></output>
+<button aria-label="上一组笔记" type="button"><svg aria-hidden="true" fill="none" height="21" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24" width="21"><path d="M21 12H4m7-7-7 7 7 7"></path></svg></button>
+<button aria-label="下一组笔记" type="button"><svg aria-hidden="true" fill="none" height="21" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24" width="21"><path d="M3 12h17m-7-7 7 7-7 7"></path></svg></button>
+</div>
+</header>
+<ul class="rack" data-previews="notes">
+<li class="paper"><a aria-label="AgentTeams 如何让任务决策、报告与 Matrix 消息投递保持一致" class="sheet" href="/zh/notes/agentteams-task-reliability/"><span class="leaf"><span class="press-top"><span>AgentTeams</span><img alt="" class="engraving" height="20" src="/brands/notes/agentteams.svg" width="20"/></span><span class="press-title">AgentTeams 如何让任务决策、报告与 Matrix 消息投递保持一致</span><span class="press-copy">50 条已读回执还在排队时，我把新 Matrix 消息的等待时间从 5 秒缩短到 51 毫秒。</span><span class="press-meta"><time datetime="2026-12-20">2026年12月20日</time><span>8 分钟</span></span></span></a></li>
+<li class="paper"><a aria-label="一次 Multica 评论查询，如何把缓冲区访问从 11,368 次降到 6 次" class="sheet" href="/zh/notes/multica-six-buffers/"><span class="leaf"><span class="press-top"><span>Multica</span><img alt="" class="engraving" height="20" src="/brands/notes/multica.svg" width="20"/></span><span class="press-title">一次 Multica 评论查询，如何把缓冲区访问从 11,368 次降到 6 次</span><span class="press-copy">单条 MCP 评论查询从访问 11,368 个缓冲区降到 6 个，整个请求为什么还是要 100 毫秒？</span><span class="press-meta"><time datetime="2026-12-17">2026年12月17日</time><span>4 分钟</span></span></span></a></li>
+<li class="paper"><a aria-label="读 10,000 条 Multica 消息，PostgreSQL 为什么过滤了 995,000 行？" class="sheet" href="/zh/notes/multica-cursor-and-unread/"><span class="leaf"><span class="press-top"><span>Multica</span><img alt="" class="engraving" height="20" src="/brands/notes/multica.svg" width="20"/></span><span class="press-title">读 10,000 条 Multica 消息，PostgreSQL 为什么过滤了 995,000 行？</span><span class="press-copy">995,000 这个数字说服了我。用一支笔，就能算清每一行数据的去向。</span><span class="press-meta"><time datetime="2026-12-17">2026年12月17日</time><span>5 分钟</span></span></span></a></li>
+<li class="paper"><a aria-label="55,602 字节的 Multica 时间线，为什么分配了 15 MB 内存？" class="sheet" href="/zh/notes/multica-timeline/"><span class="leaf"><span class="press-top"><span>Multica</span><img alt="" class="engraving" height="20" src="/brands/notes/multica.svg" width="20"/></span><span class="press-title">55,602 字节的 Multica 时间线，为什么分配了 15 MB 内存？</span><span class="press-copy">把每次运行的输出量翻倍，响应一个字节都没变，Go 每次请求的内存分配量中位数却增加了 13.75 MB。</span><span class="press-meta"><time datetime="2026-12-17">2026年12月17日</time><span>4 分钟</span></span></span></a></li>
+<li class="paper"><a aria-label="43 字节的 Dubbo 响应，如何让 MCP Java SDK 的 initialize() 失效" class="sheet" href="/zh/notes/dubbo-mcp-ack/"><span class="leaf"><span class="press-top"><span>Dubbo</span><img alt="" class="engraving" height="20" src="/brands/notes/dubbo.svg" width="20"/></span><span class="press-title">43 字节的 Dubbo 响应，如何让 MCP Java SDK 的 initialize() 失效</span><span class="press-copy">HTTP 状态码写错时，Java 客户端工作正常。改对以后，它反而卡了 20 秒。</span><span class="press-meta"><time datetime="2026-12-17">2026年12月17日</time><span>5 分钟</span></span></span></a></li>
+<li class="paper"><a aria-label="Dubbo 跑完了 20 次工具调用，我的 HTTP/2 客户端却没收到一个结果" class="sheet" href="/zh/notes/dubbo-mcp-http2/"><span class="leaf"><span class="press-top"><span>Dubbo</span><img alt="" class="engraving" height="20" src="/brands/notes/dubbo.svg" width="20"/></span><span class="press-title">Dubbo 跑完了 20 次工具调用，我的 HTTP/2 客户端却没收到一个结果</span><span class="press-copy">我在提供方的外层加了条日志，确认查询确实已经返回。结果为什么没有到达客户端？</span><span class="press-meta"><time datetime="2026-12-17">2026年12月17日</time><span>6 分钟</span></span></span></a></li>
+<li class="paper"><a aria-label="Redis 已经删掉沙箱 ID，为什么我的 Python 代码还在等？" class="sheet" href="/zh/notes/opensandbox-redis-cancellation/"><span class="leaf"><span class="press-top"><span>OpenSandbox</span><img alt="" class="engraving" height="20" src="/brands/notes/opensandbox.svg" width="20"/></span><span class="press-title">Redis 已经删掉沙箱 ID，为什么我的 Python 代码还在等？</span><span class="press-copy">早上 08:51，两条 OpenSandbox 评审通知来自同一个人。一条基本通过，另一条要求修改。</span><span class="press-meta"><time datetime="2026-12-17">2026年12月17日</time><span>8 分钟</span></span></span></a></li>
+<li class="paper"><a aria-label="17 秒内，5 个 Dubbo PR 通过评审，我却差点漏看两个版本" class="sheet" href="/zh/notes/dubbo-earthchen-diary/"><span class="leaf"><span class="press-top"><span>Dubbo</span><img alt="" class="engraving" height="20" src="/brands/notes/dubbo.svg" width="20"/></span><span class="press-title">17 秒内，5 个 Dubbo PR 通过评审，我却差点漏看两个版本</span><span class="press-copy">20:02:43 到 20:03:00，EarthChen 接连批准了我的 5 个 Dubbo 补丁。</span><span class="press-meta"><time datetime="2026-12-16">2026年12月16日</time><span>9 分钟</span></span></span></a></li>
+<li class="paper"><a aria-label="两个 Invoker 都已就绪，Dubbo 为什么还报连接失败？" class="sheet" href="/zh/notes/dubbo-xds-fixture/"><span class="leaf"><span class="press-top"><span>Dubbo</span><img alt="" class="engraving" height="20" src="/brands/notes/dubbo.svg" width="20"/></span><span class="press-title">两个 Invoker 都已就绪，Dubbo 为什么还报连接失败？</span><span class="press-copy">为一个偶发失败的测试改了三行代码，又有两个测试在这次改动上失败了。</span><span class="press-meta"><time datetime="2026-12-16">2026年12月16日</time><span>6 分钟</span></span></span></a></li>
+<li class="paper"><a aria-label="两个互不相关的 Dubbo PR，为什么都在第 141 行失败？" class="sheet" href="/zh/notes/dubbo-xds-line-141/"><span class="leaf"><span class="press-top"><span>Dubbo</span><img alt="" class="engraving" height="20" src="/brands/notes/dubbo.svg" width="20"/></span><span class="press-title">两个互不相关的 Dubbo PR，为什么都在第 141 行失败？</span><span class="press-copy">第一次看到失败时，我回头看了自己的代码。第二次，我盯住了报错的行号。</span><span class="press-meta"><time datetime="2026-12-16">2026年12月16日</time><span>6 分钟</span></span></span></a></li>
+<li class="paper"><a aria-label="从 LocalMCP 到 Dubbo，本地工具能调用远程服务吗？" class="sheet" href="/zh/notes/dubbo-agent-tools/"><span class="leaf"><span class="press-top"><span>Dubbo</span><img alt="" class="engraving" height="20" src="/brands/notes/dubbo.svg" width="20"/></span><span class="press-title">从 LocalMCP 到 Dubbo，本地工具能调用远程服务吗？</span><span class="press-copy">我在老牌 RPC 框架里寻找智能体的踪迹，读到 Dubbo 的 MCP 插件时，认出了自己做过的东西。</span><span class="press-meta"><time datetime="2026-12-16">2026年12月16日</time><span>14 分钟</span></span></span></a></li>
+<li class="paper"><a aria-label="一个空行如何改变 Hermes 学习效果测试的结论" class="sheet" href="/zh/notes/hermes-redundant-lessons/"><span class="leaf"><span class="press-top"><span>Hermes</span><img alt="" class="engraving" height="20" src="/brands/notes/hermes.svg" width="20"/></span><span class="press-title">一个空行如何改变 Hermes 学习效果测试的结论</span><span class="press-copy">两个版本的发布助手，一个检查退出码，另一个只看输出文本。Hermes 怎么判断哪个更好？</span><span class="press-meta"><time datetime="2026-12-16">2026年12月16日</time><span>6 分钟</span></span></span></a></li>
+<li class="paper"><a aria-label="Hermes 选出了更好的技能，下一轮评估却失败了" class="sheet" href="/zh/notes/hermes-lesson-probe-writeback/"><span class="leaf"><span class="press-top"><span>Hermes</span><img alt="" class="engraving" height="20" src="/brands/notes/hermes.svg" width="20"/></span><span class="press-title">Hermes 选出了更好的技能，下一轮评估却失败了</span><span class="press-copy">12 个测试全部通过，优化器也保存了胜出的技能。接下来我做了一个成本极低的测试。</span><span class="press-meta"><time datetime="2026-12-16">2026年12月16日</time><span>6 分钟</span></span></span></a></li>
+<li class="paper"><a aria-label="Hermes 怎么知道技能变好了？" class="sheet" href="/zh/notes/hermes-skill-evidence/"><span class="leaf"><span class="press-top"><span>Hermes</span><img alt="" class="engraving" height="20" src="/brands/notes/hermes.svg" width="20"/></span><span class="press-title">Hermes 怎么知道技能变好了？</span><span class="press-copy">在 Hermes Agent 中，拿到「修改后再次使用」的信号很容易。但这个信号能证明什么？</span><span class="press-meta"><time datetime="2026-12-16">2026年12月16日</time><span>16 分钟</span></span></span></a></li>
+<li class="paper"><a aria-label="Hermes 改了技能，下一轮怎么知道？" class="sheet" href="/zh/notes/hermes-skill-visibility/"><span class="leaf"><span class="press-top"><span>Hermes</span><img alt="" class="engraving" height="20" src="/brands/notes/hermes.svg" width="20"/></span><span class="press-title">Hermes 改了技能，下一轮怎么知道？</span><span class="press-copy">我想研究 Hermes Agent 的递归自我改进，最后却盯住了两个单引号。</span><span class="press-meta"><time datetime="2026-12-16">2026年12月16日</time><span>10 分钟</span></span></span></a></li>
+<li class="paper"><a aria-label="什么情况下应该让智能体再跑一轮？" class="sheet" href="/zh/notes/agent-loop-evidence/"><span class="leaf"><span class="press-top"><span>Agents</span><img alt="" class="engraving" height="20" src="/brands/notes/teavamc.svg" width="20"/></span><span class="press-title">什么情况下应该让智能体再跑一轮？</span><span class="press-copy">哪些开源智能体项目会接收我的补丁，并给出有用的反馈？</span><span class="press-meta"><time datetime="2026-12-16">2026年12月16日</time><span>12 分钟</span></span></span></a></li>
+<li class="paper"><a aria-label="Dubbo 注册了两次服务，为什么有三份 Exporter 引用？" class="sheet" href="/zh/notes/dubbo-exporter-lifetime/"><span class="leaf"><span class="press-top"><span>Dubbo</span><img alt="" class="engraving" height="20" src="/brands/notes/dubbo.svg" width="20"/></span><span class="press-title">Dubbo 注册了两次服务，为什么有三份 Exporter 引用？</span><span class="press-copy">一次暴露、两次注册。销毁注册协议后，测试为什么在最后一行失败了？</span><span class="press-meta"><time datetime="2026-12-16">2026年12月16日</time><span>10 分钟</span></span></span></a></li>
+<li class="paper"><a aria-label="第二个批次为什么唤不醒同一个 DeerFlow 目标？" class="sheet" href="/zh/notes/deer-flow-second-wake/"><span class="leaf"><span class="press-top"><span>DeerFlow</span><img alt="" class="engraving" height="20" src="/brands/notes/deer-flow.svg" width="20"/></span><span class="press-title">第二个批次为什么唤不醒同一个 DeerFlow 目标？</span><span class="press-copy">第一版补丁里，我最想删掉的恰好是自己刚加上的一条断言。</span><span class="press-meta"><time datetime="2026-12-16">2026年12月16日</time><span>11 分钟</span></span></span></a></li>
+<li class="paper"><a aria-label="一次唤醒，DeerFlow 为什么调用了两次同一个工具？" class="sheet" href="/zh/notes/deer-flow-goal-wakeups/"><span class="leaf"><span class="press-top"><span>DeerFlow</span><img alt="" class="engraving" height="20" src="/brands/notes/deer-flow.svg" width="20"/></span><span class="press-title">一次唤醒，DeerFlow 为什么调用了两次同一个工具？</span><span class="press-copy">后台批次结束后，智能体连续查询了两次状态，耗尽了等待目标仅剩的两轮机会。</span><span class="press-meta"><time datetime="2026-12-15">2026年12月15日</time><span>6 分钟</span></span></span></a></li>
+<li class="paper"><a aria-label="OpenSandbox 的快照恢复与重试条件" class="sheet" href="/zh/notes/opensandbox-snapshot-recovery/"><span class="leaf"><span class="press-top"><span>OpenSandbox</span><img alt="" class="engraving" height="20" src="/brands/notes/opensandbox.svg" width="20"/></span><span class="press-title">OpenSandbox 的快照恢复与重试条件</span><span class="press-copy">第一次更新受阻时我立刻释放了 SQLite 写锁，恰好让 OpenSandbox 保存了错误的结果。</span><span class="press-meta"><time datetime="2026-12-15">2026年12月15日</time><span>7 分钟</span></span></span></a></li>
+<li class="paper"><a aria-label="深入 OpenSandbox 的架构与实现" class="sheet" href="/zh/notes/opensandbox-architecture-and-internals/"><span class="leaf"><span class="press-top"><span>OpenSandbox</span><img alt="" class="engraving" height="20" src="/brands/notes/opensandbox.svg" width="20"/></span><span class="press-title">深入 OpenSandbox 的架构与实现</span><span class="press-copy">Kubernetes 已经能启动容器、挂载存储、执行命令。再加一层 OpenSandbox 能解决什么问题？</span><span class="press-meta"><time datetime="2026-12-15">2026年12月15日</time><span>18 分钟</span></span></span></a></li>
+<li class="paper"><a aria-label="用 Java 反射和 Spring AI 构建 LocalMCP" class="sheet" href="/zh/notes/localmcp-java-reflection-spring-ai/"><span class="leaf"><span class="press-top"><span>Spring AI</span><img alt="" class="engraving" height="20" src="/brands/notes/spring.svg" width="20"/></span><span class="press-title">用 Java 反射和 Spring AI 构建 LocalMCP</span><span class="press-copy">每次请求结束后都能丢掉智能体，因为它依赖的大部分服务早就在运行。</span><span class="press-meta"><time datetime="2026-12-15">2026年12月15日</time><span>12 分钟</span></span></span></a></li>
+</ul>
+</section>
+<section class="reports">
+<header class="shelf-head">
+<h2><a href="/zh/contributions/">开源贡献 <span aria-hidden="true">→</span></a></h2>
+<div class="paging" hidden="">
+<output aria-label="当前显示的贡献" aria-live="polite"></output>
+<button aria-label="上一组贡献" type="button"><svg aria-hidden="true" fill="none" height="21" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24" width="21"><path d="M21 12H4m7-7-7 7 7 7"></path></svg></button>
+<button aria-label="下一组贡献" type="button"><svg aria-hidden="true" fill="none" height="21" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24" width="21"><path d="M3 12h17m-7-7 7 7-7 7"></path></svg></button>
+</div>
+</header>
+<ul class="memo-grid" data-previews="contributions">
+<li><div class="slip"><a aria-label="在 GitHub 查看 AgentTeams #1955" class="upstream" href="https://github.com/agentscope-ai/AgentTeams/pull/1955"><img alt="" height="16" src="/brands/agentteams.svg" width="16"/><span>#1955<span aria-hidden="true"> ↗</span></span></a><a class="memo" href="/zh/contributions/agent-teams-pr-1955/"><strong>取消后的重试</strong><span class="outcome">回放时，10 次取消均被正确识别。</span></a></div></li>
+<li><div class="slip"><a aria-label="在 GitHub 查看 AgentTeams #1952" class="upstream" href="https://github.com/agentscope-ai/AgentTeams/pull/1952"><img alt="" height="16" src="/brands/agentteams.svg" width="16"/><span>#1952<span aria-hidden="true"> ↗</span></span></a><a class="memo" href="/zh/contributions/agent-teams-pr-1952/"><strong>历史读取超时</strong><span class="result"><small>轮询耗时中位数</small><b>13.02 → 10.00 s</b></span></a></div></li>
+<li><div class="slip"><a aria-label="在 GitHub 查看 AgentTeams #1951" class="upstream" href="https://github.com/agentscope-ai/AgentTeams/pull/1951"><img alt="" height="16" src="/brands/agentteams.svg" width="16"/><span>#1951<span aria-hidden="true"> ↗</span></span></a><a class="memo" href="/zh/contributions/agent-teams-pr-1951/"><strong>50 条待处理回执</strong><span class="result"><small>返回耗时</small><b>5.01 s → 51 ms</b></span></a></div></li>
+<li><div class="slip"><a aria-label="在 GitHub 查看 AgentTeams #1950" class="upstream" href="https://github.com/agentscope-ai/AgentTeams/pull/1950"><img alt="" height="16" src="/brands/agentteams.svg" width="16"/><span>#1950<span aria-hidden="true"> ↗</span></span></a><a class="memo" href="/zh/contributions/agent-teams-pr-1950/"><strong>120 条 Matrix 消息</strong><span class="outcome">两次写入均低于 1 MiB 请求上限。</span></a></div></li>
+<li><div class="slip"><a aria-label="在 GitHub 查看 AgentTeams #1949" class="upstream" href="https://github.com/agentscope-ai/AgentTeams/pull/1949"><img alt="" height="16" src="/brands/agentteams.svg" width="16"/><span>#1949<span aria-hidden="true"> ↗</span></span></a><a class="memo" href="/zh/contributions/agent-teams-pr-1949/"><strong>并发写入报告</strong><span class="result"><small>误存的文件数</small><b>10 → 0</b></span></a></div></li>
+<li><div class="slip"><a aria-label="在 GitHub 查看 AgentTeams #1948" class="upstream" href="https://github.com/agentscope-ai/AgentTeams/pull/1948"><img alt="" height="16" src="/brands/agentteams.svg" width="16"/><span>#1948<span aria-hidden="true"> ↗</span></span></a><a class="memo" href="/zh/contributions/agent-teams-pr-1948/"><strong>分配 2 个任务</strong><span class="result"><small>收到的确认数</small><b>0 → 2</b></span></a></div></li>
+<li><div class="slip"><a aria-label="在 GitHub 查看 AgentTeams #1947" class="upstream" href="https://github.com/agentscope-ai/AgentTeams/pull/1947"><img alt="" height="16" src="/brands/agentteams.svg" width="16"/><span>#1947<span aria-hidden="true"> ↗</span></span></a><a class="memo" href="/zh/contributions/agent-teams-pr-1947/"><strong>6 次消息遗漏测试</strong><span class="result"><small>送往存储的消息数</small><b>0 → 6</b></span></a></div></li>
+<li><div class="slip"><a aria-label="在 GitHub 查看 AgentTeams #1946" class="upstream" href="https://github.com/agentscope-ai/AgentTeams/pull/1946"><img alt="" height="16" src="/brands/agentteams.svg" width="16"/><span>#1946<span aria-hidden="true"> ↗</span></span></a><a class="memo" href="/zh/contributions/agent-teams-pr-1946/"><strong>Matrix 超时</strong><span class="result"><small>轮询耗时中位数</small><b>16.01 → 13.01 s</b></span></a></div></li>
+<li><div class="slip"><a aria-label="在 GitHub 查看 AgentTeams #1945" class="upstream" href="https://github.com/agentscope-ai/AgentTeams/pull/1945"><img alt="" height="16" src="/brands/agentteams.svg" width="16"/><span>#1945<span aria-hidden="true"> ↗</span></span></a><a class="memo" href="/zh/contributions/agent-teams-pr-1945/"><strong>10 次项目写入失败</strong><span class="result"><small>误报成功次数</small><b>10 → 0</b></span></a></div></li>
+<li><div class="slip"><a aria-label="在 GitHub 查看 AgentTeams #1944" class="upstream" href="https://github.com/agentscope-ai/AgentTeams/pull/1944"><img alt="" height="16" src="/brands/agentteams.svg" width="16"/><span>#1944<span aria-hidden="true"> ↗</span></span></a><a class="memo" href="/zh/contributions/agent-teams-pr-1944/"><strong>过期任务结果</strong><span class="result"><small>误作最终结果</small><b>42 → 0</b></span></a></div></li>
+<li><div class="slip"><a aria-label="在 GitHub 查看 AgentTeams #1943" class="upstream" href="https://github.com/agentscope-ai/AgentTeams/pull/1943"><img alt="" height="16" src="/brands/agentteams.svg" width="16"/><span>#1943<span aria-hidden="true"> ↗</span></span></a><a class="memo" href="/zh/contributions/agent-teams-pr-1943/"><strong>无效项目计划</strong><span class="result"><small>创建的房间数</small><b>14 → 0</b></span></a></div></li>
+<li><div class="slip"><a aria-label="在 GitHub 查看 AgentTeams #1942" class="upstream" href="https://github.com/agentscope-ai/AgentTeams/pull/1942"><img alt="" height="16" src="/brands/agentteams.svg" width="16"/><span>#1942<span aria-hidden="true"> ↗</span></span></a><a class="memo" href="/zh/contributions/agent-teams-pr-1942/"><strong>报告重试冲突</strong><span class="outcome">保留原有报告。</span></a></div></li>
+</ul>
+</section>
+</div>
+<section aria-labelledby="readers-title" id="readers">
+<header>
+<h2 id="readers-title">读者来自哪里</h2>
+<div aria-label="统计周期" hidden="" role="group">
+<button aria-pressed="false" data-days="7">近 7 天</button>
+<button aria-pressed="true" data-days="30">近 30 天</button>
+<button aria-pressed="false" data-days="all">全部时间</button>
+</div>
+</header>
+<div aria-label="各国家和地区的浏览量" class="atlas" role="group"></div>
+<output aria-live="polite">读者统计尚未启用。</output>
+<dl hidden="">
+<div><dt>国家和地区</dt><dd>—</dd></div>
+<div><dt>访问次数</dt><dd>—</dd></div>
+<div><dt>浏览量</dt><dd>—</dd></div>
+</dl>
+<details><summary>统计口径与隐私说明</summary>
+<p>金色圆点表示访问来源的大致国家或地区，闪烁表示今天（UTC）有访问。实时数据最多延迟 5 分钟。服务不可用时显示最近一次构建的快照，部分访问可能无法计入。同一标签页闲置 30 分钟后再次访问，视为一次新访问。</p>
+<p>启用统计后，Cloudflare 从请求推断国家或地区代码。我们汇总浏览量、来源渠道、活动标签、深度阅读和 GitHub 点击次数。统计库不存储原始 IP 或访客标识。标签页会记住最近一次访问的来源和时间。网站遵循全球隐私控制和「请勿跟踪」设置。</p>
+<p>地图数据来自 Natural Earth 和 <a href="https://github.com/mledoze/countries">Countries</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>).</p>
+</details>
+</section>
+</main>
+</body>
+</html>

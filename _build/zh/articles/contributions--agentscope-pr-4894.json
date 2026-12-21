@@ -1,0 +1,10 @@
+{
+  "I requested different ten-line ranges in parallel and saw each call decode an entire 4 MiB file.": "我并行请求了不同的十行范围，并观察到每次调用都会解码一个完整的 4 MiB 文件。",
+  "[K0]Figure 1. 4 parallel ranges of one 4 MiB file — 4 full reads.[K1]": "[K0]图 1　并行请求同一个 4 MiB 文件的 4 个区间，完整读取文件 4 次。[K1]",
+  "I timed Agent.reply with a scripted model and LocalBackend on Python 3.12.14. I compared a shared file with a single read, a warm cache and four distinct files.": "我使用了一个脚本化的模型来模拟 Agent.reply 的行为，并使用了 Python 3.12.14 版本的 LocalBackend。我比较了一个共享文件、一个单次读取的数据、一个缓存以及四个不同的文件。",
+  "Concurrent misses all began loading before the first reader filled the cache.": "在第一个读取器填充缓存之前，所有并发请求就已经开始加载了。",
+  "I shared one fill per Read instance, event loop, tool context and path. Waiters recheck the modification time and format their own ranges. Unknown timestamps bypass sharing. Failure and cancellation wake waiters.": "每个读取实例、事件循环、工具上下文和路径只共享一个填充。等待者会重新检查修改时间，并自行格式化范围。未知的时间戳会绕过共享。失败和取消会唤醒等待者。",
+  "[K0]Figure 2. 4 parallel ranges of one 4 MiB file — 1 full read.[K1]": "[K0]图 2　并行请求同一个 4 MiB 文件的 4 个区间，完整读取文件 1 次。[K1]",
+  "All forty shared-file trials read 4 MiB instead of 16 MiB. The median fell from 68.11 to 23.49 ms. The three controls kept their read counts and their medians rose slightly.": "所有四十次共享文件试验的读取大小均为 4 MiB，而非 16 MiB。中位数从 68.11 ms 下降到 23.49 ms。三个对照组保持了它们的读取数量，其中位数也略有上升。",
+  "[K0]Review the patch[K1] · [K2]PR revision 1ed7933[K3]": "[K0]查看补丁[K1] · [K2]提交 1ed7933[K3]"
+}

@@ -1,0 +1,10 @@
+{
+  "My provider completed every lookup. The client received none of the results. A retry could have repeated a write.": "我的提供商已经完成了所有查询。客户端没有收到任何结果。重试可能会再次引发写入操作。",
+  "[K0]Figure 1. The provider completed each ID once even though curl rejected the response.[K1]": "[K0]图 1　尽管 curl 拒绝了响应，提供者仍然对每个 ID 进行了一次处理。[K1]",
+  "I opened the session over HTTP/1.1 and sent one h2c POST per unique ID with retries off. On JDK 17 and 21 I compared provider completions with curl 8.14.1 payloads, ten calls per JDK.": "我通过 HTTP/1.1 开启了会话，并为每个唯一的 ID 发送了一个 h2c POST 请求，同时关闭了重试功能。在 JDK 17 和 21 上，我使用 curl 8.14.1 payloads 来比较 provider completions，每个 JDK 进行十次调用。",
+  "curl exited with error 92 on an uppercase response field. Lowercasing the names exposed a second rejection. HTTP/2 also forbids the connection-specific [K0] field.": "curl 在响应字段为大写时退出，并出现错误 92。将名称改为小写后又出现第二次拒绝。HTTP/2 也禁止使用连接特定的[K0]字段。",
+  "I lowercased the initialization and SSE response headers and left keep-alive handling to the HTTP/1.1 codec. The intermediate lowercase-only patch still delivered zero results.": "我将初始化和 SSE 响应头的小写化处理改为小写，而将保持活体处理留给 HTTP/1.1 编解码器。这种仅使用小写的中间版本仍然没有产生任何效果。",
+  "[K0]Figure 2. Removing both header violations restored delivery at the same call count.[K1]": "[K0]图 2　消除所有头部违规后，在相同的调用次数下恢复了性能。[K1]",
+  "The MCP suite went from 89 to 92 passing tests per JDK. Node received initialization, listing and call responses. HTTP/1.1 retained keep-alive. I counted payloads independently of [K0]the inverted error flag[K1].": "MCP 套件的数量从 89 增加到 92，每个 JDK 的通过测试数量也有所增加。Node 完成了初始化、列表生成和调用响应处理。HTTP/1.1 协议保持了 keep-alive 特性。我独立计算了负载量，与[K0]反转的错误标志[K1]无关。",
+  "[K0]Review the patch[K1] · [K2]Revision c3df201[K3] · [K4]Read the investigation[K5]": "[K0]审查补丁[K1] · [K2]修订版本 c3df201[K3] · [K4]阅读调查报告[K5]"
+}

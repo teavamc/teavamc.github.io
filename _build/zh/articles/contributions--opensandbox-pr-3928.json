@@ -1,0 +1,11 @@
+{
+  "[K0]Open for review[K1]": "[K0]等待评审[K1]",
+  "I watched a snapshot finish in the mock backend while the console row continued to say Creating. A failure looked exactly the same as a success.": "我观察着快照在模拟后端中完成的过程，而控制台行上仍然显示着“创建”字样。失败的情况和成功的情况看起来完全一样。",
+  "The first list refresh could land before the transition. On [K0] the row still said Creating at 6.9 seconds, even though the backend had finished at 2.7 seconds.": "第一次列表更新可能在过渡之前就完成了。在[K0]的情况下，行上仍然显示创建耗时为 6.9 秒，尽管后端实际上在 2.7 秒时就完成了。",
+  "[K0]Figure 1. Snapshot finishes at 2.7 s in the mock backend.[K1]": "[K0]图 1　快照在模拟后端中完成，耗时 2.7 秒。[K1]",
+  "I created one snapshot per run in Chromium against a mock backend. I used a successful tenant path, a failing admin path and an immediate Ready response to separate polling from creation.": "在 Chromium 中，每次运行都会创建一个快照，使用的是模拟后端。我使用了成功的租户路径、失败的管理员路径以及立即响应的就绪状态，以将轮询与创建分离开来。",
+  "The list reflected a point in time. Once that read returned Creating, there was no later read tied to the new snapshot ID. A slow list response could also arrive after a newer detail result.": "该列表反映了一个时间点。一旦返回了“创建”信息，就不会再有与新的快照 ID 相关的读取操作。即使出现较慢的列表响应，也可能是在新的详细结果之后才发生的。",
+  "I proposed fetching the snapshot by ID every two seconds while it is Creating and protecting the terminal result from late lists. Polling stops on completion, error, deletion, a tenant change, navigation or a five-minute timeout.": "我建议每隔两秒通过 ID 获取快照，以便在创建终端结果时防止延迟。在完成、出错、删除、租户变更、导航或五分钟超时时， polling 操作将停止。",
+  "On [K0], the second detail GET at about four seconds showed Ready for the tenant and Failed for the admin. Each run sent one POST. Immediate Ready required no polling on either build. The web build and 11 Chromium checks used a mock backend.": "在[K0]上，大约四秒后的第二次 GET 请求显示租户已准备好，而管理员则失败。每次运行都会发送一次 POST 请求。立即准备好不需要对任一构建进行轮询。Web 构建和 11 个 Chromium 检查使用了模拟后端。",
+  "[K0]Review the patch[K1] · [K2]PR revision 7809673[K3] · [K4]Replay evidence[K5]": "[K0]查看补丁[K1] · [K2]提交 7809673[K3] · [K4]回放记录[K5]"
+}

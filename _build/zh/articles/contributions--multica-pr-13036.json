@@ -1,0 +1,11 @@
+{
+  "[K0]Merged on 2026-12-18[K1] · [K2]Multica merge commit 43537eb[K3]": "[K0]合并于 2026-12-18[K1] · [K2]Multica 合并提交 43537eb[K3]",
+  "I reopened an Agent Builder draft and found the wording I had just undone.": "我重新打开了智能体构建器的草稿，发现刚才修改的措辞又变回了原来的样子。",
+  "[K0]Figure 1. 6 edits reverted before leaving — 6 stale writes.[K1]": "[K0]图 1　在离开之前恢复的 6 次编辑操作——6 次陈旧写入。[K1]",
+  "I changed Approved to Discarded and restored Approved within 800 ms. I left the editor and reopened the draft. Even waiting 1.6 seconds after undo failed to protect it.": "我将“Approved”改为“Discarded”，并在 800 ms 内恢复了“Approved”状态。我离开了编辑器，重新打开了草稿。即使在撤销失败后等待 1.6 秒也没有保护作用。",
+  "Matching the saved version stopped the next save but left an older pending snapshot available to the unmount handler.": "匹配保存的版本会停止下一次保存，但会留下一个较旧的待处理快照，可供卸载处理程序使用。",
+  "I cleared that snapshot when the current draft matched the saved version. An ordinary unsaved edit still had a value to flush on exit.": "当当前草稿与保存的版本匹配时，我清除了那个快照。普通的未保存的编辑在退出时仍然有需要清除的内容。",
+  "[K0]Figure 2. 6 edits reverted before leaving — 0 stale writes.[K1]": "[K0]图 2　在离开之前恢复 6 次编辑操作——0 次陈旧写入。[K1]",
+  "All six undo trials wrote stale text on main. None did after the change. I also checked ordinary edits and untouched drafts.": "所有六次撤销尝试都在主文档上写入了陈旧文本。在修改之后，没有一次尝试成功。我还检查了普通编辑和未修改的草稿。",
+  "[K0]Review the patch[K1] · [K2]PR revision e6b4bd0[K3]": "[K0]查看补丁[K1] · [K2]提交 e6b4bd0[K3]"
+}

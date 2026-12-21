@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  if (window.languageRedirect) return;
   const wiki = new URL('https://github.com/teavamc/engineering-notes/wiki');
   const root = document.body.dataset.wikiRoot || 'Home';
   const sectionTitle = document.body.dataset.wikiTitle || 'Open Source Contributions';
@@ -255,7 +256,7 @@
   menu.open = !mobile.matches;
   mobile.addEventListener('change', () => { menu.open = !mobile.matches; });
   // Locally authored guides already contain their complete article and index.
-  if (root === 'Rattle') {
+  if (root === 'Rattle' || document.documentElement.lang.startsWith('zh')) {
     index.addEventListener('click', event => {
       if (mobile.matches && event.target.closest('a')) menu.open = false;
     });

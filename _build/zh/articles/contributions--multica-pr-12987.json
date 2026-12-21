@@ -1,0 +1,10 @@
+{
+  "[K0]Open for review on 2026-12-17.[K1]": "[K0]截至 2026-12-17，PR 仍在评审中。[K1]",
+  "I got two handlers to start the same scheduled run. With one attempt allowed, I also saw a successful handler leave a failed execution record.": "我使用了两个处理程序来启动相同的定时运行。在允许一次尝试的情况下，我还发现有一个处理程序留下了失败的执行记录，但成功完成了任务。",
+  "I started a scheduler tick at 10:00 in the simulated clock. A claim six minutes later inherited a 10:05 expiry. A second runner could immediately treat that claim as stale.": "在模拟时钟的 10:00 时，启动了一个调度器。六分钟后，一个请求获得了 10:05 的到期时间。第二个运行器可以立即将该请求视为无效。",
+  "On PostgreSQL 17 I compared an immediate claim with a simulated six-minute delay, using two schedulers and a five-minute lease. I repeated the delayed case with a one-attempt limit. The control ran once.": "在 PostgreSQL 17 中，我比较了立即请求与模拟的六分钟延迟请求，使用了两个调度器和一个五分钟的租约。我再次使用一次尝试的限制，对延迟请求进行了测试。对照组只运行了一次。",
+  "The scheduler used the tick’s database timestamp both to decide which plans were due and to start each lease. Earlier work could consume the entire lease before the claim statement began.": "调度器使用 tick 的数据库时间戳来决定哪些计划到期，并启动每个租约。早期的工作可能在声明开始之前就消耗了整个租约。",
+  "I used PostgreSQL [K0] for inserts and reclaims. Planning and retry eligibility still use the tick time. In the delayed case the second runner now sees a live lease, with no extra clock query.": "我使用 PostgreSQL [K0] 进行插入和回收操作。规划和重试资格仍然使用计时钟。在延迟情况下，第二个运行器现在可以看到一个有效的租约，无需额外的时钟查询。",
+  "All 31 scheduler tests passed under the race detector. I counted dispatcher calls. I did not establish whether downstream deduplication would prevent duplicate issues. The clock times illustrate the simulated offset.": "在竞争检测器的条件下，所有 31 个调度器测试都通过了。我统计了调度器的调用次数。我没有确定下游去重操作是否能防止出现重复议题。时钟时间展示了模拟的偏移情况。",
+  "[K0]Review the patch[K1] · [K2]Revision 18220a7[K3]": "[K0]查看补丁[K1] · [K2]提交 18220a7[K3]"
+}

@@ -1,0 +1,11 @@
+{
+  "[K0]Merged on 2026-12-17[K1] · [K2]Multica main at [K3][K4]": "[K0]于 2026-12-17 合并 [K1] · [K2]Multica 主站位于 [K3][K4]",
+  "I counted 300 queries before the agent could start on one thread. Even replies that missed the delivery budget incurred preparation work.": "在智能体开始一个线程之前，我统计了 300 个查询。即使那些未能在预算内完成的回复也产生了准备工作。",
+  "[K0]Figure 1. All 100 small replies fit the delivery budget.[K1]": "[K0]图 1　所有 100 个小回复都符合交付预算。[K1]",
+  "I loaded 100 replies by one member on PostgreSQL 17 against [K0]. I timed loading and selection over seven runs, then increased each reply from 128 bytes to 32 KiB.": "我在 PostgreSQL 17 上加载了某个成员提交的 100 条回复，针对的是 [K0]。我进行了七次加载和选择操作，然后将每条回复的大小从 128 字节增加到 32 KiB。",
+  "Each reply separately loaded the comment, resolved its thread and reloaded the author. The same member and root appeared throughout the batch.": "每个回复都分别加载了评论，解决了其线程，并重新加载了作者信息。在整个批次中，相同的成员和根节点出现了。",
+  "I fetched the planned comments, thread IDs and author names in one workspace-scoped query. PostgreSQL still resolves the roots. A failed read writes no receipt.": "我在一个工作区范围内的一次查询中获取了计划的评论、线程 ID 和作者名称。PostgreSQL 仍然能够解析根节点。读取操作失败了，没有产生任何收据。",
+  "[K0]Figure 2. The same 100 replies reached the agent after a single read.[K1]": "[K0]图 2　在单次读取后，有 100 条回复传达到了智能体。[K1]",
+  "Both versions delivered 100 small replies and 15 large ones including the trigger. The review exposed a batch retry problem. Requeueing cleared [K0], restarting the ten-minute window. The team kept failed claims dispatched for stale reclaim. The revised test checks that expired work cannot redeliver without running a global sweep against a shared database.": "两个版本共提交了 100 个小型回复和 15 个大型回复，其中包括触发条件。审查中发现了一个批次重试问题。重新排队解决了[K0]的问题，并在十分钟的时间窗口内重新启动了流程。团队继续处理因数据过期而失败的请求，以便进行回收。修改后的测试要求，在针对共享数据库进行全局扫描之前，不得重新提交已过期的工作。",
+  "[K0]Review the patch[K1] · [K2]Revision aee3c48[K3]": "[K0]查看补丁[K1] · [K2]提交 aee3c48[K3]"
+}

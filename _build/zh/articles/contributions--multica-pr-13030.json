@@ -1,0 +1,13 @@
+{
+  "[K0]Merged on 2026-12-18[K1] · [K2]Multica merge commit cc74642[K3]": "[K0]合并于 2026-12-18[K1] · [K2]Multica 合并提交 cc74642[K3]",
+  "I set an issue to Today shortly after midnight in Shanghai. The date picker and the marker pointed to different days.": "我在上海午夜过后不久为“Today”设置了一个议题。日期选择器和标记指向了不同的日期。",
+  "[K0]Figure 1. 576 timestamps across six time zones — 126 mismatches.[K1]": "[K0]图 1　六个时区中的 576 个时间戳——126 处不匹配。[K1]",
+  "I mounted the chart at 576 timestamps across six time zones and compared the marker with the local calendar date.": "我在六个时区中设置了 576 个时间戳来标记图表，并将标记与当地的日历日期进行了对比。",
+  "The chart placed a UTC day on a UTC-aligned axis while the picker used local time. An open tab could retain the previous date overnight.": "图表在 UTC 对齐的轴上标出了 UTC 日期，而选择工具则使用本地时间。一个打开的标签页可能会保留前一天的日期直到夜间。",
+  "I mapped the local calendar day onto the existing axis, refreshed it at local midnight and on tab visibility changes, and accounted for the sticky column during initial positioning.": "我将本地日历日映射到现有的轴上，在本地午夜时更新它，并在选项卡可见性更改时进行处理，同时在初始定位过程中考虑了粘性列的影响。",
+  "[K0]Figure 2. 576 timestamps across six time zones — 0 mismatches.[K1]": "[K0]图 2　六个时区中的 576 个时间戳——0 个不匹配。[K1]",
+  "Review follow-up": "跟进审查",
+  "The upstream follow-up also preserved the last scroll offset when a shrinking axis made the browser clamp the current position.": "上游的后续处理还保留了最后的滚动偏移量，当轴缩小时，浏览器会固定当前位置。",
+  "The original marker disagreed 126 times. The revised marker agreed at every sampled timestamp. Component checks included 23-hour and 25-hour days, tab resume and scroll restoration.": "原始标记有 126 次不一致。修订后的标记在每一个采样时间戳上都是一致的。组件检查包括 23 小时和 25 小时的时间段、标签页恢复以及滚动恢复功能。",
+  "[K0]Review the patch[K1] · [K2]PR revision 0b82ae3[K3]": "[K0]查看补丁[K1] · [K2]提交 0b82ae3[K3]"
+}

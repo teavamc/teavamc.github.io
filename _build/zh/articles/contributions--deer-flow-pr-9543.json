@@ -1,0 +1,19 @@
+{
+  "[K0]Open for review[K1]": "[K0]等待评审[K1]",
+  "I kept the ten-row memory limit and counted 1,004 SQL statements while exporting 5,000 short reports. The output itself did not need to change.": "我保留了十行的内存限制，在导出 5,000 份简短报告时，共统计了 1,004 条 SQL 语句。输出内容本身不需要更改。",
+  "The export already limited how many rows it held at once. Each page reread the batch and skipped a larger prefix with [K0]. The memory bound did little to bound the repeated database work.": "该导出功能已经限制了同时处理的行数。每页都会重新读取批次数据，并跳过那些带有[K0]前缀的较大数据。内存限制对减少重复数据库操作的作用微乎其微。",
+  "[K0]Figure 1. Full route for 5,000 short JSONL rows.[K1]": "[K0]图 1　包含 5,000 行简短 JSONL 数据的完整路线。[K1]",
+  "I exported 25 rows with a gap in their positions on SQLite and PostgreSQL. During body iteration alone, SQL fell from eight statements to three. I also timed the full route through the final line on local PostgreSQL 17.12 with synthetic authentication.": "我在 SQLite 和 PostgreSQL 中导出了 25 行数据，这些行的位置存在间隔。仅在这一部分代码的迭代过程中，SQL 语句就从八条减少到了三条。我还在本地 PostgreSQL 17.12 上，使用合成认证方式，对最后一行代码进行了计时测试。",
+  "A page number described how many rows to skip. The unique [K0] index already provided an ordered place to resume, even if positions were missing.": "页码表明了需要跳过的行数。独特的[K0]索引已经提供了一个有序的继续位置，即使某些位置缺失了也是如此。",
+  "I used the last position as a cursor and checked owner and thread in each page query. Pages still hold at most ten rows and release the connection between reads. For 25 rows the full route went from ten queries to five.": "我使用最后一个位置作为游标，并在每个页面查询中检查了线程和所有者信息。每页最多保留十行数据，从而释放了读取之间的连接。对于 25 行数据，整个查询过程从十次查询减少到了五次。",
+  "I compared [K0] and [K1] before syncing, with four warm-up pairs and thirty alternating pairs per case. Hashes, headers, status and row counts matched. All thirty 5,000-row pairs improved, but P95 rose for large rows. The post-sync focused run passed 222 tests. Timings exclude HTTP transport.": "同步前我比较了 [K0] 和 [K1]。每个场景预热四对，再交替执行三十对。哈希值、响应头、状态和行数均一致。每组 5,000 行的三十对测试全部提速，但大行的 P95 上升。同步后 222 个相关测试通过。计时不含 HTTP 传输。",
+  "Export size": "出口尺寸",
+  "SQL before / after": "SQL 之前 / 之后",
+  "Median ms before / after": "中位数（在/之后）",
+  "P95 ms before / after": "P95 ms 之前/之后",
+  "25 short rows": "25 行短文本",
+  "1,000 short rows": "1,000 行",
+  "5,000 short rows": "5,000 行短文本",
+  "100 large rows": "100 行大尺寸",
+  "[K0]Review the patch[K1] · [K2]PR revision db12df8[K3]": "[K0]查看补丁[K1] · [K2]提交 db12df8[K3]"
+}

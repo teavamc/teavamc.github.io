@@ -1,0 +1,11 @@
+{
+  "[K0]Included in the v1.3.0 hotfix[K1] via [K2]. The [K3]maintainer confirmed inclusion[K4] and closed my original PR.": "[K0]已纳入 v1.3.0 热修复版本[K1]，对应提交为 [K2]。[K3]维护者确认已收录[K4]，随后关闭了我原先的 PR。",
+  "I could send the requester a final report while a child was already back in revision. The second read showed the change, but the file still existed.": "我可以在孩子已经回到修改阶段时，向请求者发送最终报告。第二次阅读显示了更改内容，但文件仍然存在。",
+  "The parent accepted a stale result in all 42 changed cases. Each completion wrote a report and sent a notice. A revision visible at the first read already blocked completion.": "该父进程在所有 42 种变更情况下都接受了无效的结果。每个完成操作都会编写报告并发送通知。在初次阅读时就能看到的修订内容已经阻止了后续的操作。",
+  "[K0]Figure 1. Child changes between acceptance and file lookup.[K1]": "[K0]图 1　子进程在接受阶段与文件查找阶段之间的切换。[K1]",
+  "I used one or six accepted children and changed one child on its second pull. At each position I varied status, parent, submission ID, the explicit result path or the presence of metadata. I kept the artifact files in place.": "我使用了一种或六种被认可的儿童模型，并在第二次调用时更改了一个儿童模型。在每个位置，我改变了状态、父母信息、提交 ID、显式的结果路径或元数据的存在。我保留了工件文件的位置不变。",
+  "[K0] checked acceptance during the first pull. The later artifact lookup trusted that earlier decision even when its own metadata described a different submission.": "[K0]在第一次拉取时进行了验收检查。后续的工件查找过程信任了之前的决策，即使其自身的元数据描述与提交内容不同。",
+  "I checked the accepted child and its submission fields again at the artifact read. That stopped all 42 stale completions before a report or notice. The standalone project fallback stayed unchanged.": "我在工件阅读界面再次检查了已接受的子项目和其提交字段。这阻止了所有 42 个过期的完成状态在报告或通知之前发生。独立项目的回退选项保持不变。",
+  "Fourteen unchanged or progress-only cases still completed. With mocked sync and delivery, six new cases failed on the base and all 364 MCP tests passed on the patch. A change after the second read remains possible.": "十四个内容不变或仅更新进度的用例仍能正常完成。我模拟了同步和投递过程，六个新增用例在原版本上均失败，打上补丁后全部 364 个 MCP 测试通过。第二次读取后数据仍有可能发生变化。",
+  "[K0]Review the patch[K1] · [K2]PR revision ead2247[K3] · [K4]Replay evidence[K5]": "[K0]查看补丁[K1] · [K2]提交 ead2247[K3] · [K4]回放记录[K5]"
+}

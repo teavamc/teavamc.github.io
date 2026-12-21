@@ -1,11 +1,12 @@
 (() => {
+  const zh = document.documentElement.lang.startsWith('zh');
   const dialog = document.querySelector('#search');
   const trigger = document.querySelector('#open-search');
   const input = dialog.querySelector('input');
   const scopes = dialog.querySelectorAll('[data-scope]');
   const status = dialog.querySelector('#search-status');
   const matches = dialog.querySelector('#matches');
-  let scope = document.querySelector('.top-nav [aria-current]')?.pathname.split('/')[1] || 'all';
+  let scope = document.querySelector('.top-nav [aria-current]')?.pathname.replace(/^\/zh\//, '/').split('/')[1] || 'all';
   let articles;
   let loading;
 
@@ -73,7 +74,7 @@
     }
     matches.scrollTop = 0;
     const count = results.length;
-    status.textContent = count ? count + (count === 1 ? ' result' : ' results') : 'No matches. Try another term or scope.';
+    status.textContent = zh ? (count ? count + ' 条结果' : '未找到匹配文章，试试其他关键词或范围。') : count ? count + (count === 1 ? ' result' : ' results') : 'No matches. Try another term or scope.';
   }
 
   async function openSearch() {
@@ -82,14 +83,14 @@
     render();
     if (articles || loading) return;
     loading = true;
-    status.textContent = 'Loading articles…';
+    status.textContent = zh ? '正在载入文章…' : 'Loading articles…';
     try {
-      const response = await fetch('/search.json', {cache:'no-cache'});
+      const response = await fetch(zh ? '/zh/search.json' : '/search.json', {cache:'no-cache'});
       if (!response.ok) throw new Error();
       articles = await response.json();
       render();
     } catch {
-      status.textContent = 'Search is unavailable. Reopen to try again.';
+      status.textContent = zh ? '搜索暂不可用，请重新打开搜索重试。' : 'Search is unavailable. Reopen to try again.';
     } finally {
       loading = false;
     }

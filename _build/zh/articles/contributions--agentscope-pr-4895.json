@@ -1,0 +1,10 @@
+{
+  "I asked for twenty sessions and saw the handler wait for a separate GET for every indexed session before sorting.": "我请求了二十个会话，发现处理程序在排序之前，对每个已索引的会话都单独进行了一个 GET 请求。",
+  "[K0]Figure 1. 256 indexed sessions and a page size of 20 — 278 redis-py sends.[K1]": "[K0]图 1　256 个索引的会话，页面大小为 20 到 278 个 redis-py 发送操作。[K1]",
+  "I called list_sessions directly against local Redis 7.2.17 over a Unix socket. After warmup I alternated two blocks of 25 calls per version with the offset fixed at zero.": "我通过 Unix 套接字直接调用 list_sessions，连接本地 Redis 7.2.17。预热后，两个版本交替运行，各执行两组，每组 25 次调用，偏移量始终为零。",
+  "The visible page limit applies after ordering. The original implementation paid a separate round trip for each record required to sort it.": "可见的页面限制是在订购后生效的。原始实现为每一条需要排序的记录都支付了单独的往返传输费用。",
+  "I pipelined up to sixteen GETs at a time without transactions. Binary IDs are decoded and WRONGTYPE errors remain visible. The handler still reads full records.": "我一次并行执行了十六个 GET 请求，而无需进行事务处理。二进制 ID 被解码，WRONGTYPE 错误仍然可见。处理程序仍然会读取完整记录。",
+  "[K0]Figure 2. 256 indexed sessions and a page size of 20 — 38 redis-py sends.[K1]": "[K0]图 2　256 个索引的会话，页面大小为 20 到 38 个 redis-py 发送操作。[K1]",
+  "At 256 sessions the median fell from 20.59 to 11.05 ms and response hashes matched. A single session rose from 0.426 to 0.451 ms. These are local handler measurements, excluding HTTP and remote Redis.": "在 256 次会话中，中位数从 20.59 ms 降至 11.05 ms，响应哈希值也匹配了。其中一次会话的时间从 0.426 ms 增加到 0.451 ms。这些是在本地处理器的测量值，不包括 HTTP 和远程 Redis 的影响。",
+  "[K0]Review the patch[K1] · [K2]PR revision 128b0e4[K3]": "[K0]查看补丁[K1] · [K2]提交 128b0e4[K3]"
+}

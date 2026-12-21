@@ -70,6 +70,7 @@ def check(page, width, columns):
 with sync_playwright() as pw:
     browser = pw.chromium.launch()
     page = browser.new_page(reduced_motion='reduce')
+    page.add_init_script("try { localStorage.setItem('teavamc.lang','en') } catch {}")
     page.route('**/*', local)
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))

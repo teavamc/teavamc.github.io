@@ -1,0 +1,10 @@
+{
+  "I counted 100,100 adjacency reads while checking blockers that were all outside a chain of 1,001 tasks.": "我在检查阻塞任务时，共统计到了 100,100 条邻接关系记录，而这些记录都位于 1,001 个任务链之外。",
+  "[K0]Figure 1. 1,001 tasks and 100 unrelated blockers — 100,100 reads.[K1]": "[K0]图 1　1,001 个任务和 100 个无关阻塞点——100,100 次读取。[K1]",
+  "I updated the root with 100 unrelated blockers. I also compared four request lists across 4,096 directed graphs with four nodes.": "我更新了根节点，添加了 100 个无关的阻塞项。我还比较了 4,096 个有向图中包含四个节点的四个请求列表。",
+  "The reachability search restarted for each blocker even though every search began from the same task.": "尽管每次搜索都是从相同的任务开始的，但每个阻塞物的可达性搜索都被重新启动。",
+  "I traversed once with a queue cursor, chose the first reachable blocker in request order and reversed its predecessor path once. The database query, locks and 422 response stayed intact.": "我使用游标遍历了队列，选择了请求顺序中第一个可到达的阻塞节点，并反推了其前驱路径。数据库查询、锁操作和 422 响应均保持原状。",
+  "[K0]Figure 2. 1,001 tasks and 100 unrelated blockers — 1,001 reads.[K1]": "[K0]图 2　1,001 个任务与 100 个无关的中断点——1,001 次读取操作。[K1]",
+  "The chain case needed 1,001 reads after the change. All 16,384 graph comparisons agreed. PostgreSQL tests covered rollback and request order. These counts describe in-memory adjacency reads.": "在更改之后，链案例需要 1,001 次读取。所有 16,384 次图比较都一致。PostgreSQL 测试涵盖了回滚和请求顺序。这些计数描述了内存中的邻接读取。",
+  "[K0]Review the patch[K1] · [K2]PR revision 30cd747[K3]": "[K0]查看补丁[K1] · [K2]提交 30cd747[K3]"
+}

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="light dark" name="color-scheme"/>
+<meta content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https: data:; connect-src 'self' https://teavamc-readers.teavamc.workers.dev https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"/>
+<link href="/favicon.ico" rel="icon" sizes="16x16 32x32 48x48 64x64"/>
+<link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
+<link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
+<meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
+<script defer="" src="/analytics/readers.js?v=4"></script>
+<title>Redis 已经删掉沙箱 ID，为什么我的 Python 代码还在等？ · Teavamc</title>
+<link href="https://teavamc.github.io/zh/notes/opensandbox-redis-cancellation/" rel="canonical"/>
+<link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
+<meta content="早上 08:51，两条 OpenSandbox 评审通知来自同一个人。一条基本通过，另一条要求修改。" name="description"/>
+<meta content="Teavamc" name="author"/>
+<meta content="Redis 已经删掉沙箱 ID，为什么我的 Python 代码还在等？ · Teavamc" property="og:title"/>
+<meta content="早上 08:51，两条 OpenSandbox 评审通知来自同一个人。一条基本通过，另一条要求修改。" property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="Teavamc · 工程笔记" property="og:site_name"/>
+<meta content="https://teavamc.github.io/zh/notes/opensandbox-redis-cancellation/" property="og:url"/>
+<meta content="https://teavamc.github.io/social/opensandbox-redis-cancellation.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="image/png" property="og:image:type"/>
+<meta content="Redis 已经删掉沙箱 ID，为什么我的 Python 代码还在等？ · Teavamc" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Redis 已经删掉沙箱 ID，为什么我的 Python 代码还在等？ · Teavamc" name="twitter:title"/>
+<meta content="早上 08:51，两条 OpenSandbox 评审通知来自同一个人。一条基本通过，另一条要求修改。" name="twitter:description"/>
+<meta content="https://teavamc.github.io/social/opensandbox-redis-cancellation.png" name="twitter:image"/>
+<meta content="Redis 已经删掉沙箱 ID，为什么我的 Python 代码还在等？ · Teavamc" name="twitter:image:alt"/>
+<meta content="2026-12-17T09:05:35+08:00" property="article:published_time"/>
+<meta content="2026-12-17T15:10:40+08:00" property="article:modified_time"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/notes/opensandbox-redis-cancellation/", "name": "Redis 已经删掉沙箱 ID，为什么我的 Python 代码还在等？", "description": "早上 08:51，两条 OpenSandbox 评审通知来自同一个人。一条基本通过，另一条要求修改。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/opensandbox-redis-cancellation.png", "inLanguage": "zh-CN", "headline": "Redis 已经删掉沙箱 ID，为什么我的 Python 代码还在等？", "mainEntityOfPage": "https://teavamc.github.io/zh/notes/opensandbox-redis-cancellation/", "datePublished": "2026-12-17T09:05:35+08:00", "dateModified": "2026-12-17T15:10:40+08:00", "articleSection": "Agent Infra"}</script>
+<link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
+<script defer="" src="/wiki/markdown-it.min.js"></script>
+<script defer="" src="/wiki/reader.js?v=12"></script>
+<script defer="" src="/wiki/search.js?v=5"></script>
+<script defer="" src="/wiki/outline.js?v=4"></script>
+<link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
+<link href="/fonts/type.css?v=2" rel="stylesheet"/>
+<link href="/wiki/header.css?v=1" rel="stylesheet"/>
+<script src="/wiki/theme.js?v=2"></script>
+<!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/notes/opensandbox-redis-cancellation/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/notes/opensandbox-redis-cancellation/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/notes/opensandbox-redis-cancellation/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
+<body data-wiki-index-label="All notes" data-wiki-root="Research-Notes" data-wiki-title="Research Notes">
+<a class="skip" href="#content">跳到正文</a>
+<header class="top">
+<a aria-label="TEAVAMC 首页" class="wordmark" href="/zh/">TEAVAMC</a>
+<nav aria-label="站点导航" class="top-nav">
+<a aria-current="page" aria-label="研究笔记" href="/zh/notes/"><span class="nav-full">研究笔记</span><span aria-hidden="true" class="nav-short">笔记</span></a>
+<a aria-label="开源贡献" href="/zh/contributions/">开源贡献</a>
+<a href="/rattle/">Rattle 指南</a>
+<a aria-label="GitHub 主页" href="https://github.com/teavamc">GitHub <svg aria-hidden="true" height="12" viewbox="0 0 12 12" width="12"><path d="M2 10L10 2M3 2H10V9" fill="none" stroke="currentColor" stroke-width="1.25"></path></svg></a>
+</nav>
+<div class="tools"><!-- locale --><a class="language" lang="en" hreflang="en" href="/notes/opensandbox-redis-cancellation/?lang=en" aria-label="English">EN</a><!-- /locale -->
+<button aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" aria-label="搜索全站文章" hidden="" id="open-search" type="button">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24" width="20"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg><kbd>Ctrl K</kbd></button>
+<button aria-label="切换配色" hidden="" id="color-switch" type="button">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="20"><path class="moon" d="M20.8 15.1A9.2 9.2 0 0 1 9 3.2a9.2 9.2 0 1 0 11.8 11.9Z"></path><g class="sun"><circle cx="12" cy="12" r="4"></circle><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.3 2.3m11.4 11.4L20 20M4 20l2.3-2.3M17.7 6.3 20 4"></path></g></svg>
+</button>
+</div>
+</header>
+<dialog aria-label="搜索文章" id="search">
+<div class="search-bar">
+<input aria-label="搜索文章" autocomplete="off" autofocus="" maxlength="150" placeholder="搜索标题、项目、PR 或正文" type="search"/>
+<button aria-label="关闭搜索" type="button">关闭</button>
+</div>
+<div aria-label="搜索范围" class="scopes" role="group">
+<button data-scope="all" type="button">全部</button>
+<button data-scope="notes" type="button">笔记</button>
+<button data-scope="contributions" type="button">开源贡献</button>
+<button data-scope="rattle" type="button">Rattle</button>
+</div>
+<p id="search-status" role="status"></p>
+<div id="matches"></div>
+</dialog>
+<main class="layout">
+<aside class="aside">
+<details id="menu" open="">
+<summary>目录</summary>
+<p class="wiki-updated">更新于 · <time data-revision="2d8e4c243bf358f7f7678b59807910198bc34732" datetime="2026-12-20T18:17:35+08:00" id="wiki-updated">2026年12月20日 18:17</time><span class="wiki-time-zone"> UTC+8</span></p>
+<nav aria-label="文章目录" id="index"><a data-page="Home" href="/zh/notes/" title="全部笔记">全部笔记</a><section class="group"><a data-page="distributed-systems" href="/zh/notes/distributed-systems/" title="分布式系统">分布式系统</a><ul><li><a data-page="dubbo-earthchen-diary" href="/zh/notes/dubbo-earthchen-diary/" title="17 秒内，5 个 Dubbo PR 通过评审，我却差点漏看两个版本">17 秒内，5 个 Dubbo PR 通过评审，我却差点漏看两个版本</a></li><li><a data-page="dubbo-xds-fixture" href="/zh/notes/dubbo-xds-fixture/" title="两个 Invoker 都已就绪，Dubbo 为什么还报连接失败？">两个 Invoker 都已就绪，Dubbo 为什么还报连接失败？</a></li><li><a data-page="dubbo-xds-line-141" href="/zh/notes/dubbo-xds-line-141/" title="两个互不相关的 Dubbo PR，为什么都在第 141 行失败？">两个互不相关的 Dubbo PR，为什么都在第 141 行失败？</a></li><li><a data-page="dubbo-exporter-lifetime" href="/zh/notes/dubbo-exporter-lifetime/" title="Dubbo 注册了两次服务，为什么有三份 Exporter 引用？">Dubbo 注册了两次服务，为什么有三份 Exporter 引用？</a></li></ul></section><section class="group"><a data-page="agent-infra" href="/zh/notes/agent-infra/" title="智能体基础设施">智能体基础设施</a><ul><li><a data-page="agentteams-task-reliability" href="/zh/notes/agentteams-task-reliability/" title="AgentTeams 如何让任务决策、报告与 Matrix 消息投递保持一致">AgentTeams 如何让任务决策、报告与 Matrix 消息投递保持一致</a></li><li><a data-page="multica-six-buffers" href="/zh/notes/multica-six-buffers/" title="一次 Multica 评论查询，如何把缓冲区访问从 11,368 次降到 6 次">一次 Multica 评论查询，如何把缓冲区访问从 11,368 次降到 6 次</a></li><li><a data-page="multica-cursor-and-unread" href="/zh/notes/multica-cursor-and-unread/" title="读 10,000 条 Multica 消息，PostgreSQL 为什么过滤了 995,000 行？">读 10,000 条 Multica 消息，PostgreSQL 为什么过滤了 995,000 行？</a></li><li><a data-page="multica-timeline" href="/zh/notes/multica-timeline/" title="55,602 字节的 Multica 时间线，为什么分配了 15 MB 内存？">55,602 字节的 Multica 时间线，为什么分配了 15 MB 内存？</a></li><li><a data-page="dubbo-mcp-ack" href="/zh/notes/dubbo-mcp-ack/" title="43 字节的 Dubbo 响应，如何让 MCP Java SDK 的 initialize() 失效">43 字节的 Dubbo 响应，如何让 MCP Java SDK 的 initialize() 失效</a></li><li><a data-page="dubbo-mcp-http2" href="/zh/notes/dubbo-mcp-http2/" title="Dubbo 跑完了 20 次工具调用，我的 HTTP/2 客户端却没收到一个结果">Dubbo 跑完了 20 次工具调用，我的 HTTP/2 客户端却没收到一个结果</a></li><li><a aria-current="page" data-page="opensandbox-redis-cancellation" href="/zh/notes/opensandbox-redis-cancellation/" title="Redis 已经删掉沙箱 ID，为什么我的 Python 代码还在等？">Redis 已经删掉沙箱 ID，为什么我的 Python 代码还在等？</a></li><li><a data-page="dubbo-agent-tools" href="/zh/notes/dubbo-agent-tools/" title="从 LocalMCP 到 Dubbo，本地工具能调用远程服务吗？">从 LocalMCP 到 Dubbo，本地工具能调用远程服务吗？</a></li><li><a data-page="hermes-redundant-lessons" href="/zh/notes/hermes-redundant-lessons/" title="一个空行如何改变 Hermes 学习效果测试的结论">一个空行如何改变 Hermes 学习效果测试的结论</a></li><li><a data-page="hermes-lesson-probe-writeback" href="/zh/notes/hermes-lesson-probe-writeback/" title="Hermes 选出了更好的技能，下一轮评估却失败了">Hermes 选出了更好的技能，下一轮评估却失败了</a></li><li><a data-page="hermes-skill-evidence" href="/zh/notes/hermes-skill-evidence/" title="Hermes 怎么知道技能变好了？">Hermes 怎么知道技能变好了？</a></li><li><a data-page="hermes-skill-visibility" href="/zh/notes/hermes-skill-visibility/" title="Hermes 改了技能，下一轮怎么知道？">Hermes 改了技能，下一轮怎么知道？</a></li><li><a data-page="agent-loop-evidence" href="/zh/notes/agent-loop-evidence/" title="什么情况下应该让智能体再跑一轮？">什么情况下应该让智能体再跑一轮？</a></li><li><a data-page="deer-flow-second-wake" href="/zh/notes/deer-flow-second-wake/" title="第二个批次为什么唤不醒同一个 DeerFlow 目标？">第二个批次为什么唤不醒同一个 DeerFlow 目标？</a></li><li><a data-page="deer-flow-goal-wakeups" href="/zh/notes/deer-flow-goal-wakeups/" title="一次唤醒，DeerFlow 为什么调用了两次同一个工具？">一次唤醒，DeerFlow 为什么调用了两次同一个工具？</a></li><li><a data-page="opensandbox-snapshot-recovery" href="/zh/notes/opensandbox-snapshot-recovery/" title="OpenSandbox 的快照恢复与重试条件">OpenSandbox 的快照恢复与重试条件</a></li><li><a data-page="agent-infra-opensandbox" href="/zh/notes/opensandbox-architecture-and-internals/" title="深入 OpenSandbox 的架构与实现">深入 OpenSandbox 的架构与实现</a></li><li><a data-page="agent-infra-localmcp" href="/zh/notes/localmcp-java-reflection-spring-ai/" title="用 Java 反射和 Spring AI 构建 LocalMCP">用 Java 反射和 Spring AI 构建 LocalMCP</a></li></ul></section></nav>
+</details>
+</aside>
+<section aria-label="文章正文" class="pane" id="content" tabindex="-1">
+<p class="eyebrow" id="context">研究笔记 / 智能体基础设施</p>
+<article aria-busy="false" data-id="opensandbox-redis-cancellation" id="article"><h1 id="redis-had-already-removed-the-sandbox-id-my-python-code-was-still-waiting">Redis 已经删掉沙箱 ID，为什么我的 Python 代码还在等？</h1><div class="reading-info"><time datetime="2026-12-17">2026年12月17日</time><span>8 分钟</span><span hidden="" id="article-views"></span></div>
+<p>工程日记 · 2026 年 12 月 17 日 · 北京时间 (UTC+8)</p>
+<p><a href="https://github.com/opensandbox-group/OpenSandbox/pull/3751">OpenSandbox #3751</a> · <a href="https://github.com/opensandbox-group/OpenSandbox/pull/3753">#3753</a> · <a href="https://github.com/opensandbox-group/OpenSandbox/pull/3758">#3758</a></p>
+<p>在 08:51 时，我的手机上有两个未阅读的 OpenSandbox 通知。这两个通知都来自 noxlys。其中一个评论写道：“很棒，有一些小问题。”另一个评论则写着：“请求修改。”</p>
+<p>第一次评审中提到的第三个问题，需要对第二次评审的内容进行相应修改。</p>
+<p>我花了整个上午的时间试图解释一个名为<code>first</code>的沙箱。在每次运行之后，经过我的修复后，对池的再次调用返回了<code>second</code>。这正是我所预期的。它还完全没有告诉我关于<code>first</code>发生了什么的信息。</p>
+<h2 id="earlier-that-morning--a-warning-that-looked-like-a-sample">那一天的早晨 · 一个看似例样的警告</h2>
+<p>我刚刚回复了<a href="https://github.com/opensandbox-group/OpenSandbox/pull/3751#pullrequestreview-6381323215">关于 noxlys</a>的评论。相关的命令是<code>osb sandbox metrics --watch -o json</code>。有两个不错的样本，它们之间的误差在一定的范围内。命令行工具持续运行，这非常有用。一个程序每行读取一个 JSON 对象，最终停留在了唯一的开括号处。</p>
+<p>YAML 的结果更加令人不安。它能够成功解析，并悄悄地将<code>status</code>和<code>message</code>添加到前面的样本中。我可以编写一个简单的测试，只检查输出是否成功解析了。</p>
+<p><img alt="A warning between two samples moves to stderr, leaving stdout for the samples." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/opensandbox-streams-760x328.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/opensandbox-streams-760x328.svg"/></p>
+<p><em>图 1　警告信息属于操作员。这两个测量值属于读取管道的程序。</em></p>
+<p>我的第一个补丁在 watch 命令中直接将警告信息输出到 stderr。我有了清晰的日志，也有了新的理由去对每一个命令进行怀疑性的检查。</p>
+<p>格式化工具已经知道我想要什么了。两者都是如此。<code>warning()</code>以及<code>error()</code>通过<code>stderr=True</code>. 在使用了该标志的代码中，JSON 和 YAML 格式的数据已经返回了。我<a href="https://github.com/opensandbox-group/OpenSandbox/commit/561f2595be2951a67d64fb8db1409bb37a65f364">已将修复代码移至此处</a>同时，我还移除了我的特殊处理措施。就连编码检查也必须遵循目标系统的要求。终端设备可以使用 UTF-8 在标准输出上采用更简洁的编码方式，而在标准错误输出上则采用更为复杂的编码方式。</p>
+<p>我在这个版本中最喜欢的测试是执行命令<strong>，结果完全没有测量数据</strong>。我希望标准输出中完全没有任何数据，而标准错误输出中能收到结构化的警告信息。所有 312 个 CLI 测试都通过了。</p>
+<p>事情似乎已经定下来了。然后，我打开了另外两篇评论。</p>
+<h2 id="0851--the-line-above-my-fix">08:51 · 我修复后的代码</h2>
+<p>两天前，我<a href="https://github.com/teavamc/engineering-notes/wiki/opensandbox-PR-3753">取消了一次连续清理操作，然后重新进行了操作</a>。第二次操作后，没有发现任何空闲的沙箱。我的 HTTP 插件仍然保持着记录。它从未收到过 DELETE 请求。</p>
+<p>我尝试过两次解决这种失败情况。在<a href="https://github.com/opensandbox-group/OpenSandbox/pull/3753#pullrequestreview-6382084947">#3753</a>中，调用者明确要求调度器释放空闲的沙箱。在<a href="https://github.com/opensandbox-group/OpenSandbox/pull/3758#pullrequestreview-6377430470">#3758</a>中，一个后台调度器在应用程序关闭时缩小了过大的沙箱池。</p>
+<p>两种实现都保护了删除操作。下面是<a href="https://github.com/opensandbox-group/OpenSandbox/blob/dc0276d91506ad0f2beb1960b0d0d9a49bc28a0d/sdks/sandbox/python/src/opensandbox/pool_async.py#L437-L449">第一版串行补丁</a>中的执行顺序，省略了状态记录的细节。</p>
+<pre><code class="language-python">sandbox_id = await self._state_store.try_take_idle(pool_name)
+if sandbox_id is None:
+    break
+await self._finish_idle_release(
+    asyncio.create_task(release_one(sandbox_id))
+)
+</code></pre>
+<p>我的测试中有一位经理可以在<code>kill_sandbox</code>时刻暂停。当系统发出“开始”信号时，Python 已经知道了 ID。在我编写的所有测试代码中，都会在系统发出信号时，默默假设交接的最困难部分已经成功完成了。</p>
+<p>我在 LGTM 评论中读到了这句话。</p>
+<blockquote>
+<p>请添加在<code>try_take_idle</code>飞行过程中发生取消的情况，以明确不会声称任何身份（或者，如果有人声称了身份，也会将其悄悄丢弃）。</p>
+</blockquote>
+<p>我重新输入了一行代码。</p>
+<p><img alt="Redis removes first. The client holds the result and the waiting pool task is cancelled before the SDK sees the ID." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/opensandbox-handoff-760x442.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/opensandbox-handoff-760x442.svg"/></p>
+<p><em>图 2　最初的故障。时间不断流逝。我在测试客户端中设置了暂停，在 Redis 响应之后，但在存储返回到池之前。</em></p>
+<p>内存存储模块会删除一条记录，并在没有再次中断的情况下返回该记录。在<a href="https://github.com/opensandbox-group/OpenSandbox/blob/d1b78f3b15ecf9576b216928e500167624abfedc/sdks/sandbox/python/src/opensandbox/async_redis_pool_store.py#L78-L100">Redis 实现</a>中，需要等待一个 Lua 脚本的执行。即使我的协程仍然停留在赋值操作的左侧，Redis 也能完成整个原子操作。</p>
+<p><strong>在那一刻，谁能说出沙箱的名字呢？</strong>闲置列表已经忘记了它的名字。我的清理代码还不知道它的名字。再次尝试读取同一个列表时，沙箱会忠实地告诉我下一个沙箱的名字。</p>
+<h2 id="i-wanted-to-see-the-id-disappear">我想看到那个标识符消失。</h2>
+<p>我在 Unix socket 上本地启动了 Redis 6.2.14。我使用了 SDK 提供的真实异步 Redis 存储和 Lua 脚本。对于管理器，我使用了一种假系统，该系统记录了传递给<code>kill_sandbox</code>的每个 ID。这让我获得了两个独立的观察结果：Redis 的内容以及 Python 执行的清理操作。</p>
+<p>实验中有用部分非常少。这就是测试客户端<code>eval</code>覆盖层中的暂停阶段。</p>
+<pre><code class="language-python">result = await super().eval(script, *args, **kw)
+if script == target and result and not removed.is_set():
+    removed.set()
+    await reply.wait()
+return result
+</code></pre>
+<p>我启动了<code>first</code>和<code>second</code>的释放过程。当事件触发后，我分别查询了存储情况，发现其空闲数量已经达到了一个。只有在确认这一点之后，我才取消了两次批量释放操作，并开始进行优雅的关闭过程。在关闭过程中，我允许回复消息继续发送。</p>
+<p>在接近到期时间的运行过程中，我给出了这样的数值。<code>first</code>空闲时长为十秒，并且<code>second</code>十分钟。这会让 Lua 脚本执行不同的操作。它会删除那些仍然处于活跃状态但剩余时间过短的条目，以便让新用户能够使用这些资源。此外，这些 ID 也需要有人来尝试进行删除操作。</p>
+<p><img alt="Both versions leave second in the pool. Only the revised code calls the manager for first." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/opensandbox-control-760x368.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/opensandbox-control-760x368.svg"/></p>
+<p><em>图 3　通过事件来保持结果，这样我可以选择操作的顺序，而无需猜测需要等待多少毫秒。</em></p>
+<div aria-label="Table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>取消发生的位置</th>
+<th>原 PR·经理致电</th>
+<th>修订后的 PR · 管理器调用次数</th>
+<th>下一个 ID，两者都是</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>收缩，等待爆炸</td>
+<td><code>[]</code></td>
+<td><code>['first']</code></td>
+<td><code>second</code></td>
+</tr>
+<tr>
+<td>接近到期时间的扫描，等待移除的 ID</td>
+<td><code>[]</code></td>
+<td><code>['first']</code></td>
+<td><code>second</code></td>
+</tr>
+<tr>
+<td>批量发布，等待流行</td>
+<td><code>[]</code></td>
+<td><code>['first']</code></td>
+<td><code>second</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>我一直回到最后一列。如果我当时检查了 Redis，我就可以发布任一版本，并编写完全相同的测试报告。</p>
+<p>实验表明，SDK 在每次修订运行中都尝试对这条 ID 进行清理。我没有为沙箱提供资源，也没有测量回收的配额。提交的回归测试使用内存存储，并且具有相同的延迟返回机制，这样贡献者可以在没有 Redis 的情况下运行这些测试。</p>
+<h2 id="two-fixes-two-different-promises">两个解决方案，两个不同的承诺</h2>
+<p><img alt="Serial cancellation waits for a single claim and delete. Graceful shutdown budgets time for an active reconciliation tick." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/opensandbox-boundaries-760x354.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/opensandbox-boundaries-760x354.svg"/></p>
+<p><em>图 4　深色方块显示了我允许完成的任务。具体的工作量由调用者决定。</em></p>
+<h3 id="a-caller-pressing-stop--3753">呼叫者按下停止按钮 · #3753</h3>
+<p>如果我取消了清理工作，而游泳池里的其他部分却愉快地变空了，我会感到非常恼火。</p>
+<p>在<a href="https://github.com/opensandbox-group/OpenSandbox/commit/6eb4f0c40417b4c410a232f38015143c10eda69a">中，修订版本为</a>，一个任务拥有<strong>个声明，并且该任务会尝试删除其获得的 ID</strong>。第二个取消操作必须使该任务保持原状。一旦完成，调用者将在循环开始之前获得其取消操作。</p>
+<p>这里还有一个较小的惊喜。一个存储可以取消自己的任务。调用者可能从未请求停止。我最初区分这两种情况的方法依赖于取消消息在通过 asyncio 传输后仍然保留。它在 Python 3.14 中正常工作，但在 3.10 中却出现空消息，表明取消消息未能传递。现在，我会检查子任务是否被取消。一个独立被取消的清理操作会以<code>RuntimeError</code>的形式出现，并且取消消息作为其原因被附加在其中。</p>
+<p>我在 README 中留下了一个权衡。这种方法没有单独的取消截止时间。挂着的仓库或经理可能会延迟调用者，所以他们的超时时间很重要。在 Redis 移除 ID 之后立即缩短等待时间，会让我回到今天早上的实验。</p>
+<h3 id="an-application-shutting-down--3758">应用程序关闭 · #3758</h3>
+<p>这是更令人满意的修改。我能够删除刚刚添加的额外任务和护盾。</p>
+<p>该池已经将一次运行中的同步操作计为一项任务。旧的关闭流程导致调度器失效。<strong>之前</strong>询问还有多少工作正在进行中。等到资源耗尽的时候，那只 tick 可能已经运行完毕了。<code>finally</code>他阻止了计数的过程，而计数器的值仍然保持准确。我刚刚取消了原本打算进行的计数操作。</p>
+<p><a href="https://github.com/opensandbox-group/OpenSandbox/commit/dc2cc962f441c90c2fc2724cde5564d7080cf78d">修订版</a>进入<code>DRAINING</code>，阻止了新的计费和预热过程，并将现有的共享<code>drain_timeout</code>赋予当前正在运行的计费过程。之后，调度器被停止，管理器也被关闭。超时测试保持删除操作开放，并明确检查顺序。</p>
+<pre><code class="language-text">Reply in time     draining → deleted → drained → closed
+Budget exhausted  draining → timeout → cancelled → closed
+</code></pre>
+<p>那第二行也是承诺的一部分。即使删除操作从未执行，关闭操作仍然可以完成。</p>
+<h2 id="what-i-would-ask-in-the-next-review">我在下一次评审中想要询问的内容</h2>
+<p>每个修订过的分支在 Python 3.14 上通过了 1,366 次本地 Python SDK 测试，在 Python 3.10 上通过了 112 次异步池测试。这两个分支共享了大部分这些测试套件。对三个小型 Redis 运行的观察让我对这种特定的失败有了更深入的了解，这比单纯统计这些数字要更有意义。</p>
+<p>仍然有一些情况无法用<code>asyncio.shield</code>来解决。假设回复永远无法到达。在我的实验中，我有一个<code>reply.set()</code>按钮。但在实际生产中，没有这样的按钮。如果进程在弹出后结束，那么另一个进程需要一个持久性的地方来查找 ID。我会考虑在同一 Lua 操作中记录一个待处理的清理操作，并在删除后确认它。这还需要对重试和重复删除做出决策。不过，没有任何一个版本实现了这种协议。</p>
+<p>早上开始的时候，我在想诺克莱斯是谁。我想记住关于这次评审的要点是，他们在哪里设置了暂停。我在我自豪能够修复的函数内部暂停了。他们问，如果执行永远没有到达那里，会发生什么。</p>
+<p>下次我看到一个<code>await</code>从共享存储中移除某物的行为时，在编写测试之前，我想先写下两件事。</p>
+<p><strong>对方已经做了什么？如果我在这里停下来，还有谁知道 ID 呢？</strong></p>
+</article>
+<p class="visually-hidden" id="status" role="status"></p>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "[K0]Merged on 2026-12-17[K1] · [K2]Multica main at [K3][K4]": "[K0]于 2026-12-17 合并[K1] · [K2]Multica 主站位于[K3][K4]",
+  "The sidebar returned 100 unread issues with empty comment links. I found 100 comment scans behind those empty links.": "侧边栏返回了 100 个未读的议题，这些议题的评论链接为空。我在这些空链接后面找到了 100 个评论扫描结果。",
+  "[K0]Figure 1. The lookup filtered 50,000 comments and returned no links.[K1]": "[K0]图 1　查询过滤了 50,000 条评论，但未找到任何链接。[K1]",
+  "I marked 100 issues unread manually, each with 500 comments. On PostgreSQL 17 I ran [K0] for [K1] seven times against the baseline and the patch.": "我手动将 100 个议题标为未读，每个议题都有 500 条评论。在 PostgreSQL 17 上，我用 [K0] 检查 [K1]，在基线和补丁版本上各运行七次。",
+  "A manual marker has no task ID. No comment could match, yet the lateral lookup searched the comments for each issue.": "手动标记器没有任务 ID。没有找到相关的评论，尽管进行了横向搜索，但搜索了每个议题的评论。",
+  "I put [K0] inside the lateral lookup. The outer left join keeps each manual marker even when the lookup skips its scan.": "我将[K0]放入了横向查找中。外部左连接会保留每个手动标记，即使查找过程跳过了该标记的检测。",
+  "[K0]Figure 2. Every unread row remained visible with the same empty link.[K1]": "[K0]图 2　所有未读取的行仍然保持可见，链接保持为空。[K1]",
+  "The rows matched and 83 focused tests passed. Failed runs without comments and runs with recent or older matches still executed the lookup. The regression counts actual scan loops, so a correct empty link alone cannot satisfy it.": "返回行一致，83 个相关测试通过。没有评论的失败运行，以及有近期或更早匹配记录的运行，仍会执行查询。回归测试会统计实际扫描循环次数，光返回正确的空链接无法过关。",
+  "[K0]Review the patch[K1] · [K2]Revision 029c6ff[K3] · [K4]Read the investigation[K5]": "[K0]审核补丁[K1] · [K2]修订版 029c6ff[K3] · [K4]阅读调查报告[K5]"
+}
