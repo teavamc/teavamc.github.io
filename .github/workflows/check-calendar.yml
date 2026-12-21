@@ -26,6 +26,8 @@ jobs:
           fi
       - name: Browser checks
         run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk
           python -m playwright install chromium
           SCREENSHOTS=1 python _build/check_projects.py
           python _build/check_shelves.py

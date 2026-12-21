@@ -86,9 +86,10 @@
     for (const r of reports.slice(0,2)) {
       const local = /history/.test(r.href) ? (zh?'历史记录':'History') : (zh?'文件上传':'Upload');
       const tag = link('peak-tag',r.href,r.number || (id==='deepagents'?local:(zh?'记录':'Report')));
-      tag.title = r.text;
-      tag.setAttribute('aria-label',name+' · '+r.text);
-      for (const event of ['mouseenter','focus']) tag.addEventListener(event,()=>hint.textContent=r.text);
+      const detail = (id==='deepagents' && !r.number ? (zh?'本地验证 · ':'Local verification · '):'') + r.text;
+      tag.title = detail;
+      tag.setAttribute('aria-label',name+' · '+detail);
+      for (const event of ['mouseenter','focus']) tag.addEventListener(event,()=>hint.textContent=detail);
       for (const event of ['mouseleave','blur']) tag.addEventListener(event,()=>hint.textContent=legend);
       tags.append(tag);
     }
@@ -164,7 +165,7 @@
     pen.lineCap='round';
     paths.forEach((path,i)=>{
       pen.lineWidth=i%3===0 ? 1.15 : .8;
-      pen.globalAlpha=.13+.022*i;
+      pen.globalAlpha=.17+.022*i;
       pen.stroke(path);
     });
   }

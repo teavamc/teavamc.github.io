@@ -31,6 +31,10 @@ def verify(browser,base):
         assert page.locator('.activity-days').evaluate("g=>new Set([...g.children].map(c=>c.offsetTop)).size")==7
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
         if width in (1560,390):shot(page,page.locator('main .intro'),'hero'+str(width))
+        if width==1560 and os.environ.get('SCREENSHOTS'):
+            page.set_viewport_size({'width':1560,'height':448})
+            shot(page,page,'fullHome')
+            page.set_viewport_size({'width':1560,'height':960})
         days.last.focus()
         page.keyboard.press('ArrowLeft')
         assert days.nth(days.count()-8).evaluate('b=>document.activeElement===b')
@@ -39,7 +43,8 @@ def verify(browser,base):
         board=page.locator('.atlas-board')
         board.wait_for()
         page.evaluate('document.fonts.ready')
-        page.wait_for_function('document.querySelector(".atlas-lines").width>300')
+        page.evaluate("() => new Promise(resolve => requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true))))")
+        assert page.locator('.atlas-lines').evaluate('c=>c.width>=c.clientWidth && c.height>=c.clientHeight && c.width>0')
         page.evaluate("Promise.all([...document.querySelectorAll('.peak-mark img')].map(i=>i.decode()))")
         if width in (1560,1280,390):shot(page,page.locator('.atlas'),'atlas'+str(width))
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),width
@@ -55,6 +60,10 @@ def verify(browser,base):
             s.left<r.right-1&&r.left<s.right-1&&s.top<r.bottom-1&&r.top<s.bottom-1)).map(t=>t[0])
         }""")
         assert not overlaps,(width,overlaps)
+        assert board.evaluate("""b=>[...b.querySelectorAll(".peak-tags a")].every(a=>{
+            const r=a.getBoundingClientRect();
+            return r.left>=0 && r.right<=innerWidth
+        })"""),width
         page.locator('a[href="#list"]').click()
         page.locator('article > h2').first.wait_for()
         page.locator('.atlas-back').click()
