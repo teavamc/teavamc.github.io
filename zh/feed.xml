@@ -1,0 +1,1098 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <atom:link href="https://teavamc.github.io/zh/feed.xml" rel="self" type="application/rss+xml" />
+    <title>Teavamc · 工程笔记</title>
+    <link>https://teavamc.github.io/zh/</link>
+    <description>智能体基础设施研究笔记与开源贡献。</description>
+    <language>zh-CN</language>
+    <item>
+      <title>AgentTeams 如何让任务决策、报告与 Matrix 消息投递保持一致</title>
+      <link>https://teavamc.github.io/zh/notes/agentteams-task-reliability/</link>
+      <guid>https://teavamc.github.io/zh/notes/agentteams-task-reliability/</guid>
+      <description>50 条已读回执还在排队时，我把新 Matrix 消息的等待时间从 5 秒缩短到 51 毫秒。</description>
+      <category>智能体基础设施</category>
+      <pubDate>Sun, 20 Dec 2026 21:52:23 +0800</pubDate>
+    </item>
+    <item>
+      <title>取消已经成功，Leader 却继续重试</title>
+      <link>https://teavamc.github.io/zh/contributions/agent-teams-pr-1955/</link>
+      <guid>https://teavamc.github.io/zh/contributions/agent-teams-pr-1955/</guid>
+      <description>草案 · 该变更正在开发中。</description>
+      <category>AgentTeams #1955</category>
+      <pubDate>Sun, 20 Dec 2026 10:17:35 +0000</pubDate>
+    </item>
+    <item>
+      <title>历史查询已超时，Controller 却开始了第 5 次读取</title>
+      <link>https://teavamc.github.io/zh/contributions/agent-teams-pr-1952/</link>
+      <guid>https://teavamc.github.io/zh/contributions/agent-teams-pr-1952/</guid>
+      <description>在十秒的历史轮次中，我看到了一个GET请求，发起时间是在10.4165秒。该请求的结果无法被提交，但调用仍然保持活跃状态，等待处理。</description>
+      <category>AgentTeams #1952</category>
+      <pubDate>Sun, 20 Dec 2026 10:17:35 +0000</pubDate>
+    </item>
+    <item>
+      <title>50 条待处理回执让实时任务多等了 5 秒</title>
+      <link>https://teavamc.github.io/zh/contributions/agent-teams-pr-1951/</link>
+      <guid>https://teavamc.github.io/zh/contributions/agent-teams-pr-1951/</guid>
+      <description>我有一件已提交的物品需要归还。尽管控制器已经回复了，但它仍然在五十次失败的Matrix PUT操作中等待归还。</description>
+      <category>AgentTeams #1951</category>
+      <pubDate>Sun, 20 Dec 2026 10:17:35 +0000</pubDate>
+    </item>
+    <item>
+      <title>60 条中文消息卡住了 Matrix 设备游标</title>
+      <link>https://teavamc.github.io/zh/contributions/agent-teams-pr-1950/</link>
+      <guid>https://teavamc.github.io/zh/contributions/agent-teams-pr-1950/</guid>
+      <description>包含在 v1.3.0 的紧急修复补丁中。 通过 AgentTeams #1953 进行了引入。 维护者确认了此功能的包含情况。 已经关闭了我最初的拉取请求。</description>
+      <category>AgentTeams #1950</category>
+      <pubDate>Sun, 20 Dec 2026 10:17:35 +0000</pubDate>
+    </item>
+    <item>
+      <title>并发写入中落败的一方覆盖了已生效的任务报告</title>
+      <link>https://teavamc.github.io/zh/contributions/agent-teams-pr-1949/</link>
+      <guid>https://teavamc.github.io/zh/contributions/agent-teams-pr-1949/</guid>
+      <description>包含在 v1.3.0 的紧急修复补丁中。 通过 AgentTeams #1953 进行了引入。 维护者确认了此功能的包含情况。 已经关闭了我最初的拉取请求。</description>
+      <category>AgentTeams #1949</category>
+      <pubDate>Sun, 20 Dec 2026 10:17:35 +0000</pubDate>
+    </item>
+    <item>
+      <title>计划分配了任务，执行方却无法确认接收</title>
+      <link>https://teavamc.github.io/zh/contributions/agent-teams-pr-1948/</link>
+      <guid>https://teavamc.github.io/zh/contributions/agent-teams-pr-1948/</guid>
+      <description>包含在 v1.3.0 的紧急修复补丁中。 通过 AgentTeams #1953 进行了集成。 维护者确认已包含该内容。 并且已经关闭了我最初的拉取请求。</description>
+      <category>AgentTeams #1948</category>
+      <pubDate>Sun, 20 Dec 2026 10:17:35 +0000</pubDate>
+    </item>
+    <item>
+      <title>隔离同步窗口时，一条更早的 Matrix 消息也被隐藏了</title>
+      <link>https://teavamc.github.io/zh/contributions/agent-teams-pr-1947/</link>
+      <guid>https://teavamc.github.io/zh/contributions/agent-teams-pr-1947/</guid>
+      <description>包含在 v1.3.0 的紧急修复补丁中。 通过 AgentTeams #1953 进行了引入。 维护者确认了此功能的包含情况。 已经关闭了我最初的拉取请求。</description>
+      <category>AgentTeams #1947</category>
+      <pubDate>Sun, 20 Dec 2026 10:17:35 +0000</pubDate>
+    </item>
+    <item>
+      <title>一次 Matrix 超时让最后一次状态读取重复执行</title>
+      <link>https://teavamc.github.io/zh/contributions/agent-teams-pr-1946/</link>
+      <guid>https://teavamc.github.io/zh/contributions/agent-teams-pr-1946/</guid>
+      <description>我测量了一个十六秒的投票时间，历史记录预算为十秒。在投票时间结束后，有六秒的时间用于两次读取。</description>
+      <category>AgentTeams #1946</category>
+      <pubDate>Sun, 20 Dec 2026 10:17:35 +0000</pubDate>
+    </item>
+    <item>
+      <title>报告已送达，项目却仍显示进行中</title>
+      <link>https://teavamc.github.io/zh/contributions/agent-teams-pr-1945/</link>
+      <guid>https://teavamc.github.io/zh/contributions/agent-teams-pr-1945/</guid>
+      <description>包含在 v1.3.0 的紧急修复补丁中。 通过 AgentTeams #1953 进行了整合。维护者 确认了此功能的包含情况。 已经关闭了我最初的拉取请求。</description>
+      <category>AgentTeams #1945</category>
+      <pubDate>Sun, 20 Dec 2026 10:17:35 +0000</pubDate>
+    </item>
+    <item>
+      <title>任务退回修改后，旧的子任务结果仍被采纳</title>
+      <link>https://teavamc.github.io/zh/contributions/agent-teams-pr-1944/</link>
+      <guid>https://teavamc.github.io/zh/contributions/agent-teams-pr-1944/</guid>
+      <description>包含在 v1.3.0 的紧急修复补丁中。 通过 AgentTeams #1953 进行了集成。 维护者确认了此功能的包含情况。 已经关闭了我最初的拉取请求。</description>
+      <category>AgentTeams #1944</category>
+      <pubDate>Sun, 20 Dec 2026 10:17:35 +0000</pubDate>
+    </item>
+    <item>
+      <title>没有可执行的任务，却创建了项目房间</title>
+      <link>https://teavamc.github.io/zh/contributions/agent-teams-pr-1943/</link>
+      <guid>https://teavamc.github.io/zh/contributions/agent-teams-pr-1943/</guid>
+      <description>包含在 v1.3.0 的紧急修复补丁中。 通过 AgentTeams #1953 进行了引入。 维护者确认了此功能的包含情况。 已经关闭了我最初的拉取请求。</description>
+      <category>AgentTeams #1943</category>
+      <pubDate>Sun, 20 Dec 2026 10:17:35 +0000</pubDate>
+    </item>
+    <item>
+      <title>项目重试替换了已有回执对应的报告</title>
+      <link>https://teavamc.github.io/zh/contributions/agent-teams-pr-1942/</link>
+      <guid>https://teavamc.github.io/zh/contributions/agent-teams-pr-1942/</guid>
+      <description>包含在 v1.3.0 的紧急修复补丁中。 通过 AgentTeams #1953 进行了集成。 维护者确认已包含该内容。 我的原始Pull请求已关闭。</description>
+      <category>AgentTeams #1942</category>
+      <pubDate>Sun, 20 Dec 2026 10:17:35 +0000</pubDate>
+    </item>
+    <item>
+      <title>一半的 Matrix 房间始终等不到完整的处理轮次</title>
+      <link>https://teavamc.github.io/zh/contributions/agent-teams-pr-1941/</link>
+      <guid>https://teavamc.github.io/zh/contributions/agent-teams-pr-1941/</guid>
+      <description>包含在v1.3.0的紧急修复补丁中。通过AgentTeams #1953进行了整合。维护者确认了此功能的包含情况。已经关闭了我最初的Pull Request请求。</description>
+      <category>AgentTeams #1941</category>
+      <pubDate>Sun, 20 Dec 2026 10:17:35 +0000</pubDate>
+    </item>
+    <item>
+      <title>每页导出 10 行 JSONL，却反复扫描之前的结果</title>
+      <link>https://teavamc.github.io/zh/contributions/deer-flow-pr-9543/</link>
+      <guid>https://teavamc.github.io/zh/contributions/deer-flow-pr-9543/</guid>
+      <description>我保留了十行的内存限制，在导出5,000份简短报告时，共统计了1,004条SQL语句。输出内容本身不需要更改。</description>
+      <category>DeerFlow #9543</category>
+      <pubDate>Sun, 20 Dec 2026 10:17:35 +0000</pubDate>
+    </item>
+    <item>
+      <title>100 条历史运行记录多出了 100 次耗时查询</title>
+      <link>https://teavamc.github.io/zh/contributions/deer-flow-pr-9485/</link>
+      <guid>https://teavamc.github.io/zh/contributions/deer-flow-pr-9485/</guid>
+      <description>我可以通过一个查询加载最近一百次运行的持续时间。将同样数量的请求运行移到最近页面之外后，数量增加到了101。</description>
+      <category>DeerFlow #9485</category>
+      <pubDate>Sun, 20 Dec 2026 10:17:35 +0000</pubDate>
+    </item>
+    <item>
+      <title>一页 20 个批次，为什么需要 21 次查询？</title>
+      <link>https://teavamc.github.io/zh/contributions/deer-flow-pr-9471/</link>
+      <guid>https://teavamc.github.io/zh/contributions/deer-flow-pr-9471/</guid>
+      <description>我找到了一个用于查找页面的查询，还有另外二十个查询是用来为各个批次分配物品计数的。</description>
+      <category>DeerFlow #9471</category>
+      <pubDate>Sun, 20 Dec 2026 10:17:35 +0000</pubDate>
+    </item>
+    <item>
+      <title>在 PostgreSQL 中认领任务，却锁住了其他工作进程的任务</title>
+      <link>https://teavamc.github.io/zh/contributions/deer-flow-pr-9470/</link>
+      <guid>https://teavamc.github.io/zh/contributions/deer-flow-pr-9470/</guid>
+      <description>我让两名工人各自领取一件物品。第一个工人拿走了A，而第二个工人在B还在排队时返回了一个空列表。</description>
+      <category>DeerFlow #9470</category>
+      <pubDate>Sun, 20 Dec 2026 10:17:35 +0000</pubDate>
+    </item>
+    <item>
+      <title>快照操作已结束，状态却停在 Creating</title>
+      <link>https://teavamc.github.io/zh/contributions/opensandbox-pr-3928/</link>
+      <guid>https://teavamc.github.io/zh/contributions/opensandbox-pr-3928/</guid>
+      <description>我观察着快照在模拟后端中完成的过程，而控制台行上仍然显示着“创建”字样。失败的情况和成功的情况看起来完全一样。</description>
+      <category>OpenSandbox #3928</category>
+      <pubDate>Sun, 20 Dec 2026 10:17:35 +0000</pubDate>
+    </item>
+    <item>
+      <title>BatchSandbox 在哪里丢掉了精确匹配的 Pod 注解？</title>
+      <link>https://teavamc.github.io/zh/contributions/opensandbox-pr-3927/</link>
+      <guid>https://teavamc.github.io/zh/contributions/opensandbox-pr-3927/</guid>
+      <description>设计提案 · 此拉取请求仅添加了OSEP-0049及其索引条目。</description>
+      <category>OpenSandbox #3927</category>
+      <pubDate>Sun, 20 Dec 2026 10:17:35 +0000</pubDate>
+    </item>
+    <item>
+      <title>沙箱已恢复，控制台的 Shell 入口却仍不可用</title>
+      <link>https://teavamc.github.io/zh/contributions/opensandbox-pr-3926/</link>
+      <guid>https://teavamc.github.io/zh/contributions/opensandbox-pr-3926/</guid>
+      <description>我点击了“Resume”一次。服务器接受了请求，沙箱进入了“Running”状态，但详细视图仍然显示“Resuming with Shell disabled”。</description>
+      <category>OpenSandbox #3926</category>
+      <pubDate>Sun, 20 Dec 2026 10:17:35 +0000</pubDate>
+    </item>
+    <item>
+      <title>就绪超时参数无效，恢复请求仍被发出</title>
+      <link>https://teavamc.github.io/zh/contributions/opensandbox-pr-3903/</link>
+      <guid>https://teavamc.github.io/zh/contributions/opensandbox-pr-3903/</guid>
+      <description>我请求一个60秒的沙箱生命周期，其中没有超时情况。两个C#入口点在报告超时之前都发送了resume POST请求。</description>
+      <category>OpenSandbox #3903</category>
+      <pubDate>Sun, 20 Dec 2026 10:17:35 +0000</pubDate>
+    </item>
+    <item>
+      <title>加载 20 条会话，为什么要等 Redis 读完全部索引记录？</title>
+      <link>https://teavamc.github.io/zh/contributions/agentscope-pr-4895/</link>
+      <guid>https://teavamc.github.io/zh/contributions/agentscope-pr-4895/</guid>
+      <description>我请求了二十个会话，发现处理程序在排序之前，对每个已索引的会话都单独进行了一个 GET 请求。</description>
+      <category>AgentScope #4895</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>读取 4 个区间，同一文件却解码了 4 次</title>
+      <link>https://teavamc.github.io/zh/contributions/agentscope-pr-4894/</link>
+      <guid>https://teavamc.github.io/zh/contributions/agentscope-pr-4894/</guid>
+      <description>我并行请求了不同的十行范围，并观察到每次调用都会解码一个完整的4 MiB文件。</description>
+      <category>AgentScope #4894</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>迟到的工具结果被挂到了另一条回复上</title>
+      <link>https://teavamc.github.io/zh/contributions/agentscope-pr-4893/</link>
+      <guid>https://teavamc.github.io/zh/contributions/agentscope-pr-4893/</guid>
+      <description>我中断了回复A，让B重新使用工具调用ID c0。A的延迟结果被模型B接收，而B自己的结果被拒绝了。</description>
+      <category>AgentScope #4893</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>第二个 Matrix 房间的处理超过了本轮历史读取时限</title>
+      <link>https://teavamc.github.io/zh/contributions/agent-teams-pr-1940/</link>
+      <guid>https://teavamc.github.io/zh/contributions/agent-teams-pr-1940/</guid>
+      <description>我看到一个十秒的历史轮次，花了大约十四秒才获取了两个房间，之后直播才得以继续。</description>
+      <category>AgentTeams #1940</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>已删除的任务占满了恢复缓存</title>
+      <link>https://teavamc.github.io/zh/contributions/agent-teams-pr-1939/</link>
+      <guid>https://teavamc.github.io/zh/contributions/agent-teams-pr-1939/</guid>
+      <description>我删除了4,096个已结算的任务。尽管这些任务的ETags保持不变，控制器在每次恢复扫描时仍然持续下载它们的替代任务。</description>
+      <category>AgentTeams #1939</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>两次进度上报都成功，历史记录却只留下一条</title>
+      <link>https://teavamc.github.io/zh/contributions/agent-teams-pr-1938/</link>
+      <guid>https://teavamc.github.io/zh/contributions/agent-teams-pr-1938/</guid>
+      <description>我可以为一个任务获得两个成功的进展反馈，但仍然会失去第二个作者的项目事件笔记。</description>
+      <category>AgentTeams #1938</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>重新分配任务时，Bob 收到通知，计划里却还是 Alice</title>
+      <link>https://teavamc.github.io/zh/contributions/agent-teams-pr-1937/</link>
+      <guid>https://teavamc.github.io/zh/contributions/agent-teams-pr-1937/</guid>
+      <description>我将爱丽丝的任务重新分配给了鲍勃。在重试之后，项目计划仍然将爱丽丝留在了原来的位置，鲍勃收到了这条消息。</description>
+      <category>AgentTeams #1937</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>任务分配已取消，系统却仍发出了完成事件</title>
+      <link>https://teavamc.github.io/zh/contributions/agent-teams-pr-1936/</link>
+      <guid>https://teavamc.github.io/zh/contributions/agent-teams-pr-1936/</guid>
+      <description>我看到一个工作进程在控制器已经取消项目任务后报告了成功。</description>
+      <category>AgentTeams #1936</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>并行读取陷入空转，RPC 超时计时还没开始</title>
+      <link>https://teavamc.github.io/zh/contributions/dubbo-pr-16757/</link>
+      <guid>https://teavamc.github.io/zh/contributions/dubbo-pr-16757/</guid>
+      <description>经过六次超时后，我的第一次读取仍然处于等待状态。再次通过同一个代理进行读取时，操作成功了。</description>
+      <category>Apache Dubbo #16757</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>关闭设置面板时，已填好的开场白被取消了</title>
+      <link>https://teavamc.github.io/zh/contributions/multica-pr-13040/</link>
+      <guid>https://teavamc.github.io/zh/contributions/multica-pr-13040/</guid>
+      <description>我填写了所有起始字段，并迅速关闭了检查器。重新打开可能会显示不出任何有价值的信息。</description>
+      <category>Multica #13040</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>按下 Escape 后，议题标题保住了，最新描述却丢了</title>
+      <link>https://teavamc.github.io/zh/contributions/multica-pr-13039/</link>
+      <guid>https://teavamc.github.io/zh/contributions/multica-pr-13039/</guid>
+      <description>我重新打开了“New Issue”草稿，发现了一个较旧的描述旁边有正确的标题。</description>
+      <category>Multica #13039</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>创建项目时清空了提交后输入的修改</title>
+      <link>https://teavamc.github.io/zh/contributions/multica-pr-13038/</link>
+      <guid>https://teavamc.github.io/zh/contributions/multica-pr-13038/</guid>
+      <description>在创建项目表单时，我可以继续输入内容。成功的响应会清除下一个草稿中的最新标题。</description>
+      <category>Multica #13038</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>保存响应关闭了编辑器，覆盖了更新的指令</title>
+      <link>https://teavamc.github.io/zh/contributions/multica-pr-13037/</link>
+      <guid>https://teavamc.github.io/zh/contributions/multica-pr-13037/</guid>
+      <description>在保存智能体指令后，我继续输入代码。响应在我能保存第二次修订之前就关闭了编辑器。</description>
+      <category>Multica #13037</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>撤销指令修改后，系统却保存了已放弃的文本</title>
+      <link>https://teavamc.github.io/zh/contributions/multica-pr-13036/</link>
+      <guid>https://teavamc.github.io/zh/contributions/multica-pr-13036/</guid>
+      <description>我重新打开了智能体构建器的草稿，发现刚才修改的措辞又变回了原来的样子。</description>
+      <category>Multica #13036</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>发送一条回复，下一条草稿也被清空了</title>
+      <link>https://teavamc.github.io/zh/contributions/multica-pr-13034/</link>
+      <guid>https://teavamc.github.io/zh/contributions/multica-pr-13034/</guid>
+      <description>我在文档回复处理的同时开始输入后续内容。当第一个请求处理完毕后，我的新文本就消失了。</description>
+      <category>Multica #13034</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>快速粘贴后，团队指令被保存成了空白</title>
+      <link>https://teavamc.github.io/zh/contributions/multica-pr-13033/</link>
+      <guid>https://teavamc.github.io/zh/contributions/multica-pr-13033/</guid>
+      <description>我看到了一个成功的保存通知，于是重新打开了小组，寻找一个空的操作字段。</description>
+      <category>Multica #13033</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>粘贴操作手册后保存，写入的却是空值</title>
+      <link>https://teavamc.github.io/zh/contributions/multica-pr-13032/</link>
+      <guid>https://teavamc.github.io/zh/contributions/multica-pr-13032/</guid>
+      <description>我清理了现有的运行手册，粘贴了替换内容，然后立即点击了保存。请求成功了，但下一个运行手册中没有指令。</description>
+      <category>Multica #13032</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>一条错误消息把清理重试推迟了 15 分钟</title>
+      <link>https://teavamc.github.io/zh/contributions/multica-pr-13031/</link>
+      <guid>https://teavamc.github.io/zh/contributions/multica-pr-13031/</guid>
+      <description>我看到一个账户清理操作在应保持原租约的情况下仍然有效，而实际上它本应在两分钟后重新尝试。</description>
+      <category>Multica #13031</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>过了午夜，甘特图的日期标记还停在昨天</title>
+      <link>https://teavamc.github.io/zh/contributions/multica-pr-13030/</link>
+      <guid>https://teavamc.github.io/zh/contributions/multica-pr-13030/</guid>
+      <description>我在上海午夜过后不久为“Today”设置了一个议题。日期选择器和标记指向了不同的日期。</description>
+      <category>Multica #13030</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>一个被截断的 UTF-8 字符让失败的任务一直显示运行中</title>
+      <link>https://teavamc.github.io/zh/contributions/multica-pr-13029/</link>
+      <guid>https://teavamc.github.io/zh/contributions/multica-pr-13029/</guid>
+      <description>我从调度器处理程序收到了一个错误，但发现执行状态仍然是RUNNING。</description>
+      <category>Multica #13029</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>恢复项目时，自动执行功能也被悄悄重启</title>
+      <link>https://teavamc.github.io/zh/contributions/multica-pr-13021/</link>
+      <guid>https://teavamc.github.io/zh/contributions/multica-pr-13021/</guid>
+      <description>我在恢复项目的自动运行模式时对其进行了归档。这两个操作都成功了，之后恢复项目时无需重新启动项目，就可以创建一个议题。</description>
+      <category>Multica #13021</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>触发时间已推迟，系统却仍在原定时间创建议题</title>
+      <link>https://teavamc.github.io/zh/contributions/multica-pr-13020/</link>
+      <guid>https://teavamc.github.io/zh/contributions/multica-pr-13020/</guid>
+      <description>经过规划后，我将截止时间向前推进了90分钟。旧的系统仍然在运行。</description>
+      <category>Multica #13020</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>修改每日触发器，竟然创建了一次过去的运行</title>
+      <link>https://teavamc.github.io/zh/contributions/multica-pr-13019/</link>
+      <guid>https://teavamc.github.io/zh/contributions/multica-pr-13019/</guid>
+      <description>在20:54时，我将每日触发时间改为20:52。下一次运行将在明天进行，但调度器立即为今天创建了一个议题。</description>
+      <category>Multica #13019</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>智能体已被划掉，任务却仍然排给了它</title>
+      <link>https://teavamc.github.io/zh/contributions/multica-pr-13014/</link>
+      <guid>https://teavamc.github.io/zh/contributions/multica-pr-13014/</guid>
+      <description>我取消了一个智能体的请求，并用另一个请求替换了它。预览和队列中同时包含了这两个请求。</description>
+      <category>Multica #13014</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>温度参数只支持默认值，快捷操作建议却因此失效</title>
+      <link>https://teavamc.github.io/zh/contributions/multica-pr-13013/</link>
+      <guid>https://teavamc.github.io/zh/contributions/multica-pr-13013/</guid>
+      <description>当兼容的网关拒绝0.3的请求温度时，我失去了聊天建议。</description>
+      <category>Multica #13013</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>推理内容挤掉了聊天标题</title>
+      <link>https://teavamc.github.io/zh/contributions/multica-pr-13012/</link>
+      <guid>https://teavamc.github.io/zh/contributions/multica-pr-13012/</guid>
+      <description>我看到一个生成的标题以&lt;think&gt;开头。一个较长的推理块可能会占用所有200个字符，然后答案才会出现。</description>
+      <category>Multica #13012</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>重命名成功，却撤销了调度设置的修改</title>
+      <link>https://teavamc.github.io/zh/contributions/multica-pr-13008/</link>
+      <guid>https://teavamc.github.io/zh/contributions/multica-pr-13008/</guid>
+      <description>我在第15分钟移动了一个触发器，并在另一个请求中更改了它的标签。两者都返回了200。最终，这个触发器又回到了每小时一次的状态。</description>
+      <category>Multica #13008</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>更新队列已满，调用方却不知道多久后重试</title>
+      <link>https://teavamc.github.io/zh/contributions/opensandbox-pr-3886/</link>
+      <guid>https://teavamc.github.io/zh/contributions/opensandbox-pr-3886/</guid>
+      <description>我需要区分在发送之前被拒绝的更新与可能已经成功的写入操作。</description>
+      <category>OpenSandbox #3886</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>就绪超时参数无效，客户端仍发送了恢复请求</title>
+      <link>https://teavamc.github.io/zh/contributions/opensandbox-pr-3885/</link>
+      <guid>https://teavamc.github.io/zh/contributions/opensandbox-pr-3885/</guid>
+      <description>我看到CLI请求了一个新的60秒生命周期，但在首次查找端点之前就失败了。</description>
+      <category>OpenSandbox #3885</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>空的分块确认响应中断了 JavaScript 恢复流程</title>
+      <link>https://teavamc.github.io/zh/contributions/opensandbox-pr-3884/</link>
+      <guid>https://teavamc.github.io/zh/contributions/opensandbox-pr-3884/</guid>
+      <description>在首次查找端点之前，我收到了HTTP 202响应和SyntaxError错误。此时重试可能会再次请求恢复。</description>
+      <category>OpenSandbox #3884</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>不到 1 毫秒的端点查询被无关任务挡住了</title>
+      <link>https://teavamc.github.io/zh/contributions/opensandbox-pr-3883/</link>
+      <guid>https://teavamc.github.io/zh/contributions/opensandbox-pr-3883/</guid>
+      <description>我收到了简历确认消息，但仍然要等待数百毫秒才能发现第一个命令的端点。</description>
+      <category>OpenSandbox #3883</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>中断 Kotlin 排空流程后，两个 ID 被移除却没有发送 DELETE</title>
+      <link>https://teavamc.github.io/zh/contributions/opensandbox-pr-3882/</link>
+      <guid>https://teavamc.github.io/zh/contributions/opensandbox-pr-3882/</guid>
+      <description>我在第一个空闲的拍摄返回时打断了来电者。商店丢失了两个ID，而HTTP服务器也没有看到DELETE操作。</description>
+      <category>OpenSandbox #3882</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>优雅停机时，待删除的沙箱被提前丢弃</title>
+      <link>https://teavamc.github.io/zh/contributions/opensandbox-pr-3881/</link>
+      <guid>https://teavamc.github.io/zh/contributions/opensandbox-pr-3881/</guid>
+      <description>我发现一个在关闭后从闲置商店中缺失的实时沙箱已经报告完成。管理员从未收到删除通知。</description>
+      <category>OpenSandbox #3881</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>Kotlin 重试超过了唤醒截止时间</title>
+      <link>https://teavamc.github.io/zh/contributions/opensandbox-pr-3880/</link>
+      <guid>https://teavamc.github.io/zh/contributions/opensandbox-pr-3880/</guid>
+      <description>我让唤醒周期持续了1.5秒，但两秒后仍然收到了第三个GET请求。</description>
+      <category>OpenSandbox #3880</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>合法的 Resuming 过滤条件在 Kotlin 和 Java 中无法编译</title>
+      <link>https://teavamc.github.io/zh/contributions/opensandbox-pr-3879/</link>
+      <guid>https://teavamc.github.io/zh/contributions/opensandbox-pr-3879/</guid>
+      <description>我可以通过“字面意义上的恢复”来过滤，但在通过SDK收到恢复确认后，无法为相同的状态命名。</description>
+      <category>OpenSandbox #3879</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>反复跳过已提供的任务，导致队列被一遍遍重扫</title>
+      <link>https://teavamc.github.io/zh/contributions/paperclip-pr-25839/</link>
+      <guid>https://teavamc.github.io/zh/contributions/paperclip-pr-25839/</guid>
+      <description>我跳过了512个报价，统计了658,684个准备就绪的读数，同时使用了三个共享计数器。</description>
+      <category>Paperclip #25839</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>检查 100 个阻塞项，重复遍历了同一张图</title>
+      <link>https://teavamc.github.io/zh/contributions/paperclip-pr-25838/</link>
+      <guid>https://teavamc.github.io/zh/contributions/paperclip-pr-25838/</guid>
+      <description>我在检查阻塞任务时，共统计到了100,100条邻接关系记录，而这些记录都位于1,001个任务链之外。</description>
+      <category>Paperclip #25838</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>搜索年度 cron 触发时间，格式化了 50 万个分钟值</title>
+      <link>https://teavamc.github.io/zh/contributions/paperclip-pr-25837/</link>
+      <guid>https://teavamc.github.io/zh/contributions/paperclip-pr-25837/</guid>
+      <description>我统计了521,580次格式化调用，以找出纽约下一个新年午时的时间。</description>
+      <category>Paperclip #25837</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>时钟切换时，活动图漏掉了一个 UTC 日</title>
+      <link>https://teavamc.github.io/zh/contributions/paperclip-pr-25823/</link>
+      <guid>https://teavamc.github.io/zh/contributions/paperclip-pr-25823/</guid>
+      <description>I could put a task on November 1然后你会得到一个图表，上面显示“无任务”。那十四条条形图所对应的日期都被省略了。</description>
+      <category>Paperclip #25823</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>后继节点就绪后，工作流排序器又从头扫描队列</title>
+      <link>https://teavamc.github.io/zh/contributions/paperclip-pr-25822/</link>
+      <guid>https://teavamc.github.io/zh/contributions/paperclip-pr-25822/</guid>
+      <description>我观察到分拣机将一个孩子添加到准备队列中，并立即搜索同一个孩子。四千个独立的配对需要8,002,000次比较。</description>
+      <category>Paperclip #25822</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>迁移到 OpenAI Java SDK 5 时如何区分不同提供方的字段</title>
+      <link>https://teavamc.github.io/zh/contributions/spring-ai-pr-7655/</link>
+      <guid>https://teavamc.github.io/zh/contributions/spring-ai-pr-7655/</guid>
+      <description>我需要一个重新生成的工具调用，以携带提供者的思维签名，同时避免重复Spring AI已经代表的标准字段。</description>
+      <category>Spring AI #7655</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>关闭 Google Gen AI 流时，一直在等阻塞的读取线程</title>
+      <link>https://teavamc.github.io/zh/contributions/spring-ai-pr-7654/</link>
+      <guid>https://teavamc.github.io/zh/contributions/spring-ai-pr-7654/</guid>
+      <description>我在第一个线程等待下一个数据块时，关闭了来自第二个线程的响应流。读取器需要手动释放。</description>
+      <category>Spring AI #7654</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>只多一个字符，就超过了 Anthropic SDK 的 JSON 限制</title>
+      <link>https://teavamc.github.io/zh/contributions/spring-ai-pr-7653/</link>
+      <guid>https://teavamc.github.io/zh/contributions/spring-ai-pr-7653/</guid>
+      <description>我可以使用SDK 3.18.0反序列化一个包含两千万个字符的文本块。又多了一个字符导致了JsonMappingException错误。</description>
+      <category>Spring AI #7653</category>
+      <pubDate>Fri, 18 Dec 2026 03:39:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>把 Multica 单条评论查询降到只访问 6 个缓冲区的乐趣</title>
+      <link>https://teavamc.github.io/zh/notes/multica-six-buffers/</link>
+      <guid>https://teavamc.github.io/zh/notes/multica-six-buffers/</guid>
+      <description>单条 MCP 评论查询从访问 11,368 个缓冲区降到 6 个，整个请求为什么还是要 100 毫秒？</description>
+      <category>智能体基础设施</category>
+      <pubDate>Thu, 17 Dec 2026 17:40:26 +0800</pubDate>
+    </item>
+    <item>
+      <title>一次 MCP 评论查询访问了 11,368 个缓冲区</title>
+      <link>https://teavamc.github.io/zh/contributions/multica-pr-13000/</link>
+      <guid>https://teavamc.github.io/zh/contributions/multica-pr-13000/</guid>
+      <description>我回复了一条评论，指向其MCP调用。PostgreSQL必须查看工作区历史记录，以找到匹配的一行数据。</description>
+      <category>Multica #13000</category>
+      <pubDate>Thu, 17 Dec 2026 17:40:26 +0800</pubDate>
+    </item>
+    <item>
+      <title>加载 50 条历史 MCP 调用时重建了客户端下拉列表</title>
+      <link>https://teavamc.github.io/zh/contributions/multica-pr-12998/</link>
+      <guid>https://teavamc.github.io/zh/contributions/multica-pr-12998/</guid>
+      <description>第二页的加载速度变慢了，尽管下拉菜单仍然有同样的五个选项。</description>
+      <category>Multica #12998</category>
+      <pubDate>Thu, 17 Dec 2026 17:40:26 +0800</pubDate>
+    </item>
+    <item>
+      <title>一个值为 null 的 webhook 字段让每次列表请求多分配 49 MiB</title>
+      <link>https://teavamc.github.io/zh/contributions/multica-pr-12997/</link>
+      <guid>https://teavamc.github.io/zh/contributions/multica-pr-12997/</guid>
+      <description>返回的运行列表为trigger_payload: null。我可以通过发送更长的 Webhook 体来进一步降低速度。</description>
+      <category>Multica #12997</category>
+      <pubDate>Thu, 17 Dec 2026 17:40:26 +0800</pubDate>
+    </item>
+    <item>
+      <title>查 50 个最新状态，读了 250,000 条运行记录</title>
+      <link>https://teavamc.github.io/zh/contributions/multica-pr-12994/</link>
+      <guid>https://teavamc.github.io/zh/contributions/multica-pr-12994/</guid>
+      <description>我将自动导航列表中的条目数量保持在50条，并且只记录了它们的运行历史。尽管每个条目仍然只需要一个状态，但列表的运行速度变慢了。</description>
+      <category>Multica #12994</category>
+      <pubDate>Thu, 17 Dec 2026 17:40:26 +0800</pubDate>
+    </item>
+    <item>
+      <title>空闲调度器在一个周期内执行了 5,003 次 SQL 调用</title>
+      <link>https://teavamc.github.io/zh/contributions/multica-pr-12988/</link>
+      <guid>https://teavamc.github.io/zh/contributions/multica-pr-12988/</guid>
+      <description>我为未来的每个触发器都安排了调度。调度器仍然会为每个触发器调用数据库。</description>
+      <category>Multica #12988</category>
+      <pubDate>Thu, 17 Dec 2026 17:40:26 +0800</pubDate>
+    </item>
+    <item>
+      <title>工作进程还没领到任务，5 分钟的租约就到期了</title>
+      <link>https://teavamc.github.io/zh/contributions/multica-pr-12987/</link>
+      <guid>https://teavamc.github.io/zh/contributions/multica-pr-12987/</guid>
+      <description>我使用了两个处理程序来启动相同的定时运行。在允许一次尝试的情况下，我还发现有一个处理程序留下了失败的执行记录，但成功完成了任务。</description>
+      <category>Multica #12987</category>
+      <pubDate>Thu, 17 Dec 2026 17:40:26 +0800</pubDate>
+    </item>
+    <item>
+      <title>两个订单 ID 到了 Dubbo，却消失在 MCP 响应里</title>
+      <link>https://teavamc.github.io/zh/contributions/dubbo-pr-16752/</link>
+      <guid>https://teavamc.github.io/zh/contributions/dubbo-pr-16752/</guid>
+      <description>我的订单查询返回了两条匹配结果。MCP客户端收到了[Ljava.lang.String;@1d1eb22b。从这段文字来看，我无法判断该数组是否为空。</description>
+      <category>Apache Dubbo #16752</category>
+      <pubDate>Thu, 17 Dec 2026 16:00:43 +0800</pubDate>
+    </item>
+    <item>
+      <title>20 次工具调用全部完成，HTTP/2 响应却没送达</title>
+      <link>https://teavamc.github.io/zh/contributions/dubbo-pr-16750/</link>
+      <guid>https://teavamc.github.io/zh/contributions/dubbo-pr-16750/</guid>
+      <description>我的提供商已经完成了所有查询。客户端没有收到任何结果。重试可能会再次引发写入操作。</description>
+      <category>Apache Dubbo #16750</category>
+      <pubDate>Thu, 17 Dec 2026 15:14:43 +0800</pubDate>
+    </item>
+    <item>
+      <title>43 字节的确认响应阻塞了 Java MCP 初始化</title>
+      <link>https://teavamc.github.io/zh/contributions/dubbo-pr-16748/</link>
+      <guid>https://teavamc.github.io/zh/contributions/dubbo-pr-16748/</guid>
+      <description>我可以通过RPC调用该提供商，但是Java SDK在能够列出工具之前就停止了运行，停留在initialize()阶段。</description>
+      <category>Apache Dubbo #16748</category>
+      <pubDate>Thu, 17 Dec 2026 15:14:43 +0800</pubDate>
+    </item>
+    <item>
+      <title>添加第二个 Dubbo 工具后，继承来的查询方法消失了</title>
+      <link>https://teavamc.github.io/zh/contributions/dubbo-pr-16747/</link>
+      <guid>https://teavamc.github.io/zh/contributions/dubbo-pr-16747/</guid>
+      <description>我仍然可以通过Dubbo RPC查询第42个订单。当我添加了一个计数方法后，一个MCP客户端也失去了查询功能。</description>
+      <category>Apache Dubbo #16747</category>
+      <pubDate>Thu, 17 Dec 2026 15:14:43 +0800</pubDate>
+    </item>
+    <item>
+      <title>手动标记未读时，为空链接扫描了 50,000 条评论</title>
+      <link>https://teavamc.github.io/zh/contributions/multica-pr-12977/</link>
+      <guid>https://teavamc.github.io/zh/contributions/multica-pr-12977/</guid>
+      <description>侧边栏返回了100个未读的议题，这些议题的评论链接为空。我在这些空链接后面找到了100个评论扫描结果。</description>
+      <category>Multica #12977</category>
+      <pubDate>Thu, 17 Dec 2026 15:14:43 +0800</pubDate>
+    </item>
+    <item>
+      <title>读取 10,000 条消息，丢弃了 995,000 行数据</title>
+      <link>https://teavamc.github.io/zh/contributions/multica-pr-12976/</link>
+      <guid>https://teavamc.github.io/zh/contributions/multica-pr-12976/</guid>
+      <description>于2026-12-17合并 · 在728ec59的多功能主程序</description>
+      <category>Multica #12976</category>
+      <pubDate>Thu, 17 Dec 2026 15:14:43 +0800</pubDate>
+    </item>
+    <item>
+      <title>55,602 字节的时间线在 Go 中分配了 15.47 MB</title>
+      <link>https://teavamc.github.io/zh/contributions/multica-pr-12975/</link>
+      <guid>https://teavamc.github.io/zh/contributions/multica-pr-12975/</guid>
+      <description>我可以在不更改时间线的一字节的情况下，将每次运行的输出翻倍。Go仍然需要对其进行解码。</description>
+      <category>Multica #12975</category>
+      <pubDate>Thu, 17 Dec 2026 15:14:43 +0800</pubDate>
+    </item>
+    <item>
+      <title>一次批量预览把同一条父级路径遍历了 100 次</title>
+      <link>https://teavamc.github.io/zh/contributions/multica-pr-12968/</link>
+      <guid>https://teavamc.github.io/zh/contributions/multica-pr-12968/</guid>
+      <description>未合并即关闭。我测试了一下，发现预览效果更快了。不过，维护人员决定仍然保持与祖先节点的验证共享机制不变。#11117.</description>
+      <category>Multica #12968</category>
+      <pubDate>Thu, 17 Dec 2026 15:14:43 +0800</pubDate>
+    </item>
+    <item>
+      <title>为智能体准备 100 条回复，执行了 300 次查询</title>
+      <link>https://teavamc.github.io/zh/contributions/multica-pr-12967/</link>
+      <guid>https://teavamc.github.io/zh/contributions/multica-pr-12967/</guid>
+      <description>在智能体开始一个线程之前，我统计了300个查询。即使那些未能在预算内完成的回复也产生了准备工作。</description>
+      <category>Multica #12967</category>
+      <pubDate>Thu, 17 Dec 2026 15:14:43 +0800</pubDate>
+    </item>
+    <item>
+      <title>一页 51 个讨论串，却反复获取 2,000 份摘要</title>
+      <link>https://teavamc.github.io/zh/contributions/multica-pr-12964/</link>
+      <guid>https://teavamc.github.io/zh/contributions/multica-pr-12964/</guid>
+      <description>我需要27页的篇幅来阅读2,030个主题。在此过程中，内部评论API共发送了52,030条摘要。</description>
+      <category>Multica #12964</category>
+      <pubDate>Thu, 17 Dec 2026 15:14:43 +0800</pubDate>
+    </item>
+    <item>
+      <title>一个私有项目触发了 500 次搜索同步查询</title>
+      <link>https://teavamc.github.io/zh/contributions/multica-pr-12962/</link>
+      <guid>https://teavamc.github.io/zh/contributions/multica-pr-12962/</guid>
+      <description>于2026-12-17合并 · 在9e59a5e进行多任务处理</description>
+      <category>Multica #12962</category>
+      <pubDate>Thu, 17 Dec 2026 15:14:43 +0800</pubDate>
+    </item>
+    <item>
+      <title>历史回复越多，讨论串最新一页就越慢</title>
+      <link>https://teavamc.github.io/zh/contributions/multica-pr-12961/</link>
+      <guid>https://teavamc.github.io/zh/contributions/multica-pr-12961/</guid>
+      <description>于2026-12-17合并 · 在15fff4c的多功能主程序</description>
+      <category>Multica #12961</category>
+      <pubDate>Thu, 17 Dec 2026 15:14:43 +0800</pubDate>
+    </item>
+    <item>
+      <title>读 10,000 条 Multica 消息，PostgreSQL 为什么过滤了 995,000 行？</title>
+      <link>https://teavamc.github.io/zh/notes/multica-cursor-and-unread/</link>
+      <guid>https://teavamc.github.io/zh/notes/multica-cursor-and-unread/</guid>
+      <description>995,000 这个数字说服了我。用一支笔，就能算清每一行数据的去向。</description>
+      <category>智能体基础设施</category>
+      <pubDate>Thu, 17 Dec 2026 14:54:49 +0800</pubDate>
+    </item>
+    <item>
+      <title>55,602 字节的 Multica 时间线，为什么分配了 15 MB 内存？</title>
+      <link>https://teavamc.github.io/zh/notes/multica-timeline/</link>
+      <guid>https://teavamc.github.io/zh/notes/multica-timeline/</guid>
+      <description>把每次运行的输出量翻倍，响应一个字节都没变，Go 每次请求的内存分配量中位数却增加了 13.75 MB。</description>
+      <category>智能体基础设施</category>
+      <pubDate>Thu, 17 Dec 2026 14:54:49 +0800</pubDate>
+    </item>
+    <item>
+      <title>43 字节的 Dubbo 响应，如何让 MCP Java SDK 的 initialize() 失效</title>
+      <link>https://teavamc.github.io/zh/notes/dubbo-mcp-ack/</link>
+      <guid>https://teavamc.github.io/zh/notes/dubbo-mcp-ack/</guid>
+      <description>HTTP 状态码写错时，Java 客户端工作正常。改对以后，它反而卡了 20 秒。</description>
+      <category>智能体基础设施</category>
+      <pubDate>Thu, 17 Dec 2026 14:52:52 +0800</pubDate>
+    </item>
+    <item>
+      <title>Dubbo 跑完了 20 次工具调用，我的 HTTP/2 客户端却没收到一个结果</title>
+      <link>https://teavamc.github.io/zh/notes/dubbo-mcp-http2/</link>
+      <guid>https://teavamc.github.io/zh/notes/dubbo-mcp-http2/</guid>
+      <description>我在提供方的外层加了条日志，确认查询确实已经返回。结果为什么没有到达客户端？</description>
+      <category>智能体基础设施</category>
+      <pubDate>Thu, 17 Dec 2026 14:52:52 +0800</pubDate>
+    </item>
+    <item>
+      <title>Redis 已经删掉沙箱 ID，为什么我的 Python 代码还在等？</title>
+      <link>https://teavamc.github.io/zh/notes/opensandbox-redis-cancellation/</link>
+      <guid>https://teavamc.github.io/zh/notes/opensandbox-redis-cancellation/</guid>
+      <description>早上 08:51，两条 OpenSandbox 评审通知来自同一个人。一条基本通过，另一条要求修改。</description>
+      <category>智能体基础设施</category>
+      <pubDate>Thu, 17 Dec 2026 09:05:35 +0800</pubDate>
+    </item>
+    <item>
+      <title>17 秒内收到 5 个 Dubbo 批准，我却差点漏看两次发布</title>
+      <link>https://teavamc.github.io/zh/notes/dubbo-earthchen-diary/</link>
+      <guid>https://teavamc.github.io/zh/notes/dubbo-earthchen-diary/</guid>
+      <description>20:02:43 到 20:03:00，EarthChen 接连批准了我的 5 个 Dubbo 补丁。</description>
+      <category>分布式系统</category>
+      <pubDate>Wed, 16 Dec 2026 20:35:39 +0800</pubDate>
+    </item>
+    <item>
+      <title>两个 Invoker 都已就绪，Dubbo 为什么还报连接失败？</title>
+      <link>https://teavamc.github.io/zh/notes/dubbo-xds-fixture/</link>
+      <guid>https://teavamc.github.io/zh/notes/dubbo-xds-fixture/</guid>
+      <description>为一个偶发失败的测试改了三行代码，又有两个测试在这次改动上失败了。</description>
+      <category>分布式系统</category>
+      <pubDate>Wed, 16 Dec 2026 20:35:39 +0800</pubDate>
+    </item>
+    <item>
+      <title>xDS 重试测试为什么还没等到第一次更新就超时了？</title>
+      <link>https://teavamc.github.io/zh/contributions/dubbo-pr-16735/</link>
+      <guid>https://teavamc.github.io/zh/contributions/dubbo-pr-16735/</guid>
+      <description>Java 11作业在资源格式错误的测试中报告了失败。堆栈在XdsRetryTest.Fixture处停止。测试从未发送过格式错误的更新。我需要找出构造函数仍在等待什么。</description>
+      <category>Apache Dubbo #16735</category>
+      <pubDate>Wed, 16 Dec 2026 20:35:39 +0800</pubDate>
+    </item>
+    <item>
+      <title>三次写入元数据，等待却在第一次写入后结束了</title>
+      <link>https://teavamc.github.io/zh/contributions/dubbo-pr-16733/</link>
+      <guid>https://teavamc.github.io/zh/contributions/dubbo-pr-16733/</guid>
+      <description>我打开了Java 21作业来进行xDS测试修复，发现Maven完全忽略了xDS。构建在测试序列中的某个模块之前就停止了。在AbstractMetadataReportTest的第315行，存储中只保存了两个条目，而测试期望有三个。</description>
+      <category>Apache Dubbo #16733</category>
+      <pubDate>Wed, 16 Dec 2026 20:35:39 +0800</pubDate>
+    </item>
+    <item>
+      <title>两个互不相关的 Dubbo PR，为什么都在第 141 行失败？</title>
+      <link>https://teavamc.github.io/zh/notes/dubbo-xds-line-141/</link>
+      <guid>https://teavamc.github.io/zh/notes/dubbo-xds-line-141/</guid>
+      <description>第一次看到失败时，我回头看了自己的代码。第二次，我盯住了报错的行号。</description>
+      <category>分布式系统</category>
+      <pubDate>Wed, 16 Dec 2026 17:01:08 +0800</pubDate>
+    </item>
+    <item>
+      <title>为什么 xDS 目录为空时还不能读取错误？</title>
+      <link>https://teavamc.github.io/zh/contributions/dubbo-pr-16731/</link>
+      <guid>https://teavamc.github.io/zh/contributions/dubbo-pr-16731/</guid>
+      <description>我的注册表回滚PR和我的跟踪PR都在XdsDualProtocolTest的第141行失败了。在JDK 17和JDK 8中，二进制目录是空的，然而getLastError()返回了null。我可以在未更改的上游代码版本上重现同样的错误。</description>
+      <category>Apache Dubbo #16731</category>
+      <pubDate>Wed, 16 Dec 2026 17:01:07 +0800</pubDate>
+    </item>
+    <item>
+      <title>Dubbo MCP 在哪一步丢失了数组元素类型？</title>
+      <link>https://teavamc.github.io/zh/contributions/dubbo-pr-16730/</link>
+      <guid>https://teavamc.github.io/zh/contributions/dubbo-pr-16730/</guid>
+      <description>我找到了工具模式中一个不匹配的地方，源头是一个递归调用。那个Java方法接受的是List&lt;Integer&gt;[]作为参数。发布的模式要求客户端将字符串放入列表中。</description>
+      <category>Apache Dubbo #16730</category>
+      <pubDate>Wed, 16 Dec 2026 17:01:07 +0800</pubDate>
+    </item>
+    <item>
+      <title>Dubbo 服务已下线，工具名却还在</title>
+      <link>https://teavamc.github.io/zh/contributions/dubbo-pr-16729/</link>
+      <guid>https://teavamc.github.io/zh/contributions/dubbo-pr-16729/</guid>
+      <description>我可以列出一个工具，即使其提供者在一段时间后不再提供该工具。更有用的症状是，当我再次尝试注册该工具时，它的旧名称仍然被占用。</description>
+      <category>Apache Dubbo #16729</category>
+      <pubDate>Wed, 16 Dec 2026 17:01:07 +0800</pubDate>
+    </item>
+    <item>
+      <title>批次已有部分结果，暂停后为什么可能一直等下去？</title>
+      <link>https://teavamc.github.io/zh/contributions/deer-flow-pr-9353/</link>
+      <guid>https://teavamc.github.io/zh/contributions/deer-flow-pr-9353/</guid>
+      <description>Willem指出在#9346的审查中存在一个漏洞。一个已封顶的先决条件仍然依赖于下一个工作进程对它的子进程进行失败检测。我想知道在用户暂停批次后，谁会进行这种检测。</description>
+      <category>DeerFlow #9353</category>
+      <pubDate>Wed, 16 Dec 2026 17:01:07 +0800</pubDate>
+    </item>
+    <item>
+      <title>已回滚的技能修改仍被计为一次活动</title>
+      <link>https://teavamc.github.io/zh/contributions/hermes-agent-pr-170916/</link>
+      <guid>https://teavamc.github.io/zh/contributions/hermes-agent-pr-170916/</guid>
+      <description>一个批次修改了一行代码，而错过了下一个补丁。在回滚后，每个文件都恢复了原始状态。管理员重新激活了一个已经闲置了365天的技能，而未被修改的控制参数则被归档了。</description>
+      <category>Hermes Agent #170916</category>
+      <pubDate>Wed, 16 Dec 2026 17:01:07 +0800</pubDate>
+    </item>
+    <item>
+      <title>用户输入怎么变成了技能移除通知？</title>
+      <link>https://teavamc.github.io/zh/contributions/hermes-agent-pr-170877/</link>
+      <guid>https://teavamc.github.io/zh/contributions/hermes-agent-pr-170877/</guid>
+      <description>我在一条用户消息中添加了行No longer available: docker-ops，该消息在宣布某个不同的技能时发出。在docker-ops真正被移除之后，新的智能体可以完全忽略这个通知。</description>
+      <category>Hermes Agent #170877</category>
+      <pubDate>Wed, 16 Dec 2026 17:01:07 +0800</pubDate>
+    </item>
+    <item>
+      <title>保存相同内容重置了 Curator 的活动时间</title>
+      <link>https://teavamc.github.io/zh/contributions/hermes-agent-pr-170864/</link>
+      <guid>https://teavamc.github.io/zh/contributions/hermes-agent-pr-170864/</guid>
+      <description>我给Curator赋予了一项已经闲置了365天的技能。未被使用的控制功能被存档了。在检查之前保存相同的字节数据，就足以让另一个副本再次激活。</description>
+      <category>Hermes Agent #170864</category>
+      <pubDate>Wed, 16 Dec 2026 17:01:07 +0800</pubDate>
+    </item>
+    <item>
+      <title>技能描述已经更新，下一轮却没有收到</title>
+      <link>https://teavamc.github.io/zh/contributions/hermes-agent-pr-170848/</link>
+      <guid>https://teavamc.github.io/zh/contributions/hermes-agent-pr-170848/</guid>
+      <description>我可以在正在进行的对话中编辑某个技能，同时仍然能在下一个请求中找到其旧的描述。查看文件后，我得知编辑操作已经成功。我需要检查模型实际接收到了什么内容。</description>
+      <category>Hermes Agent #170848</category>
+      <pubDate>Wed, 16 Dec 2026 17:01:07 +0800</pubDate>
+    </item>
+    <item>
+      <title>到期的循环消耗了暂停目标的唤醒信号</title>
+      <link>https://teavamc.github.io/zh/contributions/hermes-agent-pr-170836/</link>
+      <guid>https://teavamc.github.io/zh/contributions/hermes-agent-pr-170836/</guid>
+      <description>我重新启动了一个经典的CLI会话，此时队列中的任务已经过期，而循环任务也因为相同的空闲轮询而等待执行。这个循环任务为队列中的任务赋予了优先级。然后，队列中的任务变成了_queue.Empty。这两个任务都没有被执行。</description>
+      <category>Hermes Agent #170836</category>
+      <pubDate>Wed, 16 Dec 2026 17:01:07 +0800</pubDate>
+    </item>
+    <item>
+      <title>胜出的技能让下一次测试失去了定位锚点</title>
+      <link>https://teavamc.github.io/zh/contributions/hermes-agent-self-evolution-pr-354/</link>
+      <guid>https://teavamc.github.io/zh/contributions/hermes-agent-self-evolution-pr-354/</guid>
+      <description>优化器通过了所有十二个课程测试，并安装了获胜的技能。下一次运行在第一次模型调用之前就失败了。即使使用--dry-run，我仍然可以触发失败。</description>
+      <category>Hermes Agent Self-Evolution #354</category>
+      <pubDate>Wed, 16 Dec 2026 17:01:07 +0800</pubDate>
+    </item>
+    <item>
+      <title>从 LocalMCP 到 Dubbo，本地工具能调用远程服务吗？</title>
+      <link>https://teavamc.github.io/zh/notes/dubbo-agent-tools/</link>
+      <guid>https://teavamc.github.io/zh/notes/dubbo-agent-tools/</guid>
+      <description>我在老牌 RPC 框架里寻找智能体的踪迹，读到 Dubbo 的 MCP 插件时，认出了自己做过的东西。</description>
+      <category>智能体基础设施</category>
+      <pubDate>Wed, 16 Dec 2026 14:42:11 +0800</pubDate>
+    </item>
+    <item>
+      <title>一个空行如何改变 Hermes 学习效果测试的结论</title>
+      <link>https://teavamc.github.io/zh/notes/hermes-redundant-lessons/</link>
+      <guid>https://teavamc.github.io/zh/notes/hermes-redundant-lessons/</guid>
+      <description>两个版本的发布助手，一个检查退出码，另一个只看输出文本。Hermes 怎么判断哪个更好？</description>
+      <category>智能体基础设施</category>
+      <pubDate>Wed, 16 Dec 2026 13:13:24 +0800</pubDate>
+    </item>
+    <item>
+      <title>Hermes 选出了更好的技能，下一轮评估却失败了</title>
+      <link>https://teavamc.github.io/zh/notes/hermes-lesson-probe-writeback/</link>
+      <guid>https://teavamc.github.io/zh/notes/hermes-lesson-probe-writeback/</guid>
+      <description>12 个测试全部通过，优化器也保存了胜出的技能。接下来我做了一个成本极低的测试。</description>
+      <category>智能体基础设施</category>
+      <pubDate>Wed, 16 Dec 2026 13:00:17 +0800</pubDate>
+    </item>
+    <item>
+      <title>Hermes 怎么知道技能变好了？</title>
+      <link>https://teavamc.github.io/zh/notes/hermes-skill-evidence/</link>
+      <guid>https://teavamc.github.io/zh/notes/hermes-skill-evidence/</guid>
+      <description>在 Hermes Agent 中，拿到「修改后再次使用」的信号很容易。但这个信号能证明什么？</description>
+      <category>智能体基础设施</category>
+      <pubDate>Wed, 16 Dec 2026 12:00:15 +0800</pubDate>
+    </item>
+    <item>
+      <title>Hermes 改了技能，下一轮怎么知道？</title>
+      <link>https://teavamc.github.io/zh/notes/hermes-skill-visibility/</link>
+      <guid>https://teavamc.github.io/zh/notes/hermes-skill-visibility/</guid>
+      <description>我想研究 Hermes Agent 的递归自我改进，最后却盯住了两个单引号。</description>
+      <category>智能体基础设施</category>
+      <pubDate>Wed, 16 Dec 2026 11:37:27 +0800</pubDate>
+    </item>
+    <item>
+      <title>什么情况下应该让智能体再跑一轮？</title>
+      <link>https://teavamc.github.io/zh/notes/agent-loop-evidence/</link>
+      <guid>https://teavamc.github.io/zh/notes/agent-loop-evidence/</guid>
+      <description>哪些开源智能体项目会接收我的补丁，并给出有用的反馈？</description>
+      <category>智能体基础设施</category>
+      <pubDate>Wed, 16 Dec 2026 10:35:57 +0800</pubDate>
+    </item>
+    <item>
+      <title>Dubbo 注册了两次服务，为什么有三份 Exporter 引用？</title>
+      <link>https://teavamc.github.io/zh/notes/dubbo-exporter-lifetime/</link>
+      <guid>https://teavamc.github.io/zh/notes/dubbo-exporter-lifetime/</guid>
+      <description>一次暴露、两次注册。销毁注册协议后，测试为什么在最后一行失败了？</description>
+      <category>分布式系统</category>
+      <pubDate>Wed, 16 Dec 2026 10:16:50 +0800</pubDate>
+    </item>
+    <item>
+      <title>第二个批次为什么唤不醒同一个 DeerFlow 目标？</title>
+      <link>https://teavamc.github.io/zh/notes/deer-flow-second-wake/</link>
+      <guid>https://teavamc.github.io/zh/notes/deer-flow-second-wake/</guid>
+      <description>第一版补丁里，我最想删掉的恰好是自己刚加上的一条断言。</description>
+      <category>智能体基础设施</category>
+      <pubDate>Wed, 16 Dec 2026 00:01:49 +0800</pubDate>
+    </item>
+    <item>
+      <title>一次唤醒，DeerFlow 为什么调用了两次同一个工具？</title>
+      <link>https://teavamc.github.io/zh/notes/deer-flow-goal-wakeups/</link>
+      <guid>https://teavamc.github.io/zh/notes/deer-flow-goal-wakeups/</guid>
+      <description>后台批次结束后，智能体连续查询了两次状态，耗尽了等待目标仅剩的两轮机会。</description>
+      <category>智能体基础设施</category>
+      <pubDate>Tue, 15 Dec 2026 23:00:58 +0800</pubDate>
+    </item>
+    <item>
+      <title>批次已经完成，为什么又调用了两次状态工具？</title>
+      <link>https://teavamc.github.io/zh/contributions/deer-flow-pr-9348/</link>
+      <guid>https://teavamc.github.io/zh/contributions/deer-flow-pr-9348/</guid>
+      <description>我原本期望在批次完成时进行一次状态检查。该工具运行了两次。当我检查评估器的输入时，唯一的非空助手回复是finished:source。它是在等待之前产生的。</description>
+      <category>DeerFlow #9348</category>
+      <pubDate>Tue, 15 Dec 2026 22:59:49 +0800</pubDate>
+    </item>
+    <item>
+      <title>一次轮询决定了手动重试会重启哪些子智能体</title>
+      <link>https://teavamc.github.io/zh/contributions/deer-flow-pr-9342/</link>
+      <guid>https://teavamc.github.io/zh/contributions/deer-flow-pr-9342/</guid>
+      <description>我只重新尝试了失败的先决条件。如果在下一个工作进程轮询之前就进行了尝试，那么两个下游智能体可能会同时运行。等待轮询使得两者都停止了运行。</description>
+      <category>DeerFlow #9346</category>
+      <pubDate>Tue, 15 Dec 2026 21:36:01 +0800</pubDate>
+    </item>
+    <item>
+      <title>一条旧回复让目标循环停不下来</title>
+      <link>https://teavamc.github.io/zh/contributions/deer-flow-pr-9341/</link>
+      <guid>https://teavamc.github.io/zh/contributions/deer-flow-pr-9341/</guid>
+      <description>我在自动目标跟踪过程中观察到一个直接返回状态工具运行了八次。当前回合没有产生需要评估的辅助文本。</description>
+      <category>DeerFlow #9345</category>
+      <pubDate>Tue, 15 Dec 2026 21:36:01 +0800</pubDate>
+    </item>
+    <item>
+      <title>缩容后优雅停机，沙箱却可能继续运行</title>
+      <link>https://teavamc.github.io/zh/contributions/opensandbox-pr-3758/</link>
+      <guid>https://teavamc.github.io/zh/contributions/opensandbox-pr-3758/</guid>
+      <description>我在模拟服务器上看到一个空闲的ID池，以及两个正在使用的沙箱。尽管服务器仍然保留着这两种资源，但池还是达到了目标。</description>
+      <category>OpenSandbox #3758</category>
+      <pubDate>Tue, 15 Dec 2026 21:36:01 +0800</pubDate>
+    </item>
+    <item>
+      <title>两个订阅者收到的分块都对，最终答案却错了</title>
+      <link>https://teavamc.github.io/zh/contributions/spring-ai-pr-7628/</link>
+      <guid>https://teavamc.github.io/zh/contributions/spring-ai-pr-7628/</guid>
+      <description>我订阅了两个聚合Flux。每个订阅者都收到了自己的数据块，但一个完成回调返回了来自两个答案的文本。</description>
+      <category>Spring AI #7628</category>
+      <pubDate>Tue, 15 Dec 2026 21:36:01 +0800</pubDate>
+    </item>
+    <item>
+      <title>预订被拒绝，却用掉了查询天气的调用额度</title>
+      <link>https://teavamc.github.io/zh/contributions/spring-ai-pr-7627/</link>
+      <guid>https://teavamc.github.io/zh/contributions/spring-ai-pr-7627/</guid>
+      <description>我拒绝了航班预订，并允许进行天气查询。由于只有一个调用选项，查询只有在两个决策同时生效时才能正常工作。</description>
+      <category>Spring AI #7627</category>
+      <pubDate>Tue, 15 Dec 2026 21:36:01 +0800</pubDate>
+    </item>
+    <item>
+      <title>暂停的工具调用在写入记忆时丢失了参数</title>
+      <link>https://teavamc.github.io/zh/contributions/spring-ai-pr-7626/</link>
+      <guid>https://teavamc.github.io/zh/contributions/spring-ai-pr-7626/</guid>
+      <description>调用者收到了完整的工具调用，而对话内存仅保留了基本字段。我将这一损失归因于对同一回复的第二次聚合。</description>
+      <category>Spring AI #7626</category>
+      <pubDate>Tue, 15 Dec 2026 21:36:01 +0800</pubDate>
+    </item>
+    <item>
+      <title>OpenSandbox 的快照恢复与重试条件</title>
+      <link>https://teavamc.github.io/zh/notes/opensandbox-snapshot-recovery/</link>
+      <guid>https://teavamc.github.io/zh/notes/opensandbox-snapshot-recovery/</guid>
+      <description>第一次更新受阻时我立刻释放了 SQLite 写锁，恰好让 OpenSandbox 保存了错误的结果。</description>
+      <category>智能体基础设施</category>
+      <pubDate>Tue, 15 Dec 2026 20:56:22 +0800</pubDate>
+    </item>
+    <item>
+      <title>深入 OpenSandbox 的架构与实现</title>
+      <link>https://teavamc.github.io/zh/notes/opensandbox-architecture-and-internals/</link>
+      <guid>https://teavamc.github.io/zh/notes/opensandbox-architecture-and-internals/</guid>
+      <description>Kubernetes 已经能启动容器、挂载存储、执行命令。再加一层 OpenSandbox 能解决什么问题？</description>
+      <category>智能体基础设施</category>
+      <pubDate>Tue, 15 Dec 2026 19:48:14 +0800</pubDate>
+    </item>
+    <item>
+      <title>用 Java 反射和 Spring AI 构建 LocalMCP</title>
+      <link>https://teavamc.github.io/zh/notes/localmcp-java-reflection-spring-ai/</link>
+      <guid>https://teavamc.github.io/zh/notes/localmcp-java-reflection-spring-ai/</guid>
+      <description>每次请求结束后都能丢掉智能体，因为它依赖的大部分服务早就在运行。</description>
+      <category>智能体基础设施</category>
+      <pubDate>Tue, 15 Dec 2026 18:00:14 +0800</pubDate>
+    </item>
+    <item>
+      <title>为什么模型始终看不到工具调用次数超限的错误？</title>
+      <link>https://teavamc.github.io/zh/contributions/spring-ai-pr-7625/</link>
+      <guid>https://teavamc.github.io/zh/contributions/spring-ai-pr-7625/</guid>
+      <description>我请求了报价和支票。应用程序显示了quote OK，尽管支票从未被支付。完整的阻塞响应中包含了关于限制的第二种解释。该模型并未收到这种解释，而.content()仅显示了第一个结果。</description>
+      <category>Spring AI #7625</category>
+      <pubDate>Tue, 15 Dec 2026 09:31:20 +0000</pubDate>
+    </item>
+    <item>
+      <title>添加请求标签，为什么抹掉了工具的错误标记和图片？</title>
+      <link>https://teavamc.github.io/zh/contributions/spring-ai-pr-7624/</link>
+      <guid>https://teavamc.github.io/zh/contributions/spring-ai-pr-7624/</guid>
+      <description>我在聊天请求中添加了一个标签，并查看了传达到模型的工具结果。文本仍然显示为failed，但错误标志已变为false，诊断图像也消失了。两个请求都使用了相同的模拟工具结果。这一变化是在复制请求时发生的。</description>
+      <category>Spring AI #7624</category>
+      <pubDate>Tue, 15 Dec 2026 09:08:55 +0000</pubDate>
+    </item>
+    <item>
+      <title>清理被取消后，池子空了，记录还在</title>
+      <link>https://teavamc.github.io/zh/contributions/opensandbox-pr-3753/</link>
+      <guid>https://teavamc.github.io/zh/contributions/opensandbox-pr-3753/</guid>
+      <description>我取消了一次连续的空闲清理操作，然后再次执行了它。第二次执行后，没有发现任何空闲的沙箱。我的本地HTTP代理仍然保持着原始记录，并且没有接收到任何DELETE请求。</description>
+      <category>OpenSandbox #3753</category>
+      <pubDate>Tue, 15 Dec 2026 08:16:15 +0000</pubDate>
+    </item>
+    <item>
+      <title>一次成功的 Triple 请求为何丢失了链路追踪？</title>
+      <link>https://teavamc.github.io/zh/contributions/dubbo-pr-16721/</link>
+      <guid>https://teavamc.github.io/zh/contributions/dubbo-pr-16721/</guid>
+      <description>在Spring Boot 3和4中，相同的Triple请求返回了正确的响应。然而，在Boot 4中，Zipkin接收器没有看到任何服务器跨度。应用程序仍然可以导出手动创建的跨度，因此下一步是检查Dubbo是否为该请求启动了观察。</description>
+      <category>Apache Dubbo #16721</category>
+      <pubDate>Mon, 14 Dec 2026 23:57:28 -0800</pubDate>
+    </item>
+    <item>
+      <title>CLI 能显示的沙箱状态，为什么不能用来筛选？</title>
+      <link>https://teavamc.github.io/zh/contributions/opensandbox-pr-3752/</link>
+      <guid>https://teavamc.github.io/zh/contributions/opensandbox-pr-3752/</guid>
+      <description>我将Resuming从osb sandbox list的输出中复制到了同一命令的--state选项中。命令行界面拒绝了该操作。最有用的线索是请求计数。服务器没有收到任何响应。</description>
+      <category>OpenSandbox #3752</category>
+      <pubDate>Tue, 15 Dec 2026 07:51:22 +0000</pubDate>
+    </item>
+    <item>
+      <title>一条指标警告破坏了 JSON Lines 输出，还悄悄改了 YAML 示例</title>
+      <link>https://teavamc.github.io/zh/contributions/opensandbox-pr-3751/</link>
+      <guid>https://teavamc.github.io/zh/contributions/opensandbox-pr-3751/</guid>
+      <description>我通过osb sandbox metrics --watch发送了两个有效的样本，并在它们之间插入了一个采样误差。JSON读取器在警告处停止了处理。YAML读取器返回了两个样本，数量与我预期的一致。只有与无误差的运行进行比较后，才发现第一个样本多出了两个字段。</description>
+      <category>OpenSandbox #3751</category>
+      <pubDate>Tue, 15 Dec 2026 07:43:17 +0000</pubDate>
+    </item>
+    <item>
+      <title>一次读取失败如何抹掉之前的对话历史</title>
+      <link>https://teavamc.github.io/zh/contributions/deepagents-history-read-failure/</link>
+      <guid>https://teavamc.github.io/zh/contributions/deepagents-history-read-failure/</guid>
+      <description>我让一个智能体在将Markdown存档保存为UTF-16后继续对话。智能体正常响应。当我重新打开存档时，第一部分的内容全消失了，只剩下第二部分。</description>
+      <category>Deep Agents</category>
+      <pubDate>Tue, 15 Dec 2026 13:08:52 +0800</pubDate>
+    </item>
+    <item>
+      <title>只改了一个数字，UTF-16LE 文件却无法上传</title>
+      <link>https://teavamc.github.io/zh/contributions/deepagents-state-nul-upload/</link>
+      <guid>https://teavamc.github.io/zh/contributions/deepagents-state-nul-upload/</guid>
+      <description>Deep Agents SDK · 2026-12-15 · Baseline 8a20d74 · 本地验证，待上游审核</description>
+      <category>Deep Agents</category>
+      <pubDate>Tue, 15 Dec 2026 12:33:11 +0800</pubDate>
+    </item>
+    <item>
+      <title>一个注册中心暴露服务失败，为什么另一个的监听器也坏了？</title>
+      <link>https://teavamc.github.io/zh/contributions/dubbo-pr-16716/</link>
+      <guid>https://teavamc.github.io/zh/contributions/dubbo-pr-16716/</guid>
+      <description>在注册表B拒绝同一服务的注册时，注册表A仍在处理请求。回滚B后，A的出口程序仍然存活，但所需的监听器被移除了，无法进行配置更改。A的下一个覆盖通知也失败了。</description>
+      <category>Apache Dubbo #16716</category>
+      <pubDate>Mon, 14 Dec 2026 18:12:34 -0800</pubDate>
+    </item>
+    <item>
+      <title>为什么只有预热过的解释器才能导入快照仓库？</title>
+      <link>https://teavamc.github.io/zh/contributions/opensandbox-pr-3730/</link>
+      <guid>https://teavamc.github.io/zh/contributions/opensandbox-pr-3730/</guid>
+      <description>我可以运行快照测试，但是在同一新的Python进程中导入相同的SQLite仓库时出现了ImportError问题。我只改变了导入的顺序，然后问题就解决了。这让我找到了一种方法来隔离依赖循环。</description>
+      <category>OpenSandbox #3730</category>
+      <pubDate>Tue, 15 Dec 2026 09:59:49 +0800</pubDate>
+    </item>
+    <item>
+      <title>唤醒截止时间已过，第三个请求仍然发出</title>
+      <link>https://teavamc.github.io/zh/contributions/opensandbox-pr-3729/</link>
+      <guid>https://teavamc.github.io/zh/contributions/opensandbox-pr-3729/</guid>
+      <description>我遵循了 Go SDK 的修复，将其应用到 Python 传输中。问题很简单：在只有 100 毫秒的时间来唤醒沙箱的情况下，Python 是否仍然会等待整整一秒来发送下一个请求？</description>
+      <category>OpenSandbox #3729</category>
+      <pubDate>Tue, 15 Dec 2026 09:59:49 +0800</pubDate>
+    </item>
+    <item>
+      <title>快照已提交，状态却停在 Creating</title>
+      <link>https://teavamc.github.io/zh/contributions/opensandbox-pr-3728/</link>
+      <guid>https://teavamc.github.io/zh/contributions/opensandbox-pr-3728/</guid>
+      <description>我在检查我之前修复补丁的极限时发现了这个问题。这次我让服务继续运行。工作进程已经完成，运行时能够找到镜像，但目录仍然提示我等待。</description>
+      <category>OpenSandbox #3728</category>
+      <pubDate>Tue, 15 Dec 2026 09:59:49 +0800</pubDate>
+    </item>
+    <item>
+      <title>数据库锁如何让就绪的快照被判为失败</title>
+      <link>https://teavamc.github.io/zh/contributions/opensandbox-pr-3726/</link>
+      <guid>https://teavamc.github.io/zh/contributions/opensandbox-pr-3726/</guid>
+      <description>我找到了一种让 OpenSandbox 丢失可用快照的方法。运行时报告说图像已经准备好了。SQLite 短暂地拒绝了写入操作。当锁被清除后，服务保存了错误的结果，即使重新启动，快照仍然被标记为失败。</description>
+      <category>OpenSandbox #3726</category>
+      <pubDate>Tue, 15 Dec 2026 09:32:31 +0800</pubDate>
+    </item>
+  </channel>
+</rss>

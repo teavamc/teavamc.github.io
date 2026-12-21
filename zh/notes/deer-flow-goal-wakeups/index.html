@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="light dark" name="color-scheme"/>
+<meta content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https: data:; connect-src 'self' https://teavamc-readers.teavamc.workers.dev https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"/>
+<link href="/favicon.ico" rel="icon" sizes="16x16 32x32 48x48 64x64"/>
+<link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
+<link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
+<meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
+<script defer="" src="/analytics/readers.js?v=3"></script>
+<title>一次唤醒，DeerFlow 为什么调用了两次同一个工具？ · Teavamc</title>
+<link href="https://teavamc.github.io/zh/notes/deer-flow-goal-wakeups/" rel="canonical"/>
+<link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
+<meta content="后台批次结束后，智能体连续查询了两次状态，耗尽了等待目标仅剩的两轮机会。" name="description"/>
+<meta content="Teavamc" name="author"/>
+<meta content="一次唤醒，DeerFlow 为什么调用了两次同一个工具？ · Teavamc" property="og:title"/>
+<meta content="后台批次结束后，智能体连续查询了两次状态，耗尽了等待目标仅剩的两轮机会。" property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="Teavamc · 工程笔记" property="og:site_name"/>
+<meta content="https://teavamc.github.io/zh/notes/deer-flow-goal-wakeups/" property="og:url"/>
+<meta content="https://teavamc.github.io/social/deer-flow-goal-wakeups.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="image/png" property="og:image:type"/>
+<meta content="一次唤醒，DeerFlow 为什么调用了两次同一个工具？ · Teavamc" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="一次唤醒，DeerFlow 为什么调用了两次同一个工具？ · Teavamc" name="twitter:title"/>
+<meta content="后台批次结束后，智能体连续查询了两次状态，耗尽了等待目标仅剩的两轮机会。" name="twitter:description"/>
+<meta content="https://teavamc.github.io/social/deer-flow-goal-wakeups.png" name="twitter:image"/>
+<meta content="一次唤醒，DeerFlow 为什么调用了两次同一个工具？ · Teavamc" name="twitter:image:alt"/>
+<meta content="2026-12-15T23:00:58+08:00" property="article:published_time"/>
+<meta content="2026-12-15T23:41:36+08:00" property="article:modified_time"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/notes/deer-flow-goal-wakeups/", "name": "一次唤醒，DeerFlow 为什么调用了两次同一个工具？", "description": "后台批次结束后，智能体连续查询了两次状态，耗尽了等待目标仅剩的两轮机会。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/deer-flow-goal-wakeups.png", "inLanguage": "zh-CN", "headline": "一次唤醒，DeerFlow 为什么调用了两次同一个工具？", "mainEntityOfPage": "https://teavamc.github.io/zh/notes/deer-flow-goal-wakeups/", "datePublished": "2026-12-15T23:00:58+08:00", "dateModified": "2026-12-15T23:41:36+08:00", "articleSection": "Agent Infra"}</script>
+<link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
+<script defer="" src="/wiki/markdown-it.min.js"></script>
+<script defer="" src="/wiki/reader.js?v=11"></script>
+<script defer="" src="/wiki/search.js?v=4"></script>
+<script defer="" src="/wiki/outline.js?v=3"></script>
+<link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
+<link href="/fonts/type.css?v=2" rel="stylesheet"/>
+<link href="/wiki/header.css?v=1" rel="stylesheet"/>
+<script src="/wiki/theme.js?v=1"></script>
+<!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/notes/deer-flow-goal-wakeups/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/notes/deer-flow-goal-wakeups/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/notes/deer-flow-goal-wakeups/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
+<body data-wiki-index-label="All notes" data-wiki-root="Research-Notes" data-wiki-title="Research Notes">
+<a class="skip" href="#content">跳到正文</a>
+<header class="top">
+<a aria-label="TEAVAMC 首页" class="wordmark" href="/zh/">TEAVAMC</a>
+<nav aria-label="站点导航" class="top-nav">
+<a aria-current="page" aria-label="研究笔记" href="/zh/notes/"><span class="nav-full">研究笔记</span><span aria-hidden="true" class="nav-short">笔记</span></a>
+<a aria-label="开源贡献" href="/zh/contributions/">开源贡献</a>
+<a href="/rattle/">Rattle 指南</a>
+<a aria-label="GitHub 主页" href="https://github.com/teavamc">GitHub <svg aria-hidden="true" height="12" viewbox="0 0 12 12" width="12"><path d="M2 10L10 2M3 2H10V9" fill="none" stroke="currentColor" stroke-width="1.25"></path></svg></a>
+</nav>
+<div class="tools"><!-- locale --><a class="language" lang="en" hreflang="en" href="/notes/deer-flow-goal-wakeups/?lang=en" aria-label="English">EN</a><!-- /locale -->
+<button aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" aria-label="搜索全站文章" hidden="" id="open-search" type="button">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24" width="20"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg><kbd>Ctrl K</kbd></button>
+<button aria-label="切换配色" hidden="" id="color-switch" type="button">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="20"><path class="moon" d="M20.8 15.1A9.2 9.2 0 0 1 9 3.2a9.2 9.2 0 1 0 11.8 11.9Z"></path><g class="sun"><circle cx="12" cy="12" r="4"></circle><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.3 2.3m11.4 11.4L20 20M4 20l2.3-2.3M17.7 6.3 20 4"></path></g></svg>
+</button>
+</div>
+</header>
+<dialog aria-label="搜索文章" id="search">
+<div class="search-bar">
+<input aria-label="搜索文章" autocomplete="off" autofocus="" maxlength="150" placeholder="搜索标题、项目、PR 或正文" type="search"/>
+<button aria-label="关闭搜索" type="button">关闭</button>
+</div>
+<div aria-label="搜索范围" class="scopes" role="group">
+<button data-scope="all" type="button">全部</button>
+<button data-scope="notes" type="button">笔记</button>
+<button data-scope="contributions" type="button">开源贡献</button>
+<button data-scope="rattle" type="button">Rattle</button>
+</div>
+<p id="search-status" role="status"></p>
+<div id="matches"></div>
+</dialog>
+<main class="layout">
+<aside class="aside">
+<details id="menu" open="">
+<summary>目录</summary>
+<p class="wiki-updated">更新于 · <time data-revision="2d8e4c243bf358f7f7678b59807910198bc34732" datetime="2026-12-20T18:17:35+08:00" id="wiki-updated">2026年12月20日 18:17 UTC+8</time><span class="wiki-time-zone"> UTC+8</span></p>
+<nav aria-label="文章目录" id="index"><a data-page="Home" href="/zh/notes/" title="全部笔记">全部笔记</a><section class="group"><a data-page="distributed-systems" href="/zh/notes/distributed-systems/" title="分布式系统">分布式系统</a><ul><li><a data-page="dubbo-earthchen-diary" href="/zh/notes/dubbo-earthchen-diary/" title="17 秒内收到 5 个 Dubbo 批准，我却差点漏看两次发布">17 秒内收到 5 个 Dubbo 批准，我却差点漏看两次发布</a></li><li><a data-page="dubbo-xds-fixture" href="/zh/notes/dubbo-xds-fixture/" title="两个 Invoker 都已就绪，Dubbo 为什么还报连接失败？">两个 Invoker 都已就绪，Dubbo 为什么还报连接失败？</a></li><li><a data-page="dubbo-xds-line-141" href="/zh/notes/dubbo-xds-line-141/" title="两个互不相关的 Dubbo PR，为什么都在第 141 行失败？">两个互不相关的 Dubbo PR，为什么都在第 141 行失败？</a></li><li><a data-page="dubbo-exporter-lifetime" href="/zh/notes/dubbo-exporter-lifetime/" title="Dubbo 注册了两次服务，为什么有三份 Exporter 引用？">Dubbo 注册了两次服务，为什么有三份 Exporter 引用？</a></li></ul></section><section class="group"><a data-page="agent-infra" href="/zh/notes/agent-infra/" title="智能体基础设施">智能体基础设施</a><ul><li><a data-page="agentteams-task-reliability" href="/zh/notes/agentteams-task-reliability/" title="AgentTeams 如何让任务决策、报告与 Matrix 消息投递保持一致">AgentTeams 如何让任务决策、报告与 Matrix 消息投递保持一致</a></li><li><a data-page="multica-six-buffers" href="/zh/notes/multica-six-buffers/" title="把 Multica 单条评论查询降到只访问 6 个缓冲区的乐趣">把 Multica 单条评论查询降到只访问 6 个缓冲区的乐趣</a></li><li><a data-page="multica-cursor-and-unread" href="/zh/notes/multica-cursor-and-unread/" title="读 10,000 条 Multica 消息，PostgreSQL 为什么过滤了 995,000 行？">读 10,000 条 Multica 消息，PostgreSQL 为什么过滤了 995,000 行？</a></li><li><a data-page="multica-timeline" href="/zh/notes/multica-timeline/" title="55,602 字节的 Multica 时间线，为什么分配了 15 MB 内存？">55,602 字节的 Multica 时间线，为什么分配了 15 MB 内存？</a></li><li><a data-page="dubbo-mcp-ack" href="/zh/notes/dubbo-mcp-ack/" title="43 字节的 Dubbo 响应，如何让 MCP Java SDK 的 initialize() 失效">43 字节的 Dubbo 响应，如何让 MCP Java SDK 的 initialize() 失效</a></li><li><a data-page="dubbo-mcp-http2" href="/zh/notes/dubbo-mcp-http2/" title="Dubbo 跑完了 20 次工具调用，我的 HTTP/2 客户端却没收到一个结果">Dubbo 跑完了 20 次工具调用，我的 HTTP/2 客户端却没收到一个结果</a></li><li><a data-page="opensandbox-redis-cancellation" href="/zh/notes/opensandbox-redis-cancellation/" title="Redis 已经删掉沙箱 ID，为什么我的 Python 代码还在等？">Redis 已经删掉沙箱 ID，为什么我的 Python 代码还在等？</a></li><li><a data-page="dubbo-agent-tools" href="/zh/notes/dubbo-agent-tools/" title="从 LocalMCP 到 Dubbo，本地工具能调用远程服务吗？">从 LocalMCP 到 Dubbo，本地工具能调用远程服务吗？</a></li><li><a data-page="hermes-redundant-lessons" href="/zh/notes/hermes-redundant-lessons/" title="一个空行如何改变 Hermes 学习效果测试的结论">一个空行如何改变 Hermes 学习效果测试的结论</a></li><li><a data-page="hermes-lesson-probe-writeback" href="/zh/notes/hermes-lesson-probe-writeback/" title="Hermes 选出了更好的技能，下一轮评估却失败了">Hermes 选出了更好的技能，下一轮评估却失败了</a></li><li><a data-page="hermes-skill-evidence" href="/zh/notes/hermes-skill-evidence/" title="Hermes 怎么知道技能变好了？">Hermes 怎么知道技能变好了？</a></li><li><a data-page="hermes-skill-visibility" href="/zh/notes/hermes-skill-visibility/" title="Hermes 改了技能，下一轮怎么知道？">Hermes 改了技能，下一轮怎么知道？</a></li><li><a data-page="agent-loop-evidence" href="/zh/notes/agent-loop-evidence/" title="什么情况下应该让智能体再跑一轮？">什么情况下应该让智能体再跑一轮？</a></li><li><a data-page="deer-flow-second-wake" href="/zh/notes/deer-flow-second-wake/" title="第二个批次为什么唤不醒同一个 DeerFlow 目标？">第二个批次为什么唤不醒同一个 DeerFlow 目标？</a></li><li><a aria-current="page" data-page="deer-flow-goal-wakeups" href="/zh/notes/deer-flow-goal-wakeups/" title="一次唤醒，DeerFlow 为什么调用了两次同一个工具？">一次唤醒，DeerFlow 为什么调用了两次同一个工具？</a></li><li><a data-page="opensandbox-snapshot-recovery" href="/zh/notes/opensandbox-snapshot-recovery/" title="OpenSandbox 的快照恢复与重试条件">OpenSandbox 的快照恢复与重试条件</a></li><li><a data-page="agent-infra-opensandbox" href="/zh/notes/opensandbox-architecture-and-internals/" title="深入 OpenSandbox 的架构与实现">深入 OpenSandbox 的架构与实现</a></li><li><a data-page="agent-infra-localmcp" href="/zh/notes/localmcp-java-reflection-spring-ai/" title="用 Java 反射和 Spring AI 构建 LocalMCP">用 Java 反射和 Spring AI 构建 LocalMCP</a></li></ul></section></nav>
+</details>
+</aside>
+<section aria-label="文章正文" class="pane" id="content" tabindex="-1">
+<p class="eyebrow" id="context">研究笔记 / 智能体基础设施</p>
+<article aria-busy="false" data-id="deer-flow-goal-wakeups" id="article"><h1 id="why-deerflow-ran-the-same-tool-twice-after-one-wake-up">一次唤醒，DeerFlow 为什么调用了两次同一个工具？</h1><div class="reading-info"><time datetime="2026-12-15">2026年12月15日</time><span>6 分钟</span><span hidden="" id="article-views"></span></div>
+<p>我又等待了两个回合。一个后台批次完成之后，智能体检查了它的状态，工具直接返回了。然后智能体再次检查了状态。两个回合都过去了。</p>
+<p>线索是评估器输入中的一个两个单词的字符串。<code>finished:source</code>。我将其作为助手的回复标注在测试图表中。<strong>之前</strong>批次处理完成。它仍然是唯一一个非空的辅助回复。<strong>之后</strong>工具已经运行了。</p>
+<p>我一直在统计工作进程醒来的频率。我需要查看工作进程当前正在读取哪一部分内容。</p>
+<h2 id="one-wake-up-two-decisions">一次唤醒，两个决定</h2>
+<p>在DeerFlow中，目标可以通过阻塞器<code>external_wait</code>暂停。一个原生批次可以携带用户已经请求的后续操作。当批次完成时，网关会检查原始线程和目标是否仍然匹配，源运行是否成功，以及目标是否仍在等待结果。然后，它可以允许进行后续运行。</p>
+<p>我通过两个独立的决策来遵循那个流程。</p>
+<ol>
+<li><strong>目标能否唤醒？</strong> <a href="https://github.com/bytedance/deer-flow/blob/50023f34fa8472450cd80ed470105a359b9234f2/backend/packages/harness/deerflow/runtime/goal.py#L644-L665">唤醒函数</a>递增<code>continuation_count</code>并存储<code>last_batch_wakeup_run_id</code>。如果它再次遇到相同的已认可运行ID，则无需重复充电目标即可返回。</li>
+<li><strong>智能体是否应该再次转弯？</strong>在图表完成之后，<a href="https://github.com/bytedance/deer-flow/blob/50023f34fa8472450cd80ed470105a359b9234f2/backend/packages/harness/deerflow/runtime/runs/worker.py#L3058-L3076">工作进程会检查保存的消息</a>。如果它发现了一个已完成的助手回复，评估器可以决定需要更多的工作。</li>
+</ol>
+<p>第一个决策花费了一个配额，完全符合预期。第二个决策则使用了另一个配额，因为我的脚本评估器给出了不符合要求的裁决。运行ID检查已经完成了它的任务。第二个决策则是一个新的决策。</p>
+<h2 id="the-reply-was-durable-was-it-current">回复是持久的。它是最新的吗？</h2>
+<p>工作进程需要一个检查点 ID，并且没有待处理的写入操作。这些检查确保保存的状态是可用的。一个检查点仍然可以包含对之前问题的完全有效的答案。</p>
+<p>我第一次遇到这种情况是在普通的自动延续过程中。一条隐藏的信息告诉智能体继续操作。智能体使用了直接返回工具，但没有产生新的辅助文本。在搜索最后可见的文本时，这条隐藏的信息被发现了，最终回到了之前的辅助回复。</p>
+<p>在<a href="https://github.com/bytedance/deer-flow/pull/9345">#9345</a>中，我让工作进程在到达当前回合的开始时停止反向搜索。随着工具结果的不断变化，局部图从八次工具执行减少到了一次。手动跟进仍然保持在一次。这些计数包括第一次工具调用。</p>
+<p><a href="https://github.com/bytedance/deer-flow/pull/9345#pullrequestreview-6353196037">Totoro-qaq独立地重复了结果</a>，并报告了513次通过的重点测试。随后有观察发现，这导致了这份报告的产生。在<code>external_wait</code>之后唤醒一个目标时，仍然在两个版本中重复使用之前的回复。</p>
+<h2 id="the-two-hidden-messages-looked-alike">这两个隐藏的信息看起来很相似。</h2>
+<p>我比较了两个入口点产生的消息。这两个消息都隐藏在对话视图之外。只有<a href="https://github.com/bytedance/deer-flow/blob/50023f34fa8472450cd80ed470105a359b9234f2/backend/packages/harness/deerflow/runtime/goal.py#L757-L765">普通继续</a>携带了<a href="https://github.com/bytedance/deer-flow/blob/50023f34fa8472450cd80ed470105a359b9234f2/backend/packages/harness/deerflow/runtime/goal_progress.py#L35-L46">转向检查</a>能够识别的标记。</p>
+<p><img alt="The worker reads backward from the tool result. The batch marker ends the search before the old assistant reply." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/deer-flow-turn-search-760x376.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/deer-flow-turn-search-760x376.svg"/></p>
+<p><em>图1. 按时间顺序从上到下读取检查点。实线箭头表示反向搜索路径。虚线段展示了较旧的路径如何到达源回复。</em></p>
+<p>The Gateway已经知道后续操作是否会引发进球。在<a href="https://github.com/bytedance/deer-flow/pull/9348">#9348</a>中，我在<a href="https://github.com/bytedance/deer-flow/blob/159701abcc38583a8bc8220c8fe5a1fd30540e0e/backend/app/subagent_batches/continuation.py#L106-L115">时刻使用了这一判断，而消息的构建则发生在</a>时刻。</p>
+<pre><code class="language-python">if goal_wakeup is not None:
+    metadata["deerflow_goal_continuation"] = True
+</code></pre>
+<p>这保持了现有的可见性和输入元数据不变。没有等待目标的批次后续操作不会获得额外的标记。当图表以工具结果单独结束时，工作进程会在<code>no_durable_end_of_turn</code>处停止。如果智能体编写了新的答案，工作进程会在到达标记之前遇到该答案，并且仍然可以对其进行评估。</p>
+<h2 id="counting-the-calls">计数调用次数</h2>
+<p>我使用了 SQLite 和 PostgreSQL，并采用了本地网关准入路径、LangGraph 检查器、脚本化模型以及直接返回状态的工具。我将限制条件设置在两个连续步骤上，并且每当调用评估器时，它会返回一个不满足条件的判决。两个数据库给出的结果是一致的。</p>
+<div aria-label="Table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>修订</th>
+<th style="text-align:right">工具调用</th>
+<th style="text-align:right">使用旧方法进行的评估</th>
+<th style="text-align:right">已花费的补贴</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/bytedance/deer-flow/tree/ab300b69d060f261a080ff5b38beb37123703395">Before #9345</a></td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td><a href="https://github.com/bytedance/deer-flow/commit/50023f34fa8472450cd80ed470105a359b9234f2">#9345 行为</a></td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td><a href="https://github.com/bytedance/deer-flow/commit/159701abcc38583a8bc8220c8fe5a1fd30540e0e">#9348 补丁</a></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+</tr>
+</tbody>
+</table></div>
+<p>中间的一行解释了为什么仅计算调用次数会产生误导。第一次陈旧评估已经授权了第二次转向。那次转向使用了普通的继续流程，因此#9345阻止了下一次评估。到那时，两种许可都已用尽。</p>
+<p>我也尝试在修订版本#9345之前添加该标记。但两种数据库情况下的测试仍然失败了。消息生产者必须识别新的转折点，而工作进程必须遵守这个界限。</p>
+<p>作为正控制，我让智能体撰写了一个新的助手回复，并给出了满意的裁决。目标在花费了一个允许度的情况下实现了 <code>achieved</code>。重新播放相同的调度并没有增加额外的回合。这些都是具有局部模型存根的控制结果。它们告诉我哪个分支被执行了，而不是一个实时模型会如何选择这个分支。</p>
+<p><a href="https://github.com/bytedance/deer-flow/pull/9348#pullrequestreview-6353796343">Totoro-qaq重复了仅使用工具的情况</a>适用于 SQLite 和 PostgreSQL 数据库17.11该工具运行了一次，评估者没有发现任何过期的回复，唤醒过程也只花费了一次时间。重新执行该事件后，结果仍然相同。最后一次检查让我们回到了第一个问题：工人能够识别到重复的唤醒行为，但仍然需要单独检查哪一次唤醒行为对应了具体的回复。</p>
+<h2 id="a-second-question-about-time">第二个关于时间的疑问</h2>
+<p>对<a href="https://github.com/bytedance/deer-flow/pull/9346">#9346</a>的单独审查提出了一个相关问题。如果我重新尝试一个失败的先决条件，工作进程是否应该决定其依赖项是否运行过快？</p>
+<p>在A失败且B等待A的情况下，立即重试可以使得A在工作进程记录到B的失败之前就重置。如果A成功，B就可以运行了。等待轮询首先会让B失败。<a href="https://github.com/bytedance/deer-flow/commit/1bc37bd1ccfcda0979b876401c533656cbd7295d">合并的修复方案</a>在A耗尽重试次数时，将两次失败都记录在一个事务中。</p>
+<p><a href="https://github.com/bytedance/deer-flow/pull/9346#pullrequestreview-6353185323">Totoro-qaq指出了一个极限情况：</a>。一个干净的数据库可能会错过这种情况。较旧的网关可能已经保存了某个处于暂停状态的批次处理，其中A任务失败了，而B任务则处于待处理状态。新的事务无法改变过去的情况。</p>
+<p><img alt="Retrying A first can release B. Resuming first and waiting for B to fail keeps B stopped when A succeeds." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/deer-flow-retry-order-760x356.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/deer-flow-retry-order-760x356.svg"/></p>
+<p><em>图2. 两条路径都从相同的存储状态开始。关键事件是工作进程在A被重置之前记录到B的失败。单独点击恢复并不能改变这一顺序。</em></p>
+<p>我模拟了存储状态，并检查了两个数据库上的两个订单。如果B必须保持停止状态，<a href="https://github.com/bytedance/deer-flow/commit/3cf09b79311d269806e66174c7d0621c27f5aac1">恢复说明</a>建议继续操作，而A则保持失败状态，等待直到B明显失败，然后重试A。<strong>恢复可以开始独立的工作。</strong>在采取这一步骤之前，我会检查还有什么准备工作已经完成。</p>
+<h2 id="how-i-would-test-the-next-continuation">我将如何测试下一个延续</h2>
+<p>我现在在之前的助手回复中插入一个可识别的字符串，并保持新工具的结果不同。然后，我记录运行ID、图表前后连续的计数、工具调用次数以及传递给评估器的助手文本。最后，我用一个全新的答案重复运行。</p>
+<p>最后一个控制点非常重要。一个从不评估任何内容的工作进程可以通过仅工具的测试。但它也无法识别完成目标的全新答案。</p>
+<p>对于精确的回归测试情况，请参阅<a href="https://github.com/bytedance/deer-flow/blob/159701abcc38583a8bc8220c8fe5a1fd30540e0e/backend/tests/test_batch_followup_host.py#L523-L575">批次唤醒测试</a>以及<a href="https://github.com/bytedance/deer-flow/blob/03521b6e58d0372be362d5d21774a4dade107444/backend/tests/test_batch_dependencies.py#L123-L146">前提条件重试测试</a>。</p>
+<p><strong>Revision status on December 15, 2026.</strong> <a href="https://github.com/bytedance/deer-flow/pull/9345">#9345</a>以及<a href="https://github.com/bytedance/deer-flow/pull/9346">#9346</a>已经合并完成了。上述一次性调用批量唤醒的结果就是来自……<a href="https://github.com/bytedance/deer-flow/pull/9348">#9348</a>该计划仍在等待批准。</p>
+</article>
+<p class="visually-hidden" id="status" role="status"></p>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="light dark" name="color-scheme"/>
+<meta content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https: data:; connect-src 'self' https://teavamc-readers.teavamc.workers.dev https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"/>
+<link href="/favicon.ico" rel="icon" sizes="16x16 32x32 48x48 64x64"/>
+<link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
+<link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
+<meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
+<script defer="" src="/analytics/readers.js?v=3"></script>
+<title>用 Java 反射和 Spring AI 构建 LocalMCP · Teavamc</title>
+<link href="https://teavamc.github.io/zh/notes/localmcp-java-reflection-spring-ai/" rel="canonical"/>
+<link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
+<meta content="每次请求结束后都能丢掉智能体，因为它依赖的大部分服务早就在运行。" name="description"/>
+<meta content="Teavamc" name="author"/>
+<meta content="用 Java 反射和 Spring AI 构建 LocalMCP · Teavamc" property="og:title"/>
+<meta content="每次请求结束后都能丢掉智能体，因为它依赖的大部分服务早就在运行。" property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="Teavamc · 工程笔记" property="og:site_name"/>
+<meta content="https://teavamc.github.io/zh/notes/localmcp-java-reflection-spring-ai/" property="og:url"/>
+<meta content="https://teavamc.github.io/social/agent-infra-localmcp.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="image/png" property="og:image:type"/>
+<meta content="用 Java 反射和 Spring AI 构建 LocalMCP · Teavamc" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="用 Java 反射和 Spring AI 构建 LocalMCP · Teavamc" name="twitter:title"/>
+<meta content="每次请求结束后都能丢掉智能体，因为它依赖的大部分服务早就在运行。" name="twitter:description"/>
+<meta content="https://teavamc.github.io/social/agent-infra-localmcp.png" name="twitter:image"/>
+<meta content="用 Java 反射和 Spring AI 构建 LocalMCP · Teavamc" name="twitter:image:alt"/>
+<meta content="2026-12-15T18:00:14+08:00" property="article:published_time"/>
+<meta content="2026-12-15T18:25:09+08:00" property="article:modified_time"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/notes/localmcp-java-reflection-spring-ai/", "name": "用 Java 反射和 Spring AI 构建 LocalMCP", "description": "每次请求结束后都能丢掉智能体，因为它依赖的大部分服务早就在运行。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/agent-infra-localmcp.png", "inLanguage": "zh-CN", "headline": "用 Java 反射和 Spring AI 构建 LocalMCP", "mainEntityOfPage": "https://teavamc.github.io/zh/notes/localmcp-java-reflection-spring-ai/", "datePublished": "2026-12-15T18:00:14+08:00", "dateModified": "2026-12-15T18:25:09+08:00", "articleSection": "Agent Infra"}</script>
+<link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
+<script defer="" src="/wiki/markdown-it.min.js"></script>
+<script defer="" src="/wiki/reader.js?v=11"></script>
+<script defer="" src="/wiki/search.js?v=4"></script>
+<script defer="" src="/wiki/outline.js?v=3"></script>
+<link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
+<link href="/fonts/type.css?v=2" rel="stylesheet"/>
+<link href="/wiki/header.css?v=1" rel="stylesheet"/>
+<script src="/wiki/theme.js?v=1"></script>
+<!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/notes/localmcp-java-reflection-spring-ai/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/notes/localmcp-java-reflection-spring-ai/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/notes/localmcp-java-reflection-spring-ai/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
+<body data-wiki-index-label="All notes" data-wiki-root="Research-Notes" data-wiki-title="Research Notes">
+<a class="skip" href="#content">跳到正文</a>
+<header class="top">
+<a aria-label="TEAVAMC 首页" class="wordmark" href="/zh/">TEAVAMC</a>
+<nav aria-label="站点导航" class="top-nav">
+<a aria-current="page" aria-label="研究笔记" href="/zh/notes/"><span class="nav-full">研究笔记</span><span aria-hidden="true" class="nav-short">笔记</span></a>
+<a aria-label="开源贡献" href="/zh/contributions/">开源贡献</a>
+<a href="/rattle/">Rattle 指南</a>
+<a aria-label="GitHub 主页" href="https://github.com/teavamc">GitHub <svg aria-hidden="true" height="12" viewbox="0 0 12 12" width="12"><path d="M2 10L10 2M3 2H10V9" fill="none" stroke="currentColor" stroke-width="1.25"></path></svg></a>
+</nav>
+<div class="tools"><!-- locale --><a class="language" lang="en" hreflang="en" href="/notes/localmcp-java-reflection-spring-ai/?lang=en" aria-label="English">EN</a><!-- /locale -->
+<button aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" aria-label="搜索全站文章" hidden="" id="open-search" type="button">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24" width="20"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg><kbd>Ctrl K</kbd></button>
+<button aria-label="切换配色" hidden="" id="color-switch" type="button">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="20"><path class="moon" d="M20.8 15.1A9.2 9.2 0 0 1 9 3.2a9.2 9.2 0 1 0 11.8 11.9Z"></path><g class="sun"><circle cx="12" cy="12" r="4"></circle><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.3 2.3m11.4 11.4L20 20M4 20l2.3-2.3M17.7 6.3 20 4"></path></g></svg>
+</button>
+</div>
+</header>
+<dialog aria-label="搜索文章" id="search">
+<div class="search-bar">
+<input aria-label="搜索文章" autocomplete="off" autofocus="" maxlength="150" placeholder="搜索标题、项目、PR 或正文" type="search"/>
+<button aria-label="关闭搜索" type="button">关闭</button>
+</div>
+<div aria-label="搜索范围" class="scopes" role="group">
+<button data-scope="all" type="button">全部</button>
+<button data-scope="notes" type="button">笔记</button>
+<button data-scope="contributions" type="button">开源贡献</button>
+<button data-scope="rattle" type="button">Rattle</button>
+</div>
+<p id="search-status" role="status"></p>
+<div id="matches"></div>
+</dialog>
+<main class="layout">
+<aside class="aside">
+<details id="menu" open="">
+<summary>目录</summary>
+<p class="wiki-updated">更新于 · <time data-revision="2d8e4c243bf358f7f7678b59807910198bc34732" datetime="2026-12-20T18:17:35+08:00" id="wiki-updated">2026年12月20日 18:17 UTC+8</time><span class="wiki-time-zone"> UTC+8</span></p>
+<nav aria-label="文章目录" id="index"><a data-page="Home" href="/zh/notes/" title="全部笔记">全部笔记</a><section class="group"><a data-page="distributed-systems" href="/zh/notes/distributed-systems/" title="分布式系统">分布式系统</a><ul><li><a data-page="dubbo-earthchen-diary" href="/zh/notes/dubbo-earthchen-diary/" title="17 秒内收到 5 个 Dubbo 批准，我却差点漏看两次发布">17 秒内收到 5 个 Dubbo 批准，我却差点漏看两次发布</a></li><li><a data-page="dubbo-xds-fixture" href="/zh/notes/dubbo-xds-fixture/" title="两个 Invoker 都已就绪，Dubbo 为什么还报连接失败？">两个 Invoker 都已就绪，Dubbo 为什么还报连接失败？</a></li><li><a data-page="dubbo-xds-line-141" href="/zh/notes/dubbo-xds-line-141/" title="两个互不相关的 Dubbo PR，为什么都在第 141 行失败？">两个互不相关的 Dubbo PR，为什么都在第 141 行失败？</a></li><li><a data-page="dubbo-exporter-lifetime" href="/zh/notes/dubbo-exporter-lifetime/" title="Dubbo 注册了两次服务，为什么有三份 Exporter 引用？">Dubbo 注册了两次服务，为什么有三份 Exporter 引用？</a></li></ul></section><section class="group"><a data-page="agent-infra" href="/zh/notes/agent-infra/" title="智能体基础设施">智能体基础设施</a><ul><li><a data-page="agentteams-task-reliability" href="/zh/notes/agentteams-task-reliability/" title="AgentTeams 如何让任务决策、报告与 Matrix 消息投递保持一致">AgentTeams 如何让任务决策、报告与 Matrix 消息投递保持一致</a></li><li><a data-page="multica-six-buffers" href="/zh/notes/multica-six-buffers/" title="把 Multica 单条评论查询降到只访问 6 个缓冲区的乐趣">把 Multica 单条评论查询降到只访问 6 个缓冲区的乐趣</a></li><li><a data-page="multica-cursor-and-unread" href="/zh/notes/multica-cursor-and-unread/" title="读 10,000 条 Multica 消息，PostgreSQL 为什么过滤了 995,000 行？">读 10,000 条 Multica 消息，PostgreSQL 为什么过滤了 995,000 行？</a></li><li><a data-page="multica-timeline" href="/zh/notes/multica-timeline/" title="55,602 字节的 Multica 时间线，为什么分配了 15 MB 内存？">55,602 字节的 Multica 时间线，为什么分配了 15 MB 内存？</a></li><li><a data-page="dubbo-mcp-ack" href="/zh/notes/dubbo-mcp-ack/" title="43 字节的 Dubbo 响应，如何让 MCP Java SDK 的 initialize() 失效">43 字节的 Dubbo 响应，如何让 MCP Java SDK 的 initialize() 失效</a></li><li><a data-page="dubbo-mcp-http2" href="/zh/notes/dubbo-mcp-http2/" title="Dubbo 跑完了 20 次工具调用，我的 HTTP/2 客户端却没收到一个结果">Dubbo 跑完了 20 次工具调用，我的 HTTP/2 客户端却没收到一个结果</a></li><li><a data-page="opensandbox-redis-cancellation" href="/zh/notes/opensandbox-redis-cancellation/" title="Redis 已经删掉沙箱 ID，为什么我的 Python 代码还在等？">Redis 已经删掉沙箱 ID，为什么我的 Python 代码还在等？</a></li><li><a data-page="dubbo-agent-tools" href="/zh/notes/dubbo-agent-tools/" title="从 LocalMCP 到 Dubbo，本地工具能调用远程服务吗？">从 LocalMCP 到 Dubbo，本地工具能调用远程服务吗？</a></li><li><a data-page="hermes-redundant-lessons" href="/zh/notes/hermes-redundant-lessons/" title="一个空行如何改变 Hermes 学习效果测试的结论">一个空行如何改变 Hermes 学习效果测试的结论</a></li><li><a data-page="hermes-lesson-probe-writeback" href="/zh/notes/hermes-lesson-probe-writeback/" title="Hermes 选出了更好的技能，下一轮评估却失败了">Hermes 选出了更好的技能，下一轮评估却失败了</a></li><li><a data-page="hermes-skill-evidence" href="/zh/notes/hermes-skill-evidence/" title="Hermes 怎么知道技能变好了？">Hermes 怎么知道技能变好了？</a></li><li><a data-page="hermes-skill-visibility" href="/zh/notes/hermes-skill-visibility/" title="Hermes 改了技能，下一轮怎么知道？">Hermes 改了技能，下一轮怎么知道？</a></li><li><a data-page="agent-loop-evidence" href="/zh/notes/agent-loop-evidence/" title="什么情况下应该让智能体再跑一轮？">什么情况下应该让智能体再跑一轮？</a></li><li><a data-page="deer-flow-second-wake" href="/zh/notes/deer-flow-second-wake/" title="第二个批次为什么唤不醒同一个 DeerFlow 目标？">第二个批次为什么唤不醒同一个 DeerFlow 目标？</a></li><li><a data-page="deer-flow-goal-wakeups" href="/zh/notes/deer-flow-goal-wakeups/" title="一次唤醒，DeerFlow 为什么调用了两次同一个工具？">一次唤醒，DeerFlow 为什么调用了两次同一个工具？</a></li><li><a data-page="opensandbox-snapshot-recovery" href="/zh/notes/opensandbox-snapshot-recovery/" title="OpenSandbox 的快照恢复与重试条件">OpenSandbox 的快照恢复与重试条件</a></li><li><a data-page="agent-infra-opensandbox" href="/zh/notes/opensandbox-architecture-and-internals/" title="深入 OpenSandbox 的架构与实现">深入 OpenSandbox 的架构与实现</a></li><li><a aria-current="page" data-page="agent-infra-localmcp" href="/zh/notes/localmcp-java-reflection-spring-ai/" title="用 Java 反射和 Spring AI 构建 LocalMCP">用 Java 反射和 Spring AI 构建 LocalMCP</a></li></ul></section></nav>
+</details>
+</aside>
+<section aria-label="文章正文" class="pane" id="content" tabindex="-1">
+<p class="eyebrow" id="context">研究笔记 / 智能体基础设施</p>
+<article aria-busy="false" data-id="agent-infra-localmcp" id="article"><h1 id="building-localmcp-with-java-reflection-and-spring-ai">用 Java 反射和 Spring AI 构建 LocalMCP</h1><div class="reading-info"><time datetime="2026-12-15">2026年12月15日</time><span>12 分钟</span><span hidden="" id="article-views"></span></div>
+<p>我可以在每次请求后丢弃一个智能体，因为它所需的几乎所有资源都已经运行了。</p>
+<p>我正在开发SOFAAI，这是一个基于Spring AI构建的内部框架。我们最初的设计是将智能体视为一个需要管理流程的服务。我希望能有一种更便宜的方式来创建智能体。当收到请求时，我会加载其<code>AgentConfig</code>，组装一个<code>AgentInstance</code>，然后运行它，最后让这个实例继续执行。</p>
+<p>Spring应用程序仍然运行着。它的<code>ApplicationContext</code>已经保存了实现我们业务逻辑的组件。我需要一种方法来为当前智能体选择一些方法，告诉模型如何调用这些方法，并在正确的身份下运行每个调用。</p>
+<p>我将结果命名为<strong>LocalMCP</strong>。通过反射调用方法被证明是设计中最简单的一部分。更复杂的决策涉及在启动时注册什么内容、每个请求绑定什么内容，以及只有在模型实际调用工具时才进行解析。</p>
+<p>后来，我将一些页面移到了Codex CLI中。这让我对设计进行了有效的测试。一旦LocalMCP不再与我的JVM共享，那么有多少部分可以复用在另一个执行框架中呢？</p>
+<h2 id="one-method-two-representations">一种方法，两种表示方式</h2>
+<p>我使用了两个注释。一个带有<code>@LocalMcp</code>标记的bean定义了一个命名空间。在该命名空间内，<code>@LocalMcpTool</code>标记了可供注册的方法。我使用了完全限定的类名称作为命名空间标识符，即<code>serverCode</code>。</p>
+<p><img alt="A callback exposes a serializable schema to the model and binds execution to a Spring bean in the JVM." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/localmcp-binding-960x530.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/localmcp-binding-960x530.svg"/></p>
+<p>该模型需要一个名称、描述以及输入模式。执行器需要一种可以在实际的Spring bean上调用的方法。我可以序列化第一个表示形式，并将其放入目录中。解决第二个问题需要一个正在运行的应用程序。</p>
+<p>“LocalMCP”这个名称引起了一些混淆。我借鉴了MCP中的术语“<em>服务器”</em>和“<em>工具”</em>。在<a href="https://modelcontextprotocol.io/specification/latest/architecture">MCP架构</a>中，服务器是一种协议角色。一个进程可以承载多个服务器。我的本地路径中没有MCP客户端、初始化握手过程，也没有用于列出和调用工具的JSON-RPC接口。</p>
+<p>这种区别在操作上非常重要。禁用一个LocalMCP“服务器”会更改数据库中的可用性标志。这个Bean会保留在应用程序上下文中。我所构建的是一个在进程中的工具注册表。</p>
+<h2 id="three-decisions-at-three-different-times">三个决策，发生在三个不同的时间</h2>
+<p>工具定义会随着版本的发布而发生变化。可用的工具取决于具体的请求。执行某个方法的身份属于某个特定的调用。将这些决策分开，使我能够在短命的智能体之间重复使用相同的工具。</p>
+<p><img alt="Startup scans beans and updates the catalog. Each request binds authorized tools. Each direct call sets and clears the caller identity." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/localmcp-sequence-960x986.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/localmcp-sequence-960x986.svg"/></p>
+<h3 id="startup-determines-what-exists">初创企业确定存在的东西</h3>
+<p><code>LocalMcpScanner</code>用于读取类和方法的注释。然后<code>LocalMcpRegistry.registerSmart</code>会更新数据库目录。启动协调还会处理定义迁移，并删除孤立的条目。</p>
+<p>为什么还要坚持定义呢？我可以直接从代码中读取信息。管理界面需要找到并启用或禁用工具。请求处理需要在授权范围内查找工具。这两种情况都可以查询目录，而不会给任何人第二次机会来编辑方法签名。</p>
+<div aria-label="Table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>信息</th>
+<th>所有者</th>
+<th>当它改变时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>工具合同与实施</td>
+<td>Java代码和注解</td>
+<td>发布</td>
+</tr>
+<tr>
+<td>可搜索的元数据</td>
+<td>创业扫描仪</td>
+<td>目录核对</td>
+</tr>
+<tr>
+<td>启用状态</td>
+<td>管理用户界面</td>
+<td>操作员对其进行更改</td>
+</tr>
+<tr>
+<td>智能体可用的工具</td>
+<td>为智能体形象及其技能提供的资助</td>
+<td>应请求解决</td>
+</tr>
+</tbody>
+</table></div>
+<p>乐观锁定有助于并发目录更新。但它不能确保每个JVM在同一时刻加载相同的版本。仅目录条目并不能保证每个运行中的实例都能执行相应的方法。</p>
+<p>将类名使用为<code>serverCode</code>后，Java重构操作对授权系统可见。包重命名看起来就像是一个工具命名空间消失，另一个工具命名空间出现。差异分析可以告诉我哪些条目发生了变化。但它无法告诉我，与旧名称相关的权限是否应该沿用新名称。</p>
+<p>这就对“<em>代码”的含义设定了限制，而</em>才是真正的来源。代码告诉我发布版本所声明的内容。操作者和授权策略仍然决定了哪些功能可供使用，以及这些功能适用于哪些用户。</p>
+<h3 id="a-request-determines-what-the-model-sees">请求决定了模型所看到的内容。</h3>
+<p><code>AgentCapabilityCatalog.loadLocal</code> 读取请求所需的授权服务器代码和工具。一旦范围确定，<code>ToolCallbackLoader</code> 会根据工具类型进行分发。如果本地查找失败，不会默默地回退到远程工具，反之亦然。</p>
+<p>在本地路径上，<code>LocalMcpCallbackLoader</code>构建了一个<code>LocalMcpToolCallback</code>。Spring AI的<a href="https://docs.spring.io/spring-ai/reference/api/tools.html">ToolCallback</a>接口为我提供了一个将两种方法表示形式结合起来的地方。</p>
+<div aria-label="Table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>LocalMCP的责任</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>getToolDefinition()</code></td>
+<td>描述该模型的操作及其输入。</td>
+</tr>
+<tr>
+<td><code>call(input, toolContext)</code></td>
+<td>解决调用者的问题，根据执行策略进行调度，并返回结果。</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>ReActExecutionPreparer</code>将回调传递给SOFAAI的ReAct循环，通过<code>withToolCallbacks(...)</code>进行处理。本地方法、远程MCP工具、知识检索和沙箱工具都可以出现在同一个列表中。我可以添加一个新的工具提供者，而无需更改聊天模型。</p>
+<p>顺序很重要。我在构建回调之前先确定范围。模型为此次请求所选的工具提供了定义。我还需要确定是谁在调用这些工具的实际运行过程。</p>
+<h3 id="a-call-determines-whose-identity-to-use">调用决定了使用哪个身份。</h3>
+<p>这个回调函数接收一个参数。<code>AgentInvocationContext</code>从<code>ToolContext</code>或者<code>McpRequestContext</code>它将用户和角色的身份置于线程局部上下文中，并根据需要进行调度。<code>executionPolicy</code>，这标志着区分<code>DIRECT</code>以及<code>SANDBOX</code>.</p>
+<p>在直接路径上，<code>LocalMcpExecutor</code>通过反射调用已注册的Bean方法。模型提供参数。注册表和回调绑定决定了目标。即使方法抛出异常，<code>finally</code>块也会清除身份。下一个使用该线程的请求可能来自不同的用户。</p>
+<p>这样可以避免网络往返和MCP消息编码，用于本地调度。仍然需要输入解析，而且业务方法本身可能会进行远程调用。</p>
+<h3 id="reflection-and-spring-proxies">反射和Spring代理</h3>
+<p>值得检查的一个细节是，实际接收调用的对象。携带注解的类、被反射的<code>Method</code>的声明类，以及bean的运行时类型可能会有所不同。</p>
+<p>JDK动态代理会暴露接口。在实现了该接口的实现类中声明的方法，不能直接在仅实现了该接口的代理对象上调用。为了使用反射，需要解包目标对象，这可能会绕过事务建议或其他拦截器。</p>
+<p>我会独立验证两件事。扫描器能否找到目标类中的声明？在执行器调用Spring提供的对象上的相应方法时，能否保持预期的建议？</p>
+<p>Spring的<a href="https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/aop/support/AopUtils.html#selectInvocableMethod(java.lang.reflect.Method,java.lang.Class)">AopUtils.selectInvocableMethod</a>解决了方法匹配问题。我并未在此验证每种代理类型。</p>
+<h2 id="calling-localmcp-from-another-process">从另一个进程调用LocalMCP</h2>
+<p>当我开始使用Codex CLI处理某些页面时，我可以保留技能说明和工具模式。但我无法在沙箱中向执行框架传递对原始JVM中Bean的引用。</p>
+<p>我构建了一个MCP网关，该网关支持访问<code>list</code>、<code>discover</code>、<code>describe</code>和<code>invoke</code>。外部MCP客户端可以通过这些操作来查找和调用本地工具。图表展示了两种可用的路径。这里并不假设哪些页面已经采用了该网关。</p>
+<p><img alt="A local callback reaches a bean in process. An external harness uses an MCP gateway that resolves the requested target in the Java application." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/localmcp-gateway-960x573.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/localmcp-gateway-960x573.svg"/></p>
+<p>业务方法仍然存在于应用程序中。注释仍然用于定义它们，而启动扫描仍然负责维护目录。网关为另一个进程提供了进入该应用程序的入口点。应用程序间的发现以及元数据的所有权仍然是两个独立的问题。</p>
+<h3 id="what-an-invocation-log-can-hide">调用日志能隐藏什么</h3>
+<p>在直接绑定的情况下，回调函数已经指向了一个业务操作。而在网关的情况下，模型会选择<code>invoke</code>，并在其参数中识别出业务操作。关于<code>invoke</code>的成功和失败调用日志，并不能提供太多关于底层方法的详细信息。</p>
+<p>这改变了我在每个边界处需要检查的内容。</p>
+<div aria-label="Table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>直接绑定</th>
+<th>网关</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>调用者可以发现什么？</td>
+<td>检查绑定的回调。</td>
+<td>检查返回的发现和信息。</td>
+</tr>
+<tr>
+<td>调用者可以执行什么？</td>
+<td>检查目标边界及其授权情况。</td>
+<td>解决目标问题，并将其与调用者的当前权限进行比较。</td>
+</tr>
+<tr>
+<td>哪里出错了？</td>
+<td>将回调映射到其方法上。</td>
+<td>记录已解决的目标以及失败的阶段。</td>
+</tr>
+</tbody>
+</table></div>
+<p>使用网关的权限与执行特定业务方法的权限是分开决定的。线程局部状态在JVM内部具有唯一标识。外部客户端需要一种方式来确定是谁进行了委托，以及该委托涵盖了哪些内容。这些是审核标准，并不是说每个网关检查都是完整的。</p>
+<p>如果通过命令行界面来展示相同的功能，就可以复用这个调用路径。一个技能可以描述业务流程，命令行界面可以将命令转换为调用，而Java应用程序则保留执行的所有权。这个命令行界面适配器仍然是一个设计选项。</p>
+<h2 id="tool-discovery-as-context-engineering">工具发现作为上下文工程</h2>
+<p>该网关还让我在<strong>的情况下选择将工具定义放入模型的上下文中</strong>。</p>
+<p><img alt="Direct binding supplies scoped schemas before inference. Discovery defers the target schema until the model requests it." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/localmcp-discovery-960x522.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/localmcp-discovery-960x522.svg"/></p>
+<p>在直接绑定的情况下，授权范围会影响模型在第一次轮次中读取的数据量。对于一小部分工具来说，将所有工具的说明和参数约束放在一起，可以简化选择过程。搜索和获取这些说明会增加工作量。</p>
+<p>对于大型数据集，如果每次运行只使用少数工具，那么逐步披露的方法会显得更有吸引力。不过，这种方法有一个缺点：模型必须知道在读取完整描述之前应该搜索什么<em>在</em>之前。如果两种工具主要在参数约束上有所不同，那么列出它们的名称可能会掩盖在它们之间做出选择所需的信息。</p>
+<p>我会比较使用相同模型、任务和资助策略的情况。我会衡量三件事。</p>
+<ul>
+<li><strong>上下文成本。</strong> 计算初始工具定义以及整个运行过程中的累计输入，包括发现结果和描述。</li>
+<li><strong>首次成功调用业务的时间。</strong>将模型轮次与网关请求分开计数。</li>
+<li><strong>任务结果。</strong>区分工具找不到、选择错误的工具、无效的参数以及执行错误。</li>
+</ul>
+<p>我目前还没有进行任何比较性测试。另一种方法是直接绑定常用的工具，然后让模型自行处理其余部分。关键在于用户所使用的工具之间的区别。<strong>可以使用</strong>以及该模型所使用的工具<strong>这一回合需要查看这个情况</strong>我可以优化后者，而不需要扩大前者的规模。</p>
+<h2 id="business-tools-and-a-working-environment">商业工具和工作环境</h2>
+<p>即使有所有这些功能可用，我的智能体仍然感到受限。我希望它能有一个工作目录，能够运行命令，并决定如何组织脚本和中间结果。</p>
+<p>当我注册一个Java方法时，我会在发布之前确定该操作的含义以及它接受的参数。通过shell和工作区，智能体可以在运行时组合命令，保存脚本，检查输出，并利用该输出来决定下一步的操作。这两者都可以被封装在<code>ToolCallback</code>后面。该接口并没有告诉我智能体在组合操作时的自由度有多大。</p>
+<p>工作区还改变了我管理上下文的方式。工具可以返回路径和摘要，让模型仅读取文件的相关部分。只有当后续步骤能够定位到同一文件，识别出产生该文件的运行，并判断其是否仍然有效时，这种方式才能节省上下文信息。</p>
+<p>这就是为什么我在使用Spring AI时，大部分工作都像是执行框架的构建。我需要决定模型能看到什么，以及观察结果如何反馈回来。SOFAAI的ReAct循环可以驱动多个步骤。我仍然需要一个执行框架来管理工作状态、观察进程，并决定如何恢复中断的工作。</p>
+<h2 id="where-the-agent-loop-runs">智能体循环运行的位置</h2>
+<p>我的第一个想法是将循环放在Java中，并按需调用Runtime Cloud Sandbox。LocalMCP将保留其对Bean和调用者上下文的现有访问权限。Java端还需要决定何时分配环境、保持环境的时长，以及后续请求如何重新连接到正在运行的进程。</p>
+<p>这里有两个独立的决策。回调的<code>executionPolicy</code>负责路由一个工具调用。执行框架负责决定接下来会发生什么。从第一个决策中看到<code>SANDBOX</code>，这对理解第二个决策并没有太大帮助。</p>
+<p>我最终将一些页面移到了<a href="https://github.com/openai/codex">Codex CLI</a>，而其他页面则保留在SOFAAI中。这样，该产品就拥有多个执行框架了。</p>
+<div aria-label="Table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>我可以复用的内容</th>
+<th>我仍然需要做出决定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>在SOFAAI中的直接调用</td>
+<td>Spring Bean和调用者上下文</td>
+<td>哪个任务负责文件和进程？</td>
+</tr>
+<tr>
+<td>从Java调用的云沙箱，我的初步提案</td>
+<td>本地工具与ReAct循环</td>
+<td>Java应该如何安排环境并恢复工作状态？</td>
+</tr>
+<tr>
+<td>选定的页面上的Codex CLI</td>
+<td>其执行循环、shell以及文件操作</td>
+<td>它应该如何到达商业工具，保持其独特性，并产生有价值的成果？</td>
+</tr>
+</tbody>
+</table></div>
+<p>如果我在执行框架之间添加一个通用接口，我会从调用者需要了解的信息开始。哪个执行框架负责运行？它的结果在哪里？我可以取消它吗？我可以恢复它吗？我认为强制两个循环在关于上下文压缩、文件读取或模型轮数等方面做出相同的决策并没有多大价值。</p>
+<h2 id="what-should-a-user-and-agent-id-identify">用户和智能体ID应该标识什么？</h2>
+<p>我更倾向于为每个<code>uid + agentId</code>设置一个沙箱。这样，当同一用户再次与同一个代理交互时，就能保持连续的体验。同时，这种方式也避免了每次请求都需要分配不同的环境资源的情况。</p>
+<p>但是，这对搭档回答：“这是谁的工作区？”它无法回答“这是哪个运行？”并发运行可以在不共享取消、清理或完成状态的情况下共享工作区所有者。</p>
+<p>我想探索的另一个设计是，通过那对参数来为持久性工作区设置密钥，并分别租用计算资源。</p>
+<p><img alt="Proposed design with independent run state and sandbox leases sharing a persistent workspace. Files can survive lease release but process memory cannot." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/localmcp-workspace-960x550.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/localmcp-workspace-960x550.svg"/></p>
+<div aria-label="Table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>保存状态</th>
+<th>一个持久的目录够吗？</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>文件、脚本和已完成的工件</td>
+<td>是的，如果后续的运行能够找到它们的话。</td>
+</tr>
+<tr>
+<td>依赖关系与环境设置</td>
+<td>仅适用于已保存或可以重建的内容。</td>
+</tr>
+<tr>
+<td>运行进程和内存</td>
+<td>不。他们需要一个实时环境或其他恢复机制。</td>
+</tr>
+<tr>
+<td>智能体进度</td>
+<td>仅靠文件并不能定义一个恢复点。运行需要一个可恢复的记录。</td>
+</tr>
+</tbody>
+</table></div>
+<p>将存储与计算分离只有在计算能够真正释放时才有帮助。如果进程需要持续运行，没有传入请求就不足以作为空闲状态的信号。即使保持沙箱持续运行，并发写入问题仍然无法解决。是否通过运行隔离临时文件、序列化工作，还是允许共享写入，这取决于哪些中间结果需要在不同运行之间可见。我保留了这一决定。</p>
+<h2 id="two-kinds-of-reuse">两种复用方式</h2>
+<p>LocalMCP让我能够围绕长寿命业务对象构建短寿命智能体。反射技术在JVM内部解析了调用。Spring AI回调让我能够为每个请求组装不同的操作集。</p>
+<p>与工作区的对比是我一直铭记在心。<strong>我可以在多个请求中重复使用一个Bean，因为每次调用时我都可以提供一个新的身份。我之所以想要重复使用工作区，正是因为之前的运行对其产生了影响。</strong></p>
+<p>对于Bean来说，我必须清除那些不会泄露到下一次调用中的状态。对于工作区，我必须保留下一次运行所需的状态。这两者都可以放在工具接口之后。决定哪些状态会保留下来、由谁负责，以及何时释放它们，是接口留给我的部分工作。</p>
+<p><a data-page="agent-infra" href="/zh/notes/agent-infra/">返回至智能体基础设施</a></p>
+</article>
+<p class="visually-hidden" id="status" role="status"></p>
+</section>
+</main>
+</body>
+</html>

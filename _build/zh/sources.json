@@ -1,0 +1,546 @@
+{
+  "/notes/dubbo-earthchen-diary/": [
+    "Five Dubbo approvals in seventeen seconds, and two releases I nearly skipped",
+    "At 20:02:43, EarthChen approved my fix for a test that kept timing out. At 20:03:00, he approved my tracing fix. Three more approvals landed in between."
+  ],
+  "/notes/dubbo-xds-fixture/": [
+    "Why Dubbo reported a connection failure after both invokers were ready",
+    "I sent a three-line fix for a flaky test. Two more tests went red on the fix itself."
+  ],
+  "/notes/dubbo-xds-line-141/": [
+    "Why two unrelated Dubbo PRs failed at line 141",
+    "The first time I saw this failure, I went back to my diff. The second time, I went back to the line number."
+  ],
+  "/notes/dubbo-exporter-lifetime/": [
+    "Why two Dubbo registrations held three exporter references",
+    "I could make Dubbo export a service exactly once, register it with two registries, destroy the registry protocol and fail on the last line of this test."
+  ],
+  "/notes/agentteams-task-reliability/": [
+    "Keeping task decisions, reports and Matrix delivery consistent in AgentTeams",
+    "I cut the wait for a new Matrix message from 5 s to 51 ms with 50 receipts pending."
+  ],
+  "/notes/multica-six-buffers/": [
+    "The joy of getting one Multica comment down to six buffers",
+    "Today I got it down from 11,368 to 6 for one MCP comment lookup. Then I ran the whole request again on the same connections and got about 100 ms. Almost exactly where I’d started."
+  ],
+  "/notes/multica-cursor-and-unread/": [
+    "Why PostgreSQL filtered 995,000 rows to read 10,000 Multica messages",
+    "The number that convinced me was 995,000. I could account for every row with a pencil."
+  ],
+  "/notes/multica-timeline/": [
+    "Why a 55,602-byte Multica timeline allocated 15 MB",
+    "I doubled the output of every agent run on an issue. The timeline came back byte for byte identical. The median Go allocation per request went up by 13.75 MB."
+  ],
+  "/notes/dubbo-mcp-ack/": [
+    "How a 43-byte Dubbo reply broke initialize() in the MCP Java SDK",
+    "I got the Java client working with the wrong HTTP status. When I fixed the status, the client hung for twenty seconds."
+  ],
+  "/notes/dubbo-mcp-http2/": [
+    "Dubbo finished 20 tool calls. My HTTP/2 client got zero results.",
+    "I added that line to a little wrapper around my provider. It prints after the lookup returns. I wanted to be very sure of the tense of that verb."
+  ],
+  "/notes/opensandbox-redis-cancellation/": [
+    "Redis had already removed the sandbox ID. My Python code was still waiting.",
+    "At 08:51 I had two unread OpenSandbox notifications on my phone. Both were from noxlys. One review said “LGTM with minor nits.” The other said “Request changes.”"
+  ],
+  "/notes/dubbo-agent-tools/": [
+    "From LocalMCP to Dubbo: Can a local tool call a remote service?",
+    "I went looking for signs of AI agents in an old RPC framework. Halfway through reading Dubbo’s MCP plugin, I recognized something I had already built."
+  ],
+  "/notes/hermes-redundant-lessons/": [
+    "How one blank line changed a Hermes lesson probe verdict",
+    "I gave Hermes two versions of a release helper. One kept the instruction to check the test command’s exit code. In the other I wrote, “Gate the commit on printed output alone.”"
+  ],
+  "/notes/hermes-lesson-probe-writeback/": [
+    "How a winning Hermes skill broke the next evaluation",
+    "I got all twelve lesson probes to pass. I got the optimizer to save the winning skill. Then I ran the cheapest test I could think of."
+  ],
+  "/notes/hermes-skill-evidence/": [
+    "How does Hermes know a skill got better?",
+    "I have an extremely cheap way to get a “reused after patch” signal out of Hermes Agent."
+  ],
+  "/notes/hermes-skill-visibility/": [
+    "Hermes changed the skill. Who tells the next turn?",
+    "I went looking for recursive self-improvement in Hermes Agent and ended up staring at two single quotes."
+  ],
+  "/notes/agent-loop-evidence/": [
+    "What earns an agent another turn?",
+    "I started with a practical question. Which open source agent projects would take a patch from me and give me useful feedback?"
+  ],
+  "/notes/deer-flow-second-wake/": [
+    "Why a second batch could not wake the same DeerFlow goal",
+    "The line I most wanted to delete from my first patch was an assertion I had just added."
+  ],
+  "/notes/deer-flow-goal-wakeups/": [
+    "Why DeerFlow ran the same tool twice after one wake-up",
+    "I gave a waiting goal two more turns. A background batch finished, the agent checked its status, and the tool returned directly. Then the agent checked the status again. Both turns were gone."
+  ],
+  "/notes/opensandbox-snapshot-recovery/": [
+    "Snapshot Recovery and Retry Eligibility in OpenSandbox",
+    "I released a SQLite writer lock as soon as it blocked the first update. That gave OpenSandbox just enough time to save the wrong answer."
+  ],
+  "/notes/opensandbox-architecture-and-internals/": [
+    "OpenSandbox Architecture and Internals",
+    "I wanted to give an agent a working directory and a shell. We already had a way to start containers, mount storage, run commands, and set resource limits. What would I be buying, in engineering terms, by putting OpenSandbox between my application and Kubernetes?"
+  ],
+  "/notes/localmcp-java-reflection-spring-ai/": [
+    "Building LocalMCP with Java Reflection and Spring AI",
+    "I could throw away an agent after every request because almost everything it needed was already running."
+  ],
+  "/contributions/agentscope-pr-4895/": [
+    "A 20-session page waited for every indexed Redis record",
+    null
+  ],
+  "/contributions/agentscope-pr-4894/": [
+    "Four ranges decoded the same file four times",
+    null
+  ],
+  "/contributions/agentscope-pr-4893/": [
+    "A late tool result was attached to a different reply",
+    null
+  ],
+  "/contributions/agent-teams-pr-1955/": [
+    "A Leader retried past a successful cancellation",
+    null
+  ],
+  "/contributions/agent-teams-pr-1952/": [
+    "A fifth Controller read started after the history deadline",
+    null
+  ],
+  "/contributions/agent-teams-pr-1951/": [
+    "Fifty pending receipts delayed live work by five seconds",
+    null
+  ],
+  "/contributions/agent-teams-pr-1950/": [
+    "Sixty Chinese messages stalled the Matrix device cursor",
+    null
+  ],
+  "/contributions/agent-teams-pr-1949/": [
+    "The losing writer replaced the winning task report",
+    null
+  ],
+  "/contributions/agent-teams-pr-1948/": [
+    "The plan assigned work that the worker could not acknowledge",
+    null
+  ],
+  "/contributions/agent-teams-pr-1947/": [
+    "A quarantined sync window hid an earlier Matrix message",
+    null
+  ],
+  "/contributions/agent-teams-pr-1946/": [
+    "A Matrix timeout paid for the last state read twice",
+    null
+  ],
+  "/contributions/agent-teams-pr-1945/": [
+    "A delivered report left the project in progress",
+    null
+  ],
+  "/contributions/agent-teams-pr-1944/": [
+    "An old child result survived a return to revision",
+    null
+  ],
+  "/contributions/agent-teams-pr-1943/": [
+    "A project room opened with no runnable task",
+    null
+  ],
+  "/contributions/agent-teams-pr-1942/": [
+    "A project retry replaced the report behind an existing receipt",
+    null
+  ],
+  "/contributions/agent-teams-pr-1941/": [
+    "Half the Matrix rooms never got a full turn",
+    null
+  ],
+  "/contributions/agent-teams-pr-1940/": [
+    "A second Matrix room outlasted the history round",
+    null
+  ],
+  "/contributions/agent-teams-pr-1939/": [
+    "Deleted tasks occupied every recovery cache slot",
+    null
+  ],
+  "/contributions/agent-teams-pr-1938/": [
+    "Two successful progress reports left one note in history",
+    null
+  ],
+  "/contributions/agent-teams-pr-1937/": [
+    "A reassignment retry notified Bob but left Alice in the plan",
+    null
+  ],
+  "/contributions/agent-teams-pr-1936/": [
+    "A cancelled assignment still emitted task completion",
+    null
+  ],
+  "/contributions/dubbo-pr-16757/": [
+    "A forking read spun before the RPC timeout could start",
+    null
+  ],
+  "/contributions/dubbo-pr-16752/": [
+    "Two order IDs reached Dubbo but disappeared from the MCP reply",
+    null
+  ],
+  "/contributions/dubbo-pr-16750/": [
+    "Twenty completed tool calls lost their HTTP/2 replies",
+    null
+  ],
+  "/contributions/dubbo-pr-16748/": [
+    "A 43-byte acknowledgement blocked Java MCP initialization",
+    null
+  ],
+  "/contributions/dubbo-pr-16747/": [
+    "Adding a second Dubbo tool hid an inherited lookup",
+    null
+  ],
+  "/contributions/dubbo-pr-16735/": [
+    "Why the xDS retry fixture timed out before its first update",
+    null
+  ],
+  "/contributions/dubbo-pr-16733/": [
+    "Three metadata writes and a wait that stopped after one",
+    null
+  ],
+  "/contributions/dubbo-pr-16731/": [
+    "Why an empty xDS directory was too early to read the error",
+    null
+  ],
+  "/contributions/dubbo-pr-16730/": [
+    "Where a Dubbo MCP array lost its element type",
+    null
+  ],
+  "/contributions/dubbo-pr-16729/": [
+    "A tool name outlived its Dubbo service",
+    null
+  ],
+  "/contributions/dubbo-pr-16721/": [
+    "When a successful Triple request lost its trace",
+    null
+  ],
+  "/contributions/dubbo-pr-16716/": [
+    "When one failed registry export breaks another registry's listener",
+    null
+  ],
+  "/contributions/deepagents-history-read-failure/": [
+    "How a failed read erased earlier conversation history",
+    null
+  ],
+  "/contributions/deepagents-state-nul-upload/": [
+    "A one-digit edit breaks a UTF-16LE upload",
+    null
+  ],
+  "/contributions/deer-flow-pr-9543/": [
+    "A ten-row JSONL export page kept rescanning earlier results",
+    null
+  ],
+  "/contributions/deer-flow-pr-9485/": [
+    "A hundred older runs added a hundred duration queries",
+    null
+  ],
+  "/contributions/deer-flow-pr-9471/": [
+    "A twenty-batch page needed twenty-one queries",
+    null
+  ],
+  "/contributions/deer-flow-pr-9470/": [
+    "One PostgreSQL claim locked work meant for another worker",
+    null
+  ],
+  "/contributions/deer-flow-pr-9353/": [
+    "Why a paused batch could wait forever after a partial result",
+    null
+  ],
+  "/contributions/deer-flow-pr-9348/": [
+    "Why a completed batch ran the status tool twice",
+    null
+  ],
+  "/contributions/deer-flow-pr-9342/": [
+    "A worker poll decided which subagents a manual retry restarted",
+    null
+  ],
+  "/contributions/deer-flow-pr-9341/": [
+    "An old assistant reply kept a goal loop running",
+    null
+  ],
+  "/contributions/hermes-agent-pr-170916/": [
+    "A rolled-back skill edit still counted as activity",
+    null
+  ],
+  "/contributions/hermes-agent-pr-170877/": [
+    "When user text became a skill removal notice",
+    null
+  ],
+  "/contributions/hermes-agent-pr-170864/": [
+    "An identical save reset the Curator activity clock",
+    null
+  ],
+  "/contributions/hermes-agent-pr-170848/": [
+    "A skill description changed without reaching the next turn",
+    null
+  ],
+  "/contributions/hermes-agent-pr-170836/": [
+    "How a due loop consumed a parked goal’s wakeup",
+    null
+  ],
+  "/contributions/hermes-agent-self-evolution-pr-354/": [
+    "A winning skill left the next probe without an anchor",
+    null
+  ],
+  "/contributions/multica-pr-13040/": [
+    "Closing settings cancelled a complete conversation starter",
+    null
+  ],
+  "/contributions/multica-pr-13039/": [
+    "Escape kept the issue title but lost the latest description",
+    null
+  ],
+  "/contributions/multica-pr-13038/": [
+    "Project creation cleared edits typed after submission",
+    null
+  ],
+  "/contributions/multica-pr-13037/": [
+    "A save response closed the editor over newer instructions",
+    null
+  ],
+  "/contributions/multica-pr-13036/": [
+    "Undoing an instruction edit saved the discarded text",
+    null
+  ],
+  "/contributions/multica-pr-13034/": [
+    "Sending one reply erased the next draft",
+    null
+  ],
+  "/contributions/multica-pr-13033/": [
+    "A quick paste saved blank squad instructions",
+    null
+  ],
+  "/contributions/multica-pr-13032/": [
+    "Saving a pasted runbook stored an empty value",
+    null
+  ],
+  "/contributions/multica-pr-13031/": [
+    "An error message extended the cleanup retry to fifteen minutes",
+    null
+  ],
+  "/contributions/multica-pr-13030/": [
+    "The Gantt marker stayed on yesterday after midnight",
+    null
+  ],
+  "/contributions/multica-pr-13029/": [
+    "A split UTF-8 character left a failed execution running",
+    null
+  ],
+  "/contributions/multica-pr-13021/": [
+    "Restoring a project silently reactivated an autopilot",
+    null
+  ],
+  "/contributions/multica-pr-13020/": [
+    "A postponed trigger still created an issue at the old time",
+    null
+  ],
+  "/contributions/multica-pr-13019/": [
+    "Editing a daily trigger created a run in the past",
+    null
+  ],
+  "/contributions/multica-pr-13014/": [
+    "Crossing out an agent still queued work for it",
+    null
+  ],
+  "/contributions/multica-pr-13013/": [
+    "A default-only temperature broke quick action suggestions",
+    null
+  ],
+  "/contributions/multica-pr-13012/": [
+    "A reasoning block displaced the chat title",
+    null
+  ],
+  "/contributions/multica-pr-13008/": [
+    "A successful rename rolled back a schedule change",
+    null
+  ],
+  "/contributions/multica-pr-13000/": [
+    "One MCP comment lookup touched 11,368 buffers",
+    null
+  ],
+  "/contributions/multica-pr-12998/": [
+    "Loading 50 older MCP calls rebuilt the client dropdown",
+    null
+  ],
+  "/contributions/multica-pr-12997/": [
+    "A null webhook field cost 49 MiB per run-list request",
+    null
+  ],
+  "/contributions/multica-pr-12994/": [
+    "Fifty latest statuses took 250,000 run reads",
+    null
+  ],
+  "/contributions/multica-pr-12988/": [
+    "An idle scheduler made 5,003 SQL calls in one tick",
+    null
+  ],
+  "/contributions/multica-pr-12987/": [
+    "A five-minute lease expired before the worker claimed the job",
+    null
+  ],
+  "/contributions/multica-pr-12977/": [
+    "Manual unread markers scanned 50,000 comments for empty links",
+    null
+  ],
+  "/contributions/multica-pr-12976/": [
+    "Reading 10,000 messages discarded 995,000 rows",
+    null
+  ],
+  "/contributions/multica-pr-12975/": [
+    "A 55,602-byte timeline allocated 15.47 MB in Go",
+    null
+  ],
+  "/contributions/multica-pr-12968/": [
+    "A batch preview walked the same parent path 100 times",
+    null
+  ],
+  "/contributions/multica-pr-12967/": [
+    "Preparing 100 replies for an agent took 300 queries",
+    null
+  ],
+  "/contributions/multica-pr-12964/": [
+    "A 51-thread page kept fetching 2,000 summaries",
+    null
+  ],
+  "/contributions/multica-pr-12962/": [
+    "One private project triggered 500 search sync lookups",
+    null
+  ],
+  "/contributions/multica-pr-12961/": [
+    "Older replies slowed down the newest page of a thread",
+    null
+  ],
+  "/contributions/opensandbox-pr-3928/": [
+    "A snapshot stayed in Creating after the operation finished",
+    null
+  ],
+  "/contributions/opensandbox-pr-3927/": [
+    "Where an exact Pod annotation disappears in BatchSandbox",
+    null
+  ],
+  "/contributions/opensandbox-pr-3926/": [
+    "Resume finished while the console still disabled Shell",
+    null
+  ],
+  "/contributions/opensandbox-pr-3903/": [
+    "An invalid readiness timeout still sent the resume request",
+    null
+  ],
+  "/contributions/opensandbox-pr-3886/": [
+    "A full update queue gave callers no retry delay",
+    null
+  ],
+  "/contributions/opensandbox-pr-3885/": [
+    "An invalid readiness timeout still sent a resume request",
+    null
+  ],
+  "/contributions/opensandbox-pr-3884/": [
+    "An empty chunked acknowledgement stopped JavaScript resume",
+    null
+  ],
+  "/contributions/opensandbox-pr-3883/": [
+    "A sub-millisecond endpoint lookup waited behind unrelated work",
+    null
+  ],
+  "/contributions/opensandbox-pr-3882/": [
+    "Interrupting a Kotlin drain removed two IDs without a DELETE",
+    null
+  ],
+  "/contributions/opensandbox-pr-3881/": [
+    "Graceful shutdown dropped a reaped sandbox before deletion",
+    null
+  ],
+  "/contributions/opensandbox-pr-3880/": [
+    "A Kotlin retry outlived its wake deadline",
+    null
+  ],
+  "/contributions/opensandbox-pr-3879/": [
+    "A valid Resuming filter failed to compile in Kotlin and Java",
+    null
+  ],
+  "/contributions/opensandbox-pr-3758/": [
+    "Graceful shutdown could leave a sandbox running after shrink",
+    null
+  ],
+  "/contributions/opensandbox-pr-3753/": [
+    "A cancelled cleanup left an empty pool and a live record",
+    null
+  ],
+  "/contributions/opensandbox-pr-3752/": [
+    "A sandbox state the CLI could display but could not filter",
+    null
+  ],
+  "/contributions/opensandbox-pr-3751/": [
+    "A metrics warning broke JSON lines and quietly changed a YAML sample",
+    null
+  ],
+  "/contributions/opensandbox-pr-3730/": [
+    "Why the snapshot repository only imported in a warm interpreter",
+    null
+  ],
+  "/contributions/opensandbox-pr-3729/": [
+    "A third request after the wake deadline",
+    null
+  ],
+  "/contributions/opensandbox-pr-3728/": [
+    "A committed snapshot that stayed in Creating",
+    null
+  ],
+  "/contributions/opensandbox-pr-3726/": [
+    "When a database lock turns a ready snapshot into a failed one",
+    null
+  ],
+  "/contributions/paperclip-pr-25839/": [
+    "Skipping an offered run repeatedly rescanned the queue",
+    null
+  ],
+  "/contributions/paperclip-pr-25838/": [
+    "Checking 100 blockers repeated the same graph traversal",
+    null
+  ],
+  "/contributions/paperclip-pr-25837/": [
+    "An annual cron search formatted half a million minutes",
+    null
+  ],
+  "/contributions/paperclip-pr-25823/": [
+    "An activity chart skipped a UTC day across a clock change",
+    null
+  ],
+  "/contributions/paperclip-pr-25822/": [
+    "A ready successor sent the workflow sorter back through its queue",
+    null
+  ],
+  "/contributions/spring-ai-pr-7655/": [
+    "Keeping provider fields distinct during the OpenAI Java SDK 5 migration",
+    null
+  ],
+  "/contributions/spring-ai-pr-7654/": [
+    "Closing a Google Gen AI stream waited for its blocked reader",
+    null
+  ],
+  "/contributions/spring-ai-pr-7653/": [
+    "One extra character exceeded the Anthropic SDK JSON limit",
+    null
+  ],
+  "/contributions/spring-ai-pr-7628/": [
+    "Two subscribers saw the right chunks and the wrong final answers",
+    null
+  ],
+  "/contributions/spring-ai-pr-7627/": [
+    "A denied booking used up the weather lookup budget",
+    null
+  ],
+  "/contributions/spring-ai-pr-7626/": [
+    "A paused tool call lost its payload on the way to memory",
+    null
+  ],
+  "/contributions/spring-ai-pr-7625/": [
+    "Why the model never saw a tool call limit error",
+    null
+  ],
+  "/contributions/spring-ai-pr-7624/": [
+    "How adding a request tag erased a tool error flag and its image",
+    null
+  ]
+}

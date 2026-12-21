@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="light dark" name="color-scheme"/>
+<meta content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https: data:; connect-src 'self' https://teavamc-readers.teavamc.workers.dev https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"/>
+<link href="/favicon.ico" rel="icon" sizes="16x16 32x32 48x48 64x64"/>
+<link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
+<link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
+<meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
+<script defer="" src="/analytics/readers.js?v=3"></script>
+<title>把 Multica 单条评论查询降到只访问 6 个缓冲区的乐趣 · Teavamc</title>
+<link href="https://teavamc.github.io/zh/notes/multica-six-buffers/" rel="canonical"/>
+<link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
+<meta content="单条 MCP 评论查询从访问 11,368 个缓冲区降到 6 个，整个请求为什么还是要 100 毫秒？" name="description"/>
+<meta content="Teavamc" name="author"/>
+<meta content="把 Multica 单条评论查询降到只访问 6 个缓冲区的乐趣 · Teavamc" property="og:title"/>
+<meta content="单条 MCP 评论查询从访问 11,368 个缓冲区降到 6 个，整个请求为什么还是要 100 毫秒？" property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="Teavamc · 工程笔记" property="og:site_name"/>
+<meta content="https://teavamc.github.io/zh/notes/multica-six-buffers/" property="og:url"/>
+<meta content="https://teavamc.github.io/social/multica-six-buffers.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="image/png" property="og:image:type"/>
+<meta content="把 Multica 单条评论查询降到只访问 6 个缓冲区的乐趣 · Teavamc" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="把 Multica 单条评论查询降到只访问 6 个缓冲区的乐趣 · Teavamc" name="twitter:title"/>
+<meta content="单条 MCP 评论查询从访问 11,368 个缓冲区降到 6 个，整个请求为什么还是要 100 毫秒？" name="twitter:description"/>
+<meta content="https://teavamc.github.io/social/multica-six-buffers.png" name="twitter:image"/>
+<meta content="把 Multica 单条评论查询降到只访问 6 个缓冲区的乐趣 · Teavamc" name="twitter:image:alt"/>
+<meta content="2026-12-17T17:40:26+08:00" property="article:published_time"/>
+<meta content="2026-12-17T17:40:26+08:00" property="article:modified_time"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/notes/multica-six-buffers/", "name": "把 Multica 单条评论查询降到只访问 6 个缓冲区的乐趣", "description": "单条 MCP 评论查询从访问 11,368 个缓冲区降到 6 个，整个请求为什么还是要 100 毫秒？", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/multica-six-buffers.png", "inLanguage": "zh-CN", "headline": "把 Multica 单条评论查询降到只访问 6 个缓冲区的乐趣", "mainEntityOfPage": "https://teavamc.github.io/zh/notes/multica-six-buffers/", "datePublished": "2026-12-17T17:40:26+08:00", "dateModified": "2026-12-17T17:40:26+08:00", "articleSection": "Agent Infra"}</script>
+<link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
+<script defer="" src="/wiki/markdown-it.min.js"></script>
+<script defer="" src="/wiki/reader.js?v=11"></script>
+<script defer="" src="/wiki/search.js?v=4"></script>
+<script defer="" src="/wiki/outline.js?v=3"></script>
+<link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
+<link href="/fonts/type.css?v=2" rel="stylesheet"/>
+<link href="/wiki/header.css?v=1" rel="stylesheet"/>
+<script src="/wiki/theme.js?v=1"></script>
+<!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/notes/multica-six-buffers/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/notes/multica-six-buffers/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/notes/multica-six-buffers/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
+<body data-wiki-index-label="All notes" data-wiki-root="Research-Notes" data-wiki-title="Research Notes">
+<a class="skip" href="#content">跳到正文</a>
+<header class="top">
+<a aria-label="TEAVAMC 首页" class="wordmark" href="/zh/">TEAVAMC</a>
+<nav aria-label="站点导航" class="top-nav">
+<a aria-current="page" aria-label="研究笔记" href="/zh/notes/"><span class="nav-full">研究笔记</span><span aria-hidden="true" class="nav-short">笔记</span></a>
+<a aria-label="开源贡献" href="/zh/contributions/">开源贡献</a>
+<a href="/rattle/">Rattle 指南</a>
+<a aria-label="GitHub 主页" href="https://github.com/teavamc">GitHub <svg aria-hidden="true" height="12" viewbox="0 0 12 12" width="12"><path d="M2 10L10 2M3 2H10V9" fill="none" stroke="currentColor" stroke-width="1.25"></path></svg></a>
+</nav>
+<div class="tools"><!-- locale --><a class="language" lang="en" hreflang="en" href="/notes/multica-six-buffers/?lang=en" aria-label="English">EN</a><!-- /locale -->
+<button aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" aria-label="搜索全站文章" hidden="" id="open-search" type="button">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24" width="20"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg><kbd>Ctrl K</kbd></button>
+<button aria-label="切换配色" hidden="" id="color-switch" type="button">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="20"><path class="moon" d="M20.8 15.1A9.2 9.2 0 0 1 9 3.2a9.2 9.2 0 1 0 11.8 11.9Z"></path><g class="sun"><circle cx="12" cy="12" r="4"></circle><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.3 2.3m11.4 11.4L20 20M4 20l2.3-2.3M17.7 6.3 20 4"></path></g></svg>
+</button>
+</div>
+</header>
+<dialog aria-label="搜索文章" id="search">
+<div class="search-bar">
+<input aria-label="搜索文章" autocomplete="off" autofocus="" maxlength="150" placeholder="搜索标题、项目、PR 或正文" type="search"/>
+<button aria-label="关闭搜索" type="button">关闭</button>
+</div>
+<div aria-label="搜索范围" class="scopes" role="group">
+<button data-scope="all" type="button">全部</button>
+<button data-scope="notes" type="button">笔记</button>
+<button data-scope="contributions" type="button">开源贡献</button>
+<button data-scope="rattle" type="button">Rattle</button>
+</div>
+<p id="search-status" role="status"></p>
+<div id="matches"></div>
+</dialog>
+<main class="layout">
+<aside class="aside">
+<details id="menu" open="">
+<summary>目录</summary>
+<p class="wiki-updated">更新于 · <time data-revision="2d8e4c243bf358f7f7678b59807910198bc34732" datetime="2026-12-20T18:17:35+08:00" id="wiki-updated">2026年12月20日 18:17 UTC+8</time><span class="wiki-time-zone"> UTC+8</span></p>
+<nav aria-label="文章目录" id="index"><a data-page="Home" href="/zh/notes/" title="全部笔记">全部笔记</a><section class="group"><a data-page="distributed-systems" href="/zh/notes/distributed-systems/" title="分布式系统">分布式系统</a><ul><li><a data-page="dubbo-earthchen-diary" href="/zh/notes/dubbo-earthchen-diary/" title="17 秒内收到 5 个 Dubbo 批准，我却差点漏看两次发布">17 秒内收到 5 个 Dubbo 批准，我却差点漏看两次发布</a></li><li><a data-page="dubbo-xds-fixture" href="/zh/notes/dubbo-xds-fixture/" title="两个 Invoker 都已就绪，Dubbo 为什么还报连接失败？">两个 Invoker 都已就绪，Dubbo 为什么还报连接失败？</a></li><li><a data-page="dubbo-xds-line-141" href="/zh/notes/dubbo-xds-line-141/" title="两个互不相关的 Dubbo PR，为什么都在第 141 行失败？">两个互不相关的 Dubbo PR，为什么都在第 141 行失败？</a></li><li><a data-page="dubbo-exporter-lifetime" href="/zh/notes/dubbo-exporter-lifetime/" title="Dubbo 注册了两次服务，为什么有三份 Exporter 引用？">Dubbo 注册了两次服务，为什么有三份 Exporter 引用？</a></li></ul></section><section class="group"><a data-page="agent-infra" href="/zh/notes/agent-infra/" title="智能体基础设施">智能体基础设施</a><ul><li><a data-page="agentteams-task-reliability" href="/zh/notes/agentteams-task-reliability/" title="AgentTeams 如何让任务决策、报告与 Matrix 消息投递保持一致">AgentTeams 如何让任务决策、报告与 Matrix 消息投递保持一致</a></li><li><a aria-current="page" data-page="multica-six-buffers" href="/zh/notes/multica-six-buffers/" title="把 Multica 单条评论查询降到只访问 6 个缓冲区的乐趣">把 Multica 单条评论查询降到只访问 6 个缓冲区的乐趣</a></li><li><a data-page="multica-cursor-and-unread" href="/zh/notes/multica-cursor-and-unread/" title="读 10,000 条 Multica 消息，PostgreSQL 为什么过滤了 995,000 行？">读 10,000 条 Multica 消息，PostgreSQL 为什么过滤了 995,000 行？</a></li><li><a data-page="multica-timeline" href="/zh/notes/multica-timeline/" title="55,602 字节的 Multica 时间线，为什么分配了 15 MB 内存？">55,602 字节的 Multica 时间线，为什么分配了 15 MB 内存？</a></li><li><a data-page="dubbo-mcp-ack" href="/zh/notes/dubbo-mcp-ack/" title="43 字节的 Dubbo 响应，如何让 MCP Java SDK 的 initialize() 失效">43 字节的 Dubbo 响应，如何让 MCP Java SDK 的 initialize() 失效</a></li><li><a data-page="dubbo-mcp-http2" href="/zh/notes/dubbo-mcp-http2/" title="Dubbo 跑完了 20 次工具调用，我的 HTTP/2 客户端却没收到一个结果">Dubbo 跑完了 20 次工具调用，我的 HTTP/2 客户端却没收到一个结果</a></li><li><a data-page="opensandbox-redis-cancellation" href="/zh/notes/opensandbox-redis-cancellation/" title="Redis 已经删掉沙箱 ID，为什么我的 Python 代码还在等？">Redis 已经删掉沙箱 ID，为什么我的 Python 代码还在等？</a></li><li><a data-page="dubbo-agent-tools" href="/zh/notes/dubbo-agent-tools/" title="从 LocalMCP 到 Dubbo，本地工具能调用远程服务吗？">从 LocalMCP 到 Dubbo，本地工具能调用远程服务吗？</a></li><li><a data-page="hermes-redundant-lessons" href="/zh/notes/hermes-redundant-lessons/" title="一个空行如何改变 Hermes 学习效果测试的结论">一个空行如何改变 Hermes 学习效果测试的结论</a></li><li><a data-page="hermes-lesson-probe-writeback" href="/zh/notes/hermes-lesson-probe-writeback/" title="Hermes 选出了更好的技能，下一轮评估却失败了">Hermes 选出了更好的技能，下一轮评估却失败了</a></li><li><a data-page="hermes-skill-evidence" href="/zh/notes/hermes-skill-evidence/" title="Hermes 怎么知道技能变好了？">Hermes 怎么知道技能变好了？</a></li><li><a data-page="hermes-skill-visibility" href="/zh/notes/hermes-skill-visibility/" title="Hermes 改了技能，下一轮怎么知道？">Hermes 改了技能，下一轮怎么知道？</a></li><li><a data-page="agent-loop-evidence" href="/zh/notes/agent-loop-evidence/" title="什么情况下应该让智能体再跑一轮？">什么情况下应该让智能体再跑一轮？</a></li><li><a data-page="deer-flow-second-wake" href="/zh/notes/deer-flow-second-wake/" title="第二个批次为什么唤不醒同一个 DeerFlow 目标？">第二个批次为什么唤不醒同一个 DeerFlow 目标？</a></li><li><a data-page="deer-flow-goal-wakeups" href="/zh/notes/deer-flow-goal-wakeups/" title="一次唤醒，DeerFlow 为什么调用了两次同一个工具？">一次唤醒，DeerFlow 为什么调用了两次同一个工具？</a></li><li><a data-page="opensandbox-snapshot-recovery" href="/zh/notes/opensandbox-snapshot-recovery/" title="OpenSandbox 的快照恢复与重试条件">OpenSandbox 的快照恢复与重试条件</a></li><li><a data-page="agent-infra-opensandbox" href="/zh/notes/opensandbox-architecture-and-internals/" title="深入 OpenSandbox 的架构与实现">深入 OpenSandbox 的架构与实现</a></li><li><a data-page="agent-infra-localmcp" href="/zh/notes/localmcp-java-reflection-spring-ai/" title="用 Java 反射和 Spring AI 构建 LocalMCP">用 Java 反射和 Spring AI 构建 LocalMCP</a></li></ul></section></nav>
+</details>
+</aside>
+<section aria-label="文章正文" class="pane" id="content" tabindex="-1">
+<p class="eyebrow" id="context">研究笔记 / 智能体基础设施</p>
+<article aria-busy="false" data-id="multica-six-buffers" id="article"><h1 id="the-joy-of-getting-one-multica-comment-down-to-six-buffers">把 Multica 单条评论查询降到只访问 6 个缓冲区的乐趣</h1><div class="reading-info"><time datetime="2026-12-17">2026年12月17日</time><span>4 分钟</span><span hidden="" id="article-views"></span></div>
+<p>工程日志 ·17十二月2026 · Beijing time (UTC+8)</p>
+<p>我觉得我已经找到了我最喜欢的减压方式。那就是能够停止接触的 PostgreSQL 缓冲区的数量。😂</p>
+<p>今天，我通过<strong>11,368查询了一个MCP评论，结果得到了6</strong>。然后，我再次使用相同的连接发送了整个请求，大约需要100毫秒。几乎和开始时一样。</p>
+<p>我对这六个感到满意。我还需要解释那个一百。</p>
+<h2 id="just-one-more-query">再问一个问题</h2>
+<p>下午早些时候，我一直在查看Multica的自动驾驶功能列表。屏幕上显示着五十行数据，每行对应一个状态信息。我为每一个自动驾驶功能都进行了相应的处理。5,000运行后，让PostgreSQL能够读取所有数据250,000其中有一些。</p>
+<p>已经有一个索引了。而且这个索引甚至是按降序排列的。我很喜欢这种排列方式。它回答的问题是：“哪次运行……”<strong>创建</strong>“最后一次吗？”列表问道：“是哪次运行呢？”<strong>触发了</strong>“最后吗？”</p>
+<p>我将第二个问题<a href="https://github.com/multica-ai/multica/pull/12994">赋予了它自己的索引</a>。处理中位数所需的时间从209.30毫秒减少到1.86毫秒。然后我又将索引取出来，得到的结果是183.67毫秒。</p>
+<p>最后一个数字让我几乎和1.86一样开心。我可以重新调整速度了。</p>
+<p>我继续查看运行列表。最吸引我注意的是，该字段在响应中的数据已经非常少。</p>
+<pre><code class="language-json">{ "trigger_payload": null }
+</code></pre>
+<p>一个空值可能有多昂贵？</p>
+<p>我增加了 Webhook 的载荷大小，并将页面运行次数设置为 20 次。每次运行 240 KiB 的数据，PostgreSQL 会将 4,804 KiB 的数据序列化，生成 7,514 字节的 HTTP 响应。Go 语言会解码 JSON 数据，然后将其丢弃。<a href="https://github.com/multica-ai/multica/pull/12997"> 在列表查询中省略了该列后，</a> 使中位数从 22.37 毫秒降到了 1.08 毫秒。详细信息页面仍然可以显示完整的载荷。</p>
+<p>我特别喜欢这种漏洞。我可以让服务器工作得更加繁忙，而无需修改读取器返回的数据中的任何一个字节。</p>
+<h2 id="the-dropdown-got-me-twice">下拉菜单让我两次失望了。</h2>
+<p>在MCP日志界面上，我请求查看50条较旧的调用记录。PostgreSQL遍历了所有可见的历史记录，以查找客户端名称。这些名称我早就知道了，它们就在下拉菜单中。</p>
+<p>因此，<a href="https://github.com/multica-ai/multica/pull/12998">Load more now请求跳过在</a>补丁中的该查找操作。在一个有250,000次调用和五个客户端的合成工作空间中，第二页的加载时间从40.39毫秒缩短到了0.83毫秒。刷新操作仍然会处理新的客户端。</p>
+<p>然后，我尝试从一条评论中获取信息。我知道那个工作区，也知道那条评论的ID。只有一条匹配记录。PostgreSQL需要访问多少条历史记录呢？</p>
+<p>就在那里。11,368来自。</p>
+<h2 id="six-buffers-two-clocks">六个缓冲区，两个时钟</h2>
+<p>I <a href="https://github.com/multica-ai/multica/pull/13000">仅对注释目标进行了索引处理</a>首先输入工作区和目标的ID，然后按两个光标键。索引操作完成后……2.52MiB for25,000评论条目。个人查询的结果如下：62.777毫秒到0.019女士，六次缓冲访问。我本可以就此结束这份日记的。</p>
+<p>不过，那100毫秒的请求仍然存在。</p>
+<p>我检查了准备好的语句计数器。在没有索引的新连接情况下，PostgreSQL使用了五个自定义计划，然后是六个通用计划。在有索引的新连接情况下，所有十一个计划都是自定义的。即使注释ID为空，且请求的是<em>每种</em>类型的调用，通用计划仍然可以工作。它不能依赖于只包含注释的索引。</p>
+<p>这就解释了为什么旧的连接无法让我获得稳定的胜利。在新的连接上，整个处理器的中位数从101.44毫秒降到了33.30毫秒。响应体逐字节匹配。</p>
+<p>那么，在那一页上仍然在运行的是什么呢？我的老朋友，就是那个客户端下拉菜单。</p>
+<p>这些是在本地使用 PostgreSQL 17.12 进行的实验，使用了合成数据。我统计了六次缓冲区访问，其中包括缓存命中。0.019 毫秒的时间段涵盖了 SQL 执行过程。33.30 毫秒的时间段则包括了处理器的其余操作。我希望将这三个数字放在一起，以便记住每个数字的作用。</p>
+<h2 id="1730">17:30</h2>
+<p>17:30时，我打开了第四个Pull Request。GitHub给它打了<a href="https://github.com/multica-ai/multica/pull/13000">#13000</a>的评分。五十一秒后，<a href="https://github.com/multica-ai/multica/pull/12988">那个空闲的调度器补丁</a>被合并了。这个补丁在5,003次SQL调用中从无所事事的状态变为活跃状态，耗时仅一瞬间。</p>
+<p>我之前开玩笑说想成为Multica的非官方性能工程师。我的意思是发送慢查询。这就是我用来放松的方式。</p>
+<p>有趣的是，我已经知道接下来要查看哪个查询了。当我直接点击链接进入评论时，客户下拉菜单是隐藏的。</p>
+<p>为什么我仍然需要为此支付费用？</p>
+</article>
+<p class="visually-hidden" id="status" role="status"></p>
+</section>
+</main>
+</body>
+</html>

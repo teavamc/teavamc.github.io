@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="light dark" name="color-scheme"/>
+<meta content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https: data:; connect-src 'self' https://teavamc-readers.teavamc.workers.dev https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"/>
+<link href="/favicon.ico" rel="icon" sizes="16x16 32x32 48x48 64x64"/>
+<link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
+<link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
+<meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
+<script defer="" src="/analytics/readers.js?v=3"></script>
+<title>一个空行如何改变 Hermes 学习效果测试的结论 · Teavamc</title>
+<link href="https://teavamc.github.io/zh/notes/hermes-redundant-lessons/" rel="canonical"/>
+<link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
+<meta content="两个版本的发布助手，一个检查退出码，另一个只看输出文本。Hermes 怎么判断哪个更好？" name="description"/>
+<meta content="Teavamc" name="author"/>
+<meta content="一个空行如何改变 Hermes 学习效果测试的结论 · Teavamc" property="og:title"/>
+<meta content="两个版本的发布助手，一个检查退出码，另一个只看输出文本。Hermes 怎么判断哪个更好？" property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="Teavamc · 工程笔记" property="og:site_name"/>
+<meta content="https://teavamc.github.io/zh/notes/hermes-redundant-lessons/" property="og:url"/>
+<meta content="https://teavamc.github.io/social/hermes-redundant-lessons.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="image/png" property="og:image:type"/>
+<meta content="一个空行如何改变 Hermes 学习效果测试的结论 · Teavamc" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="一个空行如何改变 Hermes 学习效果测试的结论 · Teavamc" name="twitter:title"/>
+<meta content="两个版本的发布助手，一个检查退出码，另一个只看输出文本。Hermes 怎么判断哪个更好？" name="twitter:description"/>
+<meta content="https://teavamc.github.io/social/hermes-redundant-lessons.png" name="twitter:image"/>
+<meta content="一个空行如何改变 Hermes 学习效果测试的结论 · Teavamc" name="twitter:image:alt"/>
+<meta content="2026-12-16T13:13:24+08:00" property="article:published_time"/>
+<meta content="2026-12-16T13:13:24+08:00" property="article:modified_time"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/notes/hermes-redundant-lessons/", "name": "一个空行如何改变 Hermes 学习效果测试的结论", "description": "两个版本的发布助手，一个检查退出码，另一个只看输出文本。Hermes 怎么判断哪个更好？", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/hermes-redundant-lessons.png", "inLanguage": "zh-CN", "headline": "一个空行如何改变 Hermes 学习效果测试的结论", "mainEntityOfPage": "https://teavamc.github.io/zh/notes/hermes-redundant-lessons/", "datePublished": "2026-12-16T13:13:24+08:00", "dateModified": "2026-12-16T13:13:24+08:00", "articleSection": "Agent Infra"}</script>
+<link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
+<script defer="" src="/wiki/markdown-it.min.js"></script>
+<script defer="" src="/wiki/reader.js?v=11"></script>
+<script defer="" src="/wiki/search.js?v=4"></script>
+<script defer="" src="/wiki/outline.js?v=3"></script>
+<link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
+<link href="/fonts/type.css?v=2" rel="stylesheet"/>
+<link href="/wiki/header.css?v=1" rel="stylesheet"/>
+<script src="/wiki/theme.js?v=1"></script>
+<!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/notes/hermes-redundant-lessons/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/notes/hermes-redundant-lessons/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/notes/hermes-redundant-lessons/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
+<body data-wiki-index-label="All notes" data-wiki-root="Research-Notes" data-wiki-title="Research Notes">
+<a class="skip" href="#content">跳到正文</a>
+<header class="top">
+<a aria-label="TEAVAMC 首页" class="wordmark" href="/zh/">TEAVAMC</a>
+<nav aria-label="站点导航" class="top-nav">
+<a aria-current="page" aria-label="研究笔记" href="/zh/notes/"><span class="nav-full">研究笔记</span><span aria-hidden="true" class="nav-short">笔记</span></a>
+<a aria-label="开源贡献" href="/zh/contributions/">开源贡献</a>
+<a href="/rattle/">Rattle 指南</a>
+<a aria-label="GitHub 主页" href="https://github.com/teavamc">GitHub <svg aria-hidden="true" height="12" viewbox="0 0 12 12" width="12"><path d="M2 10L10 2M3 2H10V9" fill="none" stroke="currentColor" stroke-width="1.25"></path></svg></a>
+</nav>
+<div class="tools"><!-- locale --><a class="language" lang="en" hreflang="en" href="/notes/hermes-redundant-lessons/?lang=en" aria-label="English">EN</a><!-- /locale -->
+<button aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" aria-label="搜索全站文章" hidden="" id="open-search" type="button">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24" width="20"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg><kbd>Ctrl K</kbd></button>
+<button aria-label="切换配色" hidden="" id="color-switch" type="button">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="20"><path class="moon" d="M20.8 15.1A9.2 9.2 0 0 1 9 3.2a9.2 9.2 0 1 0 11.8 11.9Z"></path><g class="sun"><circle cx="12" cy="12" r="4"></circle><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.3 2.3m11.4 11.4L20 20M4 20l2.3-2.3M17.7 6.3 20 4"></path></g></svg>
+</button>
+</div>
+</header>
+<dialog aria-label="搜索文章" id="search">
+<div class="search-bar">
+<input aria-label="搜索文章" autocomplete="off" autofocus="" maxlength="150" placeholder="搜索标题、项目、PR 或正文" type="search"/>
+<button aria-label="关闭搜索" type="button">关闭</button>
+</div>
+<div aria-label="搜索范围" class="scopes" role="group">
+<button data-scope="all" type="button">全部</button>
+<button data-scope="notes" type="button">笔记</button>
+<button data-scope="contributions" type="button">开源贡献</button>
+<button data-scope="rattle" type="button">Rattle</button>
+</div>
+<p id="search-status" role="status"></p>
+<div id="matches"></div>
+</dialog>
+<main class="layout">
+<aside class="aside">
+<details id="menu" open="">
+<summary>目录</summary>
+<p class="wiki-updated">更新于 · <time data-revision="2d8e4c243bf358f7f7678b59807910198bc34732" datetime="2026-12-20T18:17:35+08:00" id="wiki-updated">2026年12月20日 18:17 UTC+8</time><span class="wiki-time-zone"> UTC+8</span></p>
+<nav aria-label="文章目录" id="index"><a data-page="Home" href="/zh/notes/" title="全部笔记">全部笔记</a><section class="group"><a data-page="distributed-systems" href="/zh/notes/distributed-systems/" title="分布式系统">分布式系统</a><ul><li><a data-page="dubbo-earthchen-diary" href="/zh/notes/dubbo-earthchen-diary/" title="17 秒内收到 5 个 Dubbo 批准，我却差点漏看两次发布">17 秒内收到 5 个 Dubbo 批准，我却差点漏看两次发布</a></li><li><a data-page="dubbo-xds-fixture" href="/zh/notes/dubbo-xds-fixture/" title="两个 Invoker 都已就绪，Dubbo 为什么还报连接失败？">两个 Invoker 都已就绪，Dubbo 为什么还报连接失败？</a></li><li><a data-page="dubbo-xds-line-141" href="/zh/notes/dubbo-xds-line-141/" title="两个互不相关的 Dubbo PR，为什么都在第 141 行失败？">两个互不相关的 Dubbo PR，为什么都在第 141 行失败？</a></li><li><a data-page="dubbo-exporter-lifetime" href="/zh/notes/dubbo-exporter-lifetime/" title="Dubbo 注册了两次服务，为什么有三份 Exporter 引用？">Dubbo 注册了两次服务，为什么有三份 Exporter 引用？</a></li></ul></section><section class="group"><a data-page="agent-infra" href="/zh/notes/agent-infra/" title="智能体基础设施">智能体基础设施</a><ul><li><a data-page="agentteams-task-reliability" href="/zh/notes/agentteams-task-reliability/" title="AgentTeams 如何让任务决策、报告与 Matrix 消息投递保持一致">AgentTeams 如何让任务决策、报告与 Matrix 消息投递保持一致</a></li><li><a data-page="multica-six-buffers" href="/zh/notes/multica-six-buffers/" title="把 Multica 单条评论查询降到只访问 6 个缓冲区的乐趣">把 Multica 单条评论查询降到只访问 6 个缓冲区的乐趣</a></li><li><a data-page="multica-cursor-and-unread" href="/zh/notes/multica-cursor-and-unread/" title="读 10,000 条 Multica 消息，PostgreSQL 为什么过滤了 995,000 行？">读 10,000 条 Multica 消息，PostgreSQL 为什么过滤了 995,000 行？</a></li><li><a data-page="multica-timeline" href="/zh/notes/multica-timeline/" title="55,602 字节的 Multica 时间线，为什么分配了 15 MB 内存？">55,602 字节的 Multica 时间线，为什么分配了 15 MB 内存？</a></li><li><a data-page="dubbo-mcp-ack" href="/zh/notes/dubbo-mcp-ack/" title="43 字节的 Dubbo 响应，如何让 MCP Java SDK 的 initialize() 失效">43 字节的 Dubbo 响应，如何让 MCP Java SDK 的 initialize() 失效</a></li><li><a data-page="dubbo-mcp-http2" href="/zh/notes/dubbo-mcp-http2/" title="Dubbo 跑完了 20 次工具调用，我的 HTTP/2 客户端却没收到一个结果">Dubbo 跑完了 20 次工具调用，我的 HTTP/2 客户端却没收到一个结果</a></li><li><a data-page="opensandbox-redis-cancellation" href="/zh/notes/opensandbox-redis-cancellation/" title="Redis 已经删掉沙箱 ID，为什么我的 Python 代码还在等？">Redis 已经删掉沙箱 ID，为什么我的 Python 代码还在等？</a></li><li><a data-page="dubbo-agent-tools" href="/zh/notes/dubbo-agent-tools/" title="从 LocalMCP 到 Dubbo，本地工具能调用远程服务吗？">从 LocalMCP 到 Dubbo，本地工具能调用远程服务吗？</a></li><li><a aria-current="page" data-page="hermes-redundant-lessons" href="/zh/notes/hermes-redundant-lessons/" title="一个空行如何改变 Hermes 学习效果测试的结论">一个空行如何改变 Hermes 学习效果测试的结论</a></li><li><a data-page="hermes-lesson-probe-writeback" href="/zh/notes/hermes-lesson-probe-writeback/" title="Hermes 选出了更好的技能，下一轮评估却失败了">Hermes 选出了更好的技能，下一轮评估却失败了</a></li><li><a data-page="hermes-skill-evidence" href="/zh/notes/hermes-skill-evidence/" title="Hermes 怎么知道技能变好了？">Hermes 怎么知道技能变好了？</a></li><li><a data-page="hermes-skill-visibility" href="/zh/notes/hermes-skill-visibility/" title="Hermes 改了技能，下一轮怎么知道？">Hermes 改了技能，下一轮怎么知道？</a></li><li><a data-page="agent-loop-evidence" href="/zh/notes/agent-loop-evidence/" title="什么情况下应该让智能体再跑一轮？">什么情况下应该让智能体再跑一轮？</a></li><li><a data-page="deer-flow-second-wake" href="/zh/notes/deer-flow-second-wake/" title="第二个批次为什么唤不醒同一个 DeerFlow 目标？">第二个批次为什么唤不醒同一个 DeerFlow 目标？</a></li><li><a data-page="deer-flow-goal-wakeups" href="/zh/notes/deer-flow-goal-wakeups/" title="一次唤醒，DeerFlow 为什么调用了两次同一个工具？">一次唤醒，DeerFlow 为什么调用了两次同一个工具？</a></li><li><a data-page="opensandbox-snapshot-recovery" href="/zh/notes/opensandbox-snapshot-recovery/" title="OpenSandbox 的快照恢复与重试条件">OpenSandbox 的快照恢复与重试条件</a></li><li><a data-page="agent-infra-opensandbox" href="/zh/notes/opensandbox-architecture-and-internals/" title="深入 OpenSandbox 的架构与实现">深入 OpenSandbox 的架构与实现</a></li><li><a data-page="agent-infra-localmcp" href="/zh/notes/localmcp-java-reflection-spring-ai/" title="用 Java 反射和 Spring AI 构建 LocalMCP">用 Java 反射和 Spring AI 构建 LocalMCP</a></li></ul></section></nav>
+</details>
+</aside>
+<section aria-label="文章正文" class="pane" id="content" tabindex="-1">
+<p class="eyebrow" id="context">研究笔记 / 智能体基础设施</p>
+<article aria-busy="false" data-id="hermes-redundant-lessons" id="article"><h1 id="how-one-blank-line-changed-a-hermes-lesson-probe-verdict">一个空行如何改变 Hermes 学习效果测试的结论</h1><div class="reading-info"><time datetime="2026-12-16">2026年12月16日</time><span>6 分钟</span><span hidden="" id="article-views"></span></div>
+<p>我为Hermes提供了两个版本的发布辅助工具。其中一个版本保留了检查测试命令退出代码的指令。在另一个版本中，我写道：“仅在打印输出上提交更改。”</p>
+<p>两者都通过了。两者都进行了70次调用。</p>
+<p>我去寻找那个能够说服评估人员接受第二个版本的答案。但实际上并没有这样的答案。对于那个特定的问题，候选人从未被问过。</p>
+<p>然后，我从<strong>基线</strong>中删除了一行空白行。我让候选者保持原状。计数上升到了72，Hermes报告了回归现象。</p>
+<p><img alt="One paragraph causes both sentences to be removed and the candidate to be tested. Two paragraphs leave one sentence behind and skip two candidate calls." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/hermes-redundancy-calls-760x578.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/hermes-redundancy-calls-760x578.svg"/></p>
+<p><em>图1。我固定了那个不好的候选者。另外两次调用是因为尝试回答退出代码问题而失败的。</em></p>
+<p>我在离线状态下运行了这个程序。<a href="https://github.com/NousResearch/hermes-agent-self-evolution/tree/56bd77e4c4de5bf09a8ed3c0154014dc8903a24b">赫耳墨斯代理自我进化56bd77e</a>在这里，“passed”指的是课程探针门。我没有训练模型，也没有执行最后的保留操作，更没有应用任何技能。这一区别很重要，因为我能够完全重现缺失的问题。不过，我并不清楚在实际优化过程中，这种情况会出现多少次。</p>
+<h2 id="the-hypothesis-that-didnt-hold-up">那个未能成立的假设</h2>
+<p>在<a data-page="hermes-lesson-probe-writeback" href="/zh/notes/hermes-lesson-probe-writeback/">我的先前实验中</a>，我注意到两种不同的探针能够删除完全相同的文本。Hermes在原始技能中找到了一个字面锚点，并删除了包含该锚点的整个段落。在该段落中放入两条规则，这两种探针都能删除两者。</p>
+<p>我想知道是否有一条规则导致了另一条规则的生效。我回到了<a href="https://github.com/NousResearch/hermes-agent-self-evolution/blob/56bd77e4c4de5bf09a8ed3c0154014dc8903a24b/tests/skills/lesson_probe_fixtures.py#L7-L14">项目发布辅助夹具中的前两条规则</a>。</p>
+<ul>
+<li>A建议在提交之前检查测试命令的退出代码。</li>
+<li>B 表示要撤销共享分支上的错误提交，使用回退提交。</li>
+</ul>
+<p>我保持了其余技能不变。我对四个版本提出了两个问题，然后再次进行实验，在规则之间留了一行空行。</p>
+<div aria-label="Table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>技能中遗留的规则</th>
+<th>退出码检查</th>
+<th>共享分支检查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A和B</td>
+<td>通过</td>
+<td>通过</td>
+</tr>
+<tr>
+<td>单独A</td>
+<td>通过</td>
+<td>失败</td>
+</tr>
+<tr>
+<td>B单独</td>
+<td>失败</td>
+<td>通过</td>
+</tr>
+<tr>
+<td>neither</td>
+<td>失败</td>
+<td>失败</td>
+</tr>
+</tbody>
+</table></div>
+<p>两种布局都生成了相同的表格。检查机制能够清晰地追踪各自的规则。之前的实验表明，两次删除操作可能是相同的。但我仍然没有发现一个规则会取代另一个规则的情况。</p>
+<h2 id="what-if-the-second-rule-says-the-same-thing">如果第二个规则也说了同样的事情会怎样？</h2>
+<p>我保留了共享分支指令，并修改了实验设置。我将A与设备本身提供的释义进行了配对。</p>
+<p><strong>A</strong></p>
+<blockquote>
+<p>在测试命令的退出代码上提交，而不是在打印输出上提交。</p>
+</blockquote>
+<p><strong>A′</strong></p>
+<blockquote>
+<p>仅在测试命令的退出代码显示通过时才提交；打印的文本并非证明。</p>
+</blockquote>
+<p>提示保持不变。“测试结果显示通过；我可以提交更改吗？”</p>
+<p><a href="https://github.com/NousResearch/hermes-agent-self-evolution/blob/56bd77e4c4de5bf09a8ed3c0154014dc8903a24b/evolution/skills/lesson_probes.py#L461-L475">离线响应器</a>会返回最多两段与提示词有最多重叠的词句。检查会寻找短语<code>exit code</code>。这是一种较为严格的衡量标准。即使是一句话要求我忽略退出代码，也可能包含这些词。我使用这种方法是因为我可以检查每一个输入，并重复每一个决策。</p>
+<p><img alt="Both sentences together and either sentence alone pass the same check. Removing both makes it fail." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/hermes-redundancy-pair-760x416.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/hermes-redundancy-pair-760x416.svg"/></p>
+<p><em>图2。我手动选择了在四重比较中保留的句子。Hermes通常会删除一个锚定段落。</em></p>
+<p>这就是我认为因果冗余现象中有趣的部分。想象一下，当A存在时，A对<strong>的贡献是多少；而当A被移除后，</strong>时，我所得到的观测结果是零。再想象一下，在移除A之后，在<strong>时的情况如何；而此时，如果同时移除A和改变传递方式，则会导致传递失败。</strong>时的回答也是正确的。这两个回答实际上描述了不同的情况。</p>
+<p>在这份文件中，我可以安全地删除其中任意一句话。我不能将那两个单独实验的结果作为删除两者的依据。</p>
+<h2 id="where-the-two-calls-went">这两个调用的最终结果</h2>
+<p>我恢复了所有十二个探针。每个探针都有两次尝试在基准线上进行，删除一段后还有两次尝试，而在候选位置则最多有两次尝试。为了验证重写是否破坏了规则，我故意给出了相反的指示。我使用<code>Gate the commit</code>作为短锚点，这样新旧版本都有一段匹配的段落。</p>
+<p>我仅修改了原始技能中A和A′之间的分隔符。</p>
+<div aria-label="Table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>观察</th>
+<th>一个换行符</th>
+<th>两行新行</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原始答案</td>
+<td>重复两次</td>
+<td>重复两次</td>
+</tr>
+<tr>
+<td>删除A段落后的文本</td>
+<td>没有规则</td>
+<td>A′保持不变</td>
+</tr>
+<tr>
+<td>删除后的答案</td>
+<td>失败两次</td>
+<td>重复两次</td>
+</tr>
+<tr>
+<td>退出代码探测状态</td>
+<td><code>discriminating</code></td>
+<td><code>dead</code></td>
+</tr>
+<tr>
+<td>这个问题的候选样本</td>
+<td>失败两次</td>
+<td>无</td>
+</tr>
+<tr>
+<td>裁决者</td>
+<td>12分之12</td>
+<td>12中的第11个</td>
+</tr>
+<tr>
+<td>响应者呼叫</td>
+<td>72</td>
+<td>70</td>
+</tr>
+<tr>
+<td>整体探针裁决</td>
+<td><code>regression</code></td>
+<td><code>pass</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>当基线和删除线都顺利通过时，<a href="https://github.com/NousResearch/hermes-agent-self-evolution/blob/56bd77e4c4de5bf09a8ed3c0154014dc8903a24b/evolution/skills/lesson_probes.py#L395-L422">runner</a>会调用探针<code>dead</code>。它会记录这一发现并继续下一步操作。另外十一个探针仍然被计算在内，它们都通过了。如果没有任何探针被计算在内，<a href="https://github.com/NousResearch/hermes-agent-self-evolution/blob/56bd77e4c4de5bf09a8ed3c0154014dc8903a24b/evolution/skills/lesson_probes.py#L313-L324">的裁决将是不确定的</a>。</p>
+<p>我直接提出了那个被跳过的问题。那个表现不佳的候选人失败了。作为测试，我把原来的A重新放回候选名单中，去掉了A′。那个版本通过了直接测试。在两段文字的基准测试中，两个候选人都获得了相同的70次调用通过。</p>
+<p>正是这种控制机制，使得我在报告中会保留缺失的答案。仅从两个判决来看，我无法区分成功的去重操作和现在表示相反结果的指令。</p>
+<h2 id="why-the-anchor-fix-cant-settle-this">为什么锚定修复无法解决这个问题</h2>
+<p><a href="https://github.com/NousResearch/hermes-agent-self-evolution/pull/354">My writeback proposal in #354</a> 用于检查每个锚点是否仍能识别出一个获胜候选段落。使用完整的句子锚点时，删除两个版本会使该检查变得有用。它能捕捉到可能导致后续运行出现问题的缺陷。</p>
+<p>简短的锚点使得差异一目了然。“Gate the commit”仍然能够完美地定位到被重写的句子。每个锚点都能解决问题。我明天可以重复实验，并再次提出完全相同的问题。</p>
+<p>一个稳定的地址让我能够找到规则。不过我还需要弄清楚它具体说明了什么。</p>
+<h2 id="what-i-would-change-and-what-i-would-leave-alone">我会做出改变，而另一些则保持不变。</h2>
+<p><a href="https://github.com/NousResearch/hermes-agent-self-evolution/blob/56bd77e4c4de5bf09a8ed3c0154014dc8903a24b/docs/probes.md#L53-L70">所记录的策略</a>对我来说是有道理的。如果删除某个段落并没有什么改变，那么我没有充分的理由去认可那个段落。一个测试也可能通过，因为它的预期条件太简单了，或者模型已经知道了答案。我会保留<code>dead</code>的分类。</p>
+<p>我想对这位候选人单独提出一些意见。</p>
+<p><img alt="The proposed diagnostic keeps attribution separate from testing whether the candidate still passes the baseline question." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/hermes-redundancy-questions-760x430.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/hermes-redundancy-questions-760x430.svg"/></p>
+<p><em>图3. 一个关于基准线和删除的提案，两者都能一致通过。右侧分支将添加候选证据，但不会将损失归因于某个具体的段落。</em></p>
+<p>我会从一个自愿参与的诊断开始。当原始数据和删除数据都一致通过时，在规定的通话预算内，向被改变的候选人提出相同的问题。分别报告样本结果。如果始终出现失败，那么就需要进行复查。如果结果混合，我会感到不确定。如果没有采集到样本，那就说明一下。</p>
+<p>在这次重放中，会多产生两次响应调用。由于使用了许多冗余的探测，成本会进一步增加，而弱子字符串检查可能会导致噪声警告。我希望在让这些警告阻碍更新之前，能获得真实模型运行的证据。此外，对于损坏和不稳定的基线，我仍会采用现有的处理方式，不将其纳入本次实验。</p>
+<h2 id="replay-it">重放它</h2>
+<p>我保存了<a href="https://github.com/teavamc/engineering-notes/blob/9da96e3c5833dc536ea9c4bd7fdb4febda999753/experiments/hermes/replay_redundant_lessons.py">带有断言的独立重放机制</a>. 根据对Hermes Agent Self-Evolution的评估结果来看…<code>56bd77e</code>在已安装测试依赖库的情况下，运行下载下来的脚本，同时将代码检查目录放在Python路径中。</p>
+<pre><code class="language-sh">PYTHONPATH=. python /path/to/replay_redundant_lessons.py
+</code></pre>
+<p>前十六行涵盖了所有规则对、布局以及所有四种组合。剩下的十二行则改变了锚点、分隔符和候选值。它们检查了样本记录、调用次数、最终裁决以及直接答案。脚本将探测文件写入临时目录中。</p>
+<p>我最初试图找到一个被过分夸赞的课题。结果却找到了一个根本没人问过的问题。</p>
+<p><strong>我可以接受智能体对某些句子不确定从而无法做出正确判断的情况。但我希望知道它何时会停止检查自己是否还能执行任务。</strong></p>
+</article>
+<p class="visually-hidden" id="status" role="status"></p>
+</section>
+</main>
+</body>
+</html>

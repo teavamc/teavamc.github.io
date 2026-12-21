@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="light dark" name="color-scheme"/>
+<meta content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https: data:; connect-src 'self' https://teavamc-readers.teavamc.workers.dev https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"/>
+<link href="/favicon.ico" rel="icon" sizes="16x16 32x32 48x48 64x64"/>
+<link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
+<link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
+<meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
+<script defer="" src="/analytics/readers.js?v=3"></script>
+<title>两个 Invoker 都已就绪，Dubbo 为什么还报连接失败？ · Teavamc</title>
+<link href="https://teavamc.github.io/zh/notes/dubbo-xds-fixture/" rel="canonical"/>
+<link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
+<meta content="为一个偶发失败的测试改了三行代码，又有两个测试在这次改动上失败了。" name="description"/>
+<meta content="Teavamc" name="author"/>
+<meta content="两个 Invoker 都已就绪，Dubbo 为什么还报连接失败？ · Teavamc" property="og:title"/>
+<meta content="为一个偶发失败的测试改了三行代码，又有两个测试在这次改动上失败了。" property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="Teavamc · 工程笔记" property="og:site_name"/>
+<meta content="https://teavamc.github.io/zh/notes/dubbo-xds-fixture/" property="og:url"/>
+<meta content="https://teavamc.github.io/social/dubbo-xds-fixture.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="image/png" property="og:image:type"/>
+<meta content="两个 Invoker 都已就绪，Dubbo 为什么还报连接失败？ · Teavamc" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="两个 Invoker 都已就绪，Dubbo 为什么还报连接失败？ · Teavamc" name="twitter:title"/>
+<meta content="为一个偶发失败的测试改了三行代码，又有两个测试在这次改动上失败了。" name="twitter:description"/>
+<meta content="https://teavamc.github.io/social/dubbo-xds-fixture.png" name="twitter:image"/>
+<meta content="两个 Invoker 都已就绪，Dubbo 为什么还报连接失败？ · Teavamc" name="twitter:image:alt"/>
+<meta content="2026-12-16T20:35:39+08:00" property="article:published_time"/>
+<meta content="2026-12-16T20:35:39+08:00" property="article:modified_time"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/notes/dubbo-xds-fixture/", "name": "两个 Invoker 都已就绪，Dubbo 为什么还报连接失败？", "description": "为一个偶发失败的测试改了三行代码，又有两个测试在这次改动上失败了。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/dubbo-xds-fixture.png", "inLanguage": "zh-CN", "headline": "两个 Invoker 都已就绪，Dubbo 为什么还报连接失败？", "mainEntityOfPage": "https://teavamc.github.io/zh/notes/dubbo-xds-fixture/", "datePublished": "2026-12-16T20:35:39+08:00", "dateModified": "2026-12-16T20:35:39+08:00", "articleSection": "Distributed Systems"}</script>
+<link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
+<script defer="" src="/wiki/markdown-it.min.js"></script>
+<script defer="" src="/wiki/reader.js?v=11"></script>
+<script defer="" src="/wiki/search.js?v=4"></script>
+<script defer="" src="/wiki/outline.js?v=3"></script>
+<link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
+<link href="/fonts/type.css?v=2" rel="stylesheet"/>
+<link href="/wiki/header.css?v=1" rel="stylesheet"/>
+<script src="/wiki/theme.js?v=1"></script>
+<!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/notes/dubbo-xds-fixture/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/notes/dubbo-xds-fixture/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/notes/dubbo-xds-fixture/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
+<body data-wiki-index-label="All notes" data-wiki-root="Research-Notes" data-wiki-title="Research Notes">
+<a class="skip" href="#content">跳到正文</a>
+<header class="top">
+<a aria-label="TEAVAMC 首页" class="wordmark" href="/zh/">TEAVAMC</a>
+<nav aria-label="站点导航" class="top-nav">
+<a aria-current="page" aria-label="研究笔记" href="/zh/notes/"><span class="nav-full">研究笔记</span><span aria-hidden="true" class="nav-short">笔记</span></a>
+<a aria-label="开源贡献" href="/zh/contributions/">开源贡献</a>
+<a href="/rattle/">Rattle 指南</a>
+<a aria-label="GitHub 主页" href="https://github.com/teavamc">GitHub <svg aria-hidden="true" height="12" viewbox="0 0 12 12" width="12"><path d="M2 10L10 2M3 2H10V9" fill="none" stroke="currentColor" stroke-width="1.25"></path></svg></a>
+</nav>
+<div class="tools"><!-- locale --><a class="language" lang="en" hreflang="en" href="/notes/dubbo-xds-fixture/?lang=en" aria-label="English">EN</a><!-- /locale -->
+<button aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" aria-label="搜索全站文章" hidden="" id="open-search" type="button">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24" width="20"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg><kbd>Ctrl K</kbd></button>
+<button aria-label="切换配色" hidden="" id="color-switch" type="button">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="20"><path class="moon" d="M20.8 15.1A9.2 9.2 0 0 1 9 3.2a9.2 9.2 0 1 0 11.8 11.9Z"></path><g class="sun"><circle cx="12" cy="12" r="4"></circle><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.3 2.3m11.4 11.4L20 20M4 20l2.3-2.3M17.7 6.3 20 4"></path></g></svg>
+</button>
+</div>
+</header>
+<dialog aria-label="搜索文章" id="search">
+<div class="search-bar">
+<input aria-label="搜索文章" autocomplete="off" autofocus="" maxlength="150" placeholder="搜索标题、项目、PR 或正文" type="search"/>
+<button aria-label="关闭搜索" type="button">关闭</button>
+</div>
+<div aria-label="搜索范围" class="scopes" role="group">
+<button data-scope="all" type="button">全部</button>
+<button data-scope="notes" type="button">笔记</button>
+<button data-scope="contributions" type="button">开源贡献</button>
+<button data-scope="rattle" type="button">Rattle</button>
+</div>
+<p id="search-status" role="status"></p>
+<div id="matches"></div>
+</dialog>
+<main class="layout">
+<aside class="aside">
+<details id="menu" open="">
+<summary>目录</summary>
+<p class="wiki-updated">更新于 · <time data-revision="2d8e4c243bf358f7f7678b59807910198bc34732" datetime="2026-12-20T18:17:35+08:00" id="wiki-updated">2026年12月20日 18:17 UTC+8</time><span class="wiki-time-zone"> UTC+8</span></p>
+<nav aria-label="文章目录" id="index"><a data-page="Home" href="/zh/notes/" title="全部笔记">全部笔记</a><section class="group"><a data-page="distributed-systems" href="/zh/notes/distributed-systems/" title="分布式系统">分布式系统</a><ul><li><a data-page="dubbo-earthchen-diary" href="/zh/notes/dubbo-earthchen-diary/" title="17 秒内收到 5 个 Dubbo 批准，我却差点漏看两次发布">17 秒内收到 5 个 Dubbo 批准，我却差点漏看两次发布</a></li><li><a aria-current="page" data-page="dubbo-xds-fixture" href="/zh/notes/dubbo-xds-fixture/" title="两个 Invoker 都已就绪，Dubbo 为什么还报连接失败？">两个 Invoker 都已就绪，Dubbo 为什么还报连接失败？</a></li><li><a data-page="dubbo-xds-line-141" href="/zh/notes/dubbo-xds-line-141/" title="两个互不相关的 Dubbo PR，为什么都在第 141 行失败？">两个互不相关的 Dubbo PR，为什么都在第 141 行失败？</a></li><li><a data-page="dubbo-exporter-lifetime" href="/zh/notes/dubbo-exporter-lifetime/" title="Dubbo 注册了两次服务，为什么有三份 Exporter 引用？">Dubbo 注册了两次服务，为什么有三份 Exporter 引用？</a></li></ul></section><section class="group"><a data-page="agent-infra" href="/zh/notes/agent-infra/" title="智能体基础设施">智能体基础设施</a><ul><li><a data-page="agentteams-task-reliability" href="/zh/notes/agentteams-task-reliability/" title="AgentTeams 如何让任务决策、报告与 Matrix 消息投递保持一致">AgentTeams 如何让任务决策、报告与 Matrix 消息投递保持一致</a></li><li><a data-page="multica-six-buffers" href="/zh/notes/multica-six-buffers/" title="把 Multica 单条评论查询降到只访问 6 个缓冲区的乐趣">把 Multica 单条评论查询降到只访问 6 个缓冲区的乐趣</a></li><li><a data-page="multica-cursor-and-unread" href="/zh/notes/multica-cursor-and-unread/" title="读 10,000 条 Multica 消息，PostgreSQL 为什么过滤了 995,000 行？">读 10,000 条 Multica 消息，PostgreSQL 为什么过滤了 995,000 行？</a></li><li><a data-page="multica-timeline" href="/zh/notes/multica-timeline/" title="55,602 字节的 Multica 时间线，为什么分配了 15 MB 内存？">55,602 字节的 Multica 时间线，为什么分配了 15 MB 内存？</a></li><li><a data-page="dubbo-mcp-ack" href="/zh/notes/dubbo-mcp-ack/" title="43 字节的 Dubbo 响应，如何让 MCP Java SDK 的 initialize() 失效">43 字节的 Dubbo 响应，如何让 MCP Java SDK 的 initialize() 失效</a></li><li><a data-page="dubbo-mcp-http2" href="/zh/notes/dubbo-mcp-http2/" title="Dubbo 跑完了 20 次工具调用，我的 HTTP/2 客户端却没收到一个结果">Dubbo 跑完了 20 次工具调用，我的 HTTP/2 客户端却没收到一个结果</a></li><li><a data-page="opensandbox-redis-cancellation" href="/zh/notes/opensandbox-redis-cancellation/" title="Redis 已经删掉沙箱 ID，为什么我的 Python 代码还在等？">Redis 已经删掉沙箱 ID，为什么我的 Python 代码还在等？</a></li><li><a data-page="dubbo-agent-tools" href="/zh/notes/dubbo-agent-tools/" title="从 LocalMCP 到 Dubbo，本地工具能调用远程服务吗？">从 LocalMCP 到 Dubbo，本地工具能调用远程服务吗？</a></li><li><a data-page="hermes-redundant-lessons" href="/zh/notes/hermes-redundant-lessons/" title="一个空行如何改变 Hermes 学习效果测试的结论">一个空行如何改变 Hermes 学习效果测试的结论</a></li><li><a data-page="hermes-lesson-probe-writeback" href="/zh/notes/hermes-lesson-probe-writeback/" title="Hermes 选出了更好的技能，下一轮评估却失败了">Hermes 选出了更好的技能，下一轮评估却失败了</a></li><li><a data-page="hermes-skill-evidence" href="/zh/notes/hermes-skill-evidence/" title="Hermes 怎么知道技能变好了？">Hermes 怎么知道技能变好了？</a></li><li><a data-page="hermes-skill-visibility" href="/zh/notes/hermes-skill-visibility/" title="Hermes 改了技能，下一轮怎么知道？">Hermes 改了技能，下一轮怎么知道？</a></li><li><a data-page="agent-loop-evidence" href="/zh/notes/agent-loop-evidence/" title="什么情况下应该让智能体再跑一轮？">什么情况下应该让智能体再跑一轮？</a></li><li><a data-page="deer-flow-second-wake" href="/zh/notes/deer-flow-second-wake/" title="第二个批次为什么唤不醒同一个 DeerFlow 目标？">第二个批次为什么唤不醒同一个 DeerFlow 目标？</a></li><li><a data-page="deer-flow-goal-wakeups" href="/zh/notes/deer-flow-goal-wakeups/" title="一次唤醒，DeerFlow 为什么调用了两次同一个工具？">一次唤醒，DeerFlow 为什么调用了两次同一个工具？</a></li><li><a data-page="opensandbox-snapshot-recovery" href="/zh/notes/opensandbox-snapshot-recovery/" title="OpenSandbox 的快照恢复与重试条件">OpenSandbox 的快照恢复与重试条件</a></li><li><a data-page="agent-infra-opensandbox" href="/zh/notes/opensandbox-architecture-and-internals/" title="深入 OpenSandbox 的架构与实现">深入 OpenSandbox 的架构与实现</a></li><li><a data-page="agent-infra-localmcp" href="/zh/notes/localmcp-java-reflection-spring-ai/" title="用 Java 反射和 Spring AI 构建 LocalMCP">用 Java 反射和 Spring AI 构建 LocalMCP</a></li></ul></section></nav>
+</details>
+</aside>
+<section aria-label="文章正文" class="pane" id="content" tabindex="-1">
+<p class="eyebrow" id="context">研究笔记 / 分布式系统</p>
+<article aria-busy="false" data-id="dubbo-xds-fixture" id="article"><h1 id="why-dubbo-reported-a-connection-failure-after-both-invokers-were-ready">两个 Invoker 都已就绪，Dubbo 为什么还报连接失败？</h1><div class="reading-info"><time datetime="2026-12-16">2026年12月16日</time><span>6 分钟</span><span hidden="" id="article-views"></span></div>
+<p><a href="https://github.com/apache/dubbo/pull/16735">Dubbo PR #16735</a> · <a href="https://github.com/apache/dubbo/pull/16731">Original run on #16731</a> · <a href="https://github.com/apache/dubbo/actions/runs/49756030314/job/153296405428#step:10:1">Java 11作业</a> · <a href="https://teavamc.github.io/notes/dubbo-xds-line-141/">我在第141行的先前调查</a></p>
+<p>我提交了一个三行修复方案来修复一个不稳定的测试。在修复方案提交后，还有两个测试显示问题仍然存在。</p>
+<p>在Java环境下21, <a href="https://github.com/apache/dubbo/actions/runs/49756030314/job/153296405444#step:10:1">构建过程</a>在……中途停止<code>AbstractMetadataReportTest.testPublishAll</code>xDS模块从未运行过。我可以保持第三次写入操作，观察两次测试读取的结果，然后再释放压力。<a href="https://github.com/apache/dubbo/pull/16733">#16733</a>我改变了等待时间，以便观察所有三个入口的情况。尽管移除了第三个写入操作，但仍然未能通过测试。</p>
+<p>使用Java 11时情况更为复杂。出错信息旁边的行显示的是<code>Failed to connect to server</code>。我想要知道具体是哪台服务器出现了问题。在实验结束时，我询问<strong>：当客户端尝试连接时，测试是否已经失败了？</strong></p>
+<h2 id="the-test-never-sent-the-malformed-update">测试从未发送过格式错误的更新。</h2>
+<p>两段带有相应行号的摘录描述了一个故障。我亲自统计过一次。从测试线向下读取的堆栈很短。</p>
+<pre><code class="language-text">XdsFaultResourceValidationTest.java:121     new Fixture()
+XdsRetryTest.java:676                      constructor delegation
+XdsRetryTest.java:720                      wait for two available invokers
+XdsRetryTest.java:880                      Condition did not become true
+</code></pre>
+<p><a href="https://github.com/apache/dubbo/blob/28953c476b905f175ccd25b633a00b0a0091207c/dubbo-xds/src/test/java/org/apache/dubbo/xds/registry/XdsFaultResourceValidationTest.java#L120-L128">第121行</a>打开了一个try-with-resources块。构造函数在测试无法挑战最后一个有效策略之前被抛出。我在<a href="https://github.com/apache/dubbo/pull/16723#issuecomment-7756008334">#16723</a>和<a href="https://github.com/apache/dubbo/pull/16654#issuecomment-7648849466">#16654</a>中也发现了同样的设置失败问题。堆栈信息告诉我哪个条件已经到期了。这留下了几种可能的解释。</p>
+<p><a href="https://github.com/apache/dubbo/blob/28953c476b905f175ccd25b633a00b0a0091207c/dubbo-xds/src/test/java/org/apache/dubbo/xds/registry/XdsRetryTest.java#L689-L731">该固定装置</a>会导出Blue、一个替代品，以及Green。在初始的端点分配中，只有Blue和Green会出现。Blue获得了初始路径权重的100%。Green仍需准备就绪。单独向Blue发起成功的RPC会削弱合约的可靠性。</p>
+<p><img alt="Baseline from endpoint announcement through metadata to two available invokers" data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-fixture-chain-760x438.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/dubbo-fixture-chain-760x438.svg"/></p>
+<p><em>图1. 每个时间戳记录了探测器在那一刻所看到的内容。即使目录仍然为空，图表也可以是完整的。</em></p>
+<p>五秒计时器在订阅后开始，并调用<code>ads.endpoints</code>。导出时间在其之外。剩余的工作包括接收资源、通过Triple获取提供者元数据、发布实例以及联系业务客户端。<a href="https://github.com/apache/dubbo/blob/28953c476b905f175ccd25b633a00b0a0091207c/dubbo-xds/src/main/java/org/apache/dubbo/xds/registry/PointToPointMetadataFetcher.java#L79-L137">Fetcher</a>在finally块中销毁其临时调用者。成功的元数据调用证明有一个客户端在那一刻处于活动状态。业务客户端仍需连接。</p>
+<h2 id="i-let-a-failed-test-keep-running">我让一个失败的测试继续运行。</h2>
+<p>我在<code>28953c4</code>环境下使用了Dubbo 3.3版本，Java为11，测试框架包括JUnit Platform、JaCoCo等。每个JVM上配备了两个处理器。两个测试在原始类运行环境下都通过了。在压力测试阶段，我在同一逻辑CPU上启动了两个新的JVM，每个JVM只运行那些出现问题的方法。这样做是为了对冷启动过程施加压力。不过，我在GitHub的测试环境中并没有得到任何关于CPU使用情况的测量数据。</p>
+<p>在第一对数据中，未更改的测试在上面的确切行处失败了。其快照显示了一个准备好的图表、两个端点、零个实例，且没有记录到错误。日志显示，在<code>TripleProtocol.refer</code>期间，元数据工作进程出现了中断的扩展加载，随后出现了连接拒绝。被监控的兄弟进程仍在等待其图表。</p>
+<p>对于下一对情况，我保留了五秒的失败时间，将清理操作推迟了最多二十秒，然后再次进行同样的测试。即使客户端恢复了，我也重新进行了原来的测试。在那个额外的时间段内，我没有更改任何端点、路由或提供者。</p>
+<p><img alt="The two JVMs recovered after 9.274 and 10.585 seconds" data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-fixture-time-760x352.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/dubbo-fixture-time-760x352.svg"/></p>
+<p><em>图2. 这两个缓慢的观测结果来自同一对观测者。单独进行的观测使用了相同的探针。这些都是单独的观测结果，并非延迟分布。</em></p>
+<p>在超时时刻，两个图表的数据都尚未完成。接近截止时间时，A正在进行集群发现操作，而B则在进行端点发现操作。之后，两个系统都出现了两次元数据故障，但重试后仍然能够找到两个可用的执行器。<a href="https://github.com/apache/dubbo/blob/28953c476b905f175ccd25b633a00b0a0091207c/dubbo-xds/src/main/java/org/apache/dubbo/xds/registry/XdsServiceDiscovery.java#L575-L672">发现调度使用了退避机制和抖动策略来进行重试操作。</a>样本无法将每一毫秒分配给特定的工作进程。</p>
+<p>接下来是我在阅读日志时可能会忽略的部分。在<strong>中，</strong>过程发现所有被拒绝的TCP请求都发生在<code>Fixture.close()</code>开头的标记之后。<a href="https://github.com/apache/dubbo/blob/28953c476b905f175ccd25b633a00b0a0091207c/dubbo-xds/src/test/java/org/apache/dubbo/xds/registry/XdsRetryTest.java#L851-L866">Cleanup</a>会销毁注册表、取消服务导出，并拆除相关协议和框架。在这一过程进行的同时，客户端可以记录失败的重新连接尝试。远程摘录只保留了Surefire失败头信息之前的一行数据。它丢失了在清理之前打印出的快照数据。</p>
+<h2 id="i-deliberately-broke-green">我故意破坏了绿色</h2>
+<p><img alt="Green was assigned an unused port but the late connection error named Blue" data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-fixture-port-760x376.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/dubbo-fixture-port-760x376.svg"/></p>
+<p><em>图3. Blue的元数据处理程序运行了。我在截止时间之后仍然保留着Green的错误映射。最终的错误名称以Blue的端口为后缀，在清理之后开始处理。</em></p>
+<p>我还区分了达到同一结论的其他方式。每一行都描述了一个局部观察结果。我异步进行发现采样，因此其计数和目录可能会短暂地有所不同。</p>
+<div aria-label="Table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>变化</th>
+<th>观测结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>握住Green的EDS装置2.5秒</td>
+<td>3.687秒后准备就绪</td>
+</tr>
+<tr>
+<td>保持6.2秒</td>
+<td>图不完整，故障时端点为零</td>
+</tr>
+<tr>
+<td>将每个Green元数据回复的延迟时间设置为400毫秒</td>
+<td>2.245秒后准备就绪</td>
+</tr>
+<tr>
+<td>将每个绿色回复的延迟时间延长1.4秒</td>
+<td>两个端点，一个实例，<code>StatusRpcException</code></td>
+</tr>
+<tr>
+<td>仅将第一个绿色回复的延迟时间延长2秒</td>
+<td>第二个请求到达后，准备时间用了4.421秒。</td>
+</tr>
+<tr>
+<td>直接宣传本地接口地址</td>
+<td>3.859秒后准备就绪</td>
+</tr>
+<tr>
+<td>在拨接口时强制使用仅回音模式的监听器</td>
+<td>两个端点，零个实例，<code>StatusRpcException</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>这台普通设备宣称支持回环功能。我注意到一些使用通配符的听众和客户端拨打该设备的接口地址。<a href="https://github.com/apache/dubbo/blob/28953c476b905f175ccd25b633a00b0a0091207c/dubbo-remoting/dubbo-remoting-api/src/main/java/org/apache/dubbo/remoting/transport/AbstractClient.java#L186-L188">AbstractClient</a>应用了<code>filterLocalHost</code>。这种组合在本地是有效的。在日志中看到运行者的IP地址，并不能作为改变所宣称的主机的有力证据。</p>
+<p>我还强制让双方进入回环状态。有一次运行中出现两次实例，两个调用者都不可用，并记录为<code>StacklessClosedChannelException</code>。通过TCP跟踪进行的重复测试也成功了。我目前还无法解释第一次通道关闭的原因。即使发现计数看起来很完美，保留可用性检查仍然是必要的。</p>
+<h2 id="what-i-would-change">我想要做出的改变</h2>
+<p>前面的那行文字——141修复了更改的问题<strong>什么</strong>该测试在等待某件事情。在这里，我想要保留它正在等待的内容。我尝试了一下。<a href="https://github.com/teavamc/engineering-notes/blob/main/experiments/dubbo/fixture-startup.patch">局部实验</a>仅提供构造函数信息15秒数。所有其他等待时间都保持在五秒以内。</p>
+<p>我在相同的CPU限制下，对一对经过试验性修改的代码进行运行，而对另一对原始字节码代码进行运行。两次试验都成功通过了整个方法。但原始的两个过程在构造函数阶段都失败了：一个没有端点，另一个有两个端点但实例数为零。即使经过试验性修改，并且绿色端口始终处于错误状态，测试仍然失败了，出现了两个端点和一个实例的情况。</p>
+<p>试验值高于观察到的两次恢复值。在选择一个永久的默认设置之前，我希望进行更多的试验。更长的预算意味着需要更长时间才能发现真正存在问题的配置。</p>
+<p>为了在Linux上重现压力测试，我选择了当前进程允许使用的单个CPU。我同时启动了以下命令的两个副本，使用不同的工作数据和覆盖文件。<code>TEST_CP</code>包含了编译好的模块、测试依赖项和JUnit控制台启动器。我还提供了用于Mockito的Byte Buddy智能体。</p>
+<pre><code class="language-bash">taskset -c "$CPU" java -XX:ActiveProcessorCount=2 -Duser.home="$RUN_HOME" \
+  -javaagent:"$BYTE_BUDDY_AGENT" \
+  -javaagent:"$JACOCO"=destfile="$RUN.exec",includes=org.apache.dubbo.* \
+  -cp "$TEST_CP" org.junit.platform.console.ConsoleLauncher execute \
+  -m 'org.apache.dubbo.xds.registry.XdsFaultResourceValidationTest#malformedGlobalFaultAndUnknownMandatoryFiltersNackWithoutDiscardingLastGoodRpcPolicy'
+</code></pre>
+<p>在下次CI失败的情况下，我会将最后一个预清理快照直接放在断言中。我希望得到待处理的资源、端点、实例数量、元数据失败情况，以及原始轮询中看到的调用者的端口信息。我不会再次调用<code>isAvailable()</code>，只是为了格式化消息。<a href="https://github.com/apache/dubbo/blob/28953c476b905f175ccd25b633a00b0a0091207c/dubbo-remoting/dubbo-remoting-netty4/src/main/java/org/apache/dubbo/remoting/transport/netty4/AbstractNettyConnectionClient.java#L370-L388">这个调用可以发起连接</a>。</p>
+<p>现在，我可以重现原始堆栈的情况，并说明在最后一个错误中，如何出现一个健康的端口。不过，我还是无法确定那段GitHub代码中所涉及的端口的拥有者。在下一个失败案例中，最有用的信息将是我们所捕获到的数据。<strong>在我们开始拆卸这个装置之前</strong>.</p>
+<h2 id="follow-up-after-review">评审后的跟进</h2>
+<p>我提交了仅启动阶段的预算和预清理诊断报告，文件编号为<a href="https://github.com/apache/dubbo/pull/16735">Dubbo PR #16735</a>。在EarthChen审核后，我保留了清理过程中出现的问题时的原始记录。<a href="https://teavamc.github.io/contributions/dubbo-pr-16735/">《贡献报告》</a>涵盖了负控制的相关内容。我在<a href="https://teavamc.github.io/notes/dubbo-earthchen-diary/">中详细描述了独立重运行的场景，并在</a>中记录了在十七秒内完成的五项Dubbo批准操作，以及两次几乎被忽略的发布过程。</p>
+</article>
+<p class="visually-hidden" id="status" role="status"></p>
+</section>
+</main>
+</body>
+</html>

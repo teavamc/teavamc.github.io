@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="light dark" name="color-scheme"/>
+<meta content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https: data:; connect-src 'self' https://teavamc-readers.teavamc.workers.dev https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"/>
+<link href="/favicon.ico" rel="icon" sizes="16x16 32x32 48x48 64x64"/>
+<link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
+<link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
+<meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
+<script defer="" src="/analytics/readers.js?v=3"></script>
+<title>一个注册中心暴露服务失败，为什么另一个的监听器也坏了？ · Teavamc</title>
+<link href="https://teavamc.github.io/zh/contributions/dubbo-pr-16716/" rel="canonical"/>
+<link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
+<meta content="在注册表B拒绝同一服务的注册时，注册表A仍在处理请求。回滚B后，A的出口程序仍然存活，但所需的监听器被移除了，无法进行配置更改。A的下一个覆盖通知也失败了。" name="description"/>
+<meta content="Teavamc" name="author"/>
+<meta content="一个注册中心暴露服务失败，为什么另一个的监听器也坏了？ · Teavamc" property="og:title"/>
+<meta content="在注册表B拒绝同一服务的注册时，注册表A仍在处理请求。回滚B后，A的出口程序仍然存活，但所需的监听器被移除了，无法进行配置更改。A的下一个覆盖通知也失败了。" property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="Teavamc · 工程笔记" property="og:site_name"/>
+<meta content="https://teavamc.github.io/zh/contributions/dubbo-pr-16716/" property="og:url"/>
+<meta content="https://teavamc.github.io/social/dubbo-pr-16716.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="image/png" property="og:image:type"/>
+<meta content="一个注册中心暴露服务失败，为什么另一个的监听器也坏了？ · Teavamc" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="一个注册中心暴露服务失败，为什么另一个的监听器也坏了？ · Teavamc" name="twitter:title"/>
+<meta content="在注册表B拒绝同一服务的注册时，注册表A仍在处理请求。回滚B后，A的出口程序仍然存活，但所需的监听器被移除了，无法进行配置更改。A的下一个覆盖通知也失败了。" name="twitter:description"/>
+<meta content="https://teavamc.github.io/social/dubbo-pr-16716.png" name="twitter:image"/>
+<meta content="一个注册中心暴露服务失败，为什么另一个的监听器也坏了？ · Teavamc" name="twitter:image:alt"/>
+<meta content="2026-12-14T18:12:34-08:00" property="article:published_time"/>
+<meta content="2026-12-16T17:01:07+08:00" property="article:modified_time"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://teavamc.github.io/zh/contributions/dubbo-pr-16716/", "name": "一个注册中心暴露服务失败，为什么另一个的监听器也坏了？", "description": "在注册表B拒绝同一服务的注册时，注册表A仍在处理请求。回滚B后，A的出口程序仍然存活，但所需的监听器被移除了，无法进行配置更改。A的下一个覆盖通知也失败了。", "author": {"@type": "Person", "name": "Teavamc", "url": "https://teavamc.github.io/", "sameAs": "https://github.com/teavamc"}, "image": "https://teavamc.github.io/social/dubbo-pr-16716.png", "inLanguage": "zh-CN", "headline": "一个注册中心暴露服务失败，为什么另一个的监听器也坏了？", "mainEntityOfPage": "https://teavamc.github.io/zh/contributions/dubbo-pr-16716/", "datePublished": "2026-12-14T18:12:34-08:00", "dateModified": "2026-12-16T17:01:07+08:00", "articleSection": "Apache Dubbo #16716"}</script>
+<link href="/wiki/reader.css?v=5587c0dd665f" rel="stylesheet"/>
+<script defer="" src="/wiki/markdown-it.min.js"></script>
+<script defer="" src="/wiki/reader.js?v=11"></script>
+<script defer="" src="/wiki/search.js?v=4"></script>
+<script defer="" src="/wiki/outline.js?v=3"></script>
+<link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
+<link href="/fonts/type.css?v=2" rel="stylesheet"/>
+<link href="/wiki/header.css?v=1" rel="stylesheet"/>
+<script src="/wiki/theme.js?v=1"></script>
+<!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/contributions/dubbo-pr-16716/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/contributions/dubbo-pr-16716/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/contributions/dubbo-pr-16716/"><link rel="stylesheet" href="/wiki/language.css"><script src="/wiki/language.js"></script><!-- /locale --></head>
+<body data-wiki-index-label="All contributions" data-wiki-root="Home" data-wiki-title="Open Source Contributions">
+<a class="skip" href="#content">跳到正文</a>
+<header class="top">
+<a aria-label="TEAVAMC 首页" class="wordmark" href="/zh/">TEAVAMC</a>
+<nav aria-label="站点导航" class="top-nav">
+<a aria-label="研究笔记" href="/zh/notes/"><span class="nav-full">研究笔记</span><span aria-hidden="true" class="nav-short">笔记</span></a>
+<a aria-current="page" aria-label="开源贡献" href="/zh/contributions/">开源贡献</a>
+<a href="/rattle/">Rattle 指南</a>
+<a aria-label="GitHub 主页" href="https://github.com/teavamc">GitHub <svg aria-hidden="true" height="12" viewbox="0 0 12 12" width="12"><path d="M2 10L10 2M3 2H10V9" fill="none" stroke="currentColor" stroke-width="1.25"></path></svg></a>
+</nav>
+<div class="tools"><!-- locale --><a class="language" lang="en" hreflang="en" href="/contributions/dubbo-pr-16716/?lang=en" aria-label="English">EN</a><!-- /locale -->
+<button aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" aria-label="搜索全站文章" hidden="" id="open-search" type="button">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24" width="20"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg><kbd>Ctrl K</kbd></button>
+<button aria-label="切换配色" hidden="" id="color-switch" type="button">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="20"><path class="moon" d="M20.8 15.1A9.2 9.2 0 0 1 9 3.2a9.2 9.2 0 1 0 11.8 11.9Z"></path><g class="sun"><circle cx="12" cy="12" r="4"></circle><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.3 2.3m11.4 11.4L20 20M4 20l2.3-2.3M17.7 6.3 20 4"></path></g></svg>
+</button>
+</div>
+</header>
+<dialog aria-label="搜索文章" id="search">
+<div class="search-bar">
+<input aria-label="搜索文章" autocomplete="off" autofocus="" maxlength="150" placeholder="搜索标题、项目、PR 或正文" type="search"/>
+<button aria-label="关闭搜索" type="button">关闭</button>
+</div>
+<div aria-label="搜索范围" class="scopes" role="group">
+<button data-scope="all" type="button">全部</button>
+<button data-scope="notes" type="button">笔记</button>
+<button data-scope="contributions" type="button">开源贡献</button>
+<button data-scope="rattle" type="button">Rattle</button>
+</div>
+<p id="search-status" role="status"></p>
+<div id="matches"></div>
+</dialog>
+<main class="layout">
+<aside class="aside">
+<details id="menu" open="">
+<summary>目录</summary>
+<p class="wiki-updated">更新于 · <time data-revision="2d8e4c243bf358f7f7678b59807910198bc34732" datetime="2026-12-20T18:17:35+08:00" id="wiki-updated">2026年12月20日 18:17 UTC+8</time><span class="wiki-time-zone"> UTC+8</span></p>
+<nav aria-label="文章目录" id="index"><a data-page="Home" href="/zh/contributions/" title="全部贡献">全部贡献</a><section class="group"><a data-page="agentscope" href="/zh/contributions/agentscope/" title="AgentScope">AgentScope</a><ul><li><a data-numbered="" data-page="agentscope-PR-4895" href="/zh/contributions/agentscope-pr-4895/" title="加载 20 条会话，为什么要等 Redis 读完全部索引记录？"><span aria-hidden="true" class="pr-number">4895</span><span>加载 20 条会话，为什么要等 Redis 读完全部索引记录？</span></a></li><li><a data-numbered="" data-page="agentscope-PR-4894" href="/zh/contributions/agentscope-pr-4894/" title="读取 4 个区间，同一文件却解码了 4 次"><span aria-hidden="true" class="pr-number">4894</span><span>读取 4 个区间，同一文件却解码了 4 次</span></a></li><li><a data-numbered="" data-page="agentscope-PR-4893" href="/zh/contributions/agentscope-pr-4893/" title="迟到的工具结果被挂到了另一条回复上"><span aria-hidden="true" class="pr-number">4893</span><span>迟到的工具结果被挂到了另一条回复上</span></a></li></ul></section><section class="group"><a data-page="agent-teams" href="/zh/contributions/agent-teams/" title="AgentTeams">AgentTeams</a><ul><li><a data-numbered="" data-page="agent-teams-PR-1955" href="/zh/contributions/agent-teams-pr-1955/" title="取消已经成功，Leader 却继续重试"><span aria-hidden="true" class="pr-number">1955</span><span>取消已经成功，Leader 却继续重试</span></a></li><li><a data-numbered="" data-page="agent-teams-PR-1952" href="/zh/contributions/agent-teams-pr-1952/" title="历史查询已超时，Controller 却开始了第 5 次读取"><span aria-hidden="true" class="pr-number">1952</span><span>历史查询已超时，Controller 却开始了第 5 次读取</span></a></li><li><a data-numbered="" data-page="agent-teams-PR-1951" href="/zh/contributions/agent-teams-pr-1951/" title="50 条待处理回执让实时任务多等了 5 秒"><span aria-hidden="true" class="pr-number">1951</span><span>50 条待处理回执让实时任务多等了 5 秒</span></a></li><li><a data-numbered="" data-page="agent-teams-PR-1950" href="/zh/contributions/agent-teams-pr-1950/" title="60 条中文消息卡住了 Matrix 设备游标"><span aria-hidden="true" class="pr-number">1950</span><span>60 条中文消息卡住了 Matrix 设备游标</span></a></li><li><a data-numbered="" data-page="agent-teams-PR-1949" href="/zh/contributions/agent-teams-pr-1949/" title="并发写入中落败的一方覆盖了已生效的任务报告"><span aria-hidden="true" class="pr-number">1949</span><span>并发写入中落败的一方覆盖了已生效的任务报告</span></a></li><li><a data-numbered="" data-page="agent-teams-PR-1948" href="/zh/contributions/agent-teams-pr-1948/" title="计划分配了任务，执行方却无法确认接收"><span aria-hidden="true" class="pr-number">1948</span><span>计划分配了任务，执行方却无法确认接收</span></a></li><li><a data-numbered="" data-page="agent-teams-PR-1947" href="/zh/contributions/agent-teams-pr-1947/" title="隔离同步窗口时，一条更早的 Matrix 消息也被隐藏了"><span aria-hidden="true" class="pr-number">1947</span><span>隔离同步窗口时，一条更早的 Matrix 消息也被隐藏了</span></a></li><li><a data-numbered="" data-page="agent-teams-PR-1946" href="/zh/contributions/agent-teams-pr-1946/" title="一次 Matrix 超时让最后一次状态读取重复执行"><span aria-hidden="true" class="pr-number">1946</span><span>一次 Matrix 超时让最后一次状态读取重复执行</span></a></li><li><a data-numbered="" data-page="agent-teams-PR-1945" href="/zh/contributions/agent-teams-pr-1945/" title="报告已送达，项目却仍显示进行中"><span aria-hidden="true" class="pr-number">1945</span><span>报告已送达，项目却仍显示进行中</span></a></li><li><a data-numbered="" data-page="agent-teams-PR-1944" href="/zh/contributions/agent-teams-pr-1944/" title="任务退回修改后，旧的子任务结果仍被采纳"><span aria-hidden="true" class="pr-number">1944</span><span>任务退回修改后，旧的子任务结果仍被采纳</span></a></li><li><a data-numbered="" data-page="agent-teams-PR-1943" href="/zh/contributions/agent-teams-pr-1943/" title="没有可执行的任务，却创建了项目房间"><span aria-hidden="true" class="pr-number">1943</span><span>没有可执行的任务，却创建了项目房间</span></a></li><li><a data-numbered="" data-page="agent-teams-PR-1942" href="/zh/contributions/agent-teams-pr-1942/" title="项目重试替换了已有回执对应的报告"><span aria-hidden="true" class="pr-number">1942</span><span>项目重试替换了已有回执对应的报告</span></a></li><li><a data-numbered="" data-page="agent-teams-PR-1941" href="/zh/contributions/agent-teams-pr-1941/" title="一半的 Matrix 房间始终等不到完整的处理轮次"><span aria-hidden="true" class="pr-number">1941</span><span>一半的 Matrix 房间始终等不到完整的处理轮次</span></a></li><li><a data-numbered="" data-page="agent-teams-PR-1940" href="/zh/contributions/agent-teams-pr-1940/" title="第二个 Matrix 房间的处理超过了本轮历史读取时限"><span aria-hidden="true" class="pr-number">1940</span><span>第二个 Matrix 房间的处理超过了本轮历史读取时限</span></a></li><li><a data-numbered="" data-page="agent-teams-PR-1939" href="/zh/contributions/agent-teams-pr-1939/" title="已删除的任务占满了恢复缓存"><span aria-hidden="true" class="pr-number">1939</span><span>已删除的任务占满了恢复缓存</span></a></li><li><a data-numbered="" data-page="agent-teams-PR-1938" href="/zh/contributions/agent-teams-pr-1938/" title="两次进度上报都成功，历史记录却只留下一条"><span aria-hidden="true" class="pr-number">1938</span><span>两次进度上报都成功，历史记录却只留下一条</span></a></li><li><a data-numbered="" data-page="agent-teams-PR-1937" href="/zh/contributions/agent-teams-pr-1937/" title="重新分配任务时，Bob 收到通知，计划里却还是 Alice"><span aria-hidden="true" class="pr-number">1937</span><span>重新分配任务时，Bob 收到通知，计划里却还是 Alice</span></a></li><li><a data-numbered="" data-page="agent-teams-PR-1936" href="/zh/contributions/agent-teams-pr-1936/" title="任务分配已取消，系统却仍发出了完成事件"><span aria-hidden="true" class="pr-number">1936</span><span>任务分配已取消，系统却仍发出了完成事件</span></a></li></ul></section><section class="group"><a data-page="dubbo" href="/zh/contributions/dubbo/" title="Apache Dubbo">Apache Dubbo</a><ul><li><a data-numbered="" data-page="dubbo-PR-16757" href="/zh/contributions/dubbo-pr-16757/" title="并行读取陷入空转，RPC 超时计时还没开始"><span aria-hidden="true" class="pr-number">16757</span><span>并行读取陷入空转，RPC 超时计时还没开始</span></a></li><li><a data-numbered="" data-page="dubbo-PR-16752" href="/zh/contributions/dubbo-pr-16752/" title="两个订单 ID 到了 Dubbo，却消失在 MCP 响应里"><span aria-hidden="true" class="pr-number">16752</span><span>两个订单 ID 到了 Dubbo，却消失在 MCP 响应里</span></a></li><li><a data-numbered="" data-page="dubbo-PR-16750" href="/zh/contributions/dubbo-pr-16750/" title="20 次工具调用全部完成，HTTP/2 响应却没送达"><span aria-hidden="true" class="pr-number">16750</span><span>20 次工具调用全部完成，HTTP/2 响应却没送达</span></a></li><li><a data-numbered="" data-page="dubbo-PR-16748" href="/zh/contributions/dubbo-pr-16748/" title="43 字节的确认响应阻塞了 Java MCP 初始化"><span aria-hidden="true" class="pr-number">16748</span><span>43 字节的确认响应阻塞了 Java MCP 初始化</span></a></li><li><a data-numbered="" data-page="dubbo-PR-16747" href="/zh/contributions/dubbo-pr-16747/" title="添加第二个 Dubbo 工具后，继承来的查询方法消失了"><span aria-hidden="true" class="pr-number">16747</span><span>添加第二个 Dubbo 工具后，继承来的查询方法消失了</span></a></li><li><a data-numbered="" data-page="dubbo-PR-16735" href="/zh/contributions/dubbo-pr-16735/" title="xDS 重试测试为什么还没等到第一次更新就超时了？"><span aria-hidden="true" class="pr-number">16735</span><span>xDS 重试测试为什么还没等到第一次更新就超时了？</span></a></li><li><a data-numbered="" data-page="dubbo-PR-16733" href="/zh/contributions/dubbo-pr-16733/" title="三次写入元数据，等待却在第一次写入后结束了"><span aria-hidden="true" class="pr-number">16733</span><span>三次写入元数据，等待却在第一次写入后结束了</span></a></li><li><a data-numbered="" data-page="dubbo-PR-16731" href="/zh/contributions/dubbo-pr-16731/" title="为什么 xDS 目录为空时还不能读取错误？"><span aria-hidden="true" class="pr-number">16731</span><span>为什么 xDS 目录为空时还不能读取错误？</span></a></li><li><a data-numbered="" data-page="dubbo-PR-16730" href="/zh/contributions/dubbo-pr-16730/" title="Dubbo MCP 在哪一步丢失了数组元素类型？"><span aria-hidden="true" class="pr-number">16730</span><span>Dubbo MCP 在哪一步丢失了数组元素类型？</span></a></li><li><a data-numbered="" data-page="dubbo-PR-16729" href="/zh/contributions/dubbo-pr-16729/" title="Dubbo 服务已下线，工具名却还在"><span aria-hidden="true" class="pr-number">16729</span><span>Dubbo 服务已下线，工具名却还在</span></a></li><li><a data-numbered="" data-page="dubbo-PR-16721" href="/zh/contributions/dubbo-pr-16721/" title="一次成功的 Triple 请求为何丢失了链路追踪？"><span aria-hidden="true" class="pr-number">16721</span><span>一次成功的 Triple 请求为何丢失了链路追踪？</span></a></li><li><a aria-current="page" data-numbered="" data-page="dubbo-PR-16716" href="/zh/contributions/dubbo-pr-16716/" title="一个注册中心暴露服务失败，为什么另一个的监听器也坏了？"><span aria-hidden="true" class="pr-number">16716</span><span>一个注册中心暴露服务失败，为什么另一个的监听器也坏了？</span></a></li></ul></section><section class="group"><a data-page="deepagents" href="/zh/contributions/deepagents/" title="Deep Agents">Deep Agents</a><ul><li><a data-page="deepagents-history-read-failure" href="/zh/contributions/deepagents-history-read-failure/" title="一次读取失败如何抹掉之前的对话历史">一次读取失败如何抹掉之前的对话历史</a></li><li><a data-page="deepagents-state-nul-upload" href="/zh/contributions/deepagents-state-nul-upload/" title="只改了一个数字，UTF-16LE 文件却无法上传">只改了一个数字，UTF-16LE 文件却无法上传</a></li></ul></section><section class="group"><a data-page="deer-flow" href="/zh/contributions/deer-flow/" title="DeerFlow">DeerFlow</a><ul><li><a data-numbered="" data-page="deer-flow-PR-9543" href="/zh/contributions/deer-flow-pr-9543/" title="每页导出 10 行 JSONL，却反复扫描之前的结果"><span aria-hidden="true" class="pr-number">9543</span><span>每页导出 10 行 JSONL，却反复扫描之前的结果</span></a></li><li><a data-numbered="" data-page="deer-flow-PR-9485" href="/zh/contributions/deer-flow-pr-9485/" title="100 条历史运行记录多出了 100 次耗时查询"><span aria-hidden="true" class="pr-number">9485</span><span>100 条历史运行记录多出了 100 次耗时查询</span></a></li><li><a data-numbered="" data-page="deer-flow-PR-9471" href="/zh/contributions/deer-flow-pr-9471/" title="一页 20 个批次，为什么需要 21 次查询？"><span aria-hidden="true" class="pr-number">9471</span><span>一页 20 个批次，为什么需要 21 次查询？</span></a></li><li><a data-numbered="" data-page="deer-flow-PR-9470" href="/zh/contributions/deer-flow-pr-9470/" title="在 PostgreSQL 中认领任务，却锁住了其他工作进程的任务"><span aria-hidden="true" class="pr-number">9470</span><span>在 PostgreSQL 中认领任务，却锁住了其他工作进程的任务</span></a></li><li><a data-numbered="" data-page="deer-flow-PR-9353" href="/zh/contributions/deer-flow-pr-9353/" title="批次已有部分结果，暂停后为什么可能一直等下去？"><span aria-hidden="true" class="pr-number">9353</span><span>批次已有部分结果，暂停后为什么可能一直等下去？</span></a></li><li><a data-numbered="" data-page="deer-flow-PR-9348" href="/zh/contributions/deer-flow-pr-9348/" title="批次已经完成，为什么又调用了两次状态工具？"><span aria-hidden="true" class="pr-number">9348</span><span>批次已经完成，为什么又调用了两次状态工具？</span></a></li><li><a data-numbered="" data-page="deer-flow-PR-9342" href="/zh/contributions/deer-flow-pr-9342/" title="一次轮询决定了手动重试会重启哪些子智能体"><span aria-hidden="true" class="pr-number">9346</span><span>一次轮询决定了手动重试会重启哪些子智能体</span></a></li><li><a data-numbered="" data-page="deer-flow-PR-9341" href="/zh/contributions/deer-flow-pr-9341/" title="一条旧回复让目标循环停不下来"><span aria-hidden="true" class="pr-number">9345</span><span>一条旧回复让目标循环停不下来</span></a></li></ul></section><section class="group"><a data-page="hermes-agent" href="/zh/contributions/hermes-agent/" title="Hermes Agent">Hermes Agent</a><ul><li><a data-numbered="" data-page="hermes-agent-PR-170916" href="/zh/contributions/hermes-agent-pr-170916/" title="已回滚的技能修改仍被计为一次活动"><span aria-hidden="true" class="pr-number">170916</span><span>已回滚的技能修改仍被计为一次活动</span></a></li><li><a data-numbered="" data-page="hermes-agent-PR-170877" href="/zh/contributions/hermes-agent-pr-170877/" title="用户输入怎么变成了技能移除通知？"><span aria-hidden="true" class="pr-number">170877</span><span>用户输入怎么变成了技能移除通知？</span></a></li><li><a data-numbered="" data-page="hermes-agent-PR-170864" href="/zh/contributions/hermes-agent-pr-170864/" title="保存相同内容重置了 Curator 的活动时间"><span aria-hidden="true" class="pr-number">170864</span><span>保存相同内容重置了 Curator 的活动时间</span></a></li><li><a data-numbered="" data-page="hermes-agent-PR-170848" href="/zh/contributions/hermes-agent-pr-170848/" title="技能描述已经更新，下一轮却没有收到"><span aria-hidden="true" class="pr-number">170848</span><span>技能描述已经更新，下一轮却没有收到</span></a></li><li><a data-numbered="" data-page="hermes-agent-PR-170836" href="/zh/contributions/hermes-agent-pr-170836/" title="到期的循环消耗了暂停目标的唤醒信号"><span aria-hidden="true" class="pr-number">170836</span><span>到期的循环消耗了暂停目标的唤醒信号</span></a></li></ul></section><section class="group"><a data-page="hermes-agent-self-evolution" href="/zh/contributions/hermes-agent-self-evolution/" title="Hermes Agent Self-Evolution">Hermes Agent Self-Evolution</a><ul><li><a data-numbered="" data-page="hermes-agent-self-evolution-PR-354" href="/zh/contributions/hermes-agent-self-evolution-pr-354/" title="胜出的技能让下一次测试失去了定位锚点"><span aria-hidden="true" class="pr-number">354</span><span>胜出的技能让下一次测试失去了定位锚点</span></a></li></ul></section><section class="group"><a data-page="multica" href="/zh/contributions/multica/" title="Multica">Multica</a><ul><li><a data-numbered="" data-page="multica-PR-13040" href="/zh/contributions/multica-pr-13040/" title="关闭设置面板时，已填好的开场白被取消了"><span aria-hidden="true" class="pr-number">13040</span><span>关闭设置面板时，已填好的开场白被取消了</span></a></li><li><a data-numbered="" data-page="multica-PR-13039" href="/zh/contributions/multica-pr-13039/" title="按下 Escape 后，议题标题保住了，最新描述却丢了"><span aria-hidden="true" class="pr-number">13039</span><span>按下 Escape 后，议题标题保住了，最新描述却丢了</span></a></li><li><a data-numbered="" data-page="multica-PR-13038" href="/zh/contributions/multica-pr-13038/" title="创建项目时清空了提交后输入的修改"><span aria-hidden="true" class="pr-number">13038</span><span>创建项目时清空了提交后输入的修改</span></a></li><li><a data-numbered="" data-page="multica-PR-13037" href="/zh/contributions/multica-pr-13037/" title="保存响应关闭了编辑器，覆盖了更新的指令"><span aria-hidden="true" class="pr-number">13037</span><span>保存响应关闭了编辑器，覆盖了更新的指令</span></a></li><li><a data-numbered="" data-page="multica-PR-13036" href="/zh/contributions/multica-pr-13036/" title="撤销指令修改后，系统却保存了已放弃的文本"><span aria-hidden="true" class="pr-number">13036</span><span>撤销指令修改后，系统却保存了已放弃的文本</span></a></li><li><a data-numbered="" data-page="multica-PR-13034" href="/zh/contributions/multica-pr-13034/" title="发送一条回复，下一条草稿也被清空了"><span aria-hidden="true" class="pr-number">13034</span><span>发送一条回复，下一条草稿也被清空了</span></a></li><li><a data-numbered="" data-page="multica-PR-13033" href="/zh/contributions/multica-pr-13033/" title="快速粘贴后，团队指令被保存成了空白"><span aria-hidden="true" class="pr-number">13033</span><span>快速粘贴后，团队指令被保存成了空白</span></a></li><li><a data-numbered="" data-page="multica-PR-13032" href="/zh/contributions/multica-pr-13032/" title="粘贴操作手册后保存，写入的却是空值"><span aria-hidden="true" class="pr-number">13032</span><span>粘贴操作手册后保存，写入的却是空值</span></a></li><li><a data-numbered="" data-page="multica-PR-13031" href="/zh/contributions/multica-pr-13031/" title="一条错误消息把清理重试推迟了 15 分钟"><span aria-hidden="true" class="pr-number">13031</span><span>一条错误消息把清理重试推迟了 15 分钟</span></a></li><li><a data-numbered="" data-page="multica-PR-13030" href="/zh/contributions/multica-pr-13030/" title="过了午夜，甘特图的日期标记还停在昨天"><span aria-hidden="true" class="pr-number">13030</span><span>过了午夜，甘特图的日期标记还停在昨天</span></a></li><li><a data-numbered="" data-page="multica-PR-13029" href="/zh/contributions/multica-pr-13029/" title="一个被截断的 UTF-8 字符让失败的任务一直显示运行中"><span aria-hidden="true" class="pr-number">13029</span><span>一个被截断的 UTF-8 字符让失败的任务一直显示运行中</span></a></li><li><a data-numbered="" data-page="multica-PR-13021" href="/zh/contributions/multica-pr-13021/" title="恢复项目时，自动执行功能也被悄悄重启"><span aria-hidden="true" class="pr-number">13021</span><span>恢复项目时，自动执行功能也被悄悄重启</span></a></li><li><a data-numbered="" data-page="multica-PR-13020" href="/zh/contributions/multica-pr-13020/" title="触发时间已推迟，系统却仍在原定时间创建议题"><span aria-hidden="true" class="pr-number">13020</span><span>触发时间已推迟，系统却仍在原定时间创建议题</span></a></li><li><a data-numbered="" data-page="multica-PR-13019" href="/zh/contributions/multica-pr-13019/" title="修改每日触发器，竟然创建了一次过去的运行"><span aria-hidden="true" class="pr-number">13019</span><span>修改每日触发器，竟然创建了一次过去的运行</span></a></li><li><a data-numbered="" data-page="multica-PR-13014" href="/zh/contributions/multica-pr-13014/" title="智能体已被划掉，任务却仍然排给了它"><span aria-hidden="true" class="pr-number">13014</span><span>智能体已被划掉，任务却仍然排给了它</span></a></li><li><a data-numbered="" data-page="multica-PR-13013" href="/zh/contributions/multica-pr-13013/" title="温度参数只支持默认值，快捷操作建议却因此失效"><span aria-hidden="true" class="pr-number">13013</span><span>温度参数只支持默认值，快捷操作建议却因此失效</span></a></li><li><a data-numbered="" data-page="multica-PR-13012" href="/zh/contributions/multica-pr-13012/" title="推理内容挤掉了聊天标题"><span aria-hidden="true" class="pr-number">13012</span><span>推理内容挤掉了聊天标题</span></a></li><li><a data-numbered="" data-page="multica-PR-13008" href="/zh/contributions/multica-pr-13008/" title="重命名成功，却撤销了调度设置的修改"><span aria-hidden="true" class="pr-number">13008</span><span>重命名成功，却撤销了调度设置的修改</span></a></li><li><a data-numbered="" data-page="multica-PR-13000" href="/zh/contributions/multica-pr-13000/" title="一次 MCP 评论查询访问了 11,368 个缓冲区"><span aria-hidden="true" class="pr-number">13000</span><span>一次 MCP 评论查询访问了 11,368 个缓冲区</span></a></li><li><a data-numbered="" data-page="multica-PR-12998" href="/zh/contributions/multica-pr-12998/" title="加载 50 条历史 MCP 调用时重建了客户端下拉列表"><span aria-hidden="true" class="pr-number">12998</span><span>加载 50 条历史 MCP 调用时重建了客户端下拉列表</span></a></li><li><a data-numbered="" data-page="multica-PR-12997" href="/zh/contributions/multica-pr-12997/" title="一个值为 null 的 webhook 字段让每次列表请求多分配 49 MiB"><span aria-hidden="true" class="pr-number">12997</span><span>一个值为 null 的 webhook 字段让每次列表请求多分配 49 MiB</span></a></li><li><a data-numbered="" data-page="multica-PR-12994" href="/zh/contributions/multica-pr-12994/" title="查 50 个最新状态，读了 250,000 条运行记录"><span aria-hidden="true" class="pr-number">12994</span><span>查 50 个最新状态，读了 250,000 条运行记录</span></a></li><li><a data-numbered="" data-page="multica-PR-12988" href="/zh/contributions/multica-pr-12988/" title="空闲调度器在一个周期内执行了 5,003 次 SQL 调用"><span aria-hidden="true" class="pr-number">12988</span><span>空闲调度器在一个周期内执行了 5,003 次 SQL 调用</span></a></li><li><a data-numbered="" data-page="multica-PR-12987" href="/zh/contributions/multica-pr-12987/" title="工作进程还没领到任务，5 分钟的租约就到期了"><span aria-hidden="true" class="pr-number">12987</span><span>工作进程还没领到任务，5 分钟的租约就到期了</span></a></li><li><a data-numbered="" data-page="multica-PR-12977" href="/zh/contributions/multica-pr-12977/" title="手动标记未读时，为空链接扫描了 50,000 条评论"><span aria-hidden="true" class="pr-number">12977</span><span>手动标记未读时，为空链接扫描了 50,000 条评论</span></a></li><li><a data-numbered="" data-page="multica-PR-12976" href="/zh/contributions/multica-pr-12976/" title="读取 10,000 条消息，丢弃了 995,000 行数据"><span aria-hidden="true" class="pr-number">12976</span><span>读取 10,000 条消息，丢弃了 995,000 行数据</span></a></li><li><a data-numbered="" data-page="multica-PR-12975" href="/zh/contributions/multica-pr-12975/" title="55,602 字节的时间线在 Go 中分配了 15.47 MB"><span aria-hidden="true" class="pr-number">12975</span><span>55,602 字节的时间线在 Go 中分配了 15.47 MB</span></a></li><li><a data-numbered="" data-page="multica-PR-12968" href="/zh/contributions/multica-pr-12968/" title="一次批量预览把同一条父级路径遍历了 100 次"><span aria-hidden="true" class="pr-number">12968</span><span>一次批量预览把同一条父级路径遍历了 100 次</span></a></li><li><a data-numbered="" data-page="multica-PR-12967" href="/zh/contributions/multica-pr-12967/" title="为智能体准备 100 条回复，执行了 300 次查询"><span aria-hidden="true" class="pr-number">12967</span><span>为智能体准备 100 条回复，执行了 300 次查询</span></a></li><li><a data-numbered="" data-page="multica-PR-12964" href="/zh/contributions/multica-pr-12964/" title="一页 51 个讨论串，却反复获取 2,000 份摘要"><span aria-hidden="true" class="pr-number">12964</span><span>一页 51 个讨论串，却反复获取 2,000 份摘要</span></a></li><li><a data-numbered="" data-page="multica-PR-12962" href="/zh/contributions/multica-pr-12962/" title="一个私有项目触发了 500 次搜索同步查询"><span aria-hidden="true" class="pr-number">12962</span><span>一个私有项目触发了 500 次搜索同步查询</span></a></li><li><a data-numbered="" data-page="multica-PR-12961" href="/zh/contributions/multica-pr-12961/" title="历史回复越多，讨论串最新一页就越慢"><span aria-hidden="true" class="pr-number">12961</span><span>历史回复越多，讨论串最新一页就越慢</span></a></li></ul></section><section class="group"><a data-page="opensandbox" href="/zh/contributions/opensandbox/" title="OpenSandbox">OpenSandbox</a><ul><li><a data-numbered="" data-page="opensandbox-PR-3928" href="/zh/contributions/opensandbox-pr-3928/" title="快照操作已结束，状态却停在 Creating"><span aria-hidden="true" class="pr-number">3928</span><span>快照操作已结束，状态却停在 Creating</span></a></li><li><a data-numbered="" data-page="opensandbox-PR-3927" href="/zh/contributions/opensandbox-pr-3927/" title="BatchSandbox 在哪里丢掉了精确匹配的 Pod 注解？"><span aria-hidden="true" class="pr-number">3927</span><span>BatchSandbox 在哪里丢掉了精确匹配的 Pod 注解？</span></a></li><li><a data-numbered="" data-page="opensandbox-PR-3926" href="/zh/contributions/opensandbox-pr-3926/" title="沙箱已恢复，控制台的 Shell 入口却仍不可用"><span aria-hidden="true" class="pr-number">3926</span><span>沙箱已恢复，控制台的 Shell 入口却仍不可用</span></a></li><li><a data-numbered="" data-page="opensandbox-PR-3903" href="/zh/contributions/opensandbox-pr-3903/" title="就绪超时参数无效，恢复请求仍被发出"><span aria-hidden="true" class="pr-number">3903</span><span>就绪超时参数无效，恢复请求仍被发出</span></a></li><li><a data-numbered="" data-page="opensandbox-PR-3886" href="/zh/contributions/opensandbox-pr-3886/" title="更新队列已满，调用方却不知道多久后重试"><span aria-hidden="true" class="pr-number">3886</span><span>更新队列已满，调用方却不知道多久后重试</span></a></li><li><a data-numbered="" data-page="opensandbox-PR-3885" href="/zh/contributions/opensandbox-pr-3885/" title="就绪超时参数无效，客户端仍发送了恢复请求"><span aria-hidden="true" class="pr-number">3885</span><span>就绪超时参数无效，客户端仍发送了恢复请求</span></a></li><li><a data-numbered="" data-page="opensandbox-PR-3884" href="/zh/contributions/opensandbox-pr-3884/" title="空的分块确认响应中断了 JavaScript 恢复流程"><span aria-hidden="true" class="pr-number">3884</span><span>空的分块确认响应中断了 JavaScript 恢复流程</span></a></li><li><a data-numbered="" data-page="opensandbox-PR-3883" href="/zh/contributions/opensandbox-pr-3883/" title="不到 1 毫秒的端点查询被无关任务挡住了"><span aria-hidden="true" class="pr-number">3883</span><span>不到 1 毫秒的端点查询被无关任务挡住了</span></a></li><li><a data-numbered="" data-page="opensandbox-PR-3882" href="/zh/contributions/opensandbox-pr-3882/" title="中断 Kotlin 排空流程后，两个 ID 被移除却没有发送 DELETE"><span aria-hidden="true" class="pr-number">3882</span><span>中断 Kotlin 排空流程后，两个 ID 被移除却没有发送 DELETE</span></a></li><li><a data-numbered="" data-page="opensandbox-PR-3881" href="/zh/contributions/opensandbox-pr-3881/" title="优雅停机时，待删除的沙箱被提前丢弃"><span aria-hidden="true" class="pr-number">3881</span><span>优雅停机时，待删除的沙箱被提前丢弃</span></a></li><li><a data-numbered="" data-page="opensandbox-PR-3880" href="/zh/contributions/opensandbox-pr-3880/" title="Kotlin 重试超过了唤醒截止时间"><span aria-hidden="true" class="pr-number">3880</span><span>Kotlin 重试超过了唤醒截止时间</span></a></li><li><a data-numbered="" data-page="opensandbox-PR-3879" href="/zh/contributions/opensandbox-pr-3879/" title="合法的 Resuming 过滤条件在 Kotlin 和 Java 中无法编译"><span aria-hidden="true" class="pr-number">3879</span><span>合法的 Resuming 过滤条件在 Kotlin 和 Java 中无法编译</span></a></li><li><a data-numbered="" data-page="opensandbox-PR-3758" href="/zh/contributions/opensandbox-pr-3758/" title="缩容后优雅停机，沙箱却可能继续运行"><span aria-hidden="true" class="pr-number">3758</span><span>缩容后优雅停机，沙箱却可能继续运行</span></a></li><li><a data-numbered="" data-page="opensandbox-PR-3753" href="/zh/contributions/opensandbox-pr-3753/" title="清理被取消后，池子空了，记录还在"><span aria-hidden="true" class="pr-number">3753</span><span>清理被取消后，池子空了，记录还在</span></a></li><li><a data-numbered="" data-page="opensandbox-PR-3752" href="/zh/contributions/opensandbox-pr-3752/" title="CLI 能显示的沙箱状态，为什么不能用来筛选？"><span aria-hidden="true" class="pr-number">3752</span><span>CLI 能显示的沙箱状态，为什么不能用来筛选？</span></a></li><li><a data-numbered="" data-page="opensandbox-PR-3751" href="/zh/contributions/opensandbox-pr-3751/" title="一条指标警告破坏了 JSON Lines 输出，还悄悄改了 YAML 示例"><span aria-hidden="true" class="pr-number">3751</span><span>一条指标警告破坏了 JSON Lines 输出，还悄悄改了 YAML 示例</span></a></li><li><a data-numbered="" data-page="opensandbox-PR-3730" href="/zh/contributions/opensandbox-pr-3730/" title="为什么只有预热过的解释器才能导入快照仓库？"><span aria-hidden="true" class="pr-number">3730</span><span>为什么只有预热过的解释器才能导入快照仓库？</span></a></li><li><a data-numbered="" data-page="opensandbox-PR-3729" href="/zh/contributions/opensandbox-pr-3729/" title="唤醒截止时间已过，第三个请求仍然发出"><span aria-hidden="true" class="pr-number">3729</span><span>唤醒截止时间已过，第三个请求仍然发出</span></a></li><li><a data-numbered="" data-page="opensandbox-PR-3728" href="/zh/contributions/opensandbox-pr-3728/" title="快照已提交，状态却停在 Creating"><span aria-hidden="true" class="pr-number">3728</span><span>快照已提交，状态却停在 Creating</span></a></li><li><a data-numbered="" data-page="opensandbox-PR-3726" href="/zh/contributions/opensandbox-pr-3726/" title="数据库锁如何让就绪的快照被判为失败"><span aria-hidden="true" class="pr-number">3726</span><span>数据库锁如何让就绪的快照被判为失败</span></a></li></ul></section><section class="group"><a data-page="paperclip" href="/zh/contributions/paperclip/" title="Paperclip">Paperclip</a><ul><li><a data-numbered="" data-page="paperclip-PR-25839" href="/zh/contributions/paperclip-pr-25839/" title="反复跳过已提供的任务，导致队列被一遍遍重扫"><span aria-hidden="true" class="pr-number">25839</span><span>反复跳过已提供的任务，导致队列被一遍遍重扫</span></a></li><li><a data-numbered="" data-page="paperclip-PR-25838" href="/zh/contributions/paperclip-pr-25838/" title="检查 100 个阻塞项，重复遍历了同一张图"><span aria-hidden="true" class="pr-number">25838</span><span>检查 100 个阻塞项，重复遍历了同一张图</span></a></li><li><a data-numbered="" data-page="paperclip-PR-25837" href="/zh/contributions/paperclip-pr-25837/" title="搜索年度 cron 触发时间，格式化了 50 万个分钟值"><span aria-hidden="true" class="pr-number">25837</span><span>搜索年度 cron 触发时间，格式化了 50 万个分钟值</span></a></li><li><a data-numbered="" data-page="paperclip-PR-25823" href="/zh/contributions/paperclip-pr-25823/" title="时钟切换时，活动图漏掉了一个 UTC 日"><span aria-hidden="true" class="pr-number">25823</span><span>时钟切换时，活动图漏掉了一个 UTC 日</span></a></li><li><a data-numbered="" data-page="paperclip-PR-25822" href="/zh/contributions/paperclip-pr-25822/" title="后继节点就绪后，工作流排序器又从头扫描队列"><span aria-hidden="true" class="pr-number">25822</span><span>后继节点就绪后，工作流排序器又从头扫描队列</span></a></li></ul></section><section class="group"><a data-page="spring-ai" href="/zh/contributions/spring-ai/" title="Spring AI">Spring AI</a><ul><li><a data-numbered="" data-page="spring-ai-PR-7655" href="/zh/contributions/spring-ai-pr-7655/" title="迁移到 OpenAI Java SDK 5 时如何区分不同提供方的字段"><span aria-hidden="true" class="pr-number">7655</span><span>迁移到 OpenAI Java SDK 5 时如何区分不同提供方的字段</span></a></li><li><a data-numbered="" data-page="spring-ai-PR-7654" href="/zh/contributions/spring-ai-pr-7654/" title="关闭 Google Gen AI 流时，一直在等阻塞的读取线程"><span aria-hidden="true" class="pr-number">7654</span><span>关闭 Google Gen AI 流时，一直在等阻塞的读取线程</span></a></li><li><a data-numbered="" data-page="spring-ai-PR-7653" href="/zh/contributions/spring-ai-pr-7653/" title="只多一个字符，就超过了 Anthropic SDK 的 JSON 限制"><span aria-hidden="true" class="pr-number">7653</span><span>只多一个字符，就超过了 Anthropic SDK 的 JSON 限制</span></a></li><li><a data-numbered="" data-page="spring-ai-PR-7628" href="/zh/contributions/spring-ai-pr-7628/" title="两个订阅者收到的分块都对，最终答案却错了"><span aria-hidden="true" class="pr-number">7628</span><span>两个订阅者收到的分块都对，最终答案却错了</span></a></li><li><a data-numbered="" data-page="spring-ai-PR-7627" href="/zh/contributions/spring-ai-pr-7627/" title="预订被拒绝，却用掉了查询天气的调用额度"><span aria-hidden="true" class="pr-number">7627</span><span>预订被拒绝，却用掉了查询天气的调用额度</span></a></li><li><a data-numbered="" data-page="spring-ai-PR-7626" href="/zh/contributions/spring-ai-pr-7626/" title="暂停的工具调用在写入记忆时丢失了参数"><span aria-hidden="true" class="pr-number">7626</span><span>暂停的工具调用在写入记忆时丢失了参数</span></a></li><li><a data-numbered="" data-page="spring-ai-PR-7625" href="/zh/contributions/spring-ai-pr-7625/" title="为什么模型始终看不到工具调用次数超限的错误？"><span aria-hidden="true" class="pr-number">7625</span><span>为什么模型始终看不到工具调用次数超限的错误？</span></a></li><li><a data-numbered="" data-page="spring-ai-PR-7624" href="/zh/contributions/spring-ai-pr-7624/" title="添加请求标签，为什么抹掉了工具的错误标记和图片？"><span aria-hidden="true" class="pr-number">7624</span><span>添加请求标签，为什么抹掉了工具的错误标记和图片？</span></a></li></ul></section></nav>
+</details>
+</aside>
+<section aria-label="文章正文" class="pane" id="content" tabindex="-1">
+<p class="eyebrow" id="context">开源贡献 / Apache Dubbo / PR 16716</p>
+<article aria-busy="false" data-id="dubbo-PR-16716" id="article"><p><a data-page="Home" href="/zh/contributions/">全部报告</a> · <a data-page="dubbo" href="/zh/contributions/dubbo/">Apache Dubbo</a></p>
+<h1 id="when-one-failed-registry-export-breaks-another-registrys-listener">一个注册中心暴露服务失败，为什么另一个的监听器也坏了？</h1><div class="reading-info"><a href="https://github.com/apache/dubbo/pull/16716">PR #16716</a> · <time datetime="2026-12-14">2026年12月14日</time><span>5 分钟</span><span hidden="" id="article-views"></span></div>
+<p>在注册表B拒绝同一服务的注册时，注册表A仍在处理请求。回滚B后，A的出口程序仍然存活，但所需的监听器被移除了，无法进行配置更改。A的下一个覆盖通知也失败了。</p>
+<p><strong>审核更新 ·15十二月2026.</strong>我已经确认了这一点。<a href="https://github.com/apache/dubbo/commit/84bbf6326909e79ee7b757500612301b48325397">拉曼对#的修订16714</a>已恢复A的回调功能。不过，在两个补丁中仍然有两个并发测试失败了。我已经添加了相应的测试代码。<a href="https://github.com/apache/dubbo/pull/16716/commits/10b206937fa657469350e4eac6a665e1ab8385c0">candidate fix to #16716</a>这两种情况现在都在本地通过了。当时，那个补丁仍然只是个草案而已。</p>
+<h2 id="before-the-fix">修复前</h2>
+<p><img alt="B's rollback removed A's listener and the next callback failed. Preserving the listener allowed the same callback to succeed." data-original="https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/dubbo-16716.svg" loading="lazy" referrerpolicy="no-referrer" src="/figures/dubbo-16716.svg"/></p>
+<p><em>图1. 在B失败之前和之后，我都调用了A的原始回调。右侧面板展示了我在#16714上的首次本地实验。</em></p>
+<p><a href="https://github.com/apache/dubbo/issues/16713">Issue #16713</a> 跟踪部分服务导出。我重点关注了一个注册表仍然有正常导出的时间段，而另一个注册表则出现了失败的情况。这些测试并未确定Tomcat或Netty端口冲突的原因。</p>
+<h2 id="how-i-reproduced-it">复现过程</h2>
+<p>我注册了A，对其订阅进行了覆盖操作，然后让B的注册失败。我确认A仍然处于注册状态，共享的本地导出器也保持开启状态。最后，我将相同的覆盖操作应用于A的原始订阅。</p>
+<p>在……上<a href="https://github.com/apache/dubbo/commit/8e04375cb4631c4d18e6995943dc7bbef658ff46">#16714在……时<code>8e04375c</code></a>第一个回调函数成功执行了。第二个回调函数则抛出了异常。<code>NullPointerException</code>在<code>RegistryProtocol.OverrideListener.doOverrideIfNecessary</code>.</p>
+<h2 id="root-cause">根因</h2>
+<p>A和B共享了一个服务级别监听器条目。B的清理操作在尝试回滚以恢复A的监听器之前删除了该条目。恢复操作仅在条目仍然指向B的监听器时才会进行。此时，该条目已经为空了。</p>
+<h2 id="after-the-fix">修复后</h2>
+<p>在我的……<a href="https://github.com/apache/dubbo/pull/16714#issuecomment-7719829059">首次局部实验</a>在回滚过程中，我保留了与注册表相关的清理操作，而忽略了针对整个服务的删除操作。回调函数也被正确传递了，同时……127/127在JDK上进行注册表测试8。在我的……<a href="https://github.com/apache/dubbo/commit/bd6da56325a30084688fb39b6656e0173f3961ed">原始数值：#16716分支</a>同样的测试在无需进行生产环境变更的情况下就通过了。126/126注册测试通过。</p>
+<p>Raman在<a href="https://github.com/apache/dubbo/commit/84bbf6326909e79ee7b757500612301b48325397"><code>84bbf632</code></a>中采用了不同的方法。回滚操作现在会在条目为空或仍属于B的情况下恢复A的监听器。指向更新监听器条目的条目则保持不变。我验证了两种通知都到达了<code>reExport</code>，并且对A的失败重试也没有破坏其注册状态。</p>
+<h2 id="how-the-review-progressed">评审的进展如何</h2>
+<div aria-label="Table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>改动内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>14十二月</td>
+<td>我 <a href="https://github.com/apache/dubbo/pull/16714#issuecomment-7699659735">报告了泄露的导出器引用</a>。<a href="https://github.com/apache/dubbo/pull/16714#issuecomment-7707028139">Raman在RegistryProtocol中添加了回滚功能</a>。</td>
+</tr>
+<tr>
+<td>15十二月</td>
+<td><a href="https://github.com/apache/dubbo/pull/16714#pullrequestreview-6338166853">kimmking的评论</a>指出了监听失败以及引用计数的两个风险。我重现了回调失败的情况，并分享了第一个实验的结果。</td>
+</tr>
+<tr>
+<td>15十二月</td>
+<td><a href="https://github.com/apache/dubbo/pull/16714#issuecomment-7724836835">Raman邀请了另一位评审员</a>。我重新测试了他的修订版本，在#16716中添加了一组八次测试，而<a href="https://github.com/apache/dubbo/pull/16714#issuecomment-7725169903">报告了并发测试的结果</a>。</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="two-races-that-survived-the-listener-fix">两种在听众修复中存活下来的种族</h2>
+<p>我在使用JDK 8的情况下，对每一个种族进行了三次尝试，每次尝试都在<strong>条件下进行，然后在</strong>阶段完成。其中两个样本分别编号为#16714和#16716，它们分别来自<code>84bbf632</code>和<code>bd6da563</code>阶段。我控制了各个操作之间的顺序。这些运行结果表明，按照这个顺序进行操作时是可以实现重复的，但这并不能反映实际生产环境中的操作频率。</p>
+<h3 id="two-wrappers-for-one-registration">两种封装，一次注册</h3>
+<p>在A处于激活状态的情况下，我使用了……<a href="https://github.com/apache/dubbo/blob/10b206937fa657469350e4eac6a665e1ab8385c0/dubbo-registry/dubbo-registry-api/src/test/java/org/apache/dubbo/registry/integration/RegistryExportRollbackTest.java#L256-L293">测试中的障碍</a>同时容纳Java语言8在观察到B的位置有空闲空间后，进行了相关查询。</p>
+<div aria-label="Table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>工作进程1</th>
+<th>工作进程2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>未找到B的封装层</td>
+<td>未找到B的封装层</td>
+</tr>
+<tr>
+<td>2</td>
+<td>创建一个包装器，并添加一个引用</td>
+<td>创建一个包装器，并添加另一个引用</td>
+</tr>
+<tr>
+<td>3</td>
+<td>安装其包装程序</td>
+<td>放弃候选方案，选择获胜者。</td>
+</tr>
+</tbody>
+</table></div>
+<p>在注册表中，只剩下A和B，但数量仍然是三个。清除失败尝试的<code>acquired</code>字段可以保护获胜者，同时让额外的增量保持原状。销毁注册协议会触发底层出口器的<code>unexport()</code> <strong>零次</strong>。</p>
+<p>在<code>10b20693</code>只有已安装的包装器会保留对该对象的引用。试图再次使用该对象将会释放其多余的占用资源。现在，销毁该包装器就可以关闭该出口功能。<strong>一次</strong>.</p>
+<h3 id="acquiring-an-exporter-during-its-last-release">在最后一次发布中获取一个出口商</h3>
+<p>我使用了……<a href="https://github.com/apache/dubbo/blob/10b206937fa657469350e4eac6a665e1ab8385c0/dubbo-registry/dubbo-registry-api/src/test/java/org/apache/dubbo/registry/integration/RegistryExportRollbackTest.java#L221-L254">在代理中锁定</a>在B尝试导出同一提供程序时，暂停A的最后一个操作。</p>
+<div aria-label="Table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>A发布了其最后一个参考</th>
+<th>B寄存器</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>计数达到零。清理操作在<code>unexport()</code>内暂停。</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>旧的条目仍然被缓存了。</td>
+<td>找到即将退休的出口商并重新使用其信息。</td>
+</tr>
+<tr>
+<td>3</td>
+<td>清理工作继续进行，并删除了该条目。</td>
+<td>表示出口商已关闭。</td>
+</tr>
+</tbody>
+</table></div>
+<p>该协议的导出计数保持在<strong>一个</strong>。在<code>10b20693</code>中，最后一次释放会调用委托之前删除条目。获取操作也会在增加计数之前重新检查缓存的实例。B现在会创建一个新的导出器，使导出计数达到<strong>两个</strong>。每个委托在关闭后都会进行一次计数。</p>
+<h2 id="verification-and-limits">验证与局限</h2>
+<div aria-label="Table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>对<code>10b20693</code>进行局部检查</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JDK8, Maven3.10.2</td>
+<td><strong>133/133</strong>注册表API测试，<strong>28/28</strong> <code>ServiceConfigTest</code>案例通过。没有跳过任何步骤。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/apache/dubbo/blob/10b206937fa657469350e4eac6a665e1ab8385c0/dubbo-registry/dubbo-registry-api/src/test/java/org/apache/dubbo/registry/integration/RegistryExportRollbackTest.java">八项新的回归测试</a></td>
+<td>所有八个都在JDK 8环境下进行了四次测试，在JDK 17环境下进行了两次测试。这些测试包括了重试、回调和清理失败的情况。</td>
+</tr>
+<tr>
+<td>无瑕疵</td>
+<td>传递了注册表API模块。</td>
+</tr>
+</tbody>
+</table></div>
+<p>我使用了JaCoCo 0.8.15来对修改后的可执行代码行进行分类，分类依据为<a href="https://github.com/apache/dubbo/commit/90aab9b116d128117825af2a0655747091400f5a">基础<code>90aab9b1</code></a>。在测量过程中，补丁范围和测试范围都发生了变化。</p>
+<div aria-label="Table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>本地运行</th>
+<th>完全覆盖</th>
+<th>部分</th>
+<th>错过</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bd6da563</code> · 两个测试类</td>
+<td>39/49 (79.59%)</td>
+<td>6</td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>10b20693</code> · 注册表套件和<code>ServiceConfigTest</code></td>
+<td>82/89 (92.13%)</td>
+<td>6</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p>当缓存的持有者被替换或移除时，错过的行会重新进行查找操作。<a href="https://github.com/apache/dubbo/pull/16716#issuecomment-7703159069">Codecov评论中提到了</a>相关内容，而此时<code>bd6da563</code>尚未被提及。<a href="https://github.com/apache/dubbo/actions/runs/49474554114">新的CI运行尚未完成。</a>目前处于待定状态。</p>
+<p>我使用了注册表双值，并在回调边界处拦截了<code>reExport</code>。我没有运行实时注册表测试或负载测试。<a href="https://github.com/apache/dubbo/pull/16714#issuecomment-7724836835">Raman的更新</a>还涵盖了流量疏导、注册跟踪以及订阅失败后的清理工作。我没有独立验证这些路径。<a href="https://github.com/apache/dubbo/pull/16714">#16714</a>和<a href="https://github.com/apache/dubbo/pull/16716">#16716</a>仍然是独立的提案。</p>
+<p><strong>CI的后续行动。</strong>我在未发生任何更改的上游代码库上复现了xDS断言。<a href="https://teavamc.github.io/notes/dubbo-xds-line-141/">调查最终导致了</a>这个结果。<a href="https://github.com/apache/dubbo/pull/16731">a separate test fix in #16731</a></p>
+</article>
+<p class="visually-hidden" id="status" role="status"></p>
+</section>
+</main>
+</body>
+</html>
