@@ -29,6 +29,8 @@ def frame(text,url):
     links='' if rattle else ''.join(f'<link rel="alternate" hreflang="{lang}" href="{HOST}{path}">' for lang,path in [('zh-CN',zh),('en',en),('x-default',zh)])
     if en=='/contributions/':
         links+='<link rel="stylesheet" href="/wiki/projects.css?v=1"><script defer src="/wiki/projects.js?v=1"></script>'
+    if en=='/notes/':
+        links+='<link rel="stylesheet" href="/wiki/galaxy.css?v=1"><script defer src="/wiki/galaxy.js?v=1"></script>'
     locale_css='/wiki/language.css?v=2' if en=='/' else '/wiki/language.css'
     text=text.replace('</head>',wrap(links+f'<link rel="stylesheet" href="{locale_css}"><script src="/wiki/language.js"></script>')+'</head>')
     lang,to,label=('en',en,'EN') if cn else ('zh',zh,'中文')

@@ -25,6 +25,7 @@ jobs:
       - run: python _build/zh_render.py && git diff --exit-code --stat
       - run: python _build/check_zh.py
       - run: python _build/check_projects.py
+      - run: python _build/check_galaxy.py
       - name: Rebuild research papers with the published archive and Wiki
         if: github.event_name == 'pull_request'
         run: |
