@@ -3,19 +3,30 @@ on:
   push:
     branches: [ui/github-calendar-ad8ba18]
 permissions:
-  contents: read
-  pages: read
+  contents: write
 jobs:
   calendar:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
-          persist-credentials: false
-      - name: Fetch public activity
-        env:
-          GH_TOKEN: ${{ github.token }}
+          python-version: '3.12'
+      - name: Generate both indexes
         run: |
-          gh api repos/$GITHUB_REPOSITORY/pages --jq '[.build_type,.source.branch]' || true
-          python _build/activity.py
-          cat shelf/activity.json
+          pip install -q beautifulsoup4==4.13.5 playwright
+          python _build/zh_render.py
+          git add zh/ contributions/index.html index.html
+          git diff --cached --stat
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -qm "Build the contribution map and calendar indexes"
+            git push origin HEAD:refs/heads/ui/github-calendar-ad8ba18
+          fi
+      - name: Browser checks
+        run: |
+          python -m playwright install chromium
+          SCREENSHOTS=1 python _build/check_projects.py
+          python _build/check_shelves.py
+          python _build/check_zh.py

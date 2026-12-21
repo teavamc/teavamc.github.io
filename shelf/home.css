@@ -181,3 +181,18 @@ a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offs
 :root .memo-grid li:nth-child(even) .result b:after{transform:rotate(2deg)}
 :root .reports .memo-grid li{align-items:stretch}
 :root .memo-grid a:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+
+/* GitHub's five contribution levels, in the shelf's ink and gold. */
+.intro{justify-self:start;min-width:0;max-width:100%;width:100%}
+.activity{width:min(100%,22.5rem);margin:1.35rem 0 0;color:var(--secondary);font:500 .73rem/1.45 "DM Sans",sans-serif;font-variant-numeric:tabular-nums}
+.activity-days{display:grid;grid-template-columns:repeat(var(--weeks),1fr);grid-template-rows:repeat(7,1fr);grid-auto-flow:column;gap:2px}
+.activity-days button{display:block;min-width:0;width:100%;aspect-ratio:1;border:0;padding:0;border-radius:2px;cursor:crosshair;background:color-mix(in srgb,var(--ink) 9%,var(--paper))}
+.activity-days [data-level="1"]{background:color-mix(in srgb,var(--gold) 33%,var(--paper))}
+.activity-days [data-level="2"]{background:color-mix(in srgb,var(--gold) 54%,var(--paper))}
+.activity-days [data-level="3"]{background:color-mix(in srgb,var(--gold) 76%,var(--paper))}
+.activity-days [data-level="4"]{background:var(--gold)}
+.activity-days button:is([data-active],:focus-visible){outline:1px solid var(--ink);outline-offset:1px}
+.activity figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:.2rem;flex-wrap:wrap;margin-top:.48rem}
+.activity a{color:inherit;text-decoration:none}
+.activity a:hover,.activity-days:has([data-active])+figcaption span{color:var(--gold)}
+@media(max-width:23rem){.activity{font-size:.66rem}}
