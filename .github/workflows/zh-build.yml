@@ -2,12 +2,17 @@ name: Chinese archive build
 on:
   push:
     branches: [localize/zh-reader-f67c87a]
+    paths: ['_build/zh_import.py', '.github/workflows/zh-build.yml']
 permissions:
   contents: read
 jobs:
-  sample:
+  translate:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 70
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,12 +31,39 @@ jobs:
           done
           tail -40 /tmp/mt.log
           exit 1
-      - name: Validate terminology and inline markers
+      - run: python _build/zh_import.py ${{ matrix.shard }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: drafts-${{ matrix.shard }}
+          path: drafts/*.json
+          retention-days: 3
+  collect:
+    if: always() && !cancelled()
+    needs: translate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: drafts-*
+          path: _build/zh/articles/
+          merge-multiple: true
+      - name: Store translations on the review branch
         run: |
           python - <<'PY'
-          import requests
-          examples=["The lookup returned two orders, but the client never received either order ID.","I doubled the output of every agent run on an issue. The timeline came back byte for byte identical. The median Go allocation per request went up by 13.75 MB.", "My order lookup returned two matches. The MCP client received [K1]. From that text I could not tell whether the array was empty."]
-          for text in examples:
-              r=requests.post('http://127.0.0.1:8787/v1/chat/completions',json={'messages':[{'role':'user','content':'将以下文本翻译为中文，注意只需要输出翻译后的文本，不要额外解释：\\n\\n'+text}],'temperature':0,'max_tokens':300},timeout=90)
-              print(r.json()['choices'][0]['message']['content'],r.json().get('timings'))
+          import json,re,pathlib
+          fs=list(pathlib.Path('_build/zh/articles').glob('*.json'))
+          print('Received', len(fs))
+          for f in fs:
+              assert re.fullmatch(r'(notes|contributions)--[a-z0-9-]+.json',f.name)
+              rows=json.loads(f.read_text())
+              assert isinstance(rows,dict) and all(isinstance(v,str) for v in rows.values())
           PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- '_build/zh/articles/*.json'
+          git commit -m 'Stage the Chinese translation catalog for review'
+          git push origin HEAD:refs/heads/localize/zh-reader-f67c87a
