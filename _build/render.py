@@ -1,4 +1,5 @@
 """Prerender the public Wiki using the site's bundled reader. Refresh public contribution counts when available."""
+import os
 import hashlib
 import io
 import json
@@ -357,3 +358,8 @@ home.write_text(homepage_previews(text, articles, json.loads(preview_json)))
 feeds(articles)
 refresh_readership()
 print('Rendered', len(records), 'URLs')
+
+# Preparing a translation queue is the only non-publishing pass.
+if os.environ.get('TEAVAMC_PREPARE_ZH') != '1':
+    from zh_render import run as build_chinese
+    build_chinese()

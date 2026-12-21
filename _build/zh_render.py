@@ -1,4 +1,4 @@
-"""Compile paired static pages. All translations are reviewed source files."""
+"""Compile paired static pages. Translations live in versioned local catalogs."""
 import argparse, html, sys
 import xml.etree.ElementTree as ET
 from zh_units import (ROOT, ZH, BeautifulSoup, NavigableString, re, json, copy,
@@ -14,6 +14,8 @@ def write(path,text):
         path.write_text(text,encoding='utf-8')
 
 def frame(text,url):
+    for name,version in [('wiki/reader',12),('wiki/search',5),('wiki/outline',4),('wiki/theme',2),('analytics/readers',4)]:
+        text=re.sub(r'(/'+name+r'\.js\?v=)\d+',lambda m:m[1]+str(max(version,int(m[0].split('=')[-1]))),text)
     text=re.sub(r'<!-- locale -->.*?<!-- /locale -->','',text,flags=re.S)
     rattle=url.startswith('/rattle/')
     cn=url.startswith('/zh/') or (rattle and not url.startswith('/rattle/en/'))

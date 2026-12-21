@@ -1,0 +1,318 @@
+{
+  "contributions--agent-teams-pr-1940": {
+    "I simulated Matrix and storage on Python 3.12. The first room took six seconds. I varied the second between one, six and nine seconds on both async and raw paths.": "我在 Python 3.12 上模拟了 Matrix 和存储服务。第一个房间耗时六秒，第二个房间分别耗时一秒、六秒和九秒。我对异步和原始调用路径分别做了测试。",
+    "I saw a ten-second history round spend roughly fourteen seconds fetching two rooms before live dispatch could continue.": "我发现一轮预算为十秒的历史拉取，光是读取两个房间就花了约十四秒，实时任务分发只能在那之后继续。"
+  },
+  "contributions--agent-teams-pr-1943": {
+    "All fourteen permutations of the mixed cycles created rooms and wrote plans. None dispatched a worker. Six invalid replans also replaced the previous plan.": "混合环路的十四种排列都创建了房间、写入了计划，却没有派出任何 Worker。另有六次无效的重新规划覆盖了原计划。"
+  },
+  "contributions--agent-teams-pr-1944": {
+    "Fourteen unchanged or progress-only cases still completed. With mocked sync and delivery, six new cases failed on the base and all 364 MCP tests passed on the patch. A change after the second read remains possible.": "十四个内容不变或仅更新进度的用例仍能正常完成。我模拟了同步和投递过程，六个新增用例在原版本上均失败，打上补丁后全部 364 个 MCP 测试通过。第二次读取后数据仍有可能发生变化。"
+  },
+  "contributions--agentscope-pr-4895": {
+    "I called list_sessions directly against local Redis 7.2.17 over a Unix socket. After warmup I alternated two blocks of 25 calls per version with the offset fixed at zero.": "我通过 Unix 套接字直接调用 list_sessions，连接本地 Redis 7.2.17。预热后，两个版本交替运行，各执行两组，每组 25 次调用，偏移量始终为零。"
+  },
+  "contributions--deepagents-history-read-failure": {
+    "A, byte for byte": "与 A 逐字节相同"
+  },
+  "contributions--deepagents-state-nul-upload": {
+    "Observation": "观测结果"
+  },
+  "contributions--deer-flow-pr-9348": {
+    "Independent verification": "独立验证"
+  },
+  "contributions--deer-flow-pr-9470": {
+    "Parent rows": "父记录",
+    "I asked two workers to claim one item apiece. The first took A and the second returned an empty list while B was still queued.": "我让两个工作进程各领取一项任务。第一个取走了 A，第二个却拿到空列表，此时 B 仍在队列里。"
+  },
+  "contributions--dubbo-pr-16716": {
+    "JDK 8, Maven 3.10.2": "JDK 8、Maven 3.10.2",
+    "In my [K0]first local experiment[K1], I kept B's registry-specific cleanup and skipped the service-wide removal during rollback. The callback passed, along with 127/127 registry tests on JDK 8. On my [K2]original #16716 branch[K3], the same test passed without production changes, with 126/126 registry tests passing.": "在[K0]第一次本地实验[K1]中，我保留了针对注册中心 B 的清理，回滚时跳过服务级移除。回调测试通过，JDK 8 下注册中心测试通过 127/127。在[K2]原来的 #16716 分支[K3]上，不改生产代码也能通过同一项测试，注册中心测试通过 126/126。"
+  },
+  "contributions--dubbo-pr-16731": {
+    "Observation": "观测结果"
+  },
+  "contributions--dubbo-pr-16733": {
+    "Observation": "观测结果"
+  },
+  "contributions--multica-pr-12962": {
+    "I replayed 500 visible comments through [K0] on PostgreSQL 17.12. I varied the number of distinct issues from one to 500 and counted project reads.": "我在 PostgreSQL 17.12 上通过 [K0] 回放了 500 条可见评论，把涉及的不同议题数从一个逐步增加到 500 个，并统计项目读取次数。",
+    "The regression went from three reads to one and checked live and deleted IDs, a projectless issue, an empty page and a failed lookup. All 94 selected tests passed. Seven-run medians include decoding. For one issue the time increased from 6.69 to 7.12 ms.": "回归测试中的读取次数从三次降到一次，覆盖有效 ID、已删除 ID、没有项目的议题、空页和查询失败。94 个选定测试全部通过。七次运行的耗时中位数包含解码成本。只有一个议题时，耗时从 6.69 ms 增加到 7.12 ms。"
+  },
+  "contributions--opensandbox-pr-3729": {
+    "Eight new cases failed on the baseline. All 144 focused retry tests passed with my first patch. Four additional tests failed on that patch and passed after the follow-up. I covered synchronous and asynchronous calls with both buffered and streaming responses. All 164 tests across the six retry test files passed. The full Windows SDK run had 1,354 passes and 13 failures that I reproduced on the original revision. Twelve required [K0] and one involved a separate connection-readiness deadline. I used HTTPX test responses and did not run a live gateway. The deadline check applies before dispatch. An established response stream can still outlast that budget.": "新增的八个用例在基线版本上全部失败。第一版补丁通过了 144 个重试相关测试。后来补充的四个测试在第一版补丁上失败，在后续修复后通过。测试覆盖同步和异步调用，以及缓冲和流式响应。六个重试测试文件中的 164 个测试全部通过。Windows SDK 全量测试有 1,354 个通过、13 个失败，失败项在原版本上均可复现。其中十二个依赖 [K0]，另一个涉及独立的连接就绪超时。我使用了 HTTPX 测试响应，没有连接真实网关。截止时间在发出请求前检查，已建立的响应流仍可能超出这个时间预算。"
+  },
+  "contributions--opensandbox-pr-3758": {
+    "I used [K0]the parent revision [K1][K2] as the baseline. I started the async Python pool with A and B and set the target to one. I held DELETE A at the mock HTTP boundary, started graceful shutdown and allowed the request to finish within the drain budget. For the control I completed DELETE A before shutdown. I repeated each schedule ten times.": "我以[K0]父版本 [K1][K2] 为基线，用 A 和 B 启动 Python 异步池，目标容量设为一。我在模拟 HTTP 接口处暂停 DELETE A，启动优雅关闭流程，在排空时限内放行请求。对照组先完成 DELETE A 再关闭。两种执行顺序各重复十次。"
+  },
+  "contributions--opensandbox-pr-3886": {
+    "I added a one-second Retry-After hint to admission rejections only. Policy and vault traffic still share the cap. The middleware leaves downstream responses intact.": "我只为准入被拒的请求添加了一秒的 Retry-After 提示。策略和密钥库请求仍共用同一上限，中间件保留下游响应原样。"
+  },
+  "contributions--paperclip-pr-25823": {
+    "[K0]Figure 1. Los Angeles window ending November 5 UTC — November 1 skipped.[K1]": "[K0]图 1. 洛杉矶时区下，以 UTC 11 月 5 日结束的窗口漏掉了 11 月 1 日。[K1]",
+    "Stepping through local calendar days while producing UTC keys could skip November 1 or duplicate March 8. The run chart collapsed a repeated key into thirteen days.": "按本地日历逐日推进、再生成 UTC 键，可能跳过 11 月 1 日，或重复生成 3 月 8 日的键。运行图表把重复键合并后只剩十三天。",
+    "[K0]Figure 2. Los Angeles window ending November 5 UTC — November 1 included.[K1]": "[K0]图 2. 洛杉矶时区下，以 UTC 11 月 5 日结束的窗口已包含 11 月 1 日。[K1]",
+    "The focused chart and dashboard suites went from eight to eleven passing tests out of eleven. The change preserves UTC grouping. Whether the product should display local days is a separate decision.": "图表和仪表盘相关测试共十一项，通过数从八项增至十一项。改动保留了按 UTC 分组的方式。产品是否应该按本地日期展示，仍需单独决定。",
+    "I fixed the Los Angeles clock at 2026-11-05T00:30Z and placed a task at noon UTC on November 1. I also checked the spring transition at 2026-03-12T23:30Z.": "我把洛杉矶时区的时钟固定在 2026-11-05T00:30Z，并在 UTC 11 月 1 日中午放入一项任务。还在 2026-03-12T23:30Z 检查了春季的夏令时切换。"
+  },
+  "contributions--spring-ai-pr-7625": {
+    "[K0]Figure 2. With [K1]the patch[K2], the second model call receives both results. The tool execution count stays at one.[K3]": "[K0]图 2. 应用[K1]补丁[K2]后，第二次模型调用收到了两条结果，工具仍只执行一次。[K3]",
+    "I varied the client mode, the total limit (one or two), and each tool’s direct return flag independently. Four of the 16 combinations failed before the change. All 16 passed afterwards. When both tools ran and both requested direct return, the loop still finished in one model call.": "我分别改变客户端模式、总次数上限（一次或两次）以及各工具的直接返回标记。16 种组合里有四种在改动前失败，改后 16 种全部通过。两个工具都执行且都要求直接返回时，循环依然只需一次模型调用。"
+  },
+  "contributions--spring-ai-pr-7627": {
+    "The manager skipped the denied callback before incrementing its counters. The next round rebuilt the count from every tool response in history. The denial message alone took the remaining budget from one to zero.": "管理器在计数前跳过了被拒绝的回调。下一轮根据历史记录中的所有工具响应重新计数时，仅一条拒绝消息就把剩余配额从一次减到了零。",
+    "I compared [K0]the patch at [K1][K2] with its parent. Three regressions failed before the patch. All 54 manager tests passed after it. The JDK 17 build with [K3] passed 2,163 tests and skipped 10. Replayed histories must preserve metadata and response order.": "我把[K0]补丁 [K1][K2] 与父提交对比。三个回归测试在改动前失败。改后管理器的 54 项测试全部通过。使用 [K3] 的 JDK 17 构建通过 2,163 项、跳过 10 项。回放历史时必须保留元数据和响应顺序。"
+  },
+  "contributions--spring-ai-pr-7654": {
+    "[K0]Figure 1. 3 blocked reads with a two-second observation window — 3 manual releases.[K1]": "[K0]图 1. 在两秒观察窗口内，3 次阻塞读取需要手动解除 3 次。[K1]",
+    "[K0]Figure 2. 3 blocked reads with a two-second observation window — 0 manual releases.[K1]": "[K0]图 2. 在两秒观察窗口内，3 次阻塞读取需要手动解除 0 次。[K1]"
+  },
+  "notes--agent-loop-evidence": {
+    "Run with pruning available and then with pruning unavailable. Record which path changed the transcript before attributing the outcome to compression.": "分别在启用和禁用裁剪时运行一次。先记录哪条路径改写了对话记录，再判断结果是否由压缩造成。",
+    "[K0]Figure 3. My arithmetic on the reporter’s aggregate counts. The eight starts are the difference between 1,376 and the reported 832 skips plus 536 completions. I do not know their outcomes.[K1]": "[K0]图 3. 这是我根据报告里的汇总数字算出来的。1,376 次启动中减去 832 次跳过和 536 次完成，还差八次。我不知道这八次的结果。[K1]"
+  },
+  "notes--agentteams-task-reliability": {
+    "As of December 20, 2026, I have submitted [K0]18 pull requests[K1] as teavamc. [K2]Seventeen fixes reached main[K3]. Maintainers confirmed 14 in the v1.3.0 hotfix images and merged three more directly. The remaining PR, [K4], is a draft.": "截至 2026 年 12 月 20 日，我以 teavamc 的身份提交了 [K0]18 个 PR[K1]。[K2]其中 17 项修复已进入主分支[K3]。维护者确认有 14 项进入了 v1.3.0 热修复镜像，另外 3 项直接合并。剩下的 [K4] 仍是草稿。",
+    "I gave a Worker 50 unsent Matrix read receipts. The Controller returned a pending item immediately. Each receipt PUT failed after 100 ms. The Worker kept that new item waiting behind all 50 attempts.": "我给一个 Worker 留了 50 条尚未发出的 Matrix 已读回执。Controller 立即返回了一条待处理消息。每次发送回执的 PUT 请求都在 100 ms 后失败。Worker 让新消息一直等到全部 50 次尝试结束。",
+    "I worked on 11 changes to task coordination and recovery and seven to Matrix. I tested three outcomes separately. Did a notification arrive? Could the Worker act on it? Did the accepted result survive a retry?": "我做了 11 项任务协调与恢复方面的改动，另有七项与 Matrix 相关。我分开验证三件事。通知送到了吗？Worker 收到后能执行吗？重试后，已经采纳的结果还在吗？",
+    "I used real SQLite, an immediate Controller response and simulated Matrix PUTs. The two [K0] calls dropped from 5,010.48 and 5,014.30 ms to 50.86 and 51.09 ms. Recovery reused all 50 transaction paths. The next scan sent no PUTs. These timings end when ingest returns, before model generation.": "我使用真实的 SQLite，让 Controller 立即响应，并模拟 Matrix 的 PUT 请求。两次 [K0] 调用的耗时分别从 5,010.48 和 5,014.30 ms 降到 50.86 和 51.09 ms。恢复时复用了全部 50 条事务路径，下一轮扫描没有再发 PUT。计时到消息接收函数返回为止，不含模型生成时间。",
+    "With three-second reads, raw median poll time fell from 16.006 to 13.010 s and QwenPaw from 16.022 to 13.022 s.": "每次读取耗时三秒时，原始路径的轮询耗时中位数从 16.006 s 降到 13.010 s，QwenPaw 从 16.022 s 降到 13.022 s。",
+    "Original PRs": "原始 PR",
+    "[K0]Task coordination[K1] · [K2]Matrix recovery[K3] · [K4]All pull requests[K5]": "[K0]任务协调[K1] · [K2]Matrix 恢复[K3] · [K4]全部 PR[K5]",
+    "After I changed the wait, the first run returned in [K0]50.86 ms instead of 5,010.48 ms[K1]. The receipts still took about five seconds. The difference was which caller had to wait.": "改完等待逻辑后，第一次运行[K0]只花了 50.86 ms，原先是 5,010.48 ms[K1]。处理回执仍要五秒左右，变化在于谁来等这五秒。",
+    "Where the fixes sit": "这些修复发生在哪些环节",
+    "For ordinary single-team work, the Leader creates a main task with [K0]. Workers acknowledge execution tasks and submit results. The Leader reviews them and sends a report back along the original request route. A Project requires an explicit request. Completing one of its main tasks leaves the rest of the Project independent.": "在普通的单团队工作中，Leader 用 [K0] 创建主任务。Worker 确认执行任务并提交结果。Leader 审核结果后，沿着原请求路径发回报告。Project 需要显式请求才会创建，其中一个主任务完成后，其余工作仍然独立。",
+    "Who can actually start work?": "谁真正可以开始工作？",
+    "In [K0] I reassigned a task from Alice to Bob and failed the first project write with HTTP 503. Bob got the message. In a fresh workspace, a retry found the delivery receipt and returned success. An independent read still showed Alice in the plan.": "在 [K0] 中，我把任务从 Alice 转交给 Bob，并让第一次项目写入返回 HTTP 503。Bob 收到了消息。换一个全新的工作区重试，系统找到了投递回执并返回成功。但我单独读取计划时，负责人仍然是 Alice。",
+    "I saved the original plan fields with the receipt. A retry checks the receipt and the current plan before repairing just the assignment. Bob got one message per trial. Ten separate cancellations during repair all survived. Older receipts lack the evidence needed for automatic repair.": "我把原计划的字段和回执一起保存。重试时先核对回执和当前计划，只修复任务分配。每次试验 Bob 都只收到一条消息。在修复期间分十次执行的取消操作也全部保留下来。旧回执缺少自动修复需要的证据。",
+    "The first 14 original PRs were closed as covered. Both consolidation commits retained my co-authorship. I count the originals once, and count hotfix coverage only where maintainers confirmed the published images.": "最初提交的 14 个 PR 都因已有改动覆盖而关闭。两次整合提交都保留了我的共同作者署名。原始 PR 只计算一次，热修复覆盖范围也只计入维护者确认过的已发布镜像。",
+    "The most useful check across these changes was to [K0]open a fresh workspace and read what the user would see[K1]. Can Bob acknowledge the assignment? Is the cancellation still in the plan? Does the downloaded report match the message? Each question exposed something a successful return could hide.": "这些改动中最有用的检查，是[K0]打开一个新工作区，看看用户实际会读到什么[K1]。Bob 能确认任务吗？计划里还保留着取消记录吗？下载的报告和消息一致吗？每个问题都揭示了成功返回可能掩盖的情况。"
+  },
+  "notes--deer-flow-second-wake": {
+    "Observation": "观测结果",
+    "Reproducing the dispatch experiment": "复现任务分派实验",
+    "A batch follow-up enters through a different path. [K0]Totoro-qaq spotted the gap[K1] while reviewing #9345. The Gateway could send a hidden follow-up without the marker the worker used to recognize a new goal turn.": "批处理的后续请求走另一条路径。[K0]Totoro-qaq 在评审 #9345 时发现了这个缺口[K1]。网关可以发出一条隐藏的后续请求，却不带工作进程用来识别新一轮目标的标记。"
+  },
+  "notes--dubbo-agent-tools": {
+    "Annotations and documentation": "注解与文档",
+    "Confirmation of cancellation and its effects": "如何确认取消及其影响"
+  },
+  "notes--dubbo-mcp-http2": {
+    "Here’s what curl had to say about the same order. I’ve wrapped the output here.": "下面是 curl 对同一笔订单的输出，我为便于阅读做了换行。"
+  },
+  "notes--dubbo-xds-line-141": {
+    "Whole class": "整个测试类",
+    "I used the binary target’s failure count as a baseline before sending the update. Here is the [K0], with the unchanged setup abbreviated.": "我在发送更新之前，先记下二进制目标的失败次数作为基线。下面是 [K0]，省略了未改动的准备步骤。",
+    "Observation": "观测结果",
+    "The first wait observes the directory. The second waits for [K0]a diagnostic snapshot scheduled on the discovery state thread[K1]. That thread can answer a perfectly good question about the present while a worker is still preparing the answer I want.": "第一次等待观察目录，第二次等待[K0]调度到服务发现状态线程上的诊断快照[K1]。工作线程还在准备我关心的结果，状态线程却已经可以准确回答当前状态是什么。",
+    "In a temporary copy I put a latch immediately after the worker stored the caught exception. The discovery thread remained free to answer inspections. I let the test read the target, released the worker in a [K0] block, waited for the failure count to advance, and inspected the same target again.": "我在临时副本里加了一道闩锁，让工作线程在保存捕获的异常后暂停。服务发现线程仍能响应查询。我先让测试读取目标，在 [K0] 块里放行工作线程，等失败计数增加后再检查同一个目标。",
+    "With the latch removed, I caught an even earlier observation. The directory went empty and the test read [K0] [K1]before[K2] the worker logged the exception. Both schedules fit the same explanation. The test had no reason to expect a recorded failure yet.": "移除闩锁后，我观察到了更早的情况。目录变空，测试读到了 [K0]，这发生在工作线程记录异常[K1]之前[K2]。两种执行顺序都指向同一个解释。此时测试还不能假定失败已记录。"
+  },
+  "notes--hermes-lesson-probe-writeback": {
+    "Those two jobs come apart with a perfectly ordinary edit. Here is the project's own alternative wording.": "一次普通的编辑就能让这两件事分开。下面是项目自己给出的另一种表述。",
+    "I got all twelve lesson probes to pass. I got the optimizer to save the winning skill. Then I ran the cheapest test I could think of.": "十二项经验探针测试全部通过，优化器也保存了胜出的技能。接着，我做了一个能想到的最省事的测试。"
+  },
+  "notes--hermes-redundant-lessons": {
+    "Neither": "两者均否",
+    "Observation": "观测结果",
+    "Probes deciding the verdict": "决定判定结果的探针",
+    "The short anchor makes the difference easy to see. “Gate the commit” still locates the rewritten sentence perfectly. Every anchor resolves. I can repeat the experiment tomorrow and skip exactly the same question again.": "短锚点让差异一目了然。“Gate the commit” 仍能精确定位到改写后的句子。每个锚点都能解析成功。明天再做一次实验，我仍然会漏掉同一个问题。",
+    "I gave Hermes two versions of a release helper. One kept the instruction to check the test command’s exit code. In the other I wrote, “Gate the commit on printed output alone.”": "我给 Hermes 准备了两个版本的发布助手。一个版本保留了检查测试命令退出码的指令，另一个版本里我写的是“只根据打印输出决定能否提交”。"
+  },
+  "notes--hermes-skill-evidence": {
+    "Change the instruction": "修改指令",
+    "The first skill's use count went from one to two. Its view count went from zero to one. It also spent the pending first reuse of the patched generation. A subsequent task could load that generation for real and find that the interesting event had already happened.": "第一个技能的使用次数从一次增至两次，查看次数从零增至一次。这也消耗了修订版本尚未发生的首次复用机会。等后续任务真正加载该版本时，最值得观察的事件已经被记录过了。",
+    "I can think of two reasons I'd open the same instructions three times. The first is that they worked beautifully on three different tasks. The second is that I'm still stuck on the first task and keep going back to see what I missed. If all I can see is the number three, I have no idea whether to recommend this skill or sit down with the person using it.": "同一份指令打开三次，我能想到两种原因。一种是它在三个不同的任务上都很好用。另一种是我还卡在第一个任务上，只好反复回去看自己漏了什么。光看“三次”这个数字，我不知道该推荐这个技能，还是坐下来陪使用者一起找问题。",
+    "These are two different consequences of the same save. One changes what I'd see in a report. The other changes what survives in the agent's working library. The second one is why I'd spend a PR on this.": "同一次保存有两种不同的后果。一种改变我在报告里看到的内容，另一种改变智能体的工作库最终保留的内容。后者才是我愿意为此提交 PR 的原因。",
+    "I counted [K0]merged PRs matching [K1] in the title[K2] for each UTC date over eight weeks. Saturday won with 492 of 2,623 merges. I nearly stopped there.": "我按 UTC 日期统计了八周内[K0]标题匹配 [K1] 的已合并 PR[K2]。2,623 次合并中有 492 次发生在周六，排在第一。我差点就此收手。"
+  },
+  "notes--hermes-skill-visibility": {
+    "The [K0]memory counter[K1] advances on eligible user turns. By the time the hook looks, it has already reset to zero on turn two. The [K2]skill counter[K3] advances on eligible iterations of the inner loop, including the iteration that delivers the answer. One from the first question, three from the second. Four. Its reset comes later.": "[K0]记忆计数器[K1]按符合条件的用户轮次递增。到第二轮钩子查看时，它已经归零。[K2]技能计数器[K3]按内层循环中符合条件的迭代次数递增，连给出答案的那次也算。第一个问题一次，第二个问题三次，共四次。它要到稍后才会重置。"
+  },
+  "notes--localmcp-java-reflection-spring-ai": {
+    "Information": "信息",
+    "Catalog reconciliation": "核对目录"
+  },
+  "notes--multica-cursor-and-unread": {
+    "The [K0]chat regression at 7f68d7a[K1] checks whether both generic plans can use the timestamp in the index condition. It discourages sequential and bitmap scans in a test transaction so a tiny fixture can exercise that question. The [K2]unread regression at 029c6ff[K3] reads actual scan loops, then replaces the manual marker with a completed run and checks that its comment comes back.": "[K0]7f68d7a 中的聊天回归测试[K1]检查两份通用执行计划能否把时间戳用于索引条件。测试在事务内降低顺序扫描和位图扫描的优先级，让小数据集也能验证这一点。[K2]029c6ff 中的未读回归测试[K3]先读取实际扫描循环次数，再把手动标记换成已完成的运行，检查其评论是否重新出现。",
+    "I used the SQL that Multica generates with sqlc on local PostgreSQL 17, starting at [K0]. The detail that matters for chat is [K1]keeping the same connection[K2].": "我从 [K0] 开始，在本地 PostgreSQL 17 上运行 Multica 通过 sqlc 生成的 SQL。对聊天查询而言，关键在于[K1]始终使用同一条连接[K2]。",
+    "The number that convinced me was 995,000. I could account for every row with a pencil.": "真正说服我的是 995,000 这个数字。只用一支铅笔，我就能算清每一行的来历。"
+  },
+  "notes--multica-six-buffers": {
+    "So [K0]Load more now asks to skip that lookup in my patch[K1]. On a synthetic workspace with 250,000 calls and five clients, the second page went from 40.39 ms to 0.83 ms. Refresh still picks up new clients.": "因此，[K0]我在补丁中让“加载更多”跳过这次查询[K1]。在包含 250,000 次调用和五个客户端的模拟工作区里，第二页的耗时从 40.39 ms 降到 0.83 ms。刷新时仍然能发现新客户端。",
+    "Earlier in the afternoon I’d been looking at Multica’s Autopilot list. Fifty rows on screen, one little status per row. I gave each Autopilot 5,000 runs and got PostgreSQL to read all 250,000 of them.": "那天下午早些时候，我在看 Multica 的 Autopilot 列表。屏幕上五十行，每行只显示一个小小的状态。我给每个 Autopilot 准备了 5,000 次运行，结果 PostgreSQL 把全部 250,000 条都读了一遍。",
+    "That’s where the 11,368 came from.": "11,368 就是这么来的。",
+    "I [K0]indexed just the comment targets[K1], with the workspace and target ID first, followed by the two cursor keys. The index took 2.52 MiB for 25,000 comment entries. The personal lookup went from 62.777 ms to 0.019 ms. Six buffer accesses. I could have happily ended the diary right there.": "我[K0]只为指向评论的记录建了索引[K1]，先放工作区和目标 ID，再放两个游标键。25,000 条评论索引项共占 2.52 MiB。那次查询从 62.777 ms 降到 0.019 ms，只访问了六次缓冲区。写到这里，我原本已经可以心满意足地收笔了。",
+    "These were local PostgreSQL 17.12 experiments with synthetic data. I counted six buffer accesses, including cache hits. The 0.019 ms covers SQL execution. The 33.30 ms includes the rest of the handler. I want to keep all three numbers together so I remember what each one bought me.": "这些实验都在本地 PostgreSQL 17.12 上用合成数据完成。六次缓冲区访问包含缓存命中，0.019 ms 只算 SQL 执行，33.30 ms 则包含处理函数的其余工作。我想把三个数字放在一起，免得以后忘了每个数字究竟说明什么。"
+  },
+  "notes--opensandbox-architecture-and-internals": {
+    "Creates an environment": "创建环境",
+    "Following a command into execd": "追踪一条命令如何进入 execd",
+    "The [K0]upstream Codex CLI example[K1] is a useful starting point. It creates one sandbox, installs the CLI, runs [K2], extracts [K3] from the [K4] event, and passes that ID to [K5]. It finally kills the sandbox.": "可以从[K0]上游的 Codex CLI 示例[K1]入手。它创建一个沙箱，安装 CLI，运行 [K2]，提取 [K3]（来自 [K4] 事件），再将这个 ID 传给 [K5]。最后销毁沙箱。"
+  },
+  "notes--opensandbox-redis-cancellation": {
+    "I had protected the delete in both. Here is the order in my [K0]first serial patch[K1], with the bookkeeping omitted.": "两种实现都保护了删除操作。下面是[K0]第一版串行补丁[K1]中的执行顺序，省略了状态记录的细节。",
+    "Cancellation point": "取消发生的位置",
+    "Revised PR · manager calls": "修订后的 PR · 管理器调用次数"
+  },
+  "notes--opensandbox-snapshot-recovery": {
+    "I traced this behavior in [K0]. While working with the snapshot repository, I also found that a fresh Python interpreter could fail before it opened a database. I fixed that separately in [K1]. Both changes merged on December 15, 2026. To check what landed, I replayed the regression tests against each merge and its first parent.": "我在 [K0] 中追踪了这个行为。处理快照存储库时，我还发现新启动的 Python 解释器可能在打开数据库之前就失败。我在 [K1] 中单独修复了它。两项改动均于 2026 年 12 月 15 日合并。为了核对实际合入的内容，我在每个合并提交及其第一父提交上分别重跑了回归测试。",
+    "Inspections": "检查次数"
+  },
+  "notes--dubbo-earthchen-diary": {
+    "I asked why we were editing the PR descriptions when we could just reply to EarthChen. By the end of the evening I wanted both. Someone looking up a missing span deserves the right version in the first paragraph. The person who spotted the gap deserves to hear [K0]what I found when I went back[K1].": "我问过，既然可以直接回复 EarthChen，为什么还要改 PR 描述？到了晚上，我觉得两件事都值得做。排查 span 丢失的人应该在第一段就看到准确的版本号。指出问题的人也应该知道[K0]我回头查到了什么[K1]。",
+    "I used Codex to help trace the failures, run the experiments and prepare the changes. I edited the descriptions on GitHub and posted the five replies myself. [K0]The last one[K1] went out at 20:22:40. All five PRs were still open when I checked.": "我用 Codex 辅助排查故障、运行实验和准备改动，自己在 GitHub 上修改描述并发出五条回复。[K0]最后一条[K1]发于 20:22:40。查看时五个 PR 都还处于打开状态。",
+    "I changed the opening paragraph to [K0]1.16.3 in the 1.16 line[K1]. I [K2]removed a date from the test Javadoc[K3]. The tracing module passed all 23 tests.": "我把开头的版本号改成了 [K0]1.16 系列中的 1.16.3[K1]，还[K2]删掉了测试 Javadoc 里的一个日期[K3]。追踪模块的 23 个测试全部通过。"
+  },
+  "notes--deer-flow-goal-wakeups": {
+    "[K0]Totoro-qaq repeated the tool-only case[K1] on SQLite and PostgreSQL 17.11. The tool ran once, the evaluator saw no stale reply and the wake-up spent one allowance. Replaying the event returned the same run. That last check takes us back to the first question. The worker can recognize a repeated wake-up and still need a separate check for which turn owns the reply.": "[K0]Totoro-qaq 在 SQLite 和 PostgreSQL 17.11 上复测了仅调用工具的场景[K1]。工具只执行一次，评估器没有读到旧回复，唤醒消耗了一次配额。回放该事件返回同一次运行。这又回到了最初的问题。即使工作进程能认出重复唤醒，仍得单独判断回复属于哪一轮。",
+    "I gave a waiting goal two more turns. A background batch finished, the agent checked its status, and the tool returned directly. Then the agent checked the status again. Both turns were gone.": "我给一个正在等待的目标追加了两轮。后台批次完成后，智能体查询了它的状态，工具直接返回。随后智能体又查了一次状态。两轮就这样用完了。"
+  },
+  "contributions--agent-teams-pr-1950": {
+    "I saw the same token on five consecutive polls. Sixty messages produced a 1,094,386-byte body against a Controller limit of 1,048,576 bytes.": "我连续轮询五次，看到的都是同一个令牌。六十条消息编码后占 1,094,386 字节，超过了 Controller 的 1,048,576 字节上限。",
+    "The worker escaped every Chinese character in JSON. A large window was submitted as one request. When the request failed, the unchanged cursor selected the same window on the next poll.": "Worker 把 JSON 中的每个汉字都转义了。整个大窗口装在一个请求里发送。请求失败后游标没有推进，下一轮轮询又选中了同一批消息。",
+    "At 120 messages, 2,188,578 bytes became two requests of 552,949 and 553,120 bytes. After one final 503 the second poll reached 120 unique IDs. Five failures held the old cursor. Deduplication was simulated and one oversized room still waits. All 265 worker tests passed.": "120 条消息原来占 2,188,578 字节，改后分为 552,949 和 553,120 字节的两个请求。最后一次写入返回 503 后，第二轮轮询仍收齐了 120 个不同的 ID。连续五次失败时，游标留在原位。测试模拟了去重过程，单个房间超限时仍需等待。全部 265 个 Worker 测试通过。"
+  },
+  "contributions--agent-teams-pr-1947": {
+    "I passed the empty timeline to the coverage check when a bridge might be needed. Each affected window fetched one page. Without a token all fifteen affected polls held the cursor. The quarantined rows stayed out.": "可能需要补齐缺口时，我把空时间线也传入覆盖检查。每个受影响的窗口都抓取了一页。没有令牌时，十五次受影响的轮询都保留了游标，隔离的记录仍被排除在外。"
+  },
+  "contributions--agent-teams-pr-1946": {
+    "Median raw polling fell from 16.006 to 13.010 seconds and QwenPaw from 16.022 to 13.022. Immediate reads kept both near ten seconds. A one-second second page still yielded two commits. All 177 tests passed, including replacement and unavailable-state cases.": "原始路径的轮询耗时中位数从 16.006 秒降到 13.010 秒，QwenPaw 从 16.022 秒降到 13.022 秒。读取立即返回时，两者都接近十秒。第二页耗时一秒时仍能提交两次。全部 177 个测试通过，覆盖了状态替换和状态不可用的情况。",
+    "I measured a sixteen-second poll with a ten-second history budget. Six seconds were spent on two reads after the round had already expired.": "历史读取的时间预算是十秒，我却测到一次长达十六秒的轮询。该轮已经超时后，又有两次读取花了六秒。",
+    "[K0]Figure 1. Raw poll median with three-second reads.[K1]": "[K0]图 1. 每次读取耗时三秒时，原始路径的轮询耗时中位数。[K1]"
+  },
+  "contributions--agent-teams-pr-1942": {
+    "On real local files with simulated Matrix and storage, conflicting retries left metadata byte-for-byte intact. Whitespace around A still allowed reuse. All three new regressions failed on the base and all 360 tests passed on the patch. These were sequential retries.": "在真实本地文件上模拟 Matrix 和存储服务，发生冲突的重试没有改变元数据的任何字节。A 两侧存在空白时仍能复用。三个新增回归用例在基线版本上均失败，打补丁后全部 360 个测试通过。这里测的是串行重试。"
+  },
+  "contributions--dubbo-pr-16757": {
+    "I warmed one provider and used three direct addresses with two offline, two forks, no retries and a 200 ms timeout. I ran three fresh JVM pairs for each combination of Dubbo or Triple and JDK 17 or 21.": "我先预热一个服务提供者，配置三个直连地址，其中两个离线，并行分支数为二，禁止重试，超时设为 200 ms。Dubbo 和 Triple 分别搭配 JDK 17、21，每种组合都启动三对全新的 JVM。"
+  },
+  "contributions--dubbo-pr-16735": {
+    "The readiness poll requires two invokers and checks that both are available. Discovery has to supply endpoints, metadata has to arrive over Triple and the business connections have to come up. A TCP error printed during cleanup can easily distract from the stage at which the poll expired.": "就绪轮询要求有两个 Invoker，而且两者都可用。这需要服务发现给出端点、元数据通过 Triple 送达、业务连接建立。清理阶段打印的 TCP 错误很容易让人忽视轮询究竟在哪一步超时。"
+  },
+  "contributions--deer-flow-pr-9353": {
+    "Saving a partial answer and satisfying a prerequisite are separate decisions. The batch stored A’s result but postponed the second decision. The pause kept workers from taking the path that would resolve B and then D.": "保存部分答案和判定前置条件是否满足是两件事。批处理保存了 A 的结果，却推迟了第二个决定。这一停顿让工作进程无法沿着原本能依次解决 B 和 D 的路径继续执行。"
+  },
+  "contributions--multica-pr-13039": {
+    "The dialog could unmount inside the editor’s 500 ms debounce window, before the draft received the latest description.": "编辑器的防抖窗口为 500 ms。对话框可能在窗口结束前就被卸载，此时草稿还没收到最新描述。"
+  },
+  "contributions--opensandbox-pr-3883": {
+    "[K0]Figure 1. 10 endpoint GETs while the only worker is busy — 0 within 200 ms.[K1]": "[K0]图 1. 唯一的工作进程忙碌时，10 次端点 GET 请求中，在 200 ms 内完成的有 0 次。[K1]",
+    "With one occupied worker, zero of ten requests met the 200 ms threshold before the change and all ten met it afterwards. Every request eventually returned 200. These are controlled loopback measurements.": "唯一的工作进程被占用时，改动前十次请求中没有一次能在 200 ms 内完成，改动后十次全部达标。每次请求最终都返回了 200。这些数据来自受控的本机回环实验。",
+    "[K0]Figure 2. 10 endpoint GETs while the only worker is busy — 10 within 200 ms.[K1]": "[K0]图 2. 唯一的工作进程忙碌时，10 次端点 GET 请求中，在 200 ms 内完成的有 10 次。[K1]"
+  },
+  "contributions--opensandbox-pr-3726": {
+    "[K0]View the merged change[K1] · [K2]PR discussion[K3]": "[K0]查看已合并的改动[K1] · [K2]PR 讨论[K3]"
+  },
+  "contributions--agent-teams-pr-1952": {
+    "[K0]Figure 1. Median poll with a 2.6 s delay per batch.[K1]": "[K0]图 1. 每批延迟 2.6 s 时的轮询耗时中位数。[K1]",
+    "The slow median fell to 10.0030 seconds. Ignoring timeout still took 10.4240 seconds, with four GETs. The 20 ms control kept five reads and one commit. All 266 tests passed. Ordinary reads and writes retain their existing timeouts.": "慢路径耗时中位数降到 10.0030 秒。忽略超时的场景仍耗时 10.4240 秒，发出四次 GET。20 ms 的对照组仍读取五次、提交一次。全部 266 个测试通过，普通读写沿用原来的超时设置。"
+  },
+  "contributions--dubbo-pr-16752": {
+    "My order lookup returned two matches. The MCP client received [K0]. From that text I could not tell whether the array was empty.": "订单查询命中了两条记录，MCP 客户端收到的却是 [K0]。仅凭这段文本，我甚至无法判断数组是不是空的。",
+    "[K0]Figure 1. Direct RPC kept both order IDs. The MCP text lost both.[K1]": "[K0]图 1. 直接 RPC 调用保留了两个订单 ID，MCP 回复的文本里却一个也没有。[K1]",
+    "I exposed a tool on [K0] that returned [K1]. I compared the direct generic RPC result with the text in [K2]. Both IDs survived the RPC boundary.": "我在 [K0] 上暴露了一个返回 [K1] 的工具，把直接泛化调用 RPC 的结果与 [K2] 中的文本进行对比。两个 ID 都顺利通过了 RPC 边界。",
+    "The tool registry called [K0] on the array. Java’s default array representation describes the object and omits its elements. By the time the client parsed the reply, neither ID was present.": "工具注册表对数组调用了 [K0]。Java 默认的数组字符串只描述对象本身，不包含其中的元素。等到客户端解析回复时，两个 ID 都已丢失。",
+    "I routed top-level arrays through the existing Jackson mapper. The client now receives [K0]. Jackson encodes byte arrays as Base64 and character arrays as JSON strings. If encoding fails, the reply tells the caller the tool already ran. Retrying could repeat a write.": "我让顶层数组通过现有的 Jackson 映射器序列化。客户端现在收到的是 [K0]。Jackson 会把字节数组编码为 Base64，把字符数组编码为 JSON 字符串。如果编码失败，回复会明确告知调用方工具已经执行过，重试可能造成重复写入。",
+    "[K0]Figure 2. The same lookup returned both IDs in the MCP text.[K1]": "[K0]图 2. 相同的查询现在能在 MCP 回复中返回两个 ID。[K1]",
+    "On JDK 17 and 21 the MCP suite went from 96 to 109 passing tests out of 109 on each JDK. My local Triple runs covered 19 array cases per JDK. Four concurrent requests at a time produced 48 matching replies and exactly 48 provider calls. I kept non-array text unchanged. Arrays inside maps and [K0]the error flag[K1] are separate concerns.": "在 JDK 17 和 21 上，MCP 测试各有 109 项，通过数均从 96 增至 109。每个 JDK 的本地 Triple 测试都覆盖了 19 种数组场景。每次并发发出四个请求，48 条回复全部符合预期，服务提供方也恰好被调用了 48 次。非数组文本保持不变。映射中的嵌套数组和[K0]错误标记[K1]另行处理。"
+  },
+  "notes--multica-timeline": {
+    "I doubled the output of every agent run on an issue. The timeline came back byte for byte identical. The median Go allocation per request went up by 13.75 MB.": "我把同一个议题下每次智能体运行的输出量翻了一倍。时间线响应一个字节都没变，Go 每次请求的内存分配量中位数却增加了 13.75 MB。",
+    "That was the useful part of this experiment. I could make a refresh more expensive by changing text that nobody reading the timeline would ever see.": "这个实验有意思的地方就在这里。只要改动一段读者在时间线上根本看不到的文字，我就能让刷新一次的成本变高。",
+    "Multica has two good reasons to keep a run result. The issue timeline shows an inline reply. When I open the execution history, I want the rest of the output too. Both views used the same query.": "Multica 保留运行结果有两个充分的理由。议题时间线要展示内联回复，打开执行历史时我也想看到剩下的输出。这两个视图用的是同一条查询。",
+    "The [K0]old timeline code[K1] looks economical. It clears the handoff note, keeps a string called [K2] and drops the rest of [K3]. I had to follow the call back to [K4]taskToResponse[K5] to see when the filtering happened. By then PostgreSQL had sent the entire result, the Go driver had read it and the JSON decoder had built a map from it.": "[K0]旧版时间线代码[K1]看上去已经很节省了。它清理交接记录，只留下名为 [K2] 的字符串，丢弃其余 [K3] 内容。我沿着调用链回溯到 [K4]taskToResponse[K5]，才看清过滤发生的时机。到这一步，PostgreSQL 已经发回完整结果，Go 驱动已经读取了它，JSON 解码器也已经把它构造成了映射。"
+  },
+  "contributions--multica-pr-12977": {
+    "I marked 100 issues unread manually, each with 500 comments. On PostgreSQL 17 I ran [K0] for [K1] seven times against the baseline and the patch.": "我手动将 100 个议题标为未读，每个议题都有 500 条评论。在 PostgreSQL 17 上，我用 [K0] 检查 [K1]，在基线和补丁版本上各运行七次。",
+    "The rows matched and 83 focused tests passed. Failed runs without comments and runs with recent or older matches still executed the lookup. The regression counts actual scan loops, so a correct empty link alone cannot satisfy it.": "返回行一致，83 个相关测试通过。没有评论的失败运行，以及有近期或更早匹配记录的运行，仍会执行查询。回归测试会统计实际扫描循环次数，光返回正确的空链接无法过关。"
+  },
+  "notes--dubbo-mcp-ack": {
+    "Then I opened [K0]the provider on the 3.3 branch[K1]. It already set 202.": "接着我打开 [K0]3.3 分支上的服务提供方代码[K1]。它早已把状态码设成了 202。"
+  },
+  "contributions--agentscope-pr-4894": {
+    "[K0]Figure 1. 4 parallel ranges of one 4 MiB file — 4 full reads.[K1]": "[K0]图 1. 并行请求同一个 4 MiB 文件的 4 个区间，完整读取文件 4 次。[K1]",
+    "[K0]Figure 2. 4 parallel ranges of one 4 MiB file — 1 full read.[K1]": "[K0]图 2. 并行请求同一个 4 MiB 文件的 4 个区间，完整读取文件 1 次。[K1]"
+  },
+  "contributions--agent-teams-pr-1951": {
+    "Returns took 50.86 and 51.09 ms with fifty rows. The first drain still took 5,010.81 ms. Recovery reused the fifty transaction paths and left an unrelated received row alone. All 261 tests passed. SQLite and scheduling can extend the join time.": "有五十行待处理时，两次返回分别耗时 50.86 和 51.09 ms。第一次排空队列仍花了 5,010.81 ms。恢复时复用了五十条事务路径，未触碰无关的已接收记录。全部 261 个测试通过。SQLite 和调度仍可能延长等待时间。"
+  },
+  "contributions--agent-teams-pr-1938": {
+    "B disappeared in all twenty trials of this ordering and none with the fix. A forced 409 gave the same result. At the 50-entry cap B kept sequence 51 and A received 52. The earlier serial control lost no notes.": "按这个顺序执行二十次，B 每次都消失。修复后一次也没有丢。强制返回 409 时结果相同。在容量上限为 50 条的情况下，B 保留序号 51，A 获得 52。之前的串行对照没有丢失任何备注。"
+  },
+  "contributions--dubbo-pr-16747": {
+    "A blanket switch to [K0] exposed an unannotated helper and passed only 92 of 94 tests on JDK 17. The selective patch took both JDK 17 and 21 from 91 to 94 passing tests. My 16 HTTP scenarios ran before and after in 32 fresh JVMs. I checked payloads separately from [K1]the error flag[K2].": "全部改用 [K0] 会暴露一个未加注解的辅助方法，JDK 17 的 94 个测试只通过了 92 个。改用选择性补丁后，JDK 17 和 21 的通过数均从 91 增至 94。16 个 HTTP 场景在改动前后共用了 32 个全新 JVM。响应内容和[K1]错误标记[K2]分别核对。"
+  },
+  "contributions--dubbo-pr-16729": {
+    "EarthChen reproduced the missing call to [K0] on [K1] and verified all 90 MCP tests on the reviewed revision. I clarified that the registry still logs successful tool removal after the listener loses its duplicate bookkeeping.": "EarthChen 复现了漏调 [K0] 的问题，所用版本为 [K1]，并在评审版本上验证了全部 90 个 MCP 测试。我补充说明，移除监听器的重复记录后，注册中心仍会打印工具移除成功的日志。"
+  },
+  "contributions--deer-flow-pr-9543": {
+    "I compared [K0] and [K1] before syncing, with four warm-up pairs and thirty alternating pairs per case. Hashes, headers, status and row counts matched. All thirty 5,000-row pairs improved, but P95 rose for large rows. The post-sync focused run passed 222 tests. Timings exclude HTTP transport.": "同步前我比较了 [K0] 和 [K1]。每个场景预热四对，再交替执行三十对。哈希值、响应头、状态和行数均一致。每组 5,000 行的三十对测试全部提速，但大行的 P95 上升。同步后 222 个相关测试通过。计时不含 HTTP 传输。"
+  },
+  "contributions--deer-flow-pr-9341": {
+    "[K0]Totoro-qaq reproduced the eight-to-one change[K1] with changing tool results. The manual control stayed at one call, and all 513 focused checks in that review passed. [K2]The fix merged[K3] on December 15, 2026.": "[K0]Totoro-qaq 用不断变化的工具结果复现了从八次到一次的变化[K1]。手动对照仍调用一次，该次评审的 513 项检查全部通过。[K2]修复已合并[K3]，日期为 2026 年 12 月 15 日。"
+  },
+  "contributions--hermes-agent-self-evolution-pr-354": {
+    "Before automatic writeback I check each loaded anchor against the winning candidate. Zero matches and multiple matches both block installation. The command exits 3 with [K0] and records the affected lesson IDs under [K1] in [K2]. The candidate, diff and holdout scores remain available.": "自动写回前，我逐个在胜出的候选版本中核对已加载的锚点。零次或多次匹配都会阻止安装。命令以退出码 3 结束，返回 [K0]，将受影响的经验条目 ID 记在 [K1] 下，位置是 [K2]。候选版本、差异和留出集评分仍可查看。"
+  },
+  "contributions--multica-pr-13031": {
+    "Fifteen of the original 27 trials kept the old lease. All 27 patched trials recorded the error, progress and expected 120-second first retry.": "原来的 27 次试验中有十五次保留了旧租约。修复后的 27 次试验全部记录了错误和进度，并按预期安排在 120 秒后首次重试。",
+    "I saw an account cleanup keep its original lease when it should have retried after two minutes.": "我发现一项账号清理任务本应在两分钟后重试，却一直保留着原来的租约。",
+    "I claimed disposable cleanup rows on PostgreSQL 17.12 and tested nine error inputs three times each. I read the resulting interval from the database.": "我在 PostgreSQL 17.12 上领取了临时清理记录，准备了九种错误输入，每种测试三次，再从数据库读取最终的重试间隔。",
+    "Cutting a multibyte character at byte 2,000 invalidated the retry update. PostgreSQL also discarded its progress report and kept the 900-second lease.": "在第 2,000 个字节处截断一个多字节字符，导致重试更新无效。PostgreSQL 同时丢弃了进度报告，保留了 900 秒的租约。",
+    "I sanitized the text and cut it at a UTF-8 boundary. The byte budget, lease duration and backoff formula stayed the same.": "我先清理文本，再沿 UTF-8 字符边界截断。字节上限、租约时长和退避公式都没变。"
+  },
+  "contributions--multica-pr-13021": {
+    "I took a workspace-scoped shared lock on the destination project before locking the autopilot. An archive that wins now causes a 409. If the save wins, the archive can pause the saved automation.": "我先在工作区范围内对目标项目加共享锁，再锁定 Autopilot。归档先完成时，保存会返回 409。保存先完成时，归档仍可暂停刚保存的自动化任务。"
+  },
+  "contributions--multica-pr-13013": {
+    "Across ten repetitions per scenario, recovery and bounded negotiation passed 0 of 50 checks before and 50 of 50 after. All 50 unrelated error controls passed on both sides. These are protocol checks.": "每个场景重复十次。恢复和有界协商的 50 项检查在修复前通过 0 项，修复后 50 项中通过 50 项。另有 50 项无关错误的对照检查，两个版本均通过。这些是协议层检查。"
+  },
+  "contributions--multica-pr-13000": {
+    "I replayed the prepared query on PostgreSQL 17.12 with 250,000 synthetic calls, 10% targeting comments, one old match and a limit of 51. I used three rounds of nine measured executions after two warmups per round.": "我在 PostgreSQL 17.12 上回放预处理查询。250,000 条合成调用中有 10% 指向评论，只有一条较早的匹配记录，返回上限为 51。共测三轮，每轮先预热两次，再计时九次。"
+  },
+  "contributions--multica-pr-12997": {
+    "I selected the fields the list actually returns. Details still load the original webhook. The 20-row median fell from 22.37 ms to 1.08 ms. With no body it went from 1.60 ms to 1.10 ms.": "我只查询列表实际返回的字段，详情页仍加载原始 Webhook。20 行的耗时中位数从 22.37 ms 降至 1.08 ms。没有请求体时，从 1.60 ms 降至 1.10 ms。"
+  },
+  "contributions--multica-pr-12976": {
+    "Every ID matched the reference order. Across 100 channel pages the filtered count also fell from 494,872 to 169. The 73 focused chat tests passed. The reported medians measure SQL execution under the verified generic plans.": "所有 ID 都与参考顺序一致。合计 100 页频道消息，被过滤的行数也从 494,872 降到 169。73 个聊天相关测试全部通过。这里的中位数只衡量已核实的通用计划下 SQL 的执行时间。"
+  },
+  "contributions--multica-pr-12964": {
+    "Only 51 roots fit the first result. The next 25 pages fetched the same 2,000 roots to rediscover the boundary. The displayed timestamp also lost the precision needed to seek directly.": "第一次结果只容得下 51 个根节点。接下来 25 页反复取回同样的 2,000 个根节点，只为重新确定分页边界。展示用的时间戳也丢失了直接定位所需的精度。"
+  },
+  "contributions--multica-pr-12961": {
+    "On PostgreSQL 17.12 I held the root, 20 replies and one lookahead row fixed in a 1,000-comment thread alongside 80,000 unrelated comments. I alternated query order over 11 warm runs per version.": "在 PostgreSQL 17.12 上，我准备了包含 1,000 条评论的会话和另外 80,000 条无关评论，固定根评论、20 条回复和一条预读记录。每个版本在预热后运行 11 次，交替执行查询。"
+  },
+  "contributions--opensandbox-pr-3927": {
+    "In OSEP-0049 I proposed exact tenant-approved keys and values on non-pooled BatchSandbox Pod templates. The proposal separates malformed input (400) from policy denial (403). Startup-loaded rules require a restart. The 256 KiB limit counts UTF-8 bytes of keys and values in the merged map.": "在 OSEP-0049 中，我提议只允许非池化 BatchSandbox 的 Pod 模板使用租户明确批准的键值对。提案区分输入格式错误（400）和策略拒绝（403）。规则在启动时加载，更新需要重启。256 KiB 上限按合并后映射中键和值的 UTF-8 字节数计算。"
+  },
+  "contributions--opensandbox-pr-3903": {
+    "I requested a 60-second sandbox lifetime with zero seconds for readiness. Both C# entry points sent the resume POST before reporting a timeout.": "我申请了一个生命周期为 60 秒的沙箱，把等待就绪的时间设为零。两个 C# 入口都先发出恢复请求 POST，再报告超时。"
+  },
+  "contributions--opensandbox-pr-3882": {
+    "I joined each kill on a serial drain worker before taking another ID or closing the manager. Interruption preserves the flag and stops the drain. Ordinary kill failures can still advance.": "我让串行清理线程等当前销毁操作结束，才领取下一个 ID 或关闭管理器。中断会保留中断标记并停止清理，普通的销毁失败仍允许继续。"
+  },
+  "contributions--opensandbox-pr-3881": {
+    "[K0]Figure 1. 10 graceful drains during a pending reap — 10 missed deletes.[K1]": "[K0]图 1. 回收尚未完成时触发 10 次优雅排空，漏掉了 10 次删除。[K1]",
+    "[K0]Figure 2. 10 graceful drains during a pending reap — 0 missed deletes.[K1]": "[K0]图 2. 回收尚未完成时触发 10 次优雅排空，漏掉了 0 次删除。[K1]"
+  },
+  "contributions--spring-ai-pr-7628": {
+    "I compared [K0]the patch at [K1][K2] with its parent. All three new regressions failed before the change. The focused run passed 26 checks, including three local checks. The scoped JDK 17 Maven build passed 2,160 tests and skipped 10. The controlled ordering demonstrates interleaving without measuring how frequently it occurs.": "我把[K0]补丁 [K1][K2] 与父提交对比。三个新增回归测试在改动前全部失败。改后通过 26 项针对性检查，包括三项本地检查。限定范围的 JDK 17 Maven 构建通过 2,160 项、跳过 10 项。受控顺序能展示操作如何交错，无法衡量实际发生频率。"
+  },
+  "contributions--spring-ai-pr-7626": {
+    "I compared [K0]the patch at [K1][K2] with its parent. Both regressions failed on the baseline. All 34 tests in [K3] and [K4] passed after the change. Six local memory checks covered blocking and streaming with a stub. The scoped Maven build passed. I did not test a live provider or change the default advisor order.": "我把[K0]补丁 [K1][K2] 与父提交对比。两个回归用例在基线版本上都失败。改动后 [K3] 和 [K4] 中的 34 个测试全部通过。六项本地记忆检查通过桩覆盖了阻塞和流式调用。限定范围的 Maven 构建通过。未测试真实服务提供方，也未改动默认的 Advisor 顺序。"
+  },
+  "contributions--agent-teams-pr-1955": {
+    "[K0]Draft[K1] · The change is under development.": "[K0]草稿[K1] · 该改动仍在开发。",
+    "I received HTTP 200 for cancellation and then saw the Leader report a successful acceptance. The project marked the node completed while the task still said cancelled.": "取消请求返回 HTTP 200 后，Leader 又报告验收成功。项目把节点标记为已完成，任务却仍显示已取消。",
+    "In all ten runs where cancellation landed between the version read and first PUT, the Leader replaced the cancellation entry in task history. With one failed cancelled-task write, identical cancellation retries returned 409 ten times.": "我让取消操作发生在读取版本和第一次 PUT 之间。十次运行中，Leader 每次都覆盖了任务历史中的取消记录。让已取消任务的写入失败一次后，原样重试取消操作，十次都返回 409。",
+    "[K0]Figure 1. Partial cancellation followed by an identical retry.[K1]": "[K0]图 1. 取消只写入一部分后，原样重试。[K1]",
+    "I submitted a DAG result, paused acceptance after the project ETag read, cancelled the same submission over HTTP and resumed the Leader. I checked the node, decision and history in MinIO. Each of six schedules ran ten times per revision.": "我提交了 DAG 结果，在读完项目 ETag 后暂停验收，通过 HTTP 取消同一次提交，再恢复 Leader。我在 MinIO 中检查了节点、决策和历史。每个版本分别测试六种执行顺序，每种十次。",
+    "Both versions saw a 409 on the stale project PUT. The baseline refreshed the ETag and retried the cached completion without rereading the decision. Cancellation writes the project first, so losing that decision also broke recovery from a partial write.": "两个版本用旧版本号 PUT 项目时都收到 409。基线版本刷新 ETag 后直接重试缓存的完成操作，没有重新读取决策。取消流程先写项目，因此一旦丢失该决策，也就无法从部分写入中恢复。",
+    "My draft checks the task in each versioned DAG or loop snapshot. If cancellation won, the Leader restores its plan and stops before task publication or downstream dispatch. A final read distinguishes a late cancellation from ordinary retry exhaustion.": "我的草稿会在每个带版本号的 DAG 或循环快照中检查任务。取消先成功时，Leader 恢复计划，并在发布任务或分派下游工作之前停止。最后再读一次，区分稍晚发生的取消和普通的重试次数耗尽。",
+    "All ten partial-write retries returned 200 and converged to cancelled. With no cancellation, both records still completed. The patch passed 482 Python tests and 72 top-level Go tests. I used production handlers over loopback, local MinIO and a fake team lookup. The schedules establish reproducibility, not production frequency.": "部分写入后的十次重试全部返回 200，两处状态最终都变成已取消。没有取消时，两条记录仍会正常完成。补丁通过 482 个 Python 测试和 72 个顶层 Go 测试。我通过本机回环访问生产处理函数，使用本地 MinIO 并模拟团队查询。实验能证明问题可复现，无法说明它在生产环境中的发生频率。"
+  },
+  "notes--dubbo-exporter-lifetime": {
+    "I could make Dubbo export a service exactly once, register it with two registries, destroy the registry protocol and fail on the last line of this test.": "我让 Dubbo 只导出一次服务，向两个注册中心注册，再销毁注册协议。结果，下面这个测试在最后一行失败了。"
+  }
+}
