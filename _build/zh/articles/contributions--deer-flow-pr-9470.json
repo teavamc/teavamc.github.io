@@ -1,0 +1,17 @@
+{
+  "[K0]Open for review[K1]": "[K0]接受评审[K1]",
+  "I asked two workers to claim one item apiece. The first took A and the second returned an empty list while B was still queued.": "我让两名工人各自领取一件物品。第一个工人拿走了A，而第二个工人在B还在排队时返回了一个空列表。",
+  "On [K0], the first transaction locked both batch parents before the Python loop checked its item limit. With a hundred ready batches, a second connection could lock zero parents until commit.": "在[K0]上，第一次事务在Python循环检查其项限制之前就锁定了两个批次父节点。在有上百个准备好的批次情况下，第二个连接可以在提交之前锁定零个父节点。",
+  "[K0]Figure 1. Peer facing 100 locked batch parents.[K1]": "[K0]图1. 面对面排列的100个锁定批次父节点。[K1]",
+  "I held the first claim open and ran [K0] in a separate PostgreSQL 17.12 session. My first revision let the peer take B and left 99 of 100 parents lockable in a separate probe. A third claim found no duplicate work.": "我保留了第一个索赔的开启状态，并在一个独立的 PostgreSQL 17.12 会话中运行了 [K0]。我的第一次修订允许对方获取 B，并将 100 个父项中的 99 个设置为可锁定状态，以进行单独的探测。第三个索赔没有发现重复的工作。",
+  "Acquiring every lock up front made [K0] hide work the first worker would never visit. My first fix acquired parents individually, but still walked a locked prefix one SQL statement at a time. Review exposed that cost.": "提前获取每个锁使得[K0]可以避开第一个工作进程永远无法访问的数据。我的第一个修复方案是分别获取父级数据，但仍然每次只处理一个被锁定的前缀数据。审查发现这种做法是成本高昂的。",
+  "I moved selection into [K0]. A cursor advances past each visited parent, including full batches with tied timestamps. Lock acquisition stops at the item limit. SQLite keeps its read path.": "我将选择区域移动到了[K0]。游标会遍历每一个被访问的父节点，包括时间戳相同的大量数据。锁的获取会在项目数量达到限制时停止。SQLite会保留其读取路径。",
+  "I compared [K0] with [K1] over forty alternating pairs per case after four warm-up pairs. I counted SQL separately and checked returned items and persisted state. Ten full unlocked parents still cost 51 statements against 41 on main, and the median rose. I did not measure overall throughput.": "在进行了四组热身测试之后，我比较了[K0]与[K1]的性能。每组测试中共进行了四十多对对比。我分别统计了SQL语句的数量，并核查了返回的数据项以及持久化状态。尽管有十个完全解锁的父节点，所需的语句数量仍为51条，而主线程所需的语句数量仅为41条；此外，数据的中位数也有所上升。不过，我并未测量整体吞吐量。",
+  "Parent rows": "父行",
+  "SQL before / after review": "SQL 评审前/后",
+  "Median ms before / after review": "评审前/后的中位数毫秒",
+  "100 locked": "100锁定",
+  "50 locked, then one ready": "50个处于锁定状态，只有一个处于准备状态",
+  "10 full and unlocked": "10个完整且未锁定的",
+  "[K0]Review the patch[K1] · [K2]PR revision d7e15fe[K3]": "[K0]审查补丁[K1] · [K2]PR修订版d7e15fe[K3]"
+}

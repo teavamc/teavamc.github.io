@@ -1,0 +1,10 @@
+{
+  "[K0]Merged on 2026-12-17[K1] · [K2]Multica merge commit 07ef625[K3]": "[K0]合并于2026-12-17[K1] · [K2]Multica合并提交07ef625[K3]",
+  "I left the Autopilot list at 50 entries and grew only their run histories. The list got slower even though every entry still needed just one status.": "我将自动导航列表中的条目数量保持在50条，并且只记录了它们的运行历史。尽管每个条目仍然只需要一个状态，但列表的运行速度变慢了。",
+  "With 5,000 runs per Autopilot, each lookup visited 5,000 rows. I counted 169,113 shared buffer hits across the query.": "在每次Autopilot运行5,000次的情况下，每次查询都会访问5,000行数据。我统计了整个查询过程中共发生了169,113次共享缓冲区访问。",
+  "On PostgreSQL 17.12 I gave each active Autopilot one schedule trigger. I warmed the HTTP handler three times and measured nine requests per stage, including rollback.": "在PostgreSQL 17.12版本中，我为每个活跃的Autopilot分配了一个调度触发器。我多次预热了HTTP处理程序，并测量了每个阶段的九次请求，其中包括回滚操作。",
+  "[K0] asks which run was triggered last. The history index orders runs by creation time. Changing the sort to suit the existing index could pick the wrong status.": "[K0]用于查询最后一次触发了哪个运行。历史索引按照创建时间对运行进行排序。如果更改排序方式以匹配现有索引，可能会选择错误的状态。",
+  "I added a concurrent index on [K0] and kept the creation-time index for history pagination. Each lookup visited one row. Shared buffer hits fell to 302.": "我在[K0]上添加了一个并发索引，并保留了创建时间索引以用于历史分页。每次查询只访问一行数据。共享缓冲区的命中率降到了302。",
+  "Response bodies matched byte for byte. At 5,000 runs each, median handler time went from 209.30 ms to 1.86 ms and back to 183.67 ms after rollback. I checked reversed creation and trigger order, never-run entries and generic plans. The index took 9.7 MiB. Two local insert experiments cost roughly 5–19% more per 1,000-row batch.": "响应体逐字节匹配。在每次运行5,000次的情况下，回滚后，中位数处理时间从209.30毫秒降至1.86毫秒，然后又回升到183.67毫秒。我检查了创建和触发顺序的相反情况，以及未运行的条目和通用计划。索引占用9.7 MiB。两次本地插入实验的每1,000行批次的成本大约增加了5-19%。",
+  "[K0]Review the patch[K1] · [K2]Revision d98306c[K3]": "[K0]审核补丁[K1] · [K2]修订版本d98306c[K3]"
+}

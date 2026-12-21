@@ -1,0 +1,11 @@
+{
+  "[K0]Included in the v1.3.0 hotfix[K1] via [K2]. The [K3]maintainer confirmed inclusion[K4] and closed my original PR.": "[K0]包含在v1.3.0的紧急修复补丁中。[K1]通过[K2]进行了整合。维护者[K3]确认了此功能的包含情况。[K4]已经关闭了我最初的Pull Request请求。",
+  "I counted four committed pages in four rounds on both revisions. Only the per-room cursors showed that two rooms had made no progress at all.": "在两次修订中，我统计了四轮中共有四页内容处于投入状态。只有每间房间的追踪数据显示，有两间房间的进度完全没有进展。",
+  "With four gaps, rounds started in rooms 0, 2, 0 and 2. The same two rooms kept the other two waiting. A pending gap could also hold back new messages.": "有四个空缺，第一轮会议在0号房间、2号房间、0号房间和2号房间开始。另外两个房间也负责处理其他空缺。一个待处理的空缺也可能阻碍新消息的传递。",
+  "[K0]Figure 1. Pages committed in four rounds.[K1]": "[K0]图1. 四轮中投入的页面。[K1]",
+  "I gave each room one gap and ran one round per room on Python 3.12. A simulated page took six seconds of real time. That fits the eight-second page limit but leaves only four seconds in the ten-second round.": "我为每个房间安排了一个缺口，并在Python 3.12上对每个房间运行了一圈。模拟的页面需要六秒的实时时间。这符合八秒的页面限制，但在十秒的循环中只留下了四秒的时间。",
+  "The scheduler advanced past the second gap after giving it a shortened attempt. With an even number of rooms, advancing by two kept returning the first turn to the same subset.": "调度器在尝试缩短时间后，成功超越了第二道障碍。由于房间数量为偶数，每次前进两个时，都会使第一圈回到相同的子集。",
+  "I gave a gap interrupted by the round deadline the first turn next time. A full first attempt still rotates normally. Neither the budget nor the durable cursor format changed.": "我采用了一个被截止时间打断的间隔，这是下一次的第一轮尝试。第一次完整的尝试仍然正常进行。预算和持久性游标格式都没有改变。",
+  "At six seconds per page, the six-room run changed from 2, 0, 2, 0, 2, 0 commits to one each. At one second per page, all four rooms still committed four each. The patched Matrix suite passed 173 tests. I measured cursor progress with simulated storage, leaving live delivery latency unmeasured.": "在每页六秒的情况下，六个房间的运行从2, 0, 2, 0, 2, 0个提交变为了一个。在每页一秒的情况下，所有四个房间仍然各有四个提交。经过修补的Matrix套件通过了173次测试。我用模拟存储来测量游标的进度，未对实时传输的延迟进行测量。",
+  "[K0]Review the patch[K1] · [K2]PR revision 0ccd5cd[K3] · [K4]Replay evidence[K5]": "[K0]审核补丁[K1] · [K2]PR修订版0ccd5cd[K3] · [K4]重放证据[K5]"
+}

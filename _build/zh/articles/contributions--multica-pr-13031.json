@@ -1,0 +1,10 @@
+{
+  "I saw an account cleanup keep its original lease when it should have retried after two minutes.": "我看到一个账户清理操作在应保持原租约的情况下仍然有效，而实际上它本应在两分钟后重新尝试。",
+  "[K0]Figure 1. 27 cleanup failures at the retry boundary — 15 old leases kept.[K1]": "[K0]图1. 在重试边界处发生了27次清理失败——仍保留了15个旧的租约。[K1]",
+  "I claimed disposable cleanup rows on PostgreSQL 17.12 and tested nine error inputs three times each. I read the resulting interval from the database.": "我在 PostgreSQL 17.12 上使用了一次性清理行功能，并对每个错误输入进行了三次测试。我从数据库中读取了生成的区间数据。",
+  "Cutting a multibyte character at byte 2,000 invalidated the retry update. PostgreSQL also discarded its progress report and kept the 900-second lease.": "在字节2,000处截断多字节字符导致重试更新无效。PostgreSQL还丢弃了它的进度报告，并保留了900秒的租约。",
+  "I sanitized the text and cut it at a UTF-8 boundary. The byte budget, lease duration and backoff formula stayed the same.": "我对文本进行了净化处理，并在一个UTF-8边界处进行了切割。字节预算、租约期限和回退公式保持不变。",
+  "[K0]Figure 2. 27 cleanup failures at the retry boundary — 0 old leases kept.[K1]": "[K0]图2. 27次重试边界处的清理失败情况——保留了0个旧的租约。[K1]",
+  "Fifteen of the original 27 trials kept the old lease. All 27 patched trials recorded the error, progress and expected 120-second first retry.": "原本的十五个27这些试验行为维持了原有的租约。一切照旧。27经过修补的试验记录到了错误、进展以及预期结果。120- 第二次首次尝试。",
+  "[K0]Review the patch[K1] · [K2]PR revision 235204c[K3]": "[K0]审查补丁[K1] · [K2]PR修订版235204c[K3]"
+}

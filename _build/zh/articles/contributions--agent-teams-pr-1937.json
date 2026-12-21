@@ -1,0 +1,10 @@
+{
+  "I reassigned Alice’s task to Bob. Bob received the message while the project plan kept Alice, even after a retry.": "我将爱丽丝的任务重新分配给了鲍勃。在重试之后，项目计划仍然将爱丽丝留在了原来的位置，鲍勃收到了这条消息。",
+  "[K0]Figure 1. 10 retries after a failed project PUT — 0 plans repaired.[K1]": "[K0]图1. 项目PUT失败后的10次重试——0个计划被修复。[K1]",
+  "I failed the first project PUT with 503, retried in a fresh workspace and inspected the plan separately from the task receipt.": "我在第一个PUT项目中得了503分，于是在一个新的工作区重新尝试，并且将计划与任务接收分开进行了检查。",
+  "The retry accepted the existing delivery receipt as proof that the project update had also completed. Those writes can fail independently.": "重试机制将现有的交付确认作为证据，证明项目更新也已经完成。这些操作可以独立失败。",
+  "I retained the original plan fields, made a failed plan update retryable and rechecked both receipt and plan before repair. Reusing delivery avoids rewriting the task.": "我保留了原始计划字段，使失败的计划更新可以重试，并在修复前重新检查了接收和计划。重用交付避免了重新编写任务。",
+  "[K0]Figure 2. 10 retries after a failed project PUT — 10 plans repaired.[K1]": "[K0]图2. 项目PUT失败后的10次重试——10个计划被修复。[K1]",
+  "All ten original retries left Alice assigned. All ten revised retries repaired the plan to Bob with one message per trial. Healthy storage remained consistent. Legacy receipts lack the information required for this repair.": "所有十次原始重试任务都分配给了艾丽斯。所有十次修改后的重试任务都修复了鲍勃的计划，每次尝试只发送一条消息。健康的存储状况保持了一致。遗留的收据缺乏此次修复所需的信息。",
+  "[K0]Review the patch[K1] · [K2]PR revision b4aca62[K3]": "[K0]审核补丁[K1] · [K2]PR修订版b4aca62[K3]"
+}

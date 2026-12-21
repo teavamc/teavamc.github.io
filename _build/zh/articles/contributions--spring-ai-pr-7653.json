@@ -1,0 +1,10 @@
+{
+  "I could deserialize a twenty-million-character text block with SDK 3.18.0. One more character raised JsonMappingException.": "我可以使用SDK 3.18.0反序列化一个包含两千万个字符的文本块。又多了一个字符导致了JsonMappingException错误。",
+  "[K0]Figure 1. A 20,000,001-character JSON string — 3.18.0 rejected it.[K1]": "[K0]图1. 一个由20,000,001个字符组成的JSON字符串——3.18.0版本拒绝了它。[K1]",
+  "I used ObjectMappers.jsonMapper() and TextBlock locally, varying only the number of repeated ASCII characters in a single JSON field.": "我本地使用了ObjectMappers.jsonMapper()和TextBlock，仅改变了单个JSON字段中重复ASCII字符的数量。",
+  "The previous mapper enforced a string-length boundary at twenty million characters. This check occurs while decoding the JSON payload.": "之前的映射器在两千个字符时设置了字符串长度限制。这个检查是在解码JSON载荷时进行的。",
+  "I upgraded the SDK to 3.24.0 while retaining the Spring AI client configuration and model defaults. I checked the length of every successfully decoded string.": "我将SDK升级到了3.24.0版本，同时保留了Spring AI客户端的配置和模型默认值。我检查了每个成功解码的字符串的长度。",
+  "[K0]Figure 2. A 20,000,001-character JSON string — 3.24.0 parsed it.[K1]": "[K0]图2. 一个由20,000,001个字符组成的JSON字符串——已解析为3.24.0版本。[K1]",
+  "Both versions parsed 19,999,999 and 20,000,000 characters. Only the upgraded SDK parsed 20,000,001. This local boundary test establishes no limit for the live Anthropic API.": "两个版本分别解析了19,999,999和20,000,000个字符。只有升级后的SDK解析了20,000,001个字符。这个本地边界测试并未为实时的Anthropic API设定任何限制。",
+  "[K0]Review the patch[K1] · [K2]PR revision eacabc6[K3]": "[K0]审核补丁[K1] · [K2]PR修订版本eacabc6[K3]"
+}

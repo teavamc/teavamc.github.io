@@ -1,0 +1,10 @@
+{
+  "I found a live sandbox missing from the idle store after shutdown had reported completion. The manager never received a delete.": "我发现一个在关闭后从闲置商店中缺失的实时沙箱已经报告完成。管理员从未收到删除通知。",
+  "[K0]Figure 1. 10 graceful drains during a pending reap — 10 missed deletes.[K1]": "[K0]图1. 在即将到来的收割期间，有10次优雅的排水过程——10次未执行的删除操作。[K1]",
+  "I paused the JavaScript store after reaping an ID with 30 seconds left under a 60-second minimum. I kept a healthy ID, started shutdown and released the pending result.": "在还剩30秒时，我获取了ID，然后暂停了JavaScript存储过程，因为至少需要60秒。我保留了一个有效的ID，开始关闭进程，并释放了待处理的结果。",
+  "The store had removed the short-lived ID before the lifecycle entered DRAINING. A RUNNING check discarded the result on return.": "在生命周期进入DRAINING阶段之前，商店已经移除了那个短命的ID。在返回时进行的RUNNING检查会丢弃该结果。",
+  "I let the same generation finish those deletes during graceful drain. The next lifecycle check still prevents fresh shrink or warmup work, and forced shutdown can retire the run.": "我让同一代程序在优雅的卸载过程中完成那些删除操作。下一个生命周期检查仍然会阻止新的缩小或预热操作，而强制关闭则可以使程序终止运行。",
+  "[K0]Figure 2. 10 graceful drains during a pending reap — 0 missed deletes.[K1]": "[K0]图2. 在即将到来的收割期间，有10次优雅的排水过程——0次删除失败。[K1]",
+  "Ten original runs missed the delete. All ten patched runs deleted just the reaped ID, preserved the healthy ID and created no replacements. An ordinary blocked shrink delete passed in both versions.": "十次原始运行未能完成删除操作。所有经过修补的运行仅删除了收获的ID，保留了健康的ID，并且没有产生替代项。普通的阻塞收缩删除操作同时使用了两种版本。",
+  "[K0]Review the patch[K1] · [K2]PR revision 4c101bf[K3]": "[K0]审查补丁[K1] · [K2]PR修订版4c101bf[K3]"
+}

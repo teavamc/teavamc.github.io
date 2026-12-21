@@ -1,0 +1,11 @@
+{
+  "[K0]Design proposal[K1] · This PR adds OSEP-0049 and its index entry only.": "[K0]设计提案[K1] · 此拉取请求仅添加了OSEP-0049及其索引条目。",
+  "I traced a requested SNAT annotation from the sandbox request to the Pod template. The plugin needs the exact key, which makes even a well-intended prefix change significant.": "我追踪了从沙箱请求中请求的 SNAT 注释到 Pod 模板。该插件需要确切的密钥，这使得即使是有意进行的前缀更改也变得重要。",
+  "On [K0], the template lacked the example key. The server dropped [K1], and the extension mechanism discussed in [K2] rewrote keys.": "在[K0]上，模板缺少示例键。服务器丢弃了[K1]，而在[K2]中讨论的扩展机制重新编写了键。",
+  "[K0]Figure 1. Non-pooled BatchSandbox Pod template.[K1]": "[K0]图1. 非聚合式BatchSandbox Pod模板。[K1]",
+  "I compared the generated template with a separate local prototype using injected policy and a mocked Kubernetes client. I checked both an omitted map and an empty map as controls.": "我将生成的模板与使用注入策略的单独本地原型进行了对比，并使用了模拟的Kubernetes客户端。我同时检查了省略的映射和空的映射作为对照。",
+  "Annotations can affect cluster behavior, including sidecar injection and scheduling. Passing arbitrary keys through would move that choice to the tenant. Rewriting them can also make the intended consumer miss them.": "注释可能会影响集群的行为，包括侧边栏注入和调度。通过传递任意键会将这一选择交给用户。重新编写注释也可能使目标用户无法理解其含义。",
+  "In OSEP-0049 I proposed exact tenant-approved keys and values on non-pooled BatchSandbox Pod templates. The proposal separates malformed input (400) from policy denial (403). Startup-loaded rules require a restart. The 256 KiB limit counts UTF-8 bytes of keys and values in the merged map.": "在OSEP-0049中，我提出了在非合并的BatchSandbox Pod模板上使用经过租户批准的密钥和值的方案。该方案将格式错误的输入（400）与策略拒绝（403）区分开来。启动时加载的规则需要重启。256 KiB的限制适用于合并后的映射中的密钥和值的UTF-8字节数。",
+  "The separate prototype passed 14 focused checks and preserved the key only on the template. Empty and omitted maps worked on both versions. I checked the proposal links, index and examples. Live SNAT remains untested. Whether a tenant default suffices is still open.": "独立的原型通过了14项重点检查，仅保留了模板中的关键部分。空映射和省略映射在这两个版本中都能正常工作。我已经检查了提案链接、索引和示例。实时的SNAT仍未经测试。租户默认设置是否足够仍不确定。",
+  "[K0]Review the patch[K1] · [K2]PR revision 3ebd4cd[K3]": "[K0]审查补丁[K1] · [K2]PR修订版3ebd4cd[K3]"
+}

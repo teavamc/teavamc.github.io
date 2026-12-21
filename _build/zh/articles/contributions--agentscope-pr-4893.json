@@ -1,0 +1,10 @@
+{
+  "I interrupted reply A and let B reuse tool call ID c0. A’s late result reached the model under B and B’s own result was rejected.": "我中断了回复A，让B重新使用工具调用ID c0。A的延迟结果被模型B接收，而B自己的结果被拒绝了。",
+  "[K0]Figure 1. 20 late callbacks with a reused call ID — 20 wrong writes.[K1]": "[K0]图1. 20个晚调用回调，其中有一个调用ID被重复使用——20次错误写入。[K1]",
+  "I reloaded JSON state with a scripted model under Python 3.12.14 and repeated each callback ordering twenty times per revision.": "我在 Python 3.12.14 环境下，通过脚本模型重新加载了 JSON 状态，并且每次修订都重复执行每个回调的顺序二十次。",
+  "A reused tool call ID could match pending work even though the originating reply had changed.": "重用的工具调用ID可能会与待处理的工作匹配，即使原始回复已经发生了变化。",
+  "I checked the reply ID before applying an external result. A mismatch raises ValueError before emitting events or changing state.": "在应用外部结果之前，我检查了回复ID。如果匹配失败，会在发出事件或改变状态之前引发ValueError。",
+  "[K0]Figure 2. 20 late callbacks with a reused call ID — 0 wrong writes.[K1]": "[K0]图2. 20个晚期回调，其中一个调用ID被重复使用——0次错误写入。[K1]",
+  "The wrong write occurred in twenty baseline trials and none after the change. B stayed pending without an extra model call and accepted its own result every time. Valid callbacks and stale callbacks with distinct IDs remained correct. I did not exercise live services.": "在二十次基准测试中出现了错误写入的情况，但在进行更改后这种情况不再发生。B保持待处理状态，没有进行额外的模型调用，并且每次都接受自己的结果。有效的回调和具有不同ID的过时回调仍然是正确的。我没有对实际服务进行测试。",
+  "[K0]Review the patch[K1] · [K2]PR revision 6a4c0c9[K3]": "[K0]审核补丁[K1] · [K2]PR修订版6a4c0c9[K3]"
+}

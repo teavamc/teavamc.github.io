@@ -1,0 +1,10 @@
+{
+  "I lost chat suggestions when a compatible gateway rejected the requested temperature of 0.3.": "当兼容的网关拒绝0.3的请求温度时，我失去了聊天建议。",
+  "[K0]Figure 1. 50 recovery and negotiation checks — 0 passed.[K1]": "[K0]图1. 50次恢复和协商检查——0次通过。[K1]",
+  "I sent requests through the OpenAI Go SDK to a local HTTP fixture that captured the JSON. I disabled transport retries so I could count parameter negotiations.": "我通过OpenAI Go SDK向本地HTTP接口发送请求，该接口负责捕获JSON数据。我禁用了传输重试机制，以便能够统计参数协商的次数。",
+  "An unsupported temperature could end generation even when the same request succeeded with the field omitted.": "即使省略了字段后相同请求仍然成功，不受支持的温度也可能导致生成失败。",
+  "I extended GenerateJSON to omit temperature after an explicit rejection or a default-only response. Gateways that accept it still receive the requested value. The deadline and negotiation limit stay in place.": "我将GenerateJSON函数进行了扩展，以便在明确拒绝或仅提供默认响应后省略温度信息。仍然接受该响应的网关仍然会收到请求的值。截止时间和协商限制保持不变。",
+  "[K0]Figure 2. 50 recovery and negotiation checks — 50 passed.[K1]": "[K0]图2. 50次恢复和协商检查——50次通过。[K1]",
+  "Across ten repetitions per scenario, recovery and bounded negotiation passed 0 of 50 checks before and 50 of 50 after. All 50 unrelated error controls passed on both sides. These are protocol checks.": "在每种情况下进行十次重复试验后，恢复能力和有限协商能力均得到了改善。0关于50在确认之前进行验证50关于50之后。所有50与无关的错误控制信息在双方都被传递了。这些都属于协议检查的内容。",
+  "[K0]Review the patch[K1] · [K2]PR revision cec1535[K3]": "[K0]审查补丁[K1] · [K2]PR修订版cec1535[K3]"
+}

@@ -1,0 +1,11 @@
+{
+  "[K0]Included in the v1.3.0 hotfix[K1] via [K2]. The [K3]maintainer confirmed inclusion[K4] and closed my original PR.": "[K0] 包含在 v1.3.0 的紧急修复补丁中。[K1] 通过 [K2] 进行了引入。[K3] 维护者确认了此功能的包含情况。[K4] 已经关闭了我最初的拉取请求。",
+  "I put one valid message just before a truncated window. Every visible event was quarantined, and the worker advanced without saving a way back to that message.": "我在被截断的窗口之前放置了一条有效的消息。所有可见的事件都被隔离了，工作进程在不保存的情况下继续前进，无法回到那条消息。",
+  "Across six affected windows, the missing message never reached the backfill request. With the pagination token missing, the affected polls still let the device cursor move.": "在六个受影响的窗口中，缺失的消息始终未能到达回填请求。由于分页令牌缺失，受影响的轮询操作仍然允许设备游标移动。",
+  "[K0]Figure 1. Valid message just outside a truncated window.[K1]": "[K0]图1. 被截断窗口外的有效消息。[K1]",
+  "I kept an old anchor and returned malformed events, encrypted events or a mix. I polled five times against a scripted homeserver and an in-memory Controller, then repeated on reconnect.": "我保留了一个旧的锚点，并返回了畸形事件、加密事件或混合事件。我对一个脚本化的家庭服务器和一个内存中的控制器进行了五次轮询，然后在重新连接时重复了这一过程。",
+  "[K0] skipped the room when filtering left an empty timeline. The shared check never saw [K1]. An empty list of usable events said nothing about coverage between the anchor and the window.": "在过滤时，[K0] 跳过了该房间，导致时间线为空。共享的检查从未遇到 [K1]。可用的事件列表为空，这无法说明锚点和窗口之间的覆盖情况。",
+  "I passed the empty timeline to the coverage check when a bridge might be needed. Each affected window fetched one page. Without a token all fifteen affected polls held the cursor. The quarantined rows stayed out.": "在需要建立桥梁时，我将空的时间线传递给了覆盖检查。每个受影响的窗口会获取一页数据。没有令牌的情况下，所有十五个受影响的投票都持有游标。被隔离的行则没有参与。",
+  "The message reached the persistence request in all six cases. All four mixed and progress controls passed on both revisions, and five ordinary incremental cases fetched no pages. The patched suites passed 177 tests. My probe stopped before durable storage.": "在所有六种情况下，消息都传达到了持久性请求。所有四种混合和进度控制都传递了两种修订版本，而五种普通的增量情况则没有获取任何页面。经过修补的套件通过了177次测试。我的探针在持久性存储之前就停止了。",
+  "[K0]Review the patch[K1] · [K2]PR revision a803161[K3] · [K4]Replay evidence[K5]": "[K0]审查补丁[K1] · [K2]PR修订版a803161[K3] · [K4]重放证据[K5]"
+}

@@ -1,0 +1,10 @@
+{
+  "My order lookup returned two matches. The MCP client received [K0]. From that text I could not tell whether the array was empty.": "我的订单查询返回了两条匹配结果。MCP客户端收到了[K0]。从这段文字来看，我无法判断该数组是否为空。",
+  "[K0]Figure 1. Direct RPC kept both order IDs. The MCP text lost both.[K1]": "[K0]图1. 直接RPC保留了两个订单ID。MCP文本中的信息丢失了。[K1]",
+  "I exposed a tool on [K0] that returned [K1]. I compared the direct generic RPC result with the text in [K2]. Both IDs survived the RPC boundary.": "我在 [K0] 上运行了一个工具，该工具返回了 [K1] 的结果。我将直接通用的 RPC 结果与 [K2] 中的文本进行了比较。两个 ID 都成功通过了 RPC 边界测试。",
+  "The tool registry called [K0] on the array. Java’s default array representation describes the object and omits its elements. By the time the client parsed the reply, neither ID was present.": "在数组中，有一个名为[K0]的工具注册表。Java的默认数组表示方式描述了对象，但省略了其元素。当客户端解析回复时，两个ID都不存在。",
+  "I routed top-level arrays through the existing Jackson mapper. The client now receives [K0]. Jackson encodes byte arrays as Base64 and character arrays as JSON strings. If encoding fails, the reply tells the caller the tool already ran. Retrying could repeat a write.": "我将顶层数组通过现有的Jackson映射器进行处理。客户端现在接收到的数据就是[K0]。Jackson将字节数组编码为Base64格式，将字符数组编码为JSON字符串。如果编码失败，回复会告知调用者该工具已经运行过。重试操作可能会重复写入过程。",
+  "[K0]Figure 2. The same lookup returned both IDs in the MCP text.[K1]": "[K0]图2。相同的查找返回了MCP文本中的两个ID。[K1]",
+  "On JDK 17 and 21 the MCP suite went from 96 to 109 passing tests out of 109 on each JDK. My local Triple runs covered 19 array cases per JDK. Four concurrent requests at a time produced 48 matching replies and exactly 48 provider calls. I kept non-array text unchanged. Arrays inside maps and [K0]the error flag[K1] are separate concerns.": "在JDK上17以及21MCP套件从……开始96到109通过测试109在每个JDK上。我的本地Triple运行环境支持这一点。19每个JDK对应的数组案例数量。同时处理四个请求。48匹配的回复，完全吻合48提供者调用。我保持非数组文本不变。映射中的数组以及……[K0]错误标志[K1]这些都是不同的问题。",
+  "[K0]Review the patch[K1] · [K2]Revision aaa3de3[K3]": "[K0]审查补丁[K1] · [K2]修订 aa3de3[K3]"
+}

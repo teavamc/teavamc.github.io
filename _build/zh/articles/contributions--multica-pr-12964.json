@@ -1,0 +1,11 @@
+{
+  "[K0]Merged on 2026-12-17[K1] · [K2]Multica main at [K3][K4]": "[K0]于2026-12-17合并 [K1] · [K2]Multica 主站位于 [K3][K4]",
+  "I needed 27 pages to read 2,030 threads. The internal comments API sent 52,030 summaries along the way.": "我需要27页的篇幅来阅读2,030个主题。在此过程中，内部评论API共发送了52,030条摘要。",
+  "[K0]Figure 1. Each replay rebuilt the position of the previous byte cut.[K1]": "[K0]图1. 每次重放都会重新确定前一个字节的切割位置。[K1]",
+  "I counted internal responses in [K0] on PostgreSQL 17. I compared three paired runs against [K1] and repeated the route with four roots per millisecond.": "我在 PostgreSQL 17 上计算了 [K0] 中的内部响应。我将三次配对运行与 [K1] 进行了比较，并以每毫秒四个根节点重复了该过程。",
+  "Only 51 roots fit the first result. The next 25 pages fetched the same 2,000 roots to rediscover the boundary. The displayed timestamp also lost the precision needed to seek directly.": "仅限51第一个结果符合“roots”这一条件。下一个……25各页面的内容都是相同的。2,000人们需要重新发现那条界限。所显示的时间戳也失去了必要的精确度，因此无法直接进行定位。",
+  "I requested up to 128 roots and resumed from the oldest summary that actually fit. Its exact timestamp and ID carry the boundary through a byte cut.": "我请求了最多128个根节点，并继续从最匹配的旧摘要开始。其确切的时间戳和ID通过字节切割来传递边界。",
+  "[K0]Figure 2. A seek key bounded rereads while preserving the page count.[K1]": "[K0]图2. 具有寻键限制的重读功能，同时保留页码计数。[K1]",
+  "Both versions returned all threads in order within the 60,000-byte result budget. Tests cover ties, old cursors, 150 pins and 70 replies. The bytes counted here traveled inside the service. Reply and Markdown limits stayed in place.": "两个版本都在60,000字节的结果预算内按顺序返回了所有线程。测试涵盖了平局、旧的游标、150个引脚和70个回复。这里统计的字节是在服务内部传输的。回复和Markdown的限制保持不变。",
+  "[K0]Review the patch[K1] · [K2]Revision d5d5793[K3]": "[K0]查看补丁[K1] · [K2]修订版本d5d5793[K3]"
+}

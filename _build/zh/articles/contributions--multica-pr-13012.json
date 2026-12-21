@@ -1,0 +1,13 @@
+{
+  "[K0]Merged on 2026-12-18[K1] · [K2]Multica merge commit fb8448c[K3]": "[K0]合并于2026-12-18[K1] · [K2]Multica合并提交fb8448c[K3]",
+  "I saw a generated title start with [K0]. A long reasoning block could consume all 200 characters before the answer appeared.": "我看到一个生成的标题以[K0]开头。一个较长的推理块可能会占用所有200个字符，然后答案才会出现。",
+  "[K0]Figure 1. 60 generated-title decisions — 20 correct.[K1]": "[K0]图1. 60个生成的标题决策——其中20个是正确的。[K1]",
+  "I sent inline reasoning and length-truncated completions through the OpenAI Go client to a local fixture, then read the stored title in PostgreSQL 17.": "我通过OpenAI Go客户端将内联推理和截短的内容发送给本地设备，然后在PostgreSQL 17中读取存储的标题。",
+  "The sanitizer collapsed whitespace and capped the entire completion. It had no way to tell a final answer from an unfinished one.": "这个清理工具会消除空白字符，并截断整个补全内容。它无法区分最终答案和未完成的答案。",
+  "I extracted the answer first and rejected completions cut short by the length limit. The existing conditional write still protects manual renames.": "我首先提取了答案，并排除了因长度限制而未能完成的补充内容。现有的条件性写入功能仍然允许手动重命名。",
+  "[K0]Figure 2. 60 generated-title decisions — 60 correct.[K1]": "[K0]图2. 共生成了60个“生成标题”的决策——其中60个是正确的。[K1]",
+  "Review follow-up": "跟进审查",
+  "The maintainers tightened the handling of an unmatched closing tag so a literal tag inside a one-line title survives. They also covered a second reasoning block after a bare closing tag.": "维护人员改进了对未匹配闭合标签的处理方式，使得单行标题中的字面标签能够继续保留。他们还为裸闭合标签之后的第二个推理块提供了覆盖。",
+  "Across twelve scenarios repeated five times, the stored title and write decision agreed with expectations in 20 of 60 trials on 07ef625 and all 60 after the change. The fixture covered protocol behavior without calling a live model.": "在十二个场景中重复了五次，存储的标题和写入决策在60次试验中的20次中符合预期，而在07ef625之后以及改变之后，所有60次试验都符合预期。该装置能够覆盖协议行为，而无需调用实时模型。",
+  "[K0]Review the patch[K1] · [K2]PR revision de1c592[K3]": "[K0]审核补丁[K1] · [K2]PR修订版本de1c592[K3]"
+}

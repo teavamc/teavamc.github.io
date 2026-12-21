@@ -1,0 +1,10 @@
+{
+  "I saw the CLI ask for a fresh 60-second lifetime and then fail before the first endpoint lookup.": "我看到CLI请求了一个新的60秒生命周期，但在首次查找端点之前就失败了。",
+  "[K0]Figure 1. Zero readiness budget with a 60-second lifetime — 1 resume POST.[K1]": "[K0]图1. 零准备预算，持续时间为60秒——1次POST恢复。[K1]",
+  "I recorded a resume with a zero readiness budget and health checks disabled. I kept the lifetime at 60 seconds and repeated it with a five-second readiness budget.": "我在预算为零的情况下录制了这份简历，同时关闭了健康检查功能。我设定的有效期为：60以五秒的响应时间预算来重复这一过程。",
+  "The old path dispatched the POST and received 202 before rejecting the wait. Skipping the health probe still requires endpoint discovery.": "旧路径发送了POST请求，并在拒绝等待之前收到了202个响应。跳过健康检查仍然需要端点发现。",
+  "I moved readiness validation ahead of dispatch in both Python modes and both JavaScript entry points. A valid wait still starts after acceptance.": "在Python模式和JavaScript入口点中，我都将准备验证提前到发送之前。在确认通过后，仍然会进行有效的等待。",
+  "[K0]Figure 2. Zero readiness budget with a 60-second lifetime — 0 resume POSTs.[K1]": "[K0]图2. 零准备预算，持续时间为60秒——0次恢复POST操作。[K1]",
+  "The invalid invocation now reports INVALID_ARGUMENT locally. The five-second control made one POST and two GETs on both versions. Eight Python and four JavaScript regression cases used recording or loopback transports without a live restore.": "无效的调用现在在本地报告为INVALID_ARGUMENT。五秒控制对两个版本进行了一次POST操作以及两次GET操作。八个Python和四个JavaScript回归案例使用了没有实时恢复功能的录制或回环传输。",
+  "[K0]Review the patch[K1] · [K2]PR revision 069b7da[K3]": "[K0]审查补丁[K1] · [K2]PR修订版069b7da[K3]"
+}

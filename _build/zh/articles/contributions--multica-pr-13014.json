@@ -1,0 +1,10 @@
+{
+  "I crossed out a request to one agent and replaced it with another. The preview and queue included both.": "我取消了一个智能体的请求，并用另一个请求替换了它。预览和队列中同时包含了这两个请求。",
+  "[K0]Figure 1. 20 crossed-out or replaced requests — 0 correct routes.[K1]": "[K0]图1. 20个已取消或替换的请求——0条正确的路线。[K1]",
+  "I exercised the preview and comment handlers against PostgreSQL 17, checking actual queued tasks per agent. Seven scenarios ran five times each.": "我对 PostgreSQL 17 进行了预览和评论处理器的测试，检查了每个智能体实际排队的任务数量。七种场景每种进行了五次运行。",
+  "Mention extraction could treat a request inside Markdown strikethrough as live. Removing the only mention could also leave an implicit assignee route.": "提及提取可以将以Markdown删除线形式表示的请求视为实时请求。移除唯一的提及项也可能留下一个隐含的分配者路径。",
+  "I used Goldmark strikethrough nodes before deduplicating mentions. A crossed-out sole request suppresses implicit fallback, while a live replacement remains eligible.": "我在去重引用之前使用了Goldmark删除节点。一个被划掉的单一请求会抑制隐式回退，而一个有效的替换仍然有效。",
+  "[K0]Figure 2. 20 crossed-out or replaced requests — 20 correct routes.[K1]": "[K0]图2. 20条已被取消或替换的请求——20条正确的路线。[K1]",
+  "The twenty crossed-out and replacement trials all failed on 07ef625 and passed after the patch. I also checked repeated live mentions, single tildes and ordinary routing.": "在07ef625这个地址上，所有关于替换尝试都失败了，但在补丁发布后，这些尝试又都成功了。我还检查了多次的实时引用情况、单个休止符的使用情况以及正常的路由设置。",
+  "[K0]Review the patch[K1] · [K2]PR revision fd8d639[K3]": "[K0]审查补丁[K1] · [K2]PR修订版fd8d639[K3]"
+}

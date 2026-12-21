@@ -1,0 +1,10 @@
+{
+  "I gave Curator a skill that had been inactive for 365 days. The untouched control was archived. Saving the same bytes before the check was enough to make the other copy active again.": "我给Curator赋予了一项已经闲置了365天的技能。未被使用的控制功能被存档了。在检查之前保存相同的字节数据，就足以让另一个副本再次激活。",
+  "[K0]Figure 1. An unchanged write should preserve generation 1. A subsequent edit must still count as a patch.[K1]": "[K0]图1. 未修改的写入内容应保留第1代特性。后续的编辑仍然应被视为一个补丁。[K1]",
+  "I replayed a full replacement through [K0], legacy [K1], and direct and batched [K2]. On [K3] all four cases advanced the generation from 1 to 2. I followed the identical save with a real edit to check that accounting still worked.": "我通过[K0]、旧的[K1]以及直接的和分批次的[K2]重新进行了一次完整替换。在[K3]时，所有四种情况都将生成数从1升级到了2。我使用了相同的存档进行了真正的编辑，以确认这种计算方法仍然有效。",
+  "A successful rewrite called [K0]. That refreshed [K1] and advanced the generation. A later load could then look like reuse after an improvement, even when the writer had merely retried the same content.": "一次成功的重写，名为[K0]。这重新激发了[K1]的功能，并推进了生成过程。后续的加载过程看起来就像是改进后的再利用，即使编写者只是重新尝试了相同的内容。",
+  "I compare the existing bytes with the bytes the text writer emits. The write, validation, ledger and cache handling still run. I skip the patch accounting for identical content. In response to review I also checked the Dashboard endpoint so the internal distinction stays out of its response.": "我将现有的字节与文本编写器发出的字节进行比较。写入、验证、账本和缓存处理仍然在运行。我跳过了处理相同内容的补丁。为了进行评审，我还检查了仪表板端点，以确保内部区分不会出现在其响应中。",
+  "The four paths keep generation 1 until the content changes. My original local run passed 210 tests across seven related files. A reviewer, xiaopingli, identified a different way to end up with unchanged files. A batch can make a real edit and then roll it back. That needs a commit boundary, which I covered in [K0].": "这四条路径会一直持续到生成第1阶段，直到内容发生变化。我最初的本地运行在七个相关文件中进行了210次测试。审稿人xiaopingli发现了一种不同的方法来使文件保持不变。批次操作可以进行真正的编辑，然后再撤销操作。这需要一个提交边界，我在[K0]中已经对此进行了说明。",
+  "[K0]Review the patch[K1] · [K2]Revision 26752aef[K3]": "[K0]审查补丁[K1] · [K2]修订版26752aef[K3]",
+  "[K0]Related research · How does Hermes know a skill got better?[K1]": "[K0]相关研究 · Hermes是如何知道某项技能有所提升的？[K1]"
+}

@@ -1,0 +1,10 @@
+{
+  "[K0]Merged on 2026-12-17[K1] · [K2]Multica main at [K3][K4]": "[K0]合并于2026-12-17[K1] · [K2]Multica主程序位于[K3][K4]",
+  "I scheduled every trigger in the future. The scheduler still made a database call for each one.": "我为未来的每个触发器都安排了调度。调度器仍然会为每个触发器调用数据库。",
+  "With 5,000 enabled Autopilot triggers and no work due, I counted 5,000 latest-execution lookups in addition to three other calls.": "有5,000个启用了Autopilot的触发器，且当前没有待处理的工作，因此我统计了5,000次最新的执行查询，另外还有三次调用。",
+  "I loaded eight execution records per trigger on PostgreSQL 17, warmed up once and timed seven calls to [K0]. The median was 801.45 ms.": "在 PostgreSQL 17 上，每个触发器加载了八条执行记录，预热了一次，并计时了七次对 [K0] 的调用。中位时间为 801.45 毫秒。",
+  "A trigger’s next action depends on its most recent execution. The loop asked PostgreSQL for that history one trigger at a time, even on the idle path.": "触发器的下一个动作取决于其最近的执行结果。循环会一次向 PostgreSQL 请求一个触发器的历史数据，即使在空闲路径上也是如此。",
+  "After stale recovery I batch the lookups with [K0] and a lateral index lookup. The snapshot lets the scheduler skip idle triggers. A potential claim still gets a fresh read. A failed batch falls back to individual reads.": "在恢复陈旧数据之后，我会将相关查询与[K0]以及横向索引查询一起进行批量处理。通过这种方式，调度器可以跳过那些无用的触发操作。对于仍然需要重新读取的数据，会进行新的读取操作。而如果某个批量操作失败，那么数据就会通过单独读取的方式来获取。",
+  "The same idle tick took 44.08 ms at the median. All 32 scheduler tests passed under the race detector, including concurrent history changes. Four calls describes an idle Autopilot tick. Due work can require more.": "在中位数上，相同的空闲时间需要44.08毫秒。所有32次调度器测试都在竞争检测器下通过了，包括并发的历史变更。四个调用描述了一个空闲的Autopilot时间。实际的工作可能需要更多时间。",
+  "[K0]Review the patch[K1] · [K2]Revision ddf2125[K3]": "[K0]审查补丁[K1] · [K2]修订版本 ddf2125[K3]"
+}

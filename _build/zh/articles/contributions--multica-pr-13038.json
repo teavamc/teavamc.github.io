@@ -1,0 +1,10 @@
+{
+  "I could keep typing into a project form during creation. A successful response erased the newer title from the next draft.": "在创建项目表单时，我可以继续输入内容。成功的响应会清除下一个草稿中的最新标题。",
+  "[K0]Figure 1. 3 successful creates with a later title — 0 titles restored.[K1]": "[K0]图1. 3个成功的创建操作，后续有标题——0个标题已恢复。[K1]",
+  "I held the POST in Playwright, changed the title and released it. I checked the created row in PostgreSQL and reopened the local draft.": "我在Playwright中进行了POST操作，修改了标题并发布了结果。我检查了PostgreSQL中创建的行，然后重新打开了本地草稿。",
+  "An unconditional reset treated the current draft as identical to the submitted form even after the two diverged.": "无条件重置使得当前草案在两者存在差异后仍然与提交的形式完全相同。",
+  "I flushed the description before capturing the submission and compared the live draft again before clearing it. Unchanged drafts still clear.": "我在提交之前先清理了描述，并在再次比较了实时草稿之后才将其清除。未更改的草稿仍然可以清除。",
+  "[K0]Figure 2. 3 successful creates with a later title — 3 titles restored.[K1]": "[K0]图表/图片2. 3“successful”这个词的后续标题是——3标题已恢复。[K1]",
+  "Both versions returned 201 for the submitted project. Main lost the later title in three of three trials. All three revised drafts reopened with the later title. The affected suite passed twelve tests.": "两个版本都返回了201作为提交项目的响应。在三次比赛中，Main最终失去了冠军头衔。所有三个修订后的草案都重新获得了冠军头衔。受影响的套件通过了十二项测试。",
+  "[K0]Review the patch[K1] · [K2]PR revision 2215182[K3]": "[K0]审查补丁[K1] · [K2]PR修订版2215182[K3]"
+}

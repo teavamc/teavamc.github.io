@@ -1,0 +1,11 @@
+{
+  "[K0]Merged on 2026-12-17[K1] · [K2]Multica main at [K3][K4]": "[K0]合并于2026-12-17[K1] · [K2]Multica主程序位于[K3][K4]",
+  "I could double the output of every run without changing a byte of the timeline. Go still paid to decode it.": "我可以在不更改时间线的一字节的情况下，将每次运行的输出翻倍。Go仍然需要对其进行解码。",
+  "[K0]Figure 1. Full output crossed the database boundary before the handler discarded it.[K1]": "[K0]图1. 完整输出在处理器丢弃之前已经跨越了数据库边界。[K1]",
+  "I held the inline reply constant across 100 completed runs on PostgreSQL 17. I compared seven paired handler calls against [K0], varying output from empty to 128 KiB per run.": "我在 PostgreSQL 17 上进行了 100 次完整的运行，始终保持内联回复不变。我将七对处理函数的调用与 [K0] 进行了比较，每次运行的输出大小从零到 128 KiB 不等。",
+  "The handler loaded full results and handoff notes before stripping them for display. A response-only assertion could pass with the full output still reaching Go.": "处理程序在剥离用于显示的内容之前，先加载了完整的结果和交接笔记。仅包含响应的断言可以通过，因为完整输出仍然会到达Go。",
+  "I selected string comments in PostgreSQL for timeline reads and omitted handoff notes. Comparing against full history caught fields my first mapping dropped, including runtime ID and retry counts.": "我在PostgreSQL中选择了字符串注释，用于时间线读取，并省略了交接记录。与完整历史记录进行比较时，我发现第一个映射遗漏了字段，包括运行时ID和重试次数。",
+  "[K0]Figure 2. The timeline stayed byte-identical while full history retained the output.[K1]": "[K0]图2. 时间线在字节层面保持不变，而完整的历史记录仍保留着输出结果。[K1]",
+  "I checked raw database rows and the final entries. All 145 focused tests passed. With empty output the median rose from 2.75 to 3.99 ms. The timings came from a local harness and do not predict production latency.": "我检查了原始数据库行和最终条目。所有145个重点测试都通过了。在输出为空的情况下，中位数从2.75毫秒上升到了3.99毫秒。这些时间是从本地执行框架中获得的，并不能预测生产环境中的延迟。",
+  "[K0]Review the patch[K1] · [K2]Revision ba05dfa[K3] · [K4]Read the investigation[K5]": "[K0]审核补丁[K1] · [K2]修订版本ba05dfa[K3] · [K4]阅读调查报告[K5]"
+}

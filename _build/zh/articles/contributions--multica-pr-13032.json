@@ -1,0 +1,11 @@
+{
+  "[K0]Merged on 2026-12-18[K1] · [K2]Multica merge commit 456431b[K3]": "[K0]合并于2026-12-18[K1] · [K2]Multica合并提交456431b[K3]",
+  "I cleared an existing runbook, pasted its replacement and immediately clicked Save. The request succeeded, but the next run had no instructions.": "我清理了现有的运行手册，粘贴了替换内容，然后立即点击了保存。请求成功了，但下一个运行手册中没有指令。",
+  "[K0]Figure 1. 18 runbook saves with varied timing — 15 incorrect saves.[K1]": "[K0]图1. 18份运行手册的保存结果，保存时间各不相同——其中15次保存结果不正确。[K1]",
+  "I varied replacement timing with the real Tiptap editor. In Chromium I checked the response and the row written by the Go server.": "我调整了与真实Tiptap编辑器中的替换时间。在Chromium中，我检查了响应以及Go服务器所写入的行。",
+  "Save could read the empty React value while the editor was still counting down its 300 ms delay.": "在编辑器仍在倒计时其300毫秒的延迟期间，Save可以读取空的React值。",
+  "I flushed pending Markdown before validating the schedule. Creation and editing use the same snapshot, and a retry retains that value.": "在验证计划之前，我先清除了待处理的Markdown。创建和编辑使用的是相同的快照，重试操作也会保留该值。",
+  "[K0]Figure 2. 18 runbook saves with varied timing — 0 incorrect saves.[K1]": "[K0]图2. 18种不同时机下的运行手册保存结果——0次保存失败。[K1]",
+  "Six scenarios ran three times each. Main submitted stale or missing text 15 times. All 18 passed after the fix. The browser baseline returned HTTP 200 with NULL in PostgreSQL.": "六种方案各进行了三次运行。主提交的文本有15次出现过时或缺失的情况。修复后，全部18种方案都通过了测试。浏览器基准测试在PostgreSQL中返回了HTTP 200状态码，且参数值为NULL。",
+  "[K0]Review the patch[K1] · [K2]PR revision c19c641[K3]": "[K0]审查补丁[K1] · [K2]PR修订版c19c641[K3]"
+}

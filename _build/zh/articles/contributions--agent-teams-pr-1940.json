@@ -1,0 +1,10 @@
+{
+  "I saw a ten-second history round spend roughly fourteen seconds fetching two rooms before live dispatch could continue.": "我看到一个十秒的历史轮次，花了大约十四秒才获取了两个房间，之后直播才得以继续。",
+  "[K0]Figure 1. Room delays of six and nine seconds — 14.02–14.06 s.[K1]": "[K0]图表/图片1. 房间延迟分别为六秒和九秒——14.02–14.06 s.[K1]",
+  "I simulated Matrix and storage on Python 3.12. The first room took six seconds. I varied the second between one, six and nine seconds on both async and raw paths.": "我用Python实现了矩阵的模拟与存储功能3.12. The first room took six seconds. I varied the second between one, six and nine seconds on both async and raw paths.",
+  "The next page still received eight seconds after six seconds had elapsed. Shutting down the raw executor could also wait for its blocking request.": "在六秒过后，下一页仍然需要八秒钟才能加载完成。关闭原始执行器时，也可以等待其阻塞请求。",
+  "I shared the remaining round budget across both paths, rejected late pages before starting writes and left the unfinished gap a full turn next round.": "我将剩余的预算分配到了两条路径上，在开始编写之前就否决了那些较晚的页面，并在下一轮中留下了未完成的空白。",
+  "[K0]Figure 2. Room delays of six and nine seconds — 10.00–10.03 s.[K1]": "[K0]图2. 六秒和九秒的房间延迟——10.00–10.03秒。[K1]",
+  "With six plus nine seconds of delay, first rounds fell from 14.02–14.06 to 10.00–10.03 seconds. All twelve slow trials resumed without duplicating page one. A commit already in flight may still finish late.": "经过六加九秒的延迟后，第一轮的时间从14.02秒缩短到10.00秒，第二轮则从14.06秒缩短到10.03秒。所有十二次慢速试验都恢复了正常，没有重复出现第一页的情况。已经开始提交的试验仍可能延迟完成。",
+  "[K0]Review the patch[K1] · [K2]PR revision 737196b[K3]": "[K0]审查补丁[K1] · [K2]PR修订版737196b[K3]"
+}
