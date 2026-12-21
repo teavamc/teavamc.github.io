@@ -1,0 +1,37 @@
+name: Refresh GitHub calendar
+on:
+  schedule:
+    - cron: '23 0,12 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: github-calendar
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the public calendar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python _build/activity.py
+      - name: Publish only the validated daily counts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! git diff --quiet -- shelf/activity.json; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add -- shelf/activity.json
+            git commit -m "Refresh the six-month GitHub calendar"
+            git push origin HEAD:main
+          fi
+          # Commits by GITHUB_TOKEN do not start branch-based Pages builds.
+          if ! curl -fsS --max-time 20 "https://teavamc.github.io/shelf/activity.json?rev=$(git rev-parse HEAD)" | cmp -s - shelf/activity.json; then
+            gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          fi

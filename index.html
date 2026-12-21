@@ -40,8 +40,9 @@ body{margin:0;background:var(--paper);color:var(--ink);min-height:100svh}
 <link rel="stylesheet" href="/analytics/readers.css">
 <link rel="stylesheet" href="/wiki/header.css?v=1">
 <script src="/wiki/theme.js?v=2"></script>
-<link rel="stylesheet" href="/shelf/home.css?v=8">
+<link rel="stylesheet" href="/shelf/home.css?v=9">
 <script src="/wiki/search.js?v=5" defer></script>
+<script defer src="/shelf/activity.js?v=1"></script>
 <script defer src="/shelf/rack.js?v=4"></script>
 <!-- locale --><link rel="alternate" hreflang="zh-CN" href="https://teavamc.github.io/zh/"><link rel="alternate" hreflang="en" href="https://teavamc.github.io/"><link rel="alternate" hreflang="x-default" href="https://teavamc.github.io/zh/"><link rel="stylesheet" href="/wiki/language.css?v=2"><script src="/wiki/language.js"></script><!-- /locale --></head>
 <body>
@@ -78,7 +79,10 @@ body{margin:0;background:var(--paper);color:var(--ink);min-height:100svh}
 
 <main>
 <h1 style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">Teavamc · Engineering Notes</h1>
+<div class="intro">
 <p class="tagline">Read the source. <em>Share the findings.</em></p>
+<figure class="activity" hidden></figure>
+</div>
 <nav class="credits" aria-label="Accepted open source contributions">
 <div class="credit-heading"><span class="merged-total">53 ACCEPTED CONTRIBUTIONS</span><a href="https://github.com/search?q=author%3Ateavamc+is%3Apr+is%3Aopen+is%3Apublic+-user%3Ateavamc&amp;type=pullrequests">Open PRs ↗</a></div>
 <div class="credit-detail">38 merged PRs · 15 co-authored fixes</div>

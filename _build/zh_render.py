@@ -27,6 +27,8 @@ def frame(text,url):
         zh='/zh'+en
     def wrap(t):return '<!-- locale -->'+t+'<!-- /locale -->'
     links='' if rattle else ''.join(f'<link rel="alternate" hreflang="{lang}" href="{HOST}{path}">' for lang,path in [('zh-CN',zh),('en',en),('x-default',zh)])
+    if en=='/contributions/':
+        links+='<link rel="stylesheet" href="/wiki/projects.css?v=1"><script defer src="/wiki/projects.js?v=1"></script>'
     locale_css='/wiki/language.css?v=2' if en=='/' else '/wiki/language.css'
     text=text.replace('</head>',wrap(links+f'<link rel="stylesheet" href="{locale_css}"><script src="/wiki/language.js"></script>')+'</head>')
     lang,to,label=('en',en,'EN') if cn else ('zh',zh,'中文')
@@ -37,6 +39,7 @@ def frame(text,url):
 
 def local(s):
     s=compact(s)
+    if s=='· Local verification':return '· 本地验证'
     if s in UI:return UI[s]
     if s.endswith(' on GitHub'):return '在 GitHub 查看 '+s.removesuffix(' on GitHub')
     if s.startswith('Wiki / Index ·'):return s.replace('Wiki / Index','目录')
