@@ -1,0 +1,79 @@
+name: Check the published research note on Pages
+on:
+  push:
+    branches: [verify/harness-10790a8]
+permissions:
+  contents: read
+jobs:
+  published:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: f76c4e8f1c717703c863eea4d35a8ccafd1b6b9b
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q playwright && python -m playwright install chromium >/dev/null
+      - name: Confirm live paths, figures, languages and topic
+        run: |
+          python -u - <<'PY'
+          from urllib.request import urlopen
+          from time import sleep
+          from playwright.sync_api import sync_playwright
+          host = 'https://teavamc.github.io'
+          key = 'agentteams-agentscope-harness'
+          slug = '/notes/'+key+'/'
+          names = {'zh':'AgentTeams 与 AgentScope 的架构与选型','en':'AgentTeams and AgentScope in practice'}
+          urls = ['/sitemap.xml']
+          for prefix in ('', '/zh'):
+              urls.extend(prefix+suffix for suffix in ['/', '/notes/',slug,'/search.json','/feed.xml'])
+          for i in range(24):
+              try:
+                  for p in list(urls):
+                      with urlopen(host+p,timeout=12) as r:
+                          body=r.read()
+                      assert key.encode() in body,p
+                      print('Live',p)
+                      urls.remove(p)
+                  break
+              except (OSError,AssertionError) as exc:
+                  print('Waiting for',p,str(exc)[:140])
+                  sleep(7)
+          assert not urls,urls
+          with urlopen(host+'/social/'+key+'.png',timeout=12) as r:
+              assert r.read(8)==bytes.fromhex('89504e470d0a1a0a')
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              page=browser.new_page(viewport={'width':1280,'height':860},locale='en-US')
+              page.set_default_timeout(15000)
+              page.route('**/*',lambda r:r.continue_() if r.request.url.startswith(host+'/') else r.abort())
+              page.goto(host+slug,wait_until='commit')
+              for lang in ['zh','en','zh']:
+                  prefix='/zh' if lang=='zh' else ''
+                  page.wait_for_url(host+prefix+slug)
+                  assert page.locator('article h1').inner_text().strip()==names[lang]
+                  assert page.locator('article').get_attribute('data-id')==key
+                  page.evaluate("document.querySelectorAll('article img').forEach(i=>i.loading='eager')")
+                  page.wait_for_function("document.querySelectorAll('article img').length===4 && [...document.querySelectorAll('article img')].every(x=>x.complete&&x.naturalWidth>0&&x.src.startsWith(location.origin+'/figures/'))")
+                  print('Article',page.url,lang,'4 local figures')
+                  if lang=='zh' and page.evaluate("sessionStorage.getItem('checked')"): break
+                  if lang=='zh': page.evaluate("sessionStorage.setItem('checked','yes')")
+                  page.locator('.language').click()
+              for lang in ['zh','en']:
+                  prefix='/zh' if lang=='zh' else ''
+                  page.goto(host+prefix+'/notes/?lang='+lang)
+                  page.locator('.sky-name[href="#topic-scheduling"] .sky-star').click()
+                  page.locator('.sky-panel li a[href="'+prefix+slug+'"]').first.click()
+                  page.wait_for_url(host+prefix+slug)
+                  print('Opened from Agent scheduling',page.locator('article h1').inner_text())
+              browser.close()
+          PY
+      - name: Check live search
+        if: always()
+        run: python _build/check_search.py https://teavamc.github.io
+      - name: Check published figures and fallbacks
+        if: always()
+        run: python -u _build/check_figures.py https://teavamc.github.io
