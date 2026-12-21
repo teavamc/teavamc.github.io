@@ -1,11 +1,13 @@
 (() => {
   'use strict';
+  const zh = document.documentElement.lang.startsWith('zh');
+  if (window.languageRedirect) return;
   const endpoint = document.querySelector('meta[name=reader-service]')?.content;
   const map = document.getElementById('readers');
   const views = document.getElementById('article-views');
   const query = new URLSearchParams(location.search);
   if (query.has('page') || !endpoint) return;
-  const page = location.pathname.replace(/index\.html$/, '');
+  const page = location.pathname.replace(/^\/zh\//, '/').replace(/index\.html$/, '');
   const count = n => new Intl.NumberFormat('en').format(n);
   const get = (path, options={}) => fetch(endpoint + path, {
     credentials:'omit', referrerPolicy:'no-referrer', signal:AbortSignal.timeout(5500), ...options
@@ -22,9 +24,9 @@
   });
   function displayViews(data, asOf) {
     if (views && Number.isSafeInteger(data.views)) {
-      views.textContent = count(data.views) + (data.views === 1 ? ' view' : ' views');
+      views.textContent = count(data.views) + (zh ? ' 次浏览' : data.views === 1 ? ' view' : ' views');
       liveViews=!asOf;
-      if (asOf) views.textContent+=' · As of '+asOf;
+      if (asOf) views.textContent+=(zh ? ' · 截至 ' : ' · As of ')+asOf;
       views.hidden = false;
     }
   }
@@ -82,24 +84,24 @@
     map.querySelectorAll('[hidden]').forEach(el=>el.hidden=false);
     let serial=0;
     const out=map.querySelector('output'), plane=map.querySelector('.atlas');
-    const names=new Intl.DisplayNames(['en'],{type:'region'});
+    const names=new Intl.DisplayNames([zh?'zh-CN':'en'],{type:'region'});
     const centers=await fetch('/analytics/centers.json').then(r=>r.json());
     const periods=[...map.querySelectorAll('[data-days]')];
     async function draw(days) {
       const id=++serial;
       periods.forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.days===days)));
-      out.textContent='Loading readership…';
+      out.textContent=zh?'正在加载读者分布…':'Loading readership…';
       function render(data, asOf) {
         if(id!==serial)return;
         plane.replaceChildren();
         const peak=data.countries[0]?.views||1;
-        const stamp=asOf ? ' · Snapshot '+asOf : '';
-        const summary=(data.countries.length ? 'Explore a gold marker' : 'No regions recorded for this period')+stamp;
+        const stamp=asOf ? (zh?' · 快照 ':' · Snapshot ')+asOf : '';
+        const summary=(zh ? (data.countries.length ? '查看金色标记' : '本时段暂无访问记录') : data.countries.length ? 'Explore a gold marker' : 'No regions recorded for this period')+stamp;
         for (const {code,views,today} of data.countries) {
           if (!centers[code]) continue;
           const [x,y]=centers[code];
           const pin=document.createElement('button');
-          const label=names.of(code)+' · '+count(views)+(views===1?' view':' views');
+          const label=names.of(code)+' · '+count(views)+(zh?' 次浏览':views===1?' view':' views');
           pin.className=today?'pin today':'pin';
           pin.style.left=x/9.6+'%'; pin.style.top=y/4.36+'%';
           pin.style.setProperty('--size',(6+10*Math.sqrt(views/peak))+'px');
@@ -128,7 +130,7 @@
         if(await fallback || id!==serial)return;
         plane.replaceChildren();
         map.querySelectorAll('dd').forEach(n=>n.textContent='—');
-        out.textContent='Statistics temporarily unavailable';
+        out.textContent=zh?'统计暂不可用':'Statistics temporarily unavailable';
       }
     }
     periods.forEach(b=>b.onclick=()=>draw(b.dataset.days));
@@ -137,7 +139,7 @@
   function start(){
     if(document.hidden)return;
     document.removeEventListener('visibilitychange',start);
-    if (map) setupMap().catch(()=>map.querySelector('output').textContent='Map unavailable');
+    if (map) setupMap().catch(()=>map.querySelector('output').textContent=zh?'地图暂不可用':'Map unavailable');
     collect();
   }
   document.addEventListener('visibilitychange',start);
@@ -146,14 +148,15 @@
 
 // Share the canonical URL with an optional channel tag. No external requests.
 (() => {
+  const zh = document.documentElement.lang.startsWith('zh');
   const info=document.querySelector('.reading-info');
   const canonical=document.querySelector('link[rel=canonical]');
   if (!info || !canonical || new URLSearchParams(location.search).has('page')) return;
   const menu=document.createElement('details');
   menu.className='share-links';
-  menu.innerHTML='<summary>Share ↗</summary><div><strong>Copy link for</strong><output aria-live="polite"></output></div>';
+  menu.innerHTML=zh?'<summary>分享 ↗</summary><div><strong>复制分享链接</strong><output aria-live="polite"></output></div>':'<summary>Share ↗</summary><div><strong>Copy link for</strong><output aria-live="polite"></output></div>';
   const panel=menu.querySelector('div'), result=menu.querySelector('output');
-  for(const [label,source,medium] of [['Direct link','',''],['X','x','social'],['LinkedIn','linkedin','social'],
+  for(const [label,source,medium] of [[zh?'直接链接':'Direct link','',''],['X','x','social'],['LinkedIn','linkedin','social'],
       ['Reddit','reddit','community'],['Hacker News','hackernews','community'],['GitHub','github','profile'],['Juejin','juejin','community']]) {
     const url=new URL(canonical.href);
     if(source) {
@@ -167,11 +170,11 @@
     button.onclick=async()=>{
       try {
         await navigator.clipboard.writeText(url.href);
-        result.textContent='Copied · '+label;
+        result.textContent=(zh?'已复制 · ':'Copied · ')+label;
       } catch {
         const input=document.createElement('input');
         input.readOnly=true;
-        input.setAttribute('aria-label','Copy share link');
+        input.setAttribute('aria-label',zh?'复制分享链接':'Copy share link');
         input.value=url.href;
         result.replaceChildren(input);
         input.select();

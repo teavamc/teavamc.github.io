@@ -20,6 +20,7 @@ def check(browser, base):
         for p in (root / section).rglob('index.html') if '<img ' in p.read_text()
     )
     page = browser.new_page(color_scheme='dark')
+    page.add_init_script("try { localStorage.setItem('teavamc.lang','en') } catch {}")
     page.route('**/*', lambda r: r.continue_() if r.request.url.startswith(base + '/') else r.abort())
     count = 0
     sample = None
@@ -49,6 +50,7 @@ def check_fallback(browser, base, sample, both_fail):
     url, src, original = sample
     local = base + src
     page = browser.new_page(viewport={'width':390,'height':844})
+    page.add_init_script("try { localStorage.setItem('teavamc.lang','en') } catch {}")
     attempts = []
     def route(r):
         url = r.request.url

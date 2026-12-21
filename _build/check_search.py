@@ -11,8 +11,9 @@ def verify_search(browser, base):
     entries = json.loads((Path(__file__).resolve().parents[1] / 'search.json').read_text())
     for section, width in [('notes', 375), ('contributions', 1280), ('rattle', 375)]:
         page = browser.new_page(viewport={'width': width, 'height': 768})
+        page.add_init_script("try { localStorage.setItem('teavamc.lang','en') } catch {}")
         page.route('**/*', lambda r: r.continue_() if r.request.url.startswith(base + '/') else r.abort())
-        page.goto(f'{base}/{section}/')
+        page.goto(f'{base}/rattle/en/' if section == 'rattle' else f'{base}/{section}/')
         page.locator('#open-search').click()
         page.wait_for_selector('#matches a')
         links = page.locator('#matches a')

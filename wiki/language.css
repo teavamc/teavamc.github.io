@@ -5,8 +5,8 @@ html[lang="zh-CN"] article :is(p,li){line-height:1.85;overflow-wrap:anywhere}
 html[lang="zh-CN"] article :is(h1,h2,h3){text-wrap:pretty;line-height:1.35;overflow-wrap:anywhere}
 html[lang="zh-CN"] .tagline{font-size:clamp(2.6rem,5.1vw,5rem);line-height:1.32}
 html[lang="zh-CN"] .tagline em{font-style:normal}
-html[lang="zh-CN"] .press-title{line-height:1.28;font-weight:600}
-html[lang="zh-CN"] .press-copy{line-height:1.42}
-html[lang="zh-CN"] .press-meta{font-size:clamp(.66rem,5cqi,.86rem)}
+html[lang="zh-CN"] .press-title{font-size:8.45cqw;line-height:1.28;font-weight:600;letter-spacing:0;overflow-wrap:anywhere}
+html[lang="zh-CN"] .press-copy{line-height:1.32;max-height:3.96em}
+html[lang="zh-CN"] .press-meta{font-size:clamp(8px,5.1cqw,12px)}
 html[lang="zh-CN"] .reading-info{flex-wrap:wrap}
 @media(min-width:50rem) and (max-width:57rem){.top-nav{gap:.8rem;font-size:.86rem}.top{gap:1rem}}

@@ -1,8 +1,9 @@
 (() => {
+  const zh = document.documentElement.lang.startsWith('zh');
   const article = document.querySelector('#article');
   const outline = document.createElement('details');
   outline.id = 'outline';
-  outline.innerHTML = '<summary>On this page</summary><nav aria-label="On this page"></nav>';
+  outline.innerHTML = zh ? '<summary>本文目录</summary><nav aria-label="本文目录"></nav>' : '<summary>On this page</summary><nav aria-label="On this page"></nav>';
   const layout = document.querySelector('.layout');
   const pane = article.closest('.pane');
   const aside = layout.querySelector('.aside');
@@ -58,7 +59,7 @@
       // Preserve the description and a manual link without an empty canvas.
       (zoom || img).replaceWith(Object.assign(document.createElement('a'), {
         href: img.dataset.original,
-        textContent: (img.alt || 'Diagram') + ' (Open original ↗)',
+        textContent: (img.alt || (zh ? '示意图' : 'Diagram')) + (zh ? '（打开原图 ↗）' : ' (Open original ↗)'),
         target: '_blank', rel: 'noopener'
       }));
     }
@@ -95,7 +96,7 @@
       a.href = img.src;
       a.target = '_blank';
       a.rel = 'noopener';
-      a.title = 'Open full-size diagram';
+      a.title = zh ? '查看大图' : 'Open full-size diagram';
       img.replaceWith(a);
       a.append(img);
     }
