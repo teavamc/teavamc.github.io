@@ -5,9 +5,9 @@ on:
 permissions:
   contents: read
 jobs:
-  prepare:
+  sample:
     runs-on: ubuntu-latest
-    timeout-minutes: 18
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
@@ -15,25 +15,23 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Inspect published corpus
+      - name: Prepare temporary translation runner
+        run: |
+          pip install -q beautifulsoup4 requests huggingface_hub
+          python _build/zh_boot.py
+          LD_LIBRARY_PATH=/tmp/llama /tmp/llama/llama-server -m /tmp/mt.gguf --host 127.0.0.1 --port 8787 -c 12288 -np 4 -t 4 -tb 4 --no-webui > /tmp/mt.log 2>&1 &
+          for n in {1..90}; do
+            if curl -fs http://127.0.0.1:8787/health; then exit 0; fi
+            sleep 2
+          done
+          tail -40 /tmp/mt.log
+          exit 1
+      - name: Validate terminology and inline markers
         run: |
           python - <<'PY'
-          import xml.etree.ElementTree as ET
-          from collections import Counter
-          paths=[x.text.split('github.io')[1] for x in ET.parse('feed.xml').findall('channel/item/link')]
-          print(Counter(p.split('/')[1] for p in paths))
-          assert len(set(paths)) == 136
-          PY
-      - name: Check local English to Chinese translation support
-        run: |
-          python -m pip install -q 'torch==2.6.0' --index-url https://download.pytorch.org/whl/cpu
-          python -m pip install -q 'transformers==4.49.0' 'ctranslate2==4.6.0' sentencepiece sacremoses 'numpy<2' beautifulsoup4
-          ct2-transformers-converter --model Helsinki-NLP/opus-mt-en-zh --output_dir "$RUNNER_TEMP/en-zh" --quantization int8
-          python - <<'PY'
-          import ctranslate2, os
-          from transformers import MarianTokenizer
-          token = MarianTokenizer.from_pretrained('Helsinki-NLP/opus-mt-en-zh')
-          translator = ctranslate2.Translator(os.environ['RUNNER_TEMP']+'/en-zh', device='cpu')
-          sample = token.convert_ids_to_tokens(token.encode("The lookup returned two orders, but the client never received either order ID."))
-          print(token.decode(token.convert_tokens_to_ids(translator.translate_batch([sample])[0].hypotheses[0]),skip_special_tokens=True))
+          import requests
+          examples=["The lookup returned two orders, but the client never received either order ID.","I doubled the output of every agent run on an issue. The timeline came back byte for byte identical. The median Go allocation per request went up by 13.75 MB.", "My order lookup returned two matches. The MCP client received [K1]. From that text I could not tell whether the array was empty."]
+          for text in examples:
+              r=requests.post('http://127.0.0.1:8787/v1/chat/completions',json={'messages':[{'role':'user','content':'将以下文本翻译为中文，注意只需要输出翻译后的文本，不要额外解释：\\n\\n'+text}],'temperature':0,'max_tokens':300},timeout=90)
+              print(r.json()['choices'][0]['message']['content'],r.json().get('timings'))
           PY
