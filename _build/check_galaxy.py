@@ -30,10 +30,6 @@ def check(browser, base):
         expected=links('#article li a[data-page]')
         assert len(expected)==len(set(expected))>0
         assert links('.sky-star')==expected==links('.sky-list li a')
-        import base64
-        if width in [1480,1280,390,320]:
-            jpg=page.locator('.sky').screenshot(type='jpeg',quality=83,animations='disabled')
-            print('SHOT sky'+str(width),base64.b64encode(jpg).decode(),flush=True)
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), (width,page.evaluate("[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth).map(e=>e.className).slice(0,8)"))
         assert page.locator('.sky-name,.sky-star').evaluate_all("""items=>{
             const rects=items.map(el=>el.getBoundingClientRect());
