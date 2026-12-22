@@ -39,13 +39,13 @@ def refresh(html):
     total = direct = 0
     for repo, title, company, logo in PROJECTS:
         query = 'is:pr is:merged author:teavamc'
-        submitted_query = 'is:pr is:public author:teavamc -user:teavamc'
+
         sources = INTEGRATIONS.get(repo, {})
         credited = set().union(*sources.values())
         try:
             data = search_prs(repo, query, 100 if credited else 1)
             count = data['total_count']
-            submitted = search_prs(repo, submitted_query)['total_count']
+
             remaining = credited
             if credited:
                 merged = {item['number'] for item in data['items']}
@@ -74,7 +74,7 @@ def refresh(html):
             else:
                 href = f'https://github.com/{repo}/pull/{max(active)}'
                 label = f'{count} via {len(active)} PRs' if len(active) > 1 else f'{count} via {references}'
-        links.append((submitted, repo.lower(), f'''<a href="{href}" aria-label="{title} by {company}, {detail} on GitHub" title="{detail}">
+        links.append((count, repo.lower(), f'''<a href="{href}" aria-label="{title} by {company}, {detail} on GitHub" title="{detail}">
   <img src="/brands/{logo}.svg" alt="" width="26" height="26">
   <span>{title}</span><sup aria-hidden="true">{count}</sup>
   <small>{company}</small>
@@ -85,7 +85,7 @@ def refresh(html):
     links = [link for _, _, link in sorted(links, key=lambda item: (-item[0], item[1]))]
     breakdown = f'{direct} merged PRs · {total - direct} co-authored fixes'
     html = re.sub(r'<div class="credit-detail">.*?</div>',
-                  f'<div class="credit-detail"><strong>{total} contributions</strong> '
+                  f'<div class="credit-detail"><strong>{total} <span>contributions</span></strong> '
                   f'<span>{breakdown}</span></div>', html, count=1, flags=re.S)
     return re.sub(r'(<div class="upstreams">).*?(</div>)',
                   lambda m: m[1]+'\n'+'\n'.join(links)+'\n'+m[2], html, count=1, flags=re.S)

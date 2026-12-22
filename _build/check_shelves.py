@@ -30,6 +30,14 @@ def check(page, width, columns):
     expect(cards).to_have_count(12)
     expect(output).to_have_text(f'1–{2 * columns} / 12')
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    projects = page.locator('.upstreams > a')
+    counts = [int(n) for n in projects.locator('sup').all_text_contents()]
+    assert counts and counts == sorted(counts, reverse=True)
+    assert sum(counts) == int(page.locator('.credit-detail strong').inner_text().split()[0])
+    if width == 1440:
+        assert projects.evaluate_all('links => new Set(links.map(a => a.getBoundingClientRect().x)).size > 1 || links.length === 1'), width
+    elif width <= 640:
+        assert projects.evaluate_all('links => new Set(links.map(a => a.offsetLeft)).size === 1'), width
     assert rack.evaluate("""rack => {
         const items = [...rack.children];
         const lines = new Set(items.map(li => li.offsetTop));

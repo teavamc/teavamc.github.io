@@ -33,6 +33,7 @@ def shelf(html):
 
 home = (root / 'index.html').read_text(encoding='utf-8')
 expected = shelf(home)
+home_css = (root / 'shelf/home.css').read_text(encoding='utf-8')
 english_credits = credits(home)
 chinese_credits = credits((root / 'zh/index.html').read_text(encoding='utf-8'))
 assert english_credits and chinese_credits
@@ -47,7 +48,7 @@ while True:
         live = fetch('/')
         if (papers in live and shelf(live) == expected
                 and credits(live) == english_credits and credits(fetch('/zh/')) == chinese_credits
-                and '.memo-grid' in fetch('/shelf/home.css')
+                and fetch('/shelf/home.css') == home_css
                 and 'rack.closest' in fetch('/shelf/rack.js')):
             break
     except (TimeoutError, URLError) as exc:

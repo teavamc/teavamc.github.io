@@ -46,7 +46,6 @@ def local(s):
     if s.endswith(' on GitHub'):return '在 GitHub 查看 '+s.removesuffix(' on GitHub')
     if s.startswith('Wiki / Index ·'):return s.replace('Wiki / Index','目录')
     for pattern,repl in [
-        (r'(\d+) contributions',r'\1 项贡献'),
         (r'(\d+) merged PRs · (\d+) co-authored fixes',r'\1 个 PR 已合并 · \2 项共同署名修复'),
         (r'(\d+) merged PRs? ↗',r'已合并 \1 个 PR ↗'),
         (r'(\d+) \+ (\d+) credited ↗',r'合并 \1 · 共同署名 \2 ↗'),
