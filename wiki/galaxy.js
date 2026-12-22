@@ -1,21 +1,32 @@
 // A progressively enhanced reading index. Titles, order and URLs come from the Wiki.
 (() => {
-  const article=document.querySelector('#article[data-id="Home"]');
-  if (!article || window.languageRedirect || new URLSearchParams(location.search).has('page')) return;
-  const layout=article.closest('.layout');
+  if (window.languageRedirect) return;
   const zh=document.documentElement.lang.startsWith('zh');
   const t=(cn,en)=>zh?cn:en;
-  // Match stable page IDs, independent of translation. Specific rules precede project defaults.
+  // Each published note has one topic. Preserve keys used in existing bookmarks.
   const topics=[
-    ['scheduling','智能体调度','Agent scheduling',/^(agentteams-|agent-loop-|deer-flow-)/,47,43],
-    ['learning','技能学习与评估','Skill evaluation',/^hermes-/,29,16],
-    ['sandbox','云沙箱与恢复','Cloud sandboxes',/opensandbox/,69,21],
-    ['performance','查询与内存优化','Queries & memory',/^multica-/,83,49],
-    ['mcp','MCP 与工具调用','MCP & tools',/mcp/,63,76],
-    ['rpc','RPC 与服务注册','RPC & registration',/^dubbo-(agent-tools|exporter-)/,26,71],
-    ['ci','CI 与版本验证','CI & releases',/^dubbo-/,15,41],
-    ['other','其他研究','Other research',/.*/,58,60]
+    ["frameworks","框架选型","Frameworks",["agentteams-agentscope-harness"],49,13],
+    ["scheduling","调度与唤醒","Scheduling",["agent-loop-evidence","deer-flow-second-wake","deer-flow-goal-wakeups"],19,17],
+    ["handoff","任务与消息投递","Task delivery",["agentteams-task-reliability"],78,11],
+    ["learning","技能评估","Skill evaluation",["hermes-redundant-lessons","hermes-skill-evidence"],12,39],
+    ["skills","技能更新与生效","Skill updates",["hermes-lesson-probe-writeback","hermes-skill-visibility"],38,33],
+    ["sandbox","沙箱架构","Sandbox design",["agent-infra-opensandbox"],63,39],
+    ["recovery","取消与恢复","Recovery",["opensandbox-redis-cancellation","opensandbox-snapshot-recovery"],88,31],
+    ["mcp","工具接入","Tool integration",["agent-infra-localmcp","dubbo-agent-tools"],49,55],
+    ["transport","MCP 传输","MCP transport",["dubbo-mcp-ack","dubbo-mcp-http2"],22,60],
+    ["rpc","RPC 服务注册","RPC registry",["dubbo-exporter-lifetime"],79,57],
+    ["performance","SQL 查询优化","SQL tuning",["multica-six-buffers","multica-cursor-and-unread"],12,80],
+    ["memory","Go 内存分配","Go allocations",["multica-timeline"],37,76],
+    ["ci","测试稳定性","Test reliability",["dubbo-xds-fixture","dubbo-xds-line-141"],62,83],
+    ["release","评审与版本","PR review",["dubbo-earthchen-diary"],88,77]
   ];
+  const byNote=new Map();
+  for(const [key,,,ids] of topics){
+    for(const id of ids) byNote.set(id,key);
+  }
+  // Unclassified notes stay reachable until the next publication check.
+  topics.push(['other','其他研究','Other research',[],50,92]);
+  const topicOf=id=>byNote.get(id.toLowerCase()) || 'other';
   const el=(tag,cls,text)=>{
     const node=document.createElement(tag);
     node.className=cls;
@@ -27,6 +38,48 @@
     node.href=href;
     return node;
   }
+  const index=document.querySelector('#index');
+  const article=document.querySelector('#article');
+  if (!index || !article) return;
+  const layout=article.closest('.layout');
+  const route=g=>'#topic-'+g.key;
+  // The English reader can replace the static Wiki index after initial load.
+  function groupSidebar(){
+    if(index.querySelector('[data-note-topic]'))return;
+    const home=index.querySelector('a[data-page="Home"]');
+    const notes=[...index.querySelectorAll('li a[data-page]')];
+    if(!home || !notes.length)return;
+    const groups=document.createDocumentFragment();
+    for(const [key,cn,en] of topics){
+      const items=notes.filter(a=>topicOf(a.dataset.page)===key);
+      if(!items.length)continue;
+      const section=el('section','group');
+      section.dataset.noteTopic=key;
+      const title=t(cn,en);
+      const heading=link('',home.pathname+'#topic-'+key,title);
+      const ul=el('ul','');
+      for(const a of items){
+        const li=el('li','');
+        li.append(a);
+        ul.append(li);
+      }
+      section.append(heading,ul);
+      groups.append(section);
+    }
+    index.replaceChildren(home,groups);
+  }
+  function describeArticle(){
+    const context=document.getElementById('context');
+    const active=byNote.get((article.dataset.id||'').toLowerCase());
+    if(!context || !active)return;
+    const [,cn,en]=topics.find(([key])=>key===active);
+    context.textContent=t('研究笔记','Research Notes')+' / '+t(cn,en);
+  }
+  groupSidebar();
+  describeArticle();
+  new MutationObserver(groupSidebar).observe(index,{childList:true});
+  new MutationObserver(describeArticle).observe(article,{childList:true,attributes:true,attributeFilter:['data-id']});
+  if(article.dataset.id!=='Home'||new URLSearchParams(location.search).has('page'))return;
   const sky=el('div','sky');
   const head=el('div','sky-head');
   const title=el('h1','',article.querySelector('h1').textContent);
@@ -53,15 +106,14 @@
   sky.append(head,spread,all);
   let catalog=[], current=0;
   const pad=n=>String(n).padStart(2,'0');
-  const route=g=>'#topic-'+g.key;
   function entries(){
-    const buckets=topics.map(([key,cn,en,match,x,y],i)=>({key,title:t(cn,en),match,x,y,i,notes:[]}));
+    const buckets=topics.map(([key,cn,en,,x,y])=>({key,title:t(cn,en),x,y,notes:[]}));
     const seen=new Set();
     for (const a of article.querySelectorAll('li a[data-page]')){
       if(seen.has(a.pathname))continue;
       seen.add(a.pathname);
       const id=a.dataset.page.toLowerCase();
-      const topic=buckets.find(b=>b.match.test(id));
+      const topic=buckets.find(b=>b.key===topicOf(id));
       topic.notes.push({id,href:a.getAttribute('href'),title:a.textContent.trim()});
     }
     return buckets.filter(b=>b.notes.length);
@@ -84,8 +136,8 @@
     const box=el('div','sky-node');
     box.style.setProperty('--x',g.x+'%');
     box.style.setProperty('--y',g.y+'%');
-    const mobile=[[50,42],[25,10],[75,16],[75,62],[46,81],[24,60],[24,27]];
-    const [x,y]=catalog.length===7?mobile[index]:[index%2?75:25,11+Math.floor(index/2)*22+index%2*5];
+    const x=(index%2?74:26)+(Math.floor(index/2)%2?2:-2);
+    const y=7+Math.floor(index/2)*12.65+(index%2?3:0);
     box.style.setProperty('--mx',x+'%');
     box.style.setProperty('--my',y+'%');
     g.link=link('sky-name',route(g));
@@ -94,7 +146,7 @@
     const label=el('span','sky-label',g.title);
     label.append(el('sup','',g.notes.length));
     g.link.append(dot,label);
-    g.link.setAttribute('aria-label',g.title+' · '+g.notes.length+t(' 篇笔记',' notes'));
+    g.link.setAttribute('aria-label',g.title+' · '+g.notes.length+t(' 篇笔记',g.notes.length===1?' note':' notes'));
     box.append(g.link);
     return box;
   }
