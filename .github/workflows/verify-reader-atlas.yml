@@ -73,10 +73,19 @@ jobs:
                               const note=document.createElement('div');
                               note.style='text-align:center;color:var(--secondary);font:12px sans-serif;padding:20px 0 10px;letter-spacing:.08em';
                               note.textContent='布局预览 · 示例访问数据';
-                              document.querySelector('#readers').append(note)
+                              const section=document.querySelector('#readers');
+                              note.style.gridColumn='1/-1';
+                              section.append(note);
+                              const wrap=document.createElement('div');
+                              wrap.id='atlas-proof';
+                              wrap.style='grid-column:1/-1;width:min(100%,1060px);margin:auto;padding:32px min(4vw,40px) 12px;background:var(--paper)';
+                              document.body.append(wrap);
+                              wrap.append(section);
+                              section.style.margin='0 auto';
+                              section.style.width='100%';
                           }""")
                           page.mouse.move(0,0)
-                          s=base64.b64encode(panel.screenshot(type='jpeg',quality=93)).decode()
+                          s=base64.b64encode(page.locator('#atlas-proof').screenshot(type='jpeg',quality=91)).decode()
                           for i in range(0,len(s),3500): print('SHOT',width,s[i:i+3500])
                       rows.nth(1).click()
                       assert '15' in panel.locator('.reader-callout').text_content()

@@ -104,12 +104,14 @@
       rows.replaceChildren();
       plane.replaceChildren();
       title.textContent=timed ? (zh?'最近访问':'Recent visits') : (zh?'地区浏览量':'Views by region');
-      unit.textContent=timed ? (zh?'15 分钟段 · UTC+8':'15 min · UTC+8') : (zh?'浏览量':'Views');
+      unit.textContent=timed ? ('UTC+8') : (zh?'浏览量':'Views');
       const pins=new Map(), items=[];
       const peak=Math.max(1,...data.countries.map(c=>c.views));
       const group=document.createElement('span');
       group.className='reader-callout';
       group.setAttribute('aria-hidden','true');
+      const place=document.createElement('b'), metric=document.createElement('span');
+      group.append(place,metric);
       plane.append(group);
       const stamp=asOf ? (zh?'快照 · ':'Snapshot · ')+asOf : '';
       out.textContent=stamp;
@@ -125,12 +127,13 @@
         const pin=pins.get(code);
         group.hidden=!pin;
         if(pin){
-          group.style.left=pin.style.left;
+          const east=parseFloat(pin.style.left)>58;
+          group.classList.toggle('east',east);
           group.style.top=pin.style.top;
-          group.classList.toggle('east',parseFloat(pin.style.left)>77);
-          group.classList.toggle('west',parseFloat(pin.style.left)<23);
-          group.classList.toggle('south',parseFloat(pin.style.top)<19);
-          group.textContent=label(code);
+          group.style.left=pin.style.left;
+          place.textContent=regionName(code);
+          const n=countries.get(code).views;
+          metric.textContent=count(n)+(zh?' 次浏览':n===1?' view':' views');
         }
       }
       function connect(button, code, row) {
@@ -144,6 +147,7 @@
           selected=code;
           chosen=row;
           show();
+          for(const item of items) item.setAttribute('aria-pressed',String(row ? row===item : code===item.dataset.region));
           if(!row){
             const first=items.find(item=>item.dataset.region===code);
             if(first) rows.scrollTop=first.offsetTop;
@@ -168,8 +172,14 @@
         button.type='button';
         button.className='reader-row';
         button.dataset.region=code;
+        const iso=document.createElement('span');
+        iso.className='reader-iso';
+        iso.textContent=code;
+        iso.setAttribute('aria-hidden','true');
         const name=document.createElement('span');
+        name.className='reader-place';
         name.textContent=regionName(code);
+        name.title=name.textContent;
         const value=document.createElement(timed?'time':'span');
         value.className='reader-value';
         if(timed){
@@ -178,11 +188,11 @@
           day.textContent=date;
           value.dateTime=slot;
           value.append(day,' '+time);
-          button.append(value,name);
+          button.append(iso,name,value);
           button.setAttribute('aria-label',date+' '+time+' UTC+8 · '+label(code));
         } else {
           value.textContent=count(views);
-          button.append(name,value);
+          button.append(iso,name,value);
         }
         connect(button,code,button);
         rows.append(button);
@@ -191,6 +201,7 @@
       rows.scrollTop=0;
       chosen=items[0];
       selected=chosen?.dataset.region;
+      for(const item of items) item.setAttribute('aria-pressed',String(chosen===item));
       highlight(selected,chosen);
     }
     async function draw(days) {
