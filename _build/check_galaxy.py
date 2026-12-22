@@ -31,7 +31,7 @@ def check(browser, base):
         assert len(expected)==len(set(expected))>0
         assert links('.sky-list li a')==expected
         assert links('#index [data-note-topic] li a')==expected
-        assert not page.locator('.sky-name[href="#topic-other"]').count(), 'Assign a topic to every new note in wiki/galaxy.js'
+        assert not page.locator('.sky-name[href="#topic-other"]').count(), links('#index [data-note-topic="other"] li a')
         assert page.locator('#index [data-note-topic]').count()==page.locator('.sky-name').count()
         assert page.locator('.sky-star').count()==page.locator('.sky-list section').count()
         assert page.locator('.sky-name').evaluate_all("as=>as.every(a=>a.querySelectorAll('.sky-star').length===1)")
@@ -40,7 +40,7 @@ def check(browser, base):
             const rects=items.map(el=>el.getBoundingClientRect());
             return rects.every((a,i)=>a.left>=0 && a.right<=innerWidth && !rects.slice(0,i).some(b=>
               Math.min(a.right,b.right)-Math.max(a.left,b.left)>2 && Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>2))
-        }"""),width
+        }"""),(width,page.locator('.sky-name').evaluate_all('items=>items.map(el=>[el.innerText,el.getBoundingClientRect().toJSON()])'))
         for idx,name in enumerate(page.locator('.sky-name').all()):
             name.locator('.sky-star').click()
             page.locator('.sky-name[aria-current=true][href="'+name.get_attribute('href')+'"]').wait_for()

@@ -28,6 +28,24 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk
           for f in wiki/galaxy.js wiki/galaxy.css _build/check_galaxy.py _build/zh_render.py; do cp "../changes/$f" "$f"; done
           python _build/zh_render.py
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
+          import threading,base64
+          with ThreadingHTTPServer(('127.0.0.1',0),SimpleHTTPRequestHandler) as srv, sync_playwright() as pw:
+              threading.Thread(target=srv.serve_forever,daemon=True).start()
+              browser=pw.chromium.launch()
+              for width in [1440,375]:
+                  page=browser.new_page(viewport={'width':width,'height':1000},color_scheme='dark')
+                  page.route('**/*',lambda r:r.continue_() if '127.0.0.1:' in r.request.url else r.abort())
+                  page.goto(f'http://127.0.0.1:{srv.server_port}/zh/notes/')
+                  page.locator('.sky-node').first.wait_for()
+                  shot=page.locator('.sky-field').screenshot(type='jpeg',quality=78)
+                  data=base64.b64encode(shot).decode()
+                  for i in range(0,len(data),3600): print('SHOT',width,data[i:i+3600])
+              browser.close()
+              srv.shutdown()
+          PY
           python _build/check_galaxy.py
           python _build/check_zh.py
           git add wiki/galaxy.js wiki/galaxy.css _build/check_galaxy.py _build/zh_render.py notes zh/notes
