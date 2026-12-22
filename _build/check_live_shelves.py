@@ -22,12 +22,20 @@ def binary(path):
         return response.read()
 
 
+def credits(html):
+    section = re.search(r'<nav [^>]*class="credits"[^>]*>.*?</nav>', html, re.S)
+    return section[0] if section else ''
+
+
 def shelf(html):
     return html.partition('data-previews="contributions">')[2].partition('</ul>')[0].strip()
 
 
 home = (root / 'index.html').read_text(encoding='utf-8')
 expected = shelf(home)
+english_credits = credits(home)
+chinese_credits = credits((root / 'zh/index.html').read_text(encoding='utf-8'))
+assert english_credits and chinese_credits
 papers = home.partition('data-previews="notes">')[2].partition('</ul>')[0].strip()
 paper = re.search(r'class="sheet" href="(/notes/[a-z0-9_-]+/)"', papers)[1]
 mark = re.search(r'class="engraving" src="(/brands/notes/[a-z-]+\.svg)"', papers)[1]
@@ -37,7 +45,9 @@ deadline = time.monotonic() + 300
 while True:
     try:
         live = fetch('/')
-        if (papers in live and shelf(live) == expected and '.memo-grid' in fetch('/shelf/home.css')
+        if (papers in live and shelf(live) == expected
+                and credits(live) == english_credits and credits(fetch('/zh/')) == chinese_credits
+                and '.memo-grid' in fetch('/shelf/home.css')
                 and 'rack.closest' in fetch('/shelf/rack.js')):
             break
     except (TimeoutError, URLError) as exc:
@@ -45,6 +55,11 @@ while True:
     if time.monotonic() >= deadline:
         raise SystemExit('Public shelf did not match the expected release in time')
     time.sleep(12)
+marks = set(re.findall(r'src="(/brands/[^/"]+\.svg)"', english_credits))
+assert marks
+for path in marks:
+    assert ElementTree.fromstring(binary(path)).tag.endswith('}svg'), path
+print(f'Both homepage contribution sections match this release. Verified {len(marks)} project logos.')
 for link in links:
     assert '<article' in fetch(link), link
 print('Public homepage matches the two-row snapshot. CSS, paging and all 12 reports are reachable.')

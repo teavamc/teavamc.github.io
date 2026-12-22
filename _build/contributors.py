@@ -7,6 +7,7 @@ from urllib.parse import urlencode
 from urllib.request import urlopen
 
 PROJECTS = [
+    ('apache/dubbo', 'Dubbo', 'Apache', 'dubbo'),
     ('opensandbox-group/OpenSandbox', 'OpenSandbox', 'Alibaba', 'opensandbox'),
     ('bytedance/deer-flow', 'DeerFlow', 'ByteDance', 'deer-flow'),
     ('multica-ai/multica', 'Multica', 'Index Labs', 'multica'),
