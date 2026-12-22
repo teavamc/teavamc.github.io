@@ -30,6 +30,9 @@ def check(browser, base):
         expected=links('#article li a[data-page]')
         assert len(expected)==len(set(expected))>0
         assert links('.sky-list li a')==expected
+        assert links('#index [data-note-topic] li a')==expected
+        assert not page.locator('.sky-name[href="#topic-other"]').count(), 'Assign a topic to every new note in wiki/galaxy.js'
+        assert page.locator('#index [data-note-topic]').count()==page.locator('.sky-name').count()
         assert page.locator('.sky-star').count()==page.locator('.sky-list section').count()
         assert page.locator('.sky-name').evaluate_all("as=>as.every(a=>a.querySelectorAll('.sky-star').length===1)")
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), (width,page.evaluate("[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth).map(e=>e.className).slice(0,8)"))
@@ -43,6 +46,8 @@ def check(browser, base):
             page.locator('.sky-name[aria-current=true][href="'+name.get_attribute('href')+'"]').wait_for()
             assert name.get_attribute('aria-current')=='true'
             assert links(f'.sky-list section:nth-child({idx+1}) li a')==links('.sky-panel li a')
+            key=name.get_attribute('href').removeprefix('#topic-')
+            assert links(f'#index [data-note-topic="{key}"] li a')==links('.sky-panel li a')
             assert int(name.locator('sup').inner_text())==len(links('.sky-panel li a'))
         page.locator('.sky-step a').last.click()
         page.locator('.sky-nav a[href="#list"]').click()
@@ -55,6 +60,8 @@ def check(browser, base):
         star.click()
         page.wait_for_url(base+target)
         page.locator('article h1').wait_for()
+        assert links('#index [data-note-topic] li a')==expected
+        assert page.locator('#index [data-note-topic] a[aria-current=page]').count()==1
         page.go_back()
         page.locator('.sky-field').wait_for()
         page.goto(url+'#agent-infra')
