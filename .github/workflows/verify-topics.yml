@@ -1,0 +1,42 @@
+name: Check published note topics
+on:
+  push:
+    branches: [verify/note-topics-c77681b]
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dca5be1c28ac46c42861d25553402cadf20700ec
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q playwright && python -m playwright install chromium >/dev/null
+      - name: Check both public indexes and article navigation
+        run: |
+          python -u - <<'PY'
+          import time
+          from urllib.request import urlopen
+          from pathlib import Path
+          host='https://teavamc.github.io'
+          for i in range(24):
+              try:
+                  for path in ('/wiki/galaxy.js?v=2','/wiki/galaxy.css?v=2','/notes/','/zh/notes/','/notes/agentteams-agentscope-harness/','/zh/notes/localmcp-java-reflection-spring-ai/'):
+                      with urlopen(host+path,timeout=15) as response:
+                          body=response.read()
+                          if path.startswith('/wiki/'):
+                              assert body==Path(path[1:].split('?')[0]).read_bytes(),path
+                          else: assert b'/wiki/galaxy.js?v=2' in body,path
+                  print('Public indexes, topic assets and article sidebars are current')
+                  break
+              except (OSError,AssertionError) as e:
+                  print('Waiting for Pages',e)
+                  time.sleep(7)
+          else: raise SystemExit('Pages revision did not match')
+          PY
+          python _build/check_galaxy.py https://teavamc.github.io
