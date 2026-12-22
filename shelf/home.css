@@ -34,6 +34,17 @@ a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offs
 :root .upstreams a sup{display:block;transform:translate(-.15rem,-.28rem);opacity:1}
 :root[data-theme="dark"] .upstreams img:not([src*="multica"]){filter:grayscale(1) invert(1)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .upstreams img:not([src*="multica"]){filter:grayscale(1) invert(1)}}
+/* Wide screens place the total between the headline and the project list. */
+@media(min-width:66rem){
+  :root main{grid-template-columns:26.5rem minmax(0,1fr);column-gap:0}
+  :root .credits{display:grid;grid-template-columns:minmax(0,1fr) 23rem;width:100%}
+  :root .credit-heading,:root .upstreams,:root .credit-detail>span{grid-column:2}
+  :root .credit-detail{display:contents}
+  :root .credit-detail>span{margin-top:.25rem}
+  :root .credit-detail strong{grid-area:1/1/4/2;place-self:center;text-align:center;font:500 4.25rem/1 var(--display);letter-spacing:-.055em;font-variant-numeric:lining-nums}
+  :root .credit-detail strong:before{content:"TOTAL";display:block;color:var(--gold);font:600 .69rem/1 ui-monospace,monospace;letter-spacing:.17em;margin:0 0 .48rem .17em}
+  :root .credit-detail strong span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
 :root :is(.work,#readers){grid-column:1/-1;width:100%;max-width:none}
 :root .work{display:block;margin-top:clamp(1.9rem,2.8vw,2.9rem)}
 :root .work section{display:block}

@@ -85,7 +85,7 @@ def refresh(html):
     links = [link for _, _, link in sorted(links, key=lambda item: (-item[0], item[1]))]
     breakdown = f'{direct} merged PRs · {total - direct} co-authored fixes'
     html = re.sub(r'<div class="credit-detail">.*?</div>',
-                  f'<div class="credit-detail"><strong>{total} contributions</strong> '
+                  f'<div class="credit-detail"><strong>{total} <span>contributions</span></strong> '
                   f'<span>{breakdown}</span></div>', html, count=1, flags=re.S)
     return re.sub(r'(<div class="upstreams">).*?(</div>)',
                   lambda m: m[1]+'\n'+'\n'.join(links)+'\n'+m[2], html, count=1, flags=re.S)
