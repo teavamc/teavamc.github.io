@@ -1,8 +1,8 @@
 # Readership
 
-GitHub Pages serves the articles, publication dates, reading estimates (220 words per minute) and a local dot map. An empty reader-service meta value disables collection. No API credentials belong in the frontend. The public Worker returns only article totals and country aggregates. D1 contains daily counts, never raw request logs. Cloudflare and GitHub process network requests under their own policies.
+GitHub Pages serves the articles, publication dates, reading estimates (220 words per minute) and a local dot map. An empty reader-service meta value disables collection. No API credentials belong in the frontend. The public Worker returns only article totals and country aggregates. D1 contains daily counts and at most eight recent country/time groups. Each group represents one or more visit starts in the same country and 15-minute UTC interval. Only the interval start and country code are stored. Historical daily counts cannot populate this list. Recent groups are excluded from the public static snapshots. Cloudflare and GitHub process network requests under their own policies.
 
-Production is already bound to D1 in wrangler.jsonc. From _analytics, use an authenticated Wrangler 4 session on the site owner's account. For a Worker update, run `node test.mjs` and then `wrangler deploy`. Keep local test data separate. Verify the production API with a read-only request.
+Production is already bound to D1 in wrangler.jsonc. From _analytics, use an authenticated Wrangler 4 session on the site owner's account. Before first deploying recent regions, run `wrangler d1 execute teavamc-readers --remote --file=schema.sql` to add the new table. All schema statements use `IF NOT EXISTS`. The home page falls back to region totals on older APIs. For a Worker update, run `node test.mjs` and then `wrangler deploy`. Keep local test data separate. Verify the production API with a read-only request.
 
 ```sh
 curl -fsS 'https://teavamc-readers.teavamc.workers.dev/summary?days=7'

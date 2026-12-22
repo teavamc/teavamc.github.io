@@ -1,0 +1,70 @@
+name: Publish reader service
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['_analytics/worker.js']
+permissions:
+  contents: read
+concurrency: publish-reader-service
+jobs:
+  publish:
+    # Attempt this rollout once. Later releases require a manual run from main.
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event.before == '453d2fb534e0c7078613f8a59b53b6cd9cb0d357')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: _analytics
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify time grouping and aggregate counts in memory
+        run: node test.mjs
+      - name: Deploy the reader Worker with the additive D1 schema
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::Cloudflare deployment requires the CLOUDFLARE_API_TOKEN Actions secret. Configure it and run Publish reader service on main."
+            exit 1
+          fi
+          if [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then unset CLOUDFLARE_ACCOUNT_ID; fi
+          npx --yes wrangler@4 d1 execute teavamc-readers --remote --file=schema.sql --yes
+          npx --yes wrangler@4 deploy
+      - name: Check the public summary without registering visits
+        if: always()
+        env:
+          DEPLOYED: ${{ job.status == 'success' }}
+        run: |
+          python - <<'PY'
+          import json, os, time
+          from urllib.request import Request, urlopen
+          from urllib.error import URLError
+          check = os.environ['DEPLOYED'] == 'true'
+          url = 'https://teavamc-readers.teavamc.workers.dev/summary?days=30'
+          for i in range(28 if check else 1):
+              if i:
+                  time.sleep(12)
+              try:
+                  with urlopen(Request(url, headers={'User-Agent':'Teavamc-Release-Check/1.0'}),timeout=8) as res:
+                      data=json.load(res)
+                  assert isinstance(data['countries'],list)
+                  groups=data.get('recent')
+                  if isinstance(groups,list):
+                      assert len(groups)<=8 and all(set(g)=={'code','slot'} for g in groups)
+                      print('Public Worker serves recent time groups. Count:',len(groups))
+                      break
+                  print('Public Worker currently serves country totals only.')
+              except (URLError, TimeoutError, ValueError) as exc:
+                  print(exc)
+          else:
+              if check:
+                  raise SystemExit('New reader service response not confirmed')
+          PY

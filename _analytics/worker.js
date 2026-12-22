@@ -16,14 +16,25 @@ async function collect(request, db) {
   const code=request.cf?.country;
   const country=/^[A-Z]{2}$/.test(code) && code!=='XX' ? code : '';
   const view=kind==='view';
+  const now=Date.now();
   const statements=[db.prepare(`INSERT INTO traffic VALUES(?,?,?,?,?,?,?,?,?,?)
     ON CONFLICT(day,page,country,source,medium,campaign) DO UPDATE SET
     views=views+excluded.views, visits=visits+excluded.visits,
     engaged=engaged+excluded.engaged, github_clicks=github_clicks+excluded.github_clicks`)
-    .bind(day(Date.now()),page,country,tag(body.source)||'direct',tag(body.medium),tag(body.campaign),
+    .bind(day(now),page,country,tag(body.source)||'direct',tag(body.medium),tag(body.campaign),
       +view,+(view && body.entry===true),+(kind==='read'),+(kind==='github'))];
   if(view) statements.push(db.prepare(`INSERT INTO totals VALUES(?,1)
     ON CONFLICT(page) DO UPDATE SET views=views+1 RETURNING views`).bind(page));
+  if(view && body.entry===true && country) {
+    // Keep only eight 15-minute region groups. Multiple arrivals share a row.
+    const slot=Math.floor(now/900000)*900000;
+    statements.push(
+      db.prepare('INSERT OR IGNORE INTO recent_regions(slot,country) VALUES (?,?)').bind(slot,country),
+      db.prepare(`DELETE FROM recent_regions WHERE (slot,country) IN (
+        SELECT slot,country FROM recent_regions ORDER BY slot DESC,country LIMIT -1 OFFSET ?
+      )`).bind(8)
+    );
+  }
   const results=await db.batch(statements);
   return respond(view ? {views:results[1].results[0].views} : {});
 }
@@ -34,7 +45,8 @@ async function summary(url,db,ctx) {
   const cache=globalThis.caches?.default;
   const hit=await cache?.match(key);
   if(hit) return hit;
-  const from=range==='all'?'':day(Date.now()-(Number(range)-1)*86400000);
+  const now=Date.now();
+  const from=range==='all'?'':day(now-(Number(range)-1)*86400000);
   const {results}=await db.prepare(`SELECT country,sum(views) AS views,sum(visits) AS visits,
     max(CASE WHEN views>0 THEN day END) AS last_day FROM traffic WHERE day>=?
     GROUP BY country HAVING sum(views)>0 ORDER BY views DESC`).bind(from).all();
@@ -42,8 +54,13 @@ async function summary(url,db,ctx) {
   for(const row of results) {
     data.views+=row.views;
     data.visits+=row.visits;
-    if(row.country) data.countries.push({code:row.country,views:row.views,today:row.last_day===day(Date.now())});
+    if(row.country) data.countries.push({code:row.country,views:row.views,today:row.last_day===day(now)});
   }
+  const groups=await db.prepare(`SELECT slot,country FROM recent_regions
+    WHERE slot>=? ORDER BY slot DESC,country LIMIT 8`).bind(from ? Date.parse(from+'T00:00:00Z') : 0).all();
+  const known=new Set(data.countries.map(c=>c.code));
+  data.recent=groups.results.filter(row=>known.has(row.country))
+    .map(row=>({code:row.country,slot:new Date(row.slot).toISOString()}));
   const res=Response.json(data,{headers:{...headers,'Cache-Control':'public, max-age=300'}});
   if(cache) ctx.waitUntil(cache.put(key,res.clone()));
   return res;

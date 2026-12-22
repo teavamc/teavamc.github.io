@@ -9,7 +9,7 @@
 <link href="/favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <meta content="https://teavamc-readers.teavamc.workers.dev" name="reader-service"/>
-<script defer="" src="/analytics/readers.js?v=4"></script>
+<script defer="" src="/analytics/readers.js?v=5"></script>
 <title>Teavamc · 工程笔记</title>
 <link href="https://teavamc.github.io/zh/" rel="canonical"/>
 <link href="/zh/feed.xml" rel="alternate" title="工程笔记" type="application/rss+xml"/>
@@ -38,7 +38,7 @@ body{margin:0;background:var(--paper);color:var(--ink);min-height:100svh}
 </style>
 <link as="font" crossorigin="" href="/fonts/space-grotesk.woff2" rel="preload" type="font/woff2"/>
 <link href="/fonts/type.css" rel="stylesheet"/>
-<link href="/analytics/readers.css" rel="stylesheet"/>
+<link href="/analytics/readers.css?v=5" rel="stylesheet"/>
 <link href="/wiki/header.css?v=1" rel="stylesheet"/>
 <script src="/wiki/theme.js?v=2"></script>
 <link href="/shelf/home.css?v=11" rel="stylesheet"/>
@@ -188,15 +188,23 @@ body{margin:0;background:var(--paper);color:var(--ink);min-height:100svh}
 <button aria-pressed="false" data-days="all">全部时间</button>
 </div>
 </header>
+<div class="reader-split">
+<div class="reader-log" hidden="">
+<div class="reader-heading"><h3></h3><small></small></div>
+<div class="reader-rows"></div>
+</div>
+<div class="reader-geo">
 <div aria-label="各国家和地区的浏览量" class="atlas" role="group"></div>
 <output aria-live="polite">读者统计尚未启用。</output>
+</div>
+</div>
 <dl hidden="">
 <div><dt>国家和地区</dt><dd>—</dd></div>
 <div><dt>访问次数</dt><dd>—</dd></div>
 <div><dt>浏览量</dt><dd>—</dd></div>
 </dl>
 <details><summary>统计口径与隐私说明</summary>
-<p>金色圆点表示访问来源的大致国家或地区，闪烁表示今天（UTC）有访问。实时数据最多延迟 5 分钟。服务不可用时显示最近一次构建的快照，部分访问可能无法计入。同一标签页闲置 30 分钟后再次访问，视为一次新访问。</p>
+<p>最近访问按国家或地区和 15 分钟时段合并，只保留最近 8 组。列表显示时段起始时间（北京时间）。地图标出大致地区，数字为所选周期的浏览量。统计周期按 UTC 自然日计算，数据最多延迟 5 分钟。服务不可用时显示带日期的统计快照。标签页闲置 30 分钟后再次访问计为新访问，被拦截的请求可能未计入。</p>
 <p>启用统计后，Cloudflare 从请求推断国家或地区代码。我们汇总浏览量、来源渠道、活动标签、深度阅读和 GitHub 点击次数。统计库不存储原始 IP 或访客标识。标签页会记住最近一次访问的来源和时间。网站遵循全球隐私控制和「请勿跟踪」设置。</p>
 <p>地图数据来自 Natural Earth 和 <a href="https://github.com/mledoze/countries">Countries</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>).</p>
 </details>

@@ -49,13 +49,18 @@ while True:
         if (papers in live and shelf(live) == expected
                 and credits(live) == english_credits and credits(fetch('/zh/')) == chinese_credits
                 and fetch('/shelf/home.css') == home_css
-                and 'rack.closest' in fetch('/shelf/rack.js')):
+                and 'rack.closest' in fetch('/shelf/rack.js')
+                and all('class="reader-split"' in page and '/analytics/readers.js?v=5' in page
+                        and '/analytics/readers.css?v=5' in page for page in (live, fetch('/zh/')))
+                and all(fetch('/analytics/' + asset) == (root / 'analytics' / asset).read_text()
+                        for asset in ('readers.js', 'readers.css'))):
             break
     except (TimeoutError, URLError) as exc:
         print(exc)
     if time.monotonic() >= deadline:
         raise SystemExit('Public shelf did not match the expected release in time')
     time.sleep(12)
+print('Verified both public reader panels and the matching map script and stylesheet.')
 marks = set(re.findall(r'src="(/brands/[^/"]+\.svg)"', english_credits))
 assert marks
 for path in marks:
