@@ -12,6 +12,7 @@ PROJECTS = [
     ('bytedance/deer-flow', 'DeerFlow', 'ByteDance', 'deer-flow'),
     ('multica-ai/multica', 'Multica', 'Index Labs', 'multica'),
     ('agentscope-ai/AgentTeams', 'AgentTeams', 'Alibaba', 'agentteams'),
+    ('agentteams-group/agentteams-dashboard', 'Dashboard', 'AgentTeams', 'agentteams'),
 ]
 
 # Maintainer PR and the original submissions explicitly credited in its merge.
