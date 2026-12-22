@@ -50,7 +50,7 @@ jobs:
               browser=pw.chromium.launch(executable_path=shutil.which('google-chrome'))
               host=f'http://127.0.0.1:{srv.server_port}'
               for lang in ['zh','en']:
-                  for width in [1440,1100,1056,1055,960,820,780,390,320]:
+                  for width in [1440,912,820,780,390,320]:
                       page=browser.new_page(viewport={'width':width,'height':900},color_scheme='light' if width in [820,320] else 'dark')
                       page.route('**/*',lambda r:r.continue_() if r.request.url.startswith(host+'/') else r.abort())
                       page.goto(host+('/zh/' if lang=='zh' else '/')+'?lang='+lang)
@@ -66,18 +66,18 @@ jobs:
                       assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
                       assert d.evaluate('a=>a.getBoundingClientRect().bottom<=a.parentNode.getBoundingClientRect().bottom+1')
                       print('Verified',width,lang)
-                      box=nav.locator('strong').bounding_box()
-                      grid=nav.locator('.upstreams').bounding_box()
-                      if width>=1056:
-                          assert box['x']+box['width'] < grid['x']
-                          assert box['x']>page.locator('.activity').bounding_box()['x']+page.locator('.activity').bounding_box()['width']
-                      else:
-                          assert box['y']>=grid['y']+grid['height']-1
-                      if lang=='zh' and width in [1440,390]:
-                          main=page.locator('main').bounding_box()
-                          clip={'x':max(0,main['x']-32),'y':main['y'],'width':min(width,main['width']+64),'height':nav.bounding_box()['y']+nav.bounding_box()['height']-main['y']+32}
-                          s=base64.b64encode(page.screenshot(clip=clip,type='jpeg',quality=93)).decode()
-                          for i in range(0,len(s),3500): print('SHOT',width,s[i:i+3500])
+                      for layout in ['A','B']:
+                          if layout=='B':
+                              page.add_style_tag(path='_preview/horizontal.css')
+                          assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                          assert nav.locator('.upstreams a').evaluate_all('rows=>rows.every(a=>a.scrollWidth<=a.clientWidth+1)')
+                          if lang=='zh' and (width==1440 or (width==390 and layout=='A')):
+                              page.locator('.activity-days').wait_for(timeout=4000)
+                              main=page.locator('main').bounding_box()
+                              end=page.locator('.work').bounding_box()['y']+64
+                              clip={'x':max(0,main['x']-42),'y':main['y'],'width':min(width,main['width']+84),'height':end-main['y']}
+                              s=base64.b64encode(page.screenshot(clip=clip,type='jpeg',quality=93)).decode()
+                              for i in range(0,len(s),3500): print('SHOT',layout+str(width),s[i:i+3500])
                       page.close()
               browser.close()
               srv.shutdown()

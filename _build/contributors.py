@@ -39,13 +39,13 @@ def refresh(html):
     total = direct = 0
     for repo, title, company, logo in PROJECTS:
         query = 'is:pr is:merged author:teavamc'
-        submitted_query = 'is:pr is:public author:teavamc -user:teavamc'
+
         sources = INTEGRATIONS.get(repo, {})
         credited = set().union(*sources.values())
         try:
             data = search_prs(repo, query, 100 if credited else 1)
             count = data['total_count']
-            submitted = search_prs(repo, submitted_query)['total_count']
+
             remaining = credited
             if credited:
                 merged = {item['number'] for item in data['items']}
@@ -74,7 +74,7 @@ def refresh(html):
             else:
                 href = f'https://github.com/{repo}/pull/{max(active)}'
                 label = f'{count} via {len(active)} PRs' if len(active) > 1 else f'{count} via {references}'
-        links.append((submitted, repo.lower(), f'''<a href="{href}" aria-label="{title} by {company}, {detail} on GitHub" title="{detail}">
+        links.append((count, repo.lower(), f'''<a href="{href}" aria-label="{title} by {company}, {detail} on GitHub" title="{detail}">
   <img src="/brands/{logo}.svg" alt="" width="26" height="26">
   <span>{title}</span><sup aria-hidden="true">{count}</sup>
   <small>{company}</small>
