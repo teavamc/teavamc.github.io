@@ -1,0 +1,96 @@
+name: Verify recent reader groups and map layouts
+on:
+  push:
+    branches: [review/reader-atlas-453d2fb]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q playwright beautifulsoup4==4.13.5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify time groups, capture rules and translations
+        run: |
+          node _analytics/test.mjs
+          python _build/zh_render.py
+          git diff --exit-code --stat
+      - name: Chinese type for the preview
+        run: |
+          mkdir -p "$HOME/.local/share/fonts"
+          curl -fsSL --retry 2 https://raw.githubusercontent.com/notofonts/noto-cjk/main/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf -o "$HOME/.local/share/fonts/CJK.otf"
+          fc-cache -f
+      - name: Test the interactive reader atlas with synthetic traffic
+        run: |
+          python -u - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
+          import threading,base64,shutil
+          class Quiet(SimpleHTTPRequestHandler):
+              def log_message(self,*args):pass
+          with ThreadingHTTPServer(('127.0.0.1',0),Quiet) as srv,sync_playwright() as pw:
+              threading.Thread(target=srv.serve_forever,daemon=True).start()
+              browser=pw.chromium.launch(executable_path=shutil.which('google-chrome'))
+              host=f'http://127.0.0.1:{srv.server_port}'
+              countries=[dict(code=c,views=n,today=True) for c,n in [('US',94),('JP',15),('MY',9),('DE',4)]]
+              groups=[dict(code=c,slot=f'2026-12-22T{t}:00.000Z') for c,t in [('US','09:45'),('JP','09:15'),('MY','08:30'),('US','08:15'),('DE','06:45'),('US','04:00'),('MY','02:45'),('JP','01:15')]]
+              def route(r):
+                  url=r.request.url
+                  if url.startswith(host+'/'):return r.continue_()
+                  if '/summary?days=30' in url:return r.fulfill(json=dict(countries=countries,views=122,visits=58,recent=groups))
+                  if '/summary?days=7' in url:return r.fulfill(json=dict(countries=countries[:1],views=94,visits=51,recent=[groups[0]]))
+                  if '/summary?days=all' in url:return r.fulfill(json=dict(countries=countries,views=122,visits=58))
+                  return r.abort()
+              for lang in ['zh','en']:
+                  for width in [1440,1200,820,390,320]:
+                      page=browser.new_page(viewport={'width':width,'height':1000},color_scheme='dark' if width in [1200,320] else 'light',reduced_motion='reduce')
+                      errors=[]
+                      page.on('pageerror',lambda e:errors.append(str(e)))
+                      page.set_default_timeout(5500)
+                      page.route('**/*',route)
+                      page.goto(host+('/zh/' if lang=='zh' else '/')+'?lang='+lang)
+                      page.evaluate('document.fonts.ready')
+                      panel=page.locator('#readers')
+                      rows=panel.locator('.reader-row')
+                      rows.nth(7).wait_for(state='attached')
+                      assert '17:45' in rows.first.inner_text()
+                      assert panel.locator('dd').all_inner_texts()==['4','58','122']
+                      assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                      log=panel.locator('.reader-log').bounding_box()
+                      geo=panel.locator('.reader-geo').bounding_box()
+                      assert (geo['x']>log['x']+log['width']-1 if width>752 else log['y']>=geo['y']+geo['height'])
+                      if lang=='zh' and width in [1440,1200,390]:
+                          page.evaluate("""() => {
+                              const note=document.createElement('div');
+                              note.style='text-align:center;color:var(--secondary);font:12px sans-serif;padding:20px 0 10px;letter-spacing:.08em';
+                              note.textContent='布局预览 · 示例访问数据';
+                              document.querySelector('#readers').append(note)
+                          }""")
+                          page.mouse.move(0,0)
+                          s=base64.b64encode(panel.screenshot(type='jpeg',quality=93)).decode()
+                          for i in range(0,len(s),3500): print('SHOT',width,s[i:i+3500])
+                      rows.nth(1).click()
+                      assert '15' in panel.locator('.reader-callout').text_content()
+                      panel.locator('.pin').nth(3).click()
+                      assert panel.locator('.reader-row.active').first.get_attribute('data-region')=='DE'
+                      panel.locator('[data-days="7"]').click()
+                      panel.locator('.reader-row time').first.wait_for()
+                      assert rows.count()==1 and panel.locator('.pin').count()==1
+                      panel.locator('[data-days="all"]').click()
+                      page.wait_for_function("document.querySelectorAll('.reader-row').length===4 && document.querySelector('#readers output').textContent===''")
+                      assert panel.locator('.reader-row time').count()==0
+                      assert not errors,errors
+                      print('Verified',lang,width)
+                      page.close()
+              browser.close()
+              srv.shutdown()
+          PY
