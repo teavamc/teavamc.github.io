@@ -48,7 +48,7 @@ def local(s):
     for pattern,repl in [
         (r'(\d+) ACCEPTED CONTRIBUTIONS',r'\1 项贡献获采纳'),
         (r'(\d+) merged PRs · (\d+) co-authored fixes',r'合并了 \1 个 PR · 共同署名修复 \2 项'),
-        (r'(\d+) merged PRs ↗',r'已合并 \1 个 PR ↗'),
+        (r'(\d+) merged PRs? ↗',r'已合并 \1 个 PR ↗'),
         (r'(\d+) \+ (\d+) credited ↗',r'合并 \1 · 共同署名 \2 ↗'),
         (r'(\d+) min(?: read)?',r'\1 分钟'),
         (r'Wiki / (.*)',r'开源贡献 / \1'),
