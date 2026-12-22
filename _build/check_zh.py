@@ -47,7 +47,21 @@ def exercise(browser,base):
             const css = getComputedStyle(el);
             return [parseFloat(css.fontSize), Math.round(el.offsetHeight / parseFloat(css.lineHeight))];
         }""")
-        assert size <= 52 and lines == 2, (width, size, lines)
+        assert lines == 2, (width, size, lines)
+        if width >= 912:
+            # Wide layout pairs the two-line slogan with the activity calendar.
+            assert abs(size - min(width * .05, 3.85 * 16)) < .1, (width, size)
+            calendar = page.locator('.activity-days')
+            calendar.wait_for()
+            assert tagline.locator('em').evaluate("""el => {
+                const words = document.createRange();
+                words.selectNodeContents(el);
+                const text = words.getBoundingClientRect();
+                const grid = document.querySelector('.activity-days').getBoundingClientRect();
+                return text.right < grid.left && text.top < grid.bottom && text.bottom > grid.top;
+            }"""), width
+        else:
+            assert size <= 52, (width, size)
         print(f'{width}px viewport, tagline {size}px on {lines} lines')
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),width
         assert page.locator('.memo').count()==12
